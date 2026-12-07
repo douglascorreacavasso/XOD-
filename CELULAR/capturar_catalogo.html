@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Captura 3D do catálogo XODÓ</title>
+<script type="importmap">{"imports":{"three":"./nucleo/vendor/three/three.module.min.js","three/addons/":"./nucleo/vendor/three/addons/"}}</script>
+<style>body{margin:0;background:#17131f;color:#fff;font:16px system-ui;display:grid;place-items:center;min-height:100vh}main{text-align:center}canvas{border-radius:18px;box-shadow:0 20px 60px #0008}progress{width:640px;height:24px}#nome{font-size:22px;margin:12px}</style></head>
+<body><main><h1>Fotografando o XODÓ em 3D</h1><div id="nome">Preparando…</div><progress id="p" max="1"></progress><div id="cont"></div></main>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {FORMAS} from './xodo.js';
+import {montarForma} from './formas.js';
+import {MUNDOS,SALAS,MOVEIS} from './habitat.js';
+import {COMIDAS_GRANDE} from './comidas.js';
+const W=640,H=400, r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
+r.setSize(W,H);r.setPixelRatio(1);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;document.querySelector('main').insertBefore(r.domElement,document.querySelector('#nome'));
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(38,W/H,1,4000);s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const hemi=new THREE.HemisphereLight(0xfff4fb,0x302040,1.3),sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(260,480,300);sun.castShadow=true;s.add(hemi,sun);
+const root=new THREE.Group();s.add(root);
+const mat=(cor,metal=.05,rough=.62)=>new THREE.MeshStandardMaterial({color:cor,metalness:metal,roughness:rough});
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;root.add(o);return o};
+const box=(x,y,z,w,h,d,co)=>mesh(new THREE.BoxGeometry(w,h,d),mat(co),x,y,z);
+const ball=(x,y,z,ra,co)=>mesh(new THREE.SphereGeometry(ra,24,18),mat(co,.08,.45),x,y,z);
+const cyl=(x,y,z,ra,h,co)=>mesh(new THREE.CylinderGeometry(ra,ra,h,24),mat(co),x,y,z);
+function clear(bg=0x2a1835){while(root.children.length)root.remove(root.children[0]);s.background=new THREE.Color(bg)}
+function rng(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function floor(co=0xdcc9e8){box(0,-8,0,520,16,340,co)}
+function pet(id='faisca',x=0,z=0,scale=1){const f=FORMAS[id]||FORMAS.faisca||FORMAS.capsula,o=montarForma(id,f);o.position.set(x,0,z);o.scale.setScalar(scale);root.add(o);return o}
+function label(text){const cv=document.createElement('canvas');cv.width=1024;cv.height=100;const x=cv.getContext('2d');x.fillStyle='#17131fcc';x.fillRect(0,0,1024,100);x.fillStyle='#fff';x.font='700 42px Segoe UI';x.textAlign='center';x.fillText(text,512,64);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(0,235,-110);sp.scale.set(410,40,1);root.add(sp)}
+function cameraRoom(){c.position.set(420,310,560);c.lookAt(0,65,0)}
+function cameraPortrait(){c.position.set(0,120,310);c.lookAt(0,75,0)}
+function worldScene(w){clear(0x21142c);const q=rng(w.semente);floor(0x8c78a4);for(let i=0;i<16+w.variante*2;i++){let x=(q()-.5)*450,z=(q()-.5)*270,h=25+q()*90,co=new THREE.Color().setHSL(((w.semente+i*31)%360)/360,.55,.45);if(/jardim|floresta/.test(w.tema)){cyl(x,h/2,z,5,h*.55,0x79523c);ball(x,h,z,18+q()*18,co)}else if(/cidade|castelo|laboratório|backroom/.test(w.tema)){box(x,h/2,z,25+q()*42,h,25+q()*40,co)}else if(/pesca/.test(w.tema)){cyl(x,5,z,18,10,0xb99bd2);ball(x,4,z,10,0x69cbe5)}else if(/biblioteca/.test(w.tema)){box(x,h/2,z,42,h,12,0x6a416f);for(let k=0;k<4;k++)box(x-14+k*9,20+k*4,z+8,6,35,5,new THREE.Color().setHSL(q(),.6,.55))}else if(/doces/.test(w.tema)){cyl(x,h/2,z,8+q()*12,h,co);ball(x,h,z,12+q()*12,0xffb6d9)}else if(/nuvens/.test(w.tema)){ball(x,45+q()*100,z,20+q()*26,0xf3eafa)}else{cyl(x,h/2,z,10,h,co);box(x,h,z,35,10,35,0xa98bbd)}}for(let i=0;i<5;i++)box(-170+i*85,12,70-Math.sin(i)*45,64,24,46,0xd9b7e8);pet('faisca',0,45,1);label(w.emoji+' '+w.nome);cameraRoom()}
+function foodScene(f){clear(0x321a38);floor(0xe8cde9);cyl(0,15,0,118,30,0xe9e0ef);cyl(0,33,0,92,8,0xffffff);const cv=document.createElement('canvas');cv.width=cv.height=512;const x=cv.getContext('2d');x.fillStyle='#fff0';x.clearRect(0,0,512,512);x.font='300px Segoe UI Emoji';x.textAlign='center';x.textBaseline='middle';x.fillText(f.emoji,256,255);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(0,115,0);sp.scale.set(165,165,1);root.add(sp);for(let i=0;i<9;i++){const a=i*Math.PI*2/9,co=new THREE.Color().setHSL(((f.id.length*29+i*19)%360)/360,.65,.55);ball(Math.cos(a)*72,48+Math.sin(i)*8,Math.sin(a)*55,10+(i%3)*4,co)}pet('faisca',-155,45,.75);label(f.nomeRobo||f.nome);cameraPortrait();c.position.set(0,135,360);c.lookAt(0,80,0)}
+function formScene(id,f){clear(0x24162f);floor(0xd9c7e4);cyl(0,8,0,105,16,0xa98bbc);const o=pet(id,0,0,1.35);o.rotation.y=-.25;label(f.nome);cameraPortrait()}
+function roomScene(a){clear(0x26182f);const q=rng(a.semente),h1=a.paleta[0]/360,h2=a.paleta[1]/360,co1=new THREE.Color().setHSL(h1,.42,.72),co2=new THREE.Color().setHSL(h2,.48,.58);floor(co1);box(0,95,-165,520,190,14,co2);box(-255,95,0,14,190,340,co2);for(let i=0;i<10+a.desafio;i++){let x=-190+q()*390,z=-110+q()*230,w=28+q()*65,h=20+q()*70,d=24+q()*55,co=new THREE.Color().setHSL((h1+q()*.25)%1,.5,.6);if(/jardim|aquário|piscina/.test(a.tipo))ball(x,h,z,15+q()*24,co);else if(/torre|ponte|labirinto|circuito/.test(a.tipo))box(x,h/2,z,w,h,d,co);else{box(x,h/2,z,w,h,d,co);if(q()>.5)ball(x,h+10,z,10+q()*15,0xffd8ec)}}pet('faisca',0,30,.85);label(a.nome);cameraRoom()}
+function itemScene(m){clear(0x2b1934);floor(0xe1d1e8);cyl(0,12,0,110,24,0xa889b5);const cv=document.createElement('canvas');cv.width=cv.height=512;const x=cv.getContext('2d');x.font='300px Segoe UI Emoji';x.textAlign='center';x.textBaseline='middle';x.fillText(m.emoji,256,256);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(0,105,0);sp.scale.set(170,170,1);root.add(sp);pet('faisca',-145,35,.7);label(m.nome);cameraPortrait();c.position.set(0,125,350);c.lookAt(0,75,0)}
+function foodSceneV2(f){clear(0x321a38);floor(0xe8cde9);const q=rng([...f.id].reduce((a,c)=>a+c.codePointAt(0)*31,17)),h=q(),co=new THREE.Color().setHSL(h,.68,.56),co2=new THREE.Color().setHSL((h+.16)%1,.7,.7);cyl(0,15,0,118,30,0xe1d7e8);cyl(0,32,0,96,7,0xffffff);const cat=f.categoria;
+ if(cat==='frutas'){ball(0,82,0,47,co);cyl(0,126,0,5,24,0x5d3b28);const folha=mesh(new THREE.SphereGeometry(18,18,10),mat(0x5ebc67),18,132,0);folha.scale.set(1.8,.35,.8)}
+ else if(cat==='verduras'){for(let i=0;i<7;i++)ball((i-3)*16,65+Math.abs(i-3)*5,0,23,co);cyl(0,48,0,18,42,0x72a84e)}
+ else if(cat==='carnes'){const o=box(0,76,0,125,35,70,co);o.rotation.y=.2;for(let i=0;i<4;i++)box(-42+i*28,97,0,5,4,62,0xffd2c0)}
+ else if(cat==='peixes'){const corpo=ball(0,78,0,55,co);corpo.scale.set(1.6,.62,.45);const cauda=mesh(new THREE.ConeGeometry(35,55,3),mat(co2),-88,78,0);cauda.rotation.z=Math.PI/2;ball(50,85,28,5,0x111111)}
+ else if(cat==='massas'){cyl(0,62,0,78,40,0xf4e7dd);for(let i=0;i<12;i++){const a=i*Math.PI*2/12;cyl(Math.cos(a)*42,91+q()*12,Math.sin(a)*28,4,70,0xf2ca63)}ball(0,100,0,25,0xd64b42)}
+ else if(cat==='lanches'){for(const [y,hh,cc,rr] of [[52,16,0xd79b43,62],[70,10,0x61b85b,58],[84,16,0x7c3f2d,60],[102,12,0xf2d35b,58],[118,20,0xd79b43,62]])cyl(0,y,0,rr,hh,cc)}
+ else if(cat==='doces'){cyl(0,62,0,70,46,co);cyl(0,91,0,62,15,0xffe8f2);for(let i=0;i<7;i++)ball(-45+i*15,108+q()*14,0,10,co2)}
+ else if(cat==='bebidas'){const copo=mesh(new THREE.CylinderGeometry(48,38,105,28,1,true),new THREE.MeshPhysicalMaterial({color:co,transparent:true,opacity:.72,roughness:.18,transmission:.2}),0,80,0);copo.castShadow=true;cyl(28,151,0,5,105,0xffdddd)}
+ else if(cat==='petiscos'){box(0,73,0,82,90,62,0xe05050);for(let i=0;i<12;i++)ball((q()-.5)*65,120+q()*32,(q()-.5)*35,9,0xfff0b0)}
+ else if(cat==='cafe'){for(let i=0;i<4;i++)cyl(0,48+i*15,0,65-i*4,12,0xe3b267);cyl(0,112,0,16,40,0xf2d27b)}
+ else if(cat==='sopas'){cyl(0,58,0,82,48,0xf2e7d5);cyl(0,82,0,70,8,co);cyl(48,125,0,5,100,0xc8c8d0)}
+ else {cyl(0,52,0,85,14,0xffffff);for(let i=0;i<9;i++)ball((q()-.5)*105,70+q()*45,(q()-.5)*58,14+q()*13,i%2?co:co2)}
+ for(let i=0;i<5;i++)ball(-70+i*35,42+(i%2)*5,72,6+(i%3)*3,new THREE.Color().setHSL((h+i*.08)%1,.65,.62));pet('faisca',-155,38,.68);label(f.nomeRobo||f.nome);const placa=root.children[root.children.length-1];placa.position.y=165;cameraPortrait();c.position.set(0,132,390);c.lookAt(0,78,0)}
+async function save(path){r.render(s,c);await new Promise(x=>requestAnimationFrame(()=>requestAnimationFrame(x)));r.render(s,c);const data=r.domElement.toDataURL('image/png').split(',')[1],res=await fetch('http://127.0.0.1:47873/salvar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path,data})});if(!res.ok)throw Error(await res.text())}
+const grupos={mundos:MUNDOS.map(x=>['mundos/'+x.id+'.png',()=>worldScene(x),x.nome]),comidas:COMIDAS_GRANDE.map(x=>['comidas/'+x.id+'.png',()=>foodSceneV2(x),x.nome]),evolucoes:Object.entries(FORMAS).map(([id,x])=>['evolucoes/'+id+'.png',()=>formScene(id,x),x.nome]),comodos:SALAS.map(x=>['comodos/'+x.id+'.png',()=>roomScene(x),x.nome]),itens:MOVEIS.map(x=>['itens/'+x.id+'.png',()=>itemScene(x),x.nome])};const grupo=new URLSearchParams(location.search).get('grupo');const jobs=grupo&&grupos[grupo]?grupos[grupo]:Object.values(grupos).flat();
+const p=document.querySelector('#p'),nome=document.querySelector('#nome'),cont=document.querySelector('#cont');p.max=jobs.length;
+try{for(let i=0;i<jobs.length;i++){const [path,make,n]=jobs[i];nome.textContent=n;cont.textContent=`${i+1} de ${jobs.length}`;make();await save(path);p.value=i+1}nome.textContent='CAPTURAS CONCLUÍDAS';document.title='CAPTURAS CONCLUÍDAS'}catch(e){nome.textContent='ERRO: '+e.message;document.title='ERRO NA CAPTURA';console.error(e)}
+</script></body></html>

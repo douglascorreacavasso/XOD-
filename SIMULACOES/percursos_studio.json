@@ -1,0 +1,1892 @@
+{
+ "quando": "2026-12-06T17:04:38.195Z",
+ "mundos": 60,
+ "segundos": 62.8,
+ "contagem": {
+  "bom": 60
+ },
+ "resultados": [
+  {
+   "ok": true,
+   "id": "t00",
+   "nome": "Vale dos Degraus",
+   "area": 56,
+   "pecas": 282,
+   "superficies": 50952,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49066,
+    "fracao": 0.963
+   },
+   "comPulo": {
+    "celulas": 50306,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 13 X$@16.1,7.0",
+     "Baú comum · 15 X$@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t01",
+   "nome": "Fortaleza dos Conhecimentos",
+   "area": 56,
+   "pecas": 284,
+   "superficies": 51664,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49953,
+    "fracao": 0.967
+   },
+   "comPulo": {
+    "celulas": 50434,
+    "fracao": 0.976
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Manipulação@-2.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t02",
+   "nome": "Ilhas de Pedra",
+   "area": 56,
+   "pecas": 281,
+   "superficies": 51656,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49603,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 51010,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 43 X$@16.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t03",
+   "nome": "Deserto das Rampas",
+   "area": 56,
+   "pecas": 281,
+   "superficies": 50765,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49054,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50119,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú secreto · 167 X$@-25.9,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.5,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t04",
+   "nome": "Floresta dos Saltos",
+   "area": 56,
+   "pecas": 283,
+   "superficies": 50431,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48074,
+    "fracao": 0.953
+   },
+   "comPulo": {
+    "celulas": 48865,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 9 X$@-16.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t05",
+   "nome": "Cume das Espirais",
+   "area": 56,
+   "pecas": 285,
+   "superficies": 50368,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48645,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 48828,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Construção@16.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t06",
+   "nome": "Jardim dos Atritos",
+   "area": 56,
+   "pecas": 286,
+   "superficies": 51375,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49541,
+    "fracao": 0.964
+   },
+   "comPulo": {
+    "celulas": 50729,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 52 X$@-25.9,-7.0",
+     "Baú raro · 34 X$@25.9,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t07",
+   "nome": "Cânion dos Túneis",
+   "area": 56,
+   "pecas": 284,
+   "superficies": 51672,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49961,
+    "fracao": 0.967
+   },
+   "comPulo": {
+    "celulas": 50442,
+    "fracao": 0.976
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 44 X$@11.8,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.5,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t08",
+   "nome": "Montanha Escalonada",
+   "area": 56,
+   "pecas": 280,
+   "superficies": 51162,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49051,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 50490,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 20 X$@25.9,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t09",
+   "nome": "Pântano das Pedras",
+   "area": 56,
+   "pecas": 282,
+   "superficies": 50768,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48721,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 49202,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Memória espacial@2.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t10",
+   "nome": "Oficina das Alturas",
+   "area": 56,
+   "pecas": 284,
+   "superficies": 50887,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49033,
+    "fracao": 0.964
+   },
+   "comPulo": {
+    "celulas": 50241,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 59 X$@-2.1,-7.0",
+     "Baú raro · 46 X$@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.58,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t11",
+   "nome": "Reino dos Labirintos",
+   "area": 56,
+   "pecas": 280,
+   "superficies": 51069,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49294,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 50423,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 61 X$@-16.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.5,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t12",
+   "nome": "Vale dos Degraus · volta 2",
+   "area": 56,
+   "pecas": 282,
+   "superficies": 50017,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48072,
+    "fracao": 0.961
+   },
+   "comPulo": {
+    "celulas": 49681,
+    "fracao": 0.993
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 15,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 11 X$@-25.9,-21.0",
+     "Baú comum · 12 X$@-2.1,-21.0",
+     "Baú comum · 13 X$@2.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t13",
+   "nome": "Fortaleza dos Conhecimentos · volta 2",
+   "area": 56,
+   "pecas": 283,
+   "superficies": 50661,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48918,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 49121,
+    "fracao": 0.97
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Locomoção@16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t14",
+   "nome": "Ilhas de Pedra · volta 2",
+   "area": 56,
+   "pecas": 280,
+   "superficies": 50677,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48966,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50031,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 42 X$@25.9,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t15",
+   "nome": "Deserto das Rampas · volta 2",
+   "area": 56,
+   "pecas": 293,
+   "superficies": 50335,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48004,
+    "fracao": 0.954
+   },
+   "comPulo": {
+    "celulas": 48485,
+    "fracao": 0.963
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú secreto · 152 X$@11.8,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.9,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t16",
+   "nome": "Floresta dos Saltos · volta 2",
+   "area": 56,
+   "pecas": 275,
+   "superficies": 50769,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48915,
+    "fracao": 0.963
+   },
+   "comPulo": {
+    "celulas": 50123,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 15 X$@-11.8,-7.0",
+     "Baú comum · 13 X$@16.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t17",
+   "nome": "Cume das Espirais · volta 2",
+   "area": 56,
+   "pecas": 288,
+   "superficies": 51283,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48815,
+    "fracao": 0.952
+   },
+   "comPulo": {
+    "celulas": 49407,
+    "fracao": 0.963
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Coordenação@-2.1,-21.0",
+     "Livro · Memória espacial@-2.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t18",
+   "nome": "Jardim dos Atritos · volta 2",
+   "area": 56,
+   "pecas": 297,
+   "superficies": 50554,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48384,
+    "fracao": 0.957
+   },
+   "comPulo": {
+    "celulas": 49882,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 71 X$@-11.8,21.0",
+     "Baú raro · 34 X$@11.8,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t19",
+   "nome": "Cânion dos Túneis · volta 2",
+   "area": 56,
+   "pecas": 288,
+   "superficies": 50619,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48797,
+    "fracao": 0.964
+   },
+   "comPulo": {
+    "celulas": 49389,
+    "fracao": 0.976
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 69 X$@11.8,-7.0",
+     "Baú raro · 72 X$@2.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.9,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t20",
+   "nome": "Montanha Escalonada · volta 2",
+   "area": 56,
+   "pecas": 287,
+   "superficies": 51437,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49305,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 50791,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 18 X$@-25.9,-21.0",
+     "Baú comum · 10 X$@25.9,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t21",
+   "nome": "Pântano das Pedras · volta 2",
+   "area": 56,
+   "pecas": 290,
+   "superficies": 50056,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48321,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 48516,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Locomoção@-2.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t22",
+   "nome": "Oficina das Alturas · volta 2",
+   "area": 56,
+   "pecas": 286,
+   "superficies": 50504,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48235,
+    "fracao": 0.955
+   },
+   "comPulo": {
+    "celulas": 49832,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 15,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 47 X$@-25.9,7.0",
+     "Baú raro · 51 X$@25.9,7.0",
+     "Baú raro · 58 X$@-11.8,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.98,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t23",
+   "nome": "Reino dos Labirintos · volta 2",
+   "area": 56,
+   "pecas": 290,
+   "superficies": 50627,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48872,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 49397,
+    "fracao": 0.976
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 35 X$@-16.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 3.9,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t24",
+   "nome": "Vale dos Degraus · volta 3",
+   "area": 56,
+   "pecas": 277,
+   "superficies": 51277,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49554,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50631,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 12 X$@2.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t25",
+   "nome": "Fortaleza dos Conhecimentos · volta 3",
+   "area": 56,
+   "pecas": 281,
+   "superficies": 50808,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48729,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 50136,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Sobrevivência@-11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t26",
+   "nome": "Ilhas de Pedra · volta 3",
+   "area": 56,
+   "pecas": 290,
+   "superficies": 50549,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48826,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 49903,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 50 X$@-2.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t27",
+   "nome": "Deserto das Rampas · volta 3",
+   "area": 56,
+   "pecas": 285,
+   "superficies": 50700,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48989,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50364,
+    "fracao": 0.993
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú secreto · 244 X$@-25.9,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.3,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t28",
+   "nome": "Floresta dos Saltos · volta 3",
+   "area": 56,
+   "pecas": 283,
+   "superficies": 50203,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48159,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 48663,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 14,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 14 X$@-16.1,-21.0",
+     "Baú comum · 9 X$@11.8,-21.0",
+     "Baú comum · 19 X$@-2.1,-7.0",
+     "Baú comum · 13 X$@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t29",
+   "nome": "Cume das Espirais · volta 3",
+   "area": 56,
+   "pecas": 287,
+   "superficies": 50530,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48807,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50194,
+    "fracao": 0.993
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Construção@-11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t30",
+   "nome": "Jardim dos Atritos · volta 3",
+   "area": 56,
+   "pecas": 280,
+   "superficies": 50630,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48776,
+    "fracao": 0.963
+   },
+   "comPulo": {
+    "celulas": 49984,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 60 X$@16.1,-21.0",
+     "Baú raro · 75 X$@11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t31",
+   "nome": "Cânion dos Túneis · volta 3",
+   "area": 56,
+   "pecas": 288,
+   "superficies": 50679,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48348,
+    "fracao": 0.954
+   },
+   "comPulo": {
+    "celulas": 50033,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 63 X$@-16.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.3,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t32",
+   "nome": "Montanha Escalonada · volta 3",
+   "area": 56,
+   "pecas": 279,
+   "superficies": 51689,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49978,
+    "fracao": 0.967
+   },
+   "comPulo": {
+    "celulas": 51353,
+    "fracao": 0.993
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 7 X$@25.9,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t33",
+   "nome": "Pântano das Pedras · volta 3",
+   "area": 56,
+   "pecas": 286,
+   "superficies": 50427,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 47959,
+    "fracao": 0.951
+   },
+   "comPulo": {
+    "celulas": 49135,
+    "fracao": 0.974
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Manipulação@-16.1,-21.0",
+     "Livro · Construção@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t34",
+   "nome": "Oficina das Alturas · volta 3",
+   "area": 56,
+   "pecas": 288,
+   "superficies": 50641,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48819,
+    "fracao": 0.964
+   },
+   "comPulo": {
+    "celulas": 49995,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 55 X$@-11.8,-21.0",
+     "Baú raro · 68 X$@-2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.38,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t35",
+   "nome": "Reino dos Labirintos · volta 3",
+   "area": 56,
+   "pecas": 297,
+   "superficies": 50490,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48457,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 49844,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 33 X$@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.3,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t36",
+   "nome": "Vale dos Degraus · volta 4",
+   "area": 56,
+   "pecas": 293,
+   "superficies": 50680,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48957,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50034,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 9 X$@-16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t37",
+   "nome": "Fortaleza dos Conhecimentos · volta 4",
+   "area": 56,
+   "pecas": 286,
+   "superficies": 51838,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 50095,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 51502,
+    "fracao": 0.994
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Construção@-2.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t38",
+   "nome": "Ilhas de Pedra · volta 4",
+   "area": 56,
+   "pecas": 290,
+   "superficies": 50788,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49033,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 50142,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 74 X$@-16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t39",
+   "nome": "Deserto das Rampas · volta 4",
+   "area": 56,
+   "pecas": 296,
+   "superficies": 50488,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48753,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 49842,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú secreto · 239 X$@2.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.69,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t40",
+   "nome": "Floresta dos Saltos · volta 4",
+   "area": 56,
+   "pecas": 286,
+   "superficies": 50671,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48624,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 49689,
+    "fracao": 0.981
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 14 X$@-2.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t41",
+   "nome": "Cume das Espirais · volta 4",
+   "area": 56,
+   "pecas": 289,
+   "superficies": 51565,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49544,
+    "fracao": 0.961
+   },
+   "comPulo": {
+    "celulas": 49715,
+    "fracao": 0.964
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Memória espacial@2.1,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t42",
+   "nome": "Jardim dos Atritos · volta 4",
+   "area": 56,
+   "pecas": 302,
+   "superficies": 50031,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 47642,
+    "fracao": 0.952
+   },
+   "comPulo": {
+    "celulas": 48739,
+    "fracao": 0.974
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 43 X$@-16.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t43",
+   "nome": "Cânion dos Túneis · volta 4",
+   "area": 56,
+   "pecas": 295,
+   "superficies": 50466,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48401,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 49820,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 60 X$@16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.69,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t44",
+   "nome": "Montanha Escalonada · volta 4",
+   "area": 56,
+   "pecas": 275,
+   "superficies": 50703,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48624,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 49721,
+    "fracao": 0.981
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 9 X$@-16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t45",
+   "nome": "Pântano das Pedras · volta 4",
+   "area": 56,
+   "pecas": 284,
+   "superficies": 51863,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 50152,
+    "fracao": 0.967
+   },
+   "comPulo": {
+    "celulas": 51217,
+    "fracao": 0.988
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Locomoção@16.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t46",
+   "nome": "Oficina das Alturas · volta 4",
+   "area": 56,
+   "pecas": 282,
+   "superficies": 50813,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48959,
+    "fracao": 0.964
+   },
+   "comPulo": {
+    "celulas": 49273,
+    "fracao": 0.97
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 48 X$@-2.1,-21.0",
+     "Baú raro · 51 X$@11.8,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.77,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t47",
+   "nome": "Reino dos Labirintos · volta 4",
+   "area": 56,
+   "pecas": 283,
+   "superficies": 50969,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48890,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 50297,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 28 X$@-11.8,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 4.69,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t48",
+   "nome": "Vale dos Degraus · volta 5",
+   "area": 56,
+   "pecas": 285,
+   "superficies": 50349,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48179,
+    "fracao": 0.957
+   },
+   "comPulo": {
+    "celulas": 49677,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 7 X$@-2.1,-7.0",
+     "Baú comum · 5 X$@-25.9,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t49",
+   "nome": "Fortaleza dos Conhecimentos · volta 5",
+   "area": 56,
+   "pecas": 282,
+   "superficies": 50963,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48884,
+    "fracao": 0.959
+   },
+   "comPulo": {
+    "celulas": 49981,
+    "fracao": 0.981
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Memória espacial@-25.9,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t50",
+   "nome": "Ilhas de Pedra · volta 5",
+   "area": 56,
+   "pecas": 295,
+   "superficies": 50315,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48580,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 49979,
+    "fracao": 0.993
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 44 X$@-2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t51",
+   "nome": "Deserto das Rampas · volta 5",
+   "area": 56,
+   "pecas": 292,
+   "superficies": 50443,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48720,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 49797,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú secreto · 219 X$@-16.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.09,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t52",
+   "nome": "Floresta dos Saltos · volta 5",
+   "area": 56,
+   "pecas": 285,
+   "superficies": 50472,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48451,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 49826,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 8 X$@-25.9,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t53",
+   "nome": "Cume das Espirais · volta 5",
+   "area": 56,
+   "pecas": 278,
+   "superficies": 50976,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49265,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 50330,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Construção@-11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t54",
+   "nome": "Jardim dos Atritos · volta 5",
+   "area": 56,
+   "pecas": 292,
+   "superficies": 50391,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48656,
+    "fracao": 0.966
+   },
+   "comPulo": {
+    "celulas": 48851,
+    "fracao": 0.969
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 53 X$@11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t55",
+   "nome": "Cânion dos Túneis · volta 5",
+   "area": 56,
+   "pecas": 273,
+   "superficies": 50545,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48387,
+    "fracao": 0.957
+   },
+   "comPulo": {
+    "celulas": 49873,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 51 X$@-16.1,-21.0",
+     "Baú raro · 62 X$@2.1,21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.09,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t56",
+   "nome": "Montanha Escalonada · volta 5",
+   "area": 56,
+   "pecas": 278,
+   "superficies": 50924,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49137,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 49384,
+    "fracao": 0.97
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú comum · 11 X$@2.1,-7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t57",
+   "nome": "Pântano das Pedras · volta 5",
+   "area": 56,
+   "pecas": 281,
+   "superficies": 50780,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 48733,
+    "fracao": 0.96
+   },
+   "comPulo": {
+    "celulas": 50108,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Livro · Manipulação@-16.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t58",
+   "nome": "Oficina das Alturas · volta 5",
+   "area": 56,
+   "pecas": 284,
+   "superficies": 51508,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 49686,
+    "fracao": 0.965
+   },
+   "comPulo": {
+    "celulas": 50862,
+    "fracao": 0.987
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 16,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 32 X$@-25.9,-7.0",
+     "Baú raro · 43 X$@11.8,7.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.17,
+   "classe": "bom"
+  },
+  {
+   "ok": true,
+   "id": "t59",
+   "nome": "Reino dos Labirintos · volta 5",
+   "area": 56,
+   "pecas": 285,
+   "superficies": 51883,
+   "spawnLivre": true,
+   "andando": {
+    "celulas": 50172,
+    "fracao": 0.967
+   },
+   "comPulo": {
+    "celulas": 51547,
+    "fracao": 0.994
+   },
+   "objetosDeRegra": {
+    "total": 18,
+    "alcancaveisAndando": 17,
+    "alcancaveisComPulo": 18,
+    "naoAlcancadosAndando": [
+     "Baú raro · 56 X$@16.1,-21.0"
+    ]
+   },
+   "portal": {
+    "x": 0,
+    "z": 27.65
+   },
+   "alturaMaxima": 5.09,
+   "classe": "bom"
+  }
+ ]
+}

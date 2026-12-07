@@ -1,0 +1,250 @@
+[
+ {
+  "pagina": "E:\\PROJETOS NERAEL\\32 - XODÓ – bichinho virtual que evolui\\PROGRAMA\\web\\index.html",
+  "nota": 54,
+  "erros": 0,
+  "avisos": 23,
+  "violacoes": [
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b.on \"Cuidar\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Brincar e treinar\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Conversar\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Objetos\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Mundo\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Trabalho\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Construir\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Roupas\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Evolução\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Diário\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Ajustes\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.b \"Ajuda\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bLetra.b \"A+\" tem 29 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bTour.b \"❓ Tour\" tem 31 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bZoom.btn.s \"🔎 Xodó\" tem 35 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bVoz.btn.s \"🔊 Voz\" tem 35 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.btn.s \"👆\nTocar\" tem 32 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.btn.s \"✋\nAgarrar\" tem 32 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.btn.s \"🧹\nLimpar\" tem 32 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button.btn.s \"🔨\nConsertar\" tem 32 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bGostei.btn.ok \"👍 Gostei\" tem 33 px (mín. 24, ideal 44)"
+   ],
+   [
+    "WCAG-ALVO",
+    "aviso",
+    "button#bNao.btn.ruim \"👎 Não gostei\" tem 33 px (mín. 24, ideal 44)"
+   ],
+   [
+    "DOUG-CONFORTO",
+    "aviso",
+    "1 sombras de brilho forte (regra de conforto visual do doug)"
+   ]
+  ],
+  "medidas": {
+   "alvos": [
+    {
+     "el": "button.b.on \"Cuidar\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Brincar e treinar\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Conversar\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Objetos\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Mundo\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Trabalho\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Construir\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Roupas\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Evolução\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Diário\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Ajustes\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button.b \"Ajuda\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button#bLetra.b \"A+\"",
+     "px": 29,
+     "erro": false
+    },
+    {
+     "el": "button#bTour.b \"❓ Tour\"",
+     "px": 31,
+     "erro": false
+    },
+    {
+     "el": "button#bZoom.btn.s \"🔎 Xodó\"",
+     "px": 35,
+     "erro": false
+    },
+    {
+     "el": "button#bVoz.btn.s \"🔊 Voz\"",
+     "px": 35,
+     "erro": false
+    },
+    {
+     "el": "button.btn.s \"👆\nTocar\"",
+     "px": 32,
+     "erro": false
+    },
+    {
+     "el": "button.btn.s \"✋\nAgarrar\"",
+     "px": 32,
+     "erro": false
+    },
+    {
+     "el": "button.btn.s \"🧹\nLimpar\"",
+     "px": 32,
+     "erro": false
+    },
+    {
+     "el": "button.btn.s \"🔨\nConsertar\"",
+     "px": 32,
+     "erro": false
+    },
+    {
+     "el": "button#bGostei.btn.ok \"👍 Gostei\"",
+     "px": 33,
+     "erro": false
+    },
+    {
+     "el": "button#bNao.btn.ruim \"👎 Não gostei\"",
+     "px": 33,
+     "erro": false
+    }
+   ],
+   "contraste": [],
+   "texto_pequeno": 0,
+   "primarios": 0,
+   "menus": [],
+   "radios": [],
+   "brilho": 1,
+   "animacoes_infinitas": 0,
+   "reduz_movimento": false,
+   "viewport": true,
+   "canvas_animado": 0,
+   "rolagem_lateral_375": false
+  }
+ }
+]

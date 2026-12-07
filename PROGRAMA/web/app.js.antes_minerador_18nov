@@ -1,0 +1,296 @@
+// app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
+  podeEvoluir, evoluir, proximaForma, registrar, marcarDiaCuidado, renascer, validar, fichaRobo } from './xodo.js';
+import { MotorEmocional } from '/nucleo/emocao.js';
+import { Voz } from '/nucleo/voz.js';
+import { Conversa } from '/nucleo/conversa.js';
+import { Aprendiz, api } from '/nucleo/aprendizado.js';
+import { NOMES_PT } from '/nucleo/rosto.js';
+import { mat, caixa, cilindro, esfera, torno } from '/nucleo/pecas.js';
+import { montarForma } from './formas.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PARAM = new URLSearchParams(location.search);
+
+// ------------------------------------------------------------ cena 3D (quartinho)
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: PARAM.has('foto') });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('#cena').prepend(renderer.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color(0x24172e);
+cena.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(34, 1, 2, 20000); camera.position.set(0, 160, 420);
+const controles = new OrbitControls(camera, renderer.domElement); controles.target.set(0, 50, 0); controles.enableDamping = true; controles.maxPolarAngle = Math.PI * 0.48; controles.minDistance = 120; controles.maxDistance = 1400;
+const hemi = new THREE.HemisphereLight(0xfff0f6, 0x3a2848, 0.7); cena.add(hemi);
+const sol = new THREE.DirectionalLight(0xffffff, 2); sol.position.set(200, 500, 300); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -400, right: 400, top: 400, bottom: -400 }); cena.add(sol);
+const chao = new THREE.Mesh(new THREE.CircleGeometry(900, 64), mat(0x4a3550, { rugosidade: 0.95 })); chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; cena.add(chao);
+const tapete = new THREE.Mesh(new THREE.CircleGeometry(230, 64), mat(0xffb3d1, { rugosidade: 1 })); tapete.rotation.x = -Math.PI / 2; tapete.position.y = 0.5; tapete.receiveShadow = true; cena.add(tapete);
+const cama = caixa(150, 24, 100, mat(0x7c5cff, { rugosidade: 0.9 }), 12); cama.position.set(-260, 12, -160); cama.castShadow = true; cena.add(cama);
+const travesseiro = caixa(60, 16, 40, mat(0xffffff, { rugosidade: 0.9 }), 8); travesseiro.position.set(-300, 30, -170); cena.add(travesseiro);
+const tigela = torno([[0, 0], [34, 0], [40, 18], [38, 20], [30, 6], [0, 6]], mat(0x2fbf6a, { rugosidade: 0.4 })); tigela.position.set(240, 0, -120); tigela.castShadow = true; cena.add(tigela);
+const luminaria = new THREE.PointLight(0xffe2b0, 0, 900, 2); luminaria.position.set(0, 320, 0); cena.add(luminaria);
+const sujeiras = new THREE.Group(); cena.add(sujeiras);
+
+// ------------------------------------------------------------ estado
+let X = null, modelo = null, emocao = new MotorEmocional('brincalhao'), voz = new Voz('xodo'), conversa = new Conversa('Xodó');
+const aprendiz = new Aprendiz('xodo'); conversa.aprendiz = aprendiz;
+let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual = 'neutro', pos = new THREE.Vector2(0, 0), alvo = null, ang = 0, fase = 0, evoluindo = 0;
+// ?forma= é só para ver uma forma: não grava por cima do seu Xodó
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; } };
+
+function trocarModelo() {
+  if (modelo) cena.remove(modelo);
+  modelo = montarForma(X.forma, FORMAS[X.forma]); cena.add(modelo);
+  voz = new Voz(FORMAS[X.forma].corpo.rosto || 'xodo'); voz.perfil = { ...voz.perfil, tom: { ovo: 2, bebe: 2, crianca: 1.9, jovem: 1.7, adulto: 1.45, mestre: 1.25, lenda: 1.1 }[X.estagio] || 1.6 };
+  voz.ligada = vozLigada; voz.sons = vozLigada;
+  conversa.nome = X.nome;
+  renderLateral();
+}
+function expr(nome, s = 3) { const r = modelo?.userData.rosto; if (r && r.definir(nome)) { exprAtual = nome; exprAte = performance.now() + s * 1000; } }
+let balaoT = 0;
+function falar(texto, e) {
+  if (!texto) return;
+  const t = falaDoEstagio(X, texto);
+  if (e) expr(e, Math.max(2, t.length / 12));
+  const b = $('#balao'); b.innerHTML = `${esc(t)}<small>${esc(FORMAS[X.forma].nome)} · ${esc(NOMES_PT[exprAtual] || exprAtual)}</small>`; b.style.display = 'block';
+  clearTimeout(balaoT); balaoT = setTimeout(() => { b.style.display = 'none'; }, Math.max(3500, t.length * 70));
+  const ch = $('#chat'); if (ch) { ch.insertAdjacentHTML('beforeend', `<div class="m ele">${esc(t)}</div>`); ch.scrollTop = 1e9; }
+  if (X.estagio === 'ovo' || X.estagio === 'bebe') voz.bipes(e || 'neutro'); else voz.falar(t, { emocao: e });
+}
+
+// ------------------------------------------------------------ ações de cuidado
+function cuidar(nome, fn = CUIDADOS[nome]) {
+  if (!X || evoluindo) return;
+  if (X.estagio === 'ovo' && nome !== 'carinho') { falar('A cápsula ainda não abriu. Faça carinho e espere um pouquinho!', 'sono'); return; }
+  const r = fn(X);
+  if (r.evento) emocao.evento(r.evento);
+  marcarDiaCuidado(X);
+  const ctx = `${X.estagio}_${X.alerta || (X.manha ? 'manha' : 'ok')}`;
+  ultimoEp = aprendiz.episodio(ctx, nome, `cuidado: ${nome} (${r.ok ? 'aceitou' : 'recusou'})`, 'douglas_feedback');
+  if (r.ok && r.evento === 'comida') animarComer();
+  falar(r.texto || conversa.frase(r.evento === 'carinho_cabeca' ? 'carinho_cabeca' : 'elogio'), r.emocao);
+  registrar(X, `${nome}: ${r.texto || 'carinho'}`);
+  $('#ultima').textContent = nome;
+  renderLateral(); if (['cuidar', 'diario'].includes(abaAtual)) renderPainel();
+}
+function animarComer() { const J = modelo.userData.J; let i = 0; const t = setInterval(() => { if (J.tronco) J.tronco.rotation.x = (i % 2 ? 0.18 : -0.05); if (++i > 6) { clearInterval(t); if (J.tronco) J.tronco.rotation.x = 0; } }, 180); }
+
+// ------------------------------------------------------------ evolução (animação)
+async function fazerEvolucao() {
+  if (!podeEvoluir(X) || evoluindo) return;
+  evoluindo = 1; voz.bipes('surpreso');
+  const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
+  falar('Eita… tô sentindo uma coisa diferente!', 'surpreso');
+  for (let i = 0; i < 40; i++) { flash.intensity = 4e4 * (i / 40); if (modelo) { modelo.rotation.y += 0.25 + i * 0.02; modelo.scale.setScalar(1 + 0.1 * Math.sin(i)); } await new Promise(r => setTimeout(r, 50)); }
+  const r = evoluir(X); trocarModelo(); modelo.position.set(pos.x, 0, pos.y);
+  for (let i = 40; i >= 0; i--) { flash.intensity = 4e4 * (i / 40); modelo.rotation.y += 0.2; await new Promise(r2 => setTimeout(r2, 40)); }
+  cena.remove(flash); evoluindo = 0; emocao.evento('vitoria');
+  aprendiz.episodio(`evolucao_${FORMAS[r.de].estagio}`, `forma_${r.para}`, `evoluiu de ${r.de} para ${r.para}`, 'uso_programa');
+  voz.bipes('muito_feliz'); falar(`Evoluí! Agora eu sou ${FORMAS[r.para].nome}! ${FORMAS[r.para].desc}`, 'muito_feliz');
+  salvarEstado(); renderPainel();
+}
+
+// ------------------------------------------------------------ painéis
+function barra(nome, v, cor) { return `<div class="nec"><span>${nome}</span><div class="barra"><i style="width:${Math.round(v)}%;${cor ? 'background:' + cor : ''}"></i></div><b>${Math.round(v)}</b></div>`; }
+function idadeTexto(min) { if (min < 60) return `${Math.floor(min)} min`; if (min < 1440) return `${Math.floor(min / 60)} h ${Math.floor(min % 60)} min`; return `${Math.floor(min / 1440)} dias ${Math.floor((min % 1440) / 60)} h`; }
+function renderLateral() {
+  if (!X) return; const F = FORMAS[X.forma];
+  $('#nomeXodo').textContent = X.nome; $('#formaXodo').textContent = `${F.nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
+  $('#hudEstagio').textContent = `${F.nome} (${NOME_ESTAGIO[X.estagio]})`;
+  const al = X.hibernando ? '😴 Hibernando: faça carinho e dê comida para ele acordar (ele nunca morre).' : X.alerta ? { fome: '🍔 Está com fome!', tristeza: '💔 Está triste, quer atenção!', luz: '💡 Quer dormir: apague a luz.', doente: '🤒 Está doente: dê remédio.' }[X.alerta] : X.manha ? '📣 Está chamando… será manha? (bronca ou atender)' : (X.cocos ? `🧹 ${X.cocos} sujeirinha(s) para limpar.` : '');
+  $('#alerta').innerHTML = al ? `<div class="alerta">${esc(al)}</div>` : '';
+  const n = X.n;
+  $('#necessidades').innerHTML = barra('Energia', n.energia) + barra('Alegria', n.alegria) + barra('Higiene', n.higiene) + barra('Sono', n.sono) + barra('Saúde', n.saude, n.saude < 40 ? '#f87171' : '') + barra('Disciplina', n.disciplina, '#a78bfa') + barra('Peso', n.peso, n.peso > 60 ? '#f59e0b' : '#94a3b8');
+  const falta = Math.max(0, DURACAO_MIN[X.estagio] - X.minutosEstagio);
+  $('#vida').innerHTML = `<p>Idade: ${idadeTexto(X.minutosVida)}</p><p>Neste estágio: ${idadeTexto(X.minutosEstagio)}${Number.isFinite(falta) ? ` (pode evoluir em ${idadeTexto(falta)})` : ''}</p><p>Erros de cuidado: ${X.c.erros} (vida: ${X.vida.erros})</p><p>Treinos ${X.c.treinos} · batalhas ${X.c.batalhas} (${X.c.vitorias} vitórias)</p><p>Carinhos ${X.c.carinhos} · conversas ${X.c.conversas} · palavras ${X.vocabulario.length}</p>${X.dormindo ? '<p>💤 dormindo</p>' : ''}`;
+  $('#stIdade').textContent = `idade ${idadeTexto(X.minutosVida)}`;
+}
+function irPara(a) { abaAtual = a; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === a)); renderPainel(); }
+document.querySelectorAll('#fita .b').forEach(b => b.onclick = () => irPara(b.dataset.aba));
+let jogo = null;
+function renderPainel() {
+  const p = $('#painel'); if (!X) return;
+  if (abaAtual === 'cuidar') {
+    const B = (id, txt, dica) => `<button class="cap" data-c="${id}">${txt}<small>${dica}</small></button>`;
+    p.innerHTML = `<h3>Cuidar do ${esc(X.nome)}</h3><div class="grade">
+      ${B('refeicao', '🔋 Refeição', 'bateria: enche a energia')}${B('lanche', '🍬 Parafuso doce', 'alegria, mas engorda')}${B('oleo', '🛢️ Óleo', 'saúde e juntas lisas')}${B('limpar', '🧹 Limpar', 'tira a sujeira')}
+      ${B('luz', X.luzApagada ? '💡 Acender a luz' : '🌙 Apagar a luz', 'para dormir à noite')}${B('remedio', '💊 Remédio', 'quando estiver doente')}${B('carinho', '🤗 Carinho', 'ou clique nele')}${B('acordar', '⏰ Acordar', 'deixa ele ranzinza')}
+      ${B('bronca', '😠 Bronca', 'só quando for manha')}${B('atender', '📣 Atender o chamado', 'mima um pouco')}</div>
+      <div class="dica">Como no Tamagotchi: se uma necessidade urgente fica 30 minutos sem atenção, conta 1 erro de cuidado (muda a evolução). Diferente dele: o XODÓ nunca morre; sem cuidado ele hiberna.</div>
+      ${podeEvoluir(X) ? '<div class="alerta" style="background:rgba(255,211,107,.2);border-color:#ffd36b">✨ Ele está pronto para evoluir! Veja a aba Evolução.</div>' : ''}`;
+    p.querySelectorAll('[data-c]').forEach(b => b.onclick = () => cuidar(b.dataset.c));
+  } else if (abaAtual === 'brincar') {
+    p.innerHTML = `<h3>Brincar e treinar</h3>
+      <div class="jogo"><b>Lado certo</b><div class="dica">Ele vai olhar para um lado. Adivinhe qual! (5 rodadas)</div><div class="linha"><button class="btn s" data-lado="-1">⬅ Esquerda</button><button class="btn s" data-lado="1">Direita ➡</button><span id="placarLado"></span></div></div>
+      <div class="jogo"><b>Treino de força</b><div class="dica">Pare a barrinha na faixa verde.</div><div class="forca"><i id="cursor" style="left:0"></i></div><div class="linha"><button class="btn" id="bForca">Começar / Parar</button></div></div>
+      <div class="jogo"><b>Batalha</b><div class="dica">Contra um Xodó rival. Força vem dos treinos, da disciplina e da saúde. Vitórias contam para a evolução.</div><button class="btn" id="bBatalha">⚔ Batalhar</button></div>
+      <div class="jogo"><b>Dançar</b><button class="btn s" id="bDancar">💃 Música!</button></div>`;
+    let rodada = 0, acertos = 0;
+    p.querySelectorAll('[data-lado]').forEach(b => b.onclick = () => {
+      if (X.estagio === 'ovo') return falar('A cápsula ainda não abriu.', 'sono');
+      const ele = Math.random() < 0.5 ? -1 : 1, palpite = +b.dataset.lado; rodada++;
+      const J = modelo.userData.J; if (J.tronco) J.tronco.rotation.y = ele * 0.7; setTimeout(() => { if (J.tronco) J.tronco.rotation.y = 0; }, 900);
+      if (ele === palpite) { acertos++; voz.bipes('feliz'); expr('feliz', 1); } else { voz.bipes('triste'); expr('desconfiado', 1); }
+      $('#placarLado').textContent = `rodada ${rodada}/5 · acertos ${acertos}`;
+      if (rodada >= 5) { const r = brincar(X, acertos >= 3); emocao.evento(r.evento || 'brincar'); falar(r.texto, r.emocao); ultimoEp = aprendiz.episodio(`${X.estagio}_brincar`, 'lado_certo', `acertos ${acertos}/5`); rodada = 0; acertos = 0; renderLateral(); }
+    });
+    let anima = null, posF = 0, dir = 1;
+    $('#bForca').onclick = () => {
+      if (anima) { cancelAnimationFrame(anima); anima = null; const r = treinar(X, posF >= 60 && posF <= 80 ? 1 : 0.3); falar(r.texto, r.emocao); if (r.evento) emocao.evento(r.evento); ultimoEp = aprendiz.episodio(`${X.estagio}_treino`, 'treino_forca', `parou em ${Math.round(posF)}%`); renderLateral(); return; }
+      const passo = () => { posF += dir * 1.6; if (posF > 100 || posF < 0) dir *= -1; $('#cursor').style.left = `calc(${Math.max(0, Math.min(100, posF))}% - 3px)`; anima = requestAnimationFrame(passo); }; passo();
+    };
+    $('#bBatalha').onclick = async () => {
+      const r = batalhar(X); if (!r.ok) return falar(r.texto, r.emocao);
+      const J = modelo.userData.J; for (let i = 0; i < 6; i++) { if (J.tronco) J.tronco.rotation.z = (i % 2 ? 0.25 : -0.25); voz.motor(0.1, 220); await new Promise(res => setTimeout(res, 160)); } if (J.tronco) J.tronco.rotation.z = 0;
+      emocao.evento(r.evento); falar(r.texto, r.emocao); ultimoEp = aprendiz.episodio(`${X.estagio}_batalha`, r.evento, r.texto); renderLateral();
+    };
+    $('#bDancar').onclick = () => { if (X.dormindo) return falar('Zzz…', 'sono'); voz.musica(6); emocao.evento('musica'); expr('musica', 6); const r = brincar(X, true); renderLateral(); dancando = performance.now() + 6000; ultimoEp = aprendiz.episodio(`${X.estagio}_musica`, 'dancar', 'dança'); falar('Solta o som!', 'musica'); };
+  } else if (abaAtual === 'conversar') {
+    p.innerHTML = `<h3>Conversar</h3><div class="chat" id="chat"></div><div class="linha"><input type="text" id="txt" placeholder="Fale com ele (ele aprende as palavras que você usa)"></div>
+      <div class="dica">Ovo: não fala. Bebê: "bip" e "mã". Criança: repete palavras que aprendeu com você. Jovem em diante: conversa de verdade (e aprende "quando eu disser X, responda Y"). Sem modelo de fora: as respostas vêm das intenções, do que você ensinou e dos pesos aprendidos.</div>
+      <h3>Palavras que ele conhece (${X.vocabulario.length})</h3><div class="log">${esc(X.vocabulario.slice(-120).join(', '))}</div>`;
+    const t = $('#txt'); t.focus();
+    t.onkeydown = e => { if (e.key !== 'Enter' || !t.value.trim()) return; const txt = t.value; t.value = '';
+      $('#chat').insertAdjacentHTML('beforeend', `<div class="m eu">${esc(txt)}</div>`);
+      const novas = aprenderPalavras(X, txt); emocao.evento('conversa'); marcarDiaCuidado(X);
+      const r = conversa.responder(txt); ultimoEp = aprendiz.episodio(`conversa_${X.estagio}_${r.intencao}`, r.intencao, txt);
+      if (novas && X.estagio !== 'ovo') registrar(X, `aprendeu ${novas} palavra(s) nova(s)`);
+      falar(r.texto, r.emocao); renderLateral(); };
+  } else if (abaAtual === 'evolucao') {
+    const prox = proximaForma(X);
+    const porEstagio = ESTAGIOS.map(e => [e, Object.entries(FORMAS).filter(([, f]) => f.estagio === e)]);
+    p.innerHTML = `<h3>Evolução</h3><div class="texto"><p>Agora: <b>${esc(FORMAS[X.forma].nome)}</b> (${NOME_ESTAGIO[X.estagio]}).</p>
+      <p>${podeEvoluir(X) ? `Pronto para evoluir${X.estagio === 'crianca' || X.estagio === 'adulto' ? '' : ''}!` : X.estagio === 'lenda' ? 'Chegou ao topo: Lenda.' : `Ainda não pode evoluir (tempo no estágio: ${idadeTexto(X.minutosEstagio)} de ${idadeTexto(DURACAO_MIN[X.estagio])}).`}</p>
+      <p class="dica">Como decide (estilo Digimon): Bebê→Criança pelos erros de cuidado; Criança→Jovem pelo que você mais fez (carinho, treino/batalha ou conversa); Jovem→Adulto pelos erros, vitórias ou palavras; Adulto→Mestre pela vida inteira; Lenda só com 45 dias cuidados e até 10 erros na vida.</p></div>
+      ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}
+      <div class="arvore">${porEstagio.map(([e, fs]) => `<h4>${NOME_ESTAGIO[e]}</h4>${fs.map(([k, f]) => { const viu = X.descobertas.includes(k); return `<div class="forma ${viu ? '' : 'nao'}"><span class="bol" style="background:${viu ? f.corpo.cor : '#333'}"></span><div><b>${viu ? esc(f.nome) : '???'}</b>${k === X.forma ? ' ← agora' : ''}<br><small class="dica">${viu ? esc(f.desc) : 'ainda não descoberta'}</small></div></div>`; }).join('')}`).join('')}</div>
+      <div class="dica">Formas descobertas: ${X.descobertas.length} de ${Object.keys(FORMAS).length}. Próxima provável: ${prox ? (X.descobertas.includes(prox) ? esc(FORMAS[prox].nome) : 'uma forma nova') : '—'}.</div>`;
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);
+  } else if (abaAtual === 'diario') {
+    p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
+  } else if (abaAtual === 'ajustes') {
+    p.innerHTML = `<h3>Ajustes</h3><div class="linha"><label>nome</label><input type="text" id="nome" value="${esc(X.nome)}"></div>
+      <div class="linha"><label>tempo</label><div class="chips">${[[1, 'real'], [60, '×60 (teste)'], [600, '×600 (teste)']].map(([v, n]) => `<span class="chip ${fatorTempo === v ? 'on' : ''}" data-t="${v}">${n}</span>`).join('')}</div></div>
+      <div class="dica">Tempo acelerado é só para testar: com ele, 1 minuto vale 1 hora (×60) ou 10 horas (×600).</div>
+      <h3>Renascer</h3><div class="dica">Opcional: começa uma nova geração herdando 10% da vida e todas as formas descobertas. Ele não morre; isso é só se você quiser recomeçar.</div><button class="btn s" id="bRenascer">Renascer (pede confirmação)</button>
+      <h3>Corpo de robô</h3><div class="dica">O XODÓ é o robô no estágio infantil. Este botão grava uma ficha (nome, forma, personalidade e palavras dele) para o corpo da ROBOFICINA nascer com a história dele. Não muda nada no bichinho.</div><button class="btn s" id="bFicha">Gerar ficha para a ROBOFICINA</button><div class="dica" id="fichaMsg"></div>
+      <h3>Pasta</h3><button class="btn s" id="bPasta">Abrir pasta dos dados</button>`;
+    $('#bFicha').onclick = async () => { try { const f = fichaRobo(X); const nomeArq = 'ponte_roboficina/ficha_' + (X.nome.normalize('NFD').replace(/[^A-Za-z0-9]/g, '') || 'xodo') + '.json';
+      const r = await api('/api/salvar', { caminho: nomeArq, texto: JSON.stringify(f, null, 1) }); $('#fichaMsg').textContent = 'Ficha salva: ' + r.salvo; registrar(X, 'gerou a ficha para o corpo de robô (' + f.fase_do_robo + ')'); }
+      catch (e) { $('#fichaMsg').textContent = 'Não salvou: ' + e.message; } };
+    $('#nome').onchange = e => { X.nome = e.target.value.slice(0, 24) || 'Xodó'; conversa.nome = X.nome; renderLateral(); salvarEstado(); };
+    p.querySelectorAll('[data-t]').forEach(c => c.onclick = () => { fatorTempo = +c.dataset.t; $('#hudTempo').textContent = fatorTempo === 1 ? 'tempo real' : `tempo ×${fatorTempo} (teste)`; renderPainel(); });
+    $('#bRenascer').onclick = () => { if (!confirm('Começar uma nova geração? O Xodó atual vira memória (herança).')) return; X = renascer(X); trocarModelo(); salvarEstado(); renderPainel(); };
+    $('#bPasta').onclick = () => api('/api/abrir_pasta', { qual: 'dados' });
+  } else if (abaAtual === 'ajuda') {
+    p.innerHTML = `<h3>Como funciona</h3><div class="texto"><p>O XODÓ é um bichinho robô que nasce de uma cápsula e evolui por 7 estágios (Ovo, Bebê, Criança, Jovem, Adulto, Mestre, Lenda), com 16 formas diferentes. A forma depende de como você cuida: carinho, treino, batalhas, conversa e erros de cuidado (ideia do V-Pet Digimon).</p>
+      <p>Diferente do Tamagotchi e dos bichinhos de Discord, ele <b>não morre</b> e vive meses: os estágios finais levam semanas, e quando você fecha o programa ele entra em modo soneca (as necessidades caem bem devagar).</p>
+      <p>Ele aprende: as palavras que você usa entram no vocabulário dele; 👍/👎 ensinam do que você gosta; tudo fica no grafo do programa (E:\\NERAEL_GEP\\xodo.gep.sqlite), no formato do cérebro do Nerael, sem modelo de fora.</p>
+      <p>Clique nele para fazer carinho. Arraste o fundo para girar a câmera.</p></div>`;
+  }
+}
+
+// ------------------------------------------------------------ mouse: carinho
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+renderer.domElement.addEventListener('click', ev => {
+  if (!modelo) return; const r = renderer.domElement.getBoundingClientRect();
+  pt.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(pt, camera);
+  if (ray.intersectObject(modelo, true).length) cuidar('carinho');
+});
+
+// ------------------------------------------------------------ botões fixos
+let vozLigada = true, dancando = 0;
+$('#bVoz').onclick = () => { vozLigada = !vozLigada; voz.ligada = vozLigada; voz.sons = vozLigada; if (!vozLigada) voz.calar(); $('#bVoz').textContent = vozLigada ? '🔊 Voz' : '🔇 Mudo'; };
+const nota = n => { if (!ultimoEp) return; aprendiz.nota(ultimoEp, n, n ? 'gostei' : 'não gostei'); emocao.evento(n ? 'elogio' : 'xingamento', 0.5); expr(n ? 'orgulhoso' : 'envergonhado', 1.5); ultimoEp = null; };
+$('#bGostei').onclick = () => nota(1); $('#bNao').onclick = () => nota(0);
+
+// ------------------------------------------------------------ laço
+let ultimo = performance.now(), acumulado = 0, quadros = 0, tq = performance.now(), salvarEm = performance.now() + 20000;
+function redim() { const el = $('#cena'); renderer.setSize(el.clientWidth, el.clientHeight, false); camera.aspect = el.clientWidth / Math.max(1, el.clientHeight); camera.updateProjectionMatrix(); }
+new ResizeObserver(redim).observe($('#cena'));
+function laco(agora) {
+  requestAnimationFrame(laco);
+  const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
+  if (!X || !modelo) return;
+  acumulado += dt;
+  if (acumulado >= 1) {      // regras andam a cada 1 s
+    const ev = passarTempo(X, (acumulado / 60) * fatorTempo); acumulado = 0;
+    for (const e of ev) {
+      if (e === 'erro_cuidado') { registrar(X, 'Erro de cuidado (ficou 30 min sem atenção).'); falar('Ninguém cuidou de mim…', 'triste'); }
+      if (e === 'manha') { falar(['Ei! Olha pra mim!', 'Me dá atenção!', 'Tô entediado…'][Math.floor(Math.random() * 3)], 'desconfiado'); voz.bipes('curioso'); }
+      if (e === 'doente') { registrar(X, 'Ficou doente.'); falar('Atchim! Tô doentinho…', 'doente'); }
+      if (e === 'dormiu') registrar(X, 'Dormiu.'); if (e === 'acordou') { registrar(X, 'Acordou.'); falar(conversa.frase('acordar'), 'feliz'); }
+      if (e === 'hibernou') { registrar(X, 'Entrou em hibernação (nunca morre: volte e cuide dele).'); }
+      if (e === 'sujeira') voz.bipes('nojo');
+    }
+    renderLateral();
+    if (X.estagio === 'ovo' && podeEvoluir(X)) fazerEvolucao();
+  }
+  emocao.passo(dt);
+  // necessidades puxam o humor
+  if (X.n.energia < 25) emocao.ponto[0] = Math.min(emocao.ponto[0], -0.3); if (X.n.sono < 25) emocao.ponto[1] = Math.min(emocao.ponto[1], -0.6);
+  const ro = modelo.userData.rosto;
+  if (agora > exprAte) {
+    const alvoExpr = X.hibernando || X.dormindo ? 'dormindo' : X.doente ? 'doente' : X.n.energia < 15 ? 'faminto' : X.manha ? 'desconfiado' : emocao.rotulo().nome;
+    if (alvoExpr !== exprAtual && ro.definir(alvoExpr)) exprAtual = alvoExpr;
+  }
+  ro.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
+  // movimento: anda pelo tapete quando acordado
+  const J = modelo.userData.J;
+  if (!X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo) {
+    if (!alvo && Math.random() < dt * 0.15) alvo = new THREE.Vector2((Math.random() - 0.5) * 300, (Math.random() - 0.5) * 220);
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) alvo = null; else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6)); ang = Math.atan2(d.x, d.y); pos.add(d.normalize().multiplyScalar(v)); fase += dt * 9; } }
+  }
+  const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
+  modelo.position.set(pos.x, Math.max(0, pulo), pos.y);
+  if (!evoluindo) modelo.rotation.y += ((dancando > agora ? agora / 300 : (alvo ? ang : Math.atan2(camera.position.x - pos.x, camera.position.z - pos.y))) - modelo.rotation.y) * Math.min(1, dt * 3);
+  for (const [k, o] of Object.entries(J)) {
+    if (k.startsWith('perna_')) o.rotation.x = alvo ? Math.sin(fase + (k.endsWith('-1') ? 0 : Math.PI)) * 0.5 : 0;
+    if (k.startsWith('braco_')) o.rotation.z = (o.userData.lado || 1) * ((dancando > agora ? 1.6 + Math.sin(agora / 200) * 0.5 : 0.15 + Math.sin(agora / 700) * 0.1));
+    if (k.startsWith('orelha_')) o.rotation.z = (o.userData.lado || 1) * Math.sin(agora / 400) * 0.15;
+    if (k === 'antena') o.rotation.z = Math.sin(agora / 300) * 0.2;
+    if (k === 'aura') o.rotation.z = agora / 900;
+  }
+  for (const r of modelo.userData.rodas) r.rotation.x = fase;
+  for (const e of modelo.userData.esteiras) e.userData.posicionar(fase * 6);
+  if (X.estagio === 'ovo') modelo.rotation.z = Math.sin(agora / 180) * (X.minutosEstagio > 1 ? 0.08 : 0.03);
+  // luz do quarto
+  const noite = X.luzApagada; hemi.intensity += ((noite ? 0.12 : 0.7) - hemi.intensity) * dt * 3; sol.intensity += ((noite ? 0.15 : 2) - sol.intensity) * dt * 3;
+  // sujeirinhas (parafusos soltos e poeira)
+  while (sujeiras.children.length < X.cocos) { const s = esfera(9, mat(0x7a6a5a, { rugosidade: 1 }), 1, 0.45, 1); s.position.set((Math.random() - 0.5) * 300, 3, (Math.random() - 0.5) * 200); sujeiras.add(s); }
+  while (sujeiras.children.length > X.cocos) sujeiras.remove(sujeiras.children[0]);
+  controles.update(); renderer.render(cena, camera);
+  quadros++; if (agora - tq > 1000) { $('#stFps').textContent = `${quadros} qps`; quadros = 0; tq = agora; $('#hudEmocao').textContent = NOMES_PT[exprAtual] || exprAtual; }
+  if (agora > salvarEm) { salvarEm = agora + 20000; salvarEstado(); }
+}
+window.addEventListener('beforeunload', salvarEstado);
+
+// ------------------------------------------------------------ início
+(async function iniciar() {
+  const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); const nomePlaca = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'WebGL';
+  $('#stMotor').textContent = /swiftshader|llvmpipe|basic render/i.test(nomePlaca) ? '3D: processador (modo leve)' : '3D: placa de vídeo — ' + String(nomePlaca).replace(/ANGLE \(|\)$/g, '').slice(0, 50);
+  let salvo = null; try { salvo = (await api('/api/estado/ler', { slot: 'xodo' })).estado; } catch (e) {}
+  if (PARAM.get('forma') && FORMAS[PARAM.get('forma')]) { X = novoXodo('Xodó'); X.forma = PARAM.get('forma'); X.estagio = FORMAS[X.forma].estagio; X.descobertas.push(X.forma); }
+  else if (salvo) {
+    X = validar(salvo); emocao.importar(salvo.emocao); conversa.importar(salvo.conversa);
+    const fora = (Date.now() - (X.ultimoTick || Date.now())) / 60000;
+    if (fora > 1) { passarTempo(X, fora, { ausente: true }); registrar(X, `Você ficou fora ${idadeTexto(fora)}. Ele tirou uma soneca e te esperou.`); }
+  } else { X = novoXodo('Xodó'); registrar(X, 'Uma cápsula apareceu no tapete…'); }
+  const ok = await aprendiz.carregar(); $('#pillGep').textContent = ok ? 'aprendizado: grafo ligado' : 'aprendizado: só na memória'; $('#stGep').textContent = ok ? 'grafo: E:\\NERAEL_GEP\\xodo.gep.sqlite' : 'grafo: fora do ar';
+  trocarModelo(); redim(); renderPainel(); requestAnimationFrame(laco);
+  if (PARAM.get('expr')) expr(PARAM.get('expr'), 3600);
+  setTimeout(() => { window.__pronto = true; }, 1500);
+  window.__xodo = { get X() { return X; }, cuidar, fazerEvolucao, irPara, setFator: f => { fatorTempo = f; } };
+  if (X.estagio === 'ovo') falar('…a cápsula está quentinha. Faça carinho nela!', 'sono'); else falar(conversa.frase('oi'), 'feliz');
+})();
+
+// letra maior (conforto visual, 17/11): 3 tamanhos, lembra no navegador
+{ let i = 0; try { i = +localStorage.getItem('xodo_letra') || 0; } catch (e) {}
+  const b = document.getElementById('bLetra');
+  const aplicar = () => { document.body.classList.remove('letra-1', 'letra-2'); if (i % 3) document.body.classList.add('letra-' + (i % 3)); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); if (b) b.textContent = i % 3 === 2 ? 'A−' : 'A+'; };
+  aplicar(); if (b) b.onclick = () => { i = (i + 1) % 3; try { localStorage.setItem('xodo_letra', i); } catch (e) {} aplicar(); }; }

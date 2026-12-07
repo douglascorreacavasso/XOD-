@@ -1,0 +1,11 @@
+XODÓ para celular — versão que abre no navegador (sem instalar nada)
+
+COMO USAR
+1. No PC: dois cliques em INICIAR_CELULAR.bat. Ele mostra o endereço (http://seu-ip:8860/).
+2. No celular (no mesmo Wi-Fi): abra esse endereço no navegador. No menu do navegador, "Adicionar à tela inicial".
+3. Ou publique esta pasta em qualquer hospedagem de páginas (GitHub Pages): todos os arquivos são estáticos.
+
+O QUE MUDA NO CELULAR
+- O jogo salva no próprio navegador do aparelho (se limpar os dados do navegador, ele volta a ser uma cápsula).
+- O aprendizado do grafo (E:\NERAEL_GEP) só existe na versão do PC; no celular ele aprende na memória da sessão.
+- Tudo o mais é igual: quarto 3D, mãozinha (segure e solte com o dedo), lâmpada, sujeira, objetos, cardápio, tour guiado, 63 formas.

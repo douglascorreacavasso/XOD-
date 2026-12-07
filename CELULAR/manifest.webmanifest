@@ -1,0 +1,16 @@
+{
+ "name": "XODÓ — bichinho virtual que evolui",
+ "short_name": "XODÓ",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "background_color": "#1d1d28",
+ "theme_color": "#1d1d28",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icone.ico",
+   "sizes": "48x48",
+   "type": "image/x-icon"
+  }
+ ]
+}

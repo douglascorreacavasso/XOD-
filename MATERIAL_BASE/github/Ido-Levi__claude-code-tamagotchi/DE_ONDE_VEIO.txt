@@ -1,0 +1,4 @@
+Origem: https://github.com/Ido-Levi/claude-code-tamagotchi
+Licença: MIT
+Baixado em: 17/11/2026 19:02 (zip do GitHub, sem executar nada)
+Real-time behavioral enforcement for Claude Code. Monitors AI actions, detects violations, and interrupts misbehavior. Also has a cute pet.

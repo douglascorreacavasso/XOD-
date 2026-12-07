@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XODÓ — Caderno completo de produto, regras e referências</title>
+<style>
+:root{--bg:#17131f;--panel:#241d30;--panel2:#30263f;--ink:#f6efff;--muted:#c9bad9;--pink:#ff87c8;--cyan:#71f4ed;--gold:#ffd879;--red:#ff7272;--ok:#8df0a4;--line:#57466b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#39264a 0,#17131f 45%);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}header{padding:42px clamp(20px,5vw,72px);border-bottom:1px solid var(--line)}h1{font-size:clamp(34px,6vw,72px);margin:0;letter-spacing:-.05em}h2{font-size:30px;margin:0 0 14px}h3{margin:0 0 8px;color:var(--cyan)}p{margin:6px 0 12px}.lead{max-width:900px;color:var(--muted);font-size:18px}.stamp,.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin:3px;background:#211a2b;color:var(--muted)}nav{position:sticky;top:0;z-index:20;padding:7px 3vw;background:#17131fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;overflow:hidden}nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:9px}nav a:focus-visible{outline:3px solid var(--cyan)}main{max-width:1450px;margin:auto;padding:26px clamp(16px,3vw,44px)}section{margin:0 0 54px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;overflow:hidden}.card img{display:block;width:100%;height:210px;object-fit:contain;background:#120f18;border-radius:12px;margin-bottom:12px}.heroimg{width:100%;max-height:680px;object-fit:contain;background:#0e0b13;border:1px solid var(--line);border-radius:20px}.rule{border-left:4px solid var(--pink)}.ok{color:var(--ok)}.target{color:var(--gold)}.danger{color:var(--red)}table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:16px;overflow:hidden}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan)}input,select{background:#17131f;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;margin:0 8px 12px 0;min-height:44px;max-width:100%}.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:10px;max-height:720px;overflow:auto;padding:5px}.mini{background:#211a2b;border:1px solid #493a5b;border-radius:12px;padding:11px}.mini b{color:var(--pink)}.thumb{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;border-radius:9px;margin-bottom:9px;background:#17131f}.food-list{grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));max-height:850px}.food-list .mini{min-height:255px}.food-list .thumb{aspect-ratio:16/10}.visual-note{color:var(--muted);font-size:14px}details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}summary{cursor:pointer;font-weight:700;color:var(--cyan);min-height:44px;display:flex;align-items:center}code{color:var(--gold)}@media(max-width:600px){header{padding:26px 16px}main{padding:18px 12px}table{display:block;overflow-x:auto}nav{position:relative}.grid{grid-template-columns:1fr}}@media print{nav,.filters{display:none}body{background:#fff;color:#111}.card,.mini,details,table{background:#fff;color:#111;border-color:#aaa}.catalog{max-height:none;overflow:visible}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span class="stamp">Documento vivo • revisão 04/12/2026</span><h1>XODÓ</h1><p class="lead">Caderno completo do bichinho virtual: visão atual, experiência inicial, física, alimentação, inventário, ambientes, móveis, mundos, evolução, aprendizado em grafo, morte e critérios de aceite. Os catálogos abaixo carregam as capturas 3D reais geradas pelo estúdio com fallback automático.</p></header>
+<nav aria-label="Seções do caderno" title="Navegação do caderno Xodó"><a href="#estado">Estado atual</a><a href="#inicio">Início</a><a href="#fisica">Física</a><a href="#comida">305 comidas</a><a href="#moveis">Móveis e Itens</a><a href="#criador3d">Criador 3D</a><a href="#visao">Visão-câmera</a><a href="#evolucao">Evolução</a><a href="#salas">400 cômodos</a><a href="#mundos">300 mundos</a><a href="#sistemas">Sistemas e Grafo</a><a href="#qa">QA</a></nav>
+<main>
+<section id="estado"><h2>Estado atual e direção obrigatória</h2><div class="grid">
+<article class="card"><h3 class="ok">Implementado na versão atual</h3><p>Ovo inicial simplificado; inventário inicial reduzido; alimento físico arrastável; incubação por alimentação e carinho; porta separada em moldura e folha; controles de elevação/profundidade; ferramentas por ícones; alimentação animada; catálogo procedural e captura 3D de salas, itens, comidas, formas e mundos.</p></article>
+<article class="card"><h3 class="target">Regra de produto</h3><p>O cenário e a interface começam quase vazios e crescem junto com o Xodó. Funções não devem aparecer antes de fazerem sentido. Objetos, ambientes, conhecimento e trabalho são conquistas — não decoração gratuita.</p></article>
+<article class="card"><h3 class="danger">Não pode regredir</h3><p>Nenhum sólido atravessa o Xodó, a cama, o chão, a parede ou outro sólido. Comida não teleporta para a boca. Porta não pode ser um retângulo preto. Arrastar objeto não gira a câmera. O ovo não começa com menus e estoques avançados.</p></article>
+</div><h3>Registro visual do feedback</h3><img class="heroimg" src="XODO_Revise_e_Feedback_V2_assets/feedback_tela_inicial.png" alt="Tela marcada com correções do início do Xodó"></section>
+
+<section id="inicio"><h2>Primeiro acesso e expansão progressiva</h2><div class="grid">
+<article class="card rule"><h3>Boas-vindas</h3><p>Primeira abertura: mensagem central grande “Seja bem-vindo ao quartinho do Xodó…”. Retorno: “Bem-vindo de novo”. A mensagem não conta como etapa do tutorial.</p></article>
+<article class="card rule"><h3>Estado de ovo</h3><p>Área pequena, branca e focada. Somente ovo, cama simples, área de carga/alimentação indispensável, abajur pequeno e bolsa de inventário. Sem tapete, bola, comida espalhada, loja completa, trabalho ou menus avançados.</p></article>
+<article class="card rule"><h3>Tutorial contextual</h3><p>1. Alimente a cápsula. 2. Faça carinho passando a mão sobre a casca. 3. Observe a incubação. Cada alvo pulsa levemente e recebe seta visual. Novas opções aparecem somente quando desbloqueadas.</p></article>
+<article class="card rule"><h3>Inventário</h3><p>Representado por uma bolsa pequena. Começa com poucas unidades essenciais, incluindo uma barra de bateria. O item selecionado passa para a mão do jogador e só entra no cenário quando for solto.</p></article>
+</div></section>
+
+<section id="fisica"><h2>Física, colisão e controles</h2><table><tr><th>Sistema</th><th>Regra obrigatória</th><th>Critério de aceite</th></tr>
+<tr><td>Sólidos</td><td>Volumes do Xodó, comidas, móveis e paredes nunca se interpenetram. A colisão considera largura, raio e altura.</td><td>Soltar pilha em cima, na frente e ao lado: ela encosta e para, sem atravessar.</td></tr>
+<tr><td>Empilhamento</td><td>Objetos podem ser levantados a qualquer altura e repousar sobre cama, mesas e outros objetos.</td><td>Objeto permanece no topo após soltar; não afunda nem cai através.</td></tr>
+<tr><td>PC</td><td>Segurar + mover horizontal = esquerda/direita. Vertical = levantar/baixar. Roda do mouse = frente/trás. Durante a pega, câmera travada.</td><td>Direita visual move para a direita; scroll aproxima/afasta no espaço, não apenas a câmera.</td></tr>
+<tr><td>Celular</td><td>Primeiro dedo segura e controla altura; segundo dedo controla deslocamento lateral/profundidade.</td><td>Dois dedos não giram a câmera e não soltam o objeto acidentalmente.</td></tr>
+<tr><td>Gravidade</td><td>Ao soltar, o objeto cai até a primeira superfície sólida. Arremesso preserva impulso e colide.</td><td>Queda produz som/efeito e repouso estável.</td></tr>
+<tr><td>Dano</td><td>Impactos reduzem vida do Xodó ou durabilidade do item conforme velocidade, massa e densidade. Exibir número e barra.</td><td>Queda pequena não mata; dano fica visualmente compreensível.</td></tr>
+<tr><td>Quebra</td><td>Durabilidade chega a zero: item quebra em pedaços, pode ser limpo e descartado, exigindo reposição.</td><td>Pedaços também respeitam colisão; estado quebrado é salvo.</td></tr></table></section>
+
+<section id="comida"><h2>Alimentação, carga e itens consumíveis</h2><div class="grid">
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/comida_bateria.png"><h3>Barra de bateria</h3><p>Recurso inicial de energia. O jogador tira da bolsa, segura e solta onde quiser. Se o Xodó estiver com fome/baixa energia e perceber o item, aproxima-se e consome.</p></article>
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/comida_torta_brocolis.png"><h3>Torta de brócolis</h3><p>Comida posterior, com energia e benefício de saúde. Não deve estar disponível em quantidade no ovo inicial.</p></article>
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/comida_peixe_lata.png"><h3>Peixinho de lata</h3><p>Comida de exploração/loja. Aparência própria, física própria e consumo gradual.</p></article>
+<article class="card rule"><h3>Animação de consumo</h3><p>O item cai no cenário, o Xodó vai até ele e come por cerca de dois segundos. A imagem desaparece em partículas/pixels; a energia sobe proporcionalmente a cada mordida. O item só some por completo no final.</p></article>
+<article class="card rule"><h3>Decisão autônoma</h3><p>Sem fome ele não come. Com fome, aprende pela experiência a buscar o item. Soltar perto, longe ou sobre uma superfície influencia percepção e aprendizado.</p></article>
+<article class="card rule"><h3>Estação de carga</h3><p>É diferente de comida: ao tocar/ficar sobre a estação, o robô recarrega. O jogador pode colocá-lo nela; depois ele aprende a procurar a estação sozinho.</p></article>
+</div><details><summary>14 famílias do catálogo alimentar</summary><p>Frutas; verduras e legumes; carnes; peixes e frutos do mar; massas e pães; lanches; pratos brasileiros; pratos do mundo; doces e sobremesas; laticínios e ovos; bebidas; petiscos; café da manhã; sopas e caldos. Cada família combina energia, saúde, alegria, higiene, disciplina, peso e interesse associado. Obtenção: inventário inicial mínimo, desafios nos mundos, compras futuras e recompensas.</p></details><h3>Galeria ilustrada de todas as 305 comidas</h3><p class="visual-note">Carrega os renders 3D em <code>comidas/&lt;id&gt;.png</code> (com fallback visual automático), nome robótico, família e efeitos atuais.</p><div class="filters"><input id="foodQ" placeholder="Filtrar comida"><select id="foodCat"><option value="">Todas as famílias</option></select><span id="foodCount"></span></div><div class="catalog food-list" id="foodList"></div></section>
+
+<section id="moveis"><h2>Objetos, móveis e catálogo de itens</h2><div class="grid">
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/porta_moldura_v2.png"><h3>Moldura da porta dos mundos</h3><p>Fixa e encostada na parede. Recorte acompanha exatamente a silhueta, sem fundo preto, frestas ou retângulo sobrando.</p></article>
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/porta_folha_v2.png"><h3>Folha articulada</h3><p>Segunda camada, presa por dobradiça. Abre para fora como porta real; o vão continua separado da folha.</p></article>
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/notebook.png"><h3>Conhecimento e trabalho</h3><p>Referência de objeto interativo futuro. Objetos sólidos têm função, posição, massa, durabilidade, propriedade e preço.</p></article>
+<article class="card"><img src="XODO_Revise_e_Feedback_V2_assets/bolinha_tenis.png"><h3>Brinquedos</h3><p>Não aparecem no ovo inicial. São desbloqueados/comprados; podem ser arremessados, perseguidos, empilhados e quebrados.</p></article>
+</div><div class="grid" style="margin-bottom:20px">
+<article class="card rule"><h3>Mobiliário básico progressivo</h3><p>Cama simples, abajur pequeno, área de carga, armazenamento/bolsa. Depois: mesas, estantes, cadeiras, armários, tapetes, luminárias, brinquedos, oficina, decoração e equipamentos.</p></article>
+<article class="card rule"><h3>Loja e propriedade</h3><p>Móveis não surgem gratuitamente. Trabalho gera dinheiro; compra adiciona o item ao inventário; posicionamento é livre respeitando colisões. Itens podem ser revendidos, consertados ou descartados.</p></article>
+<article class="card rule"><h3>Editor de objetos</h3><p>Deve evoluir para um editor próximo de Paint 3D com os 3 modos obrigatórios (Clone por imagem, Réplica e Do zero): traços separados, curvas, primitivas, extrusão, materiais e física própria.</p></article>
+</div><h3>Galeria de móveis e itens do habitat</h3><p class="visual-note">Carrega os renders 3D em <code>itens/&lt;id&gt;.png</code> vinculados ao catálogo de móveis/itens do jogo.</p><div class="filters"><input id="itemQ" placeholder="Filtrar móvel ou item"><select id="itemCat"><option value="">Todas as categorias</option></select><span id="itemCount"></span></div><div class="catalog" id="itemList"></div></section>
+
+<section id="criador3d"><h2>Ferramentas do criador de objetos 3D</h2><p>O editor não é um desenho de linha contínua. Ele funciona como uma oficina 3D completa com os 3 modos de criação (Clone por imagem, Réplica e Do zero), peças, profundidade e materiais físicos.</p><div class="grid">
+<article class="card rule"><h3>3 Modos de Criação</h3><p><strong>1. Clone por imagem:</strong> foto ou esboço vira guia/silhueta extrudada. <strong>2. Réplica:</strong> copia propriedades físicas e interações de um móvel existente. <strong>3. Do zero:</strong> montagem livre por primitivas e curvas com resposta instantânea.</p></article>
+<article class="card rule"><h3>Desenho e curvas</h3><p>Lápis livre, linhas separadas, polilinha, curva Bézier, formas fechadas, simetria, ajuste de pontos e encaixe em grade. Soltar o mouse não encerra nem perde o desenho.</p></article>
+<article class="card rule"><h3>Primitivas</h3><p>Cubo, esfera, cilindro, cone, cápsula, plano, tubo e texto 3D. Cada forma pode ser redimensionada numericamente ou por alças.</p></article>
+<article class="card rule"><h3>Transformação</h3><p>Setas independentes X/Y/Z para mover; anéis para girar; alças para escala. Vistas frente, lado, cima e perspectiva, com botão recenter.</p></article>
+<article class="card rule"><h3>Volume</h3><p>Extrusão de desenho 2D, espessura, chanfro, arredondamento, cavidade, corte e espelhamento. União, subtração e interseção de peças.</p></article>
+<article class="card rule"><h3>Aparência física</h3><p>Cor, textura, brilho, metal, transparência, emissão suave, densidade, massa, atrito, elasticidade, resistência e ponto de quebra.</p></article>
+<article class="card rule"><h3>Estrutura e uso</h3><p>Definir superfície de apoio, pontos de pega, dobradiça, roda, botão, recipiente e zonas interativas. O objeto criado deve obedecer à mesma física dos móveis.</p></article>
+<article class="card rule"><h3>Fluxo seguro e I/O</h3><p>Desfazer/refazer, testar colisão antes de inserir no quarto. Importar imagem de referência e modelos OBJ/GLB/STL; exportar objeto, miniatura e ficha física.</p></article>
+</div><table><tr><th>Modo</th><th>Ação no computador</th><th>Ação no celular</th></tr><tr><td>Órbita</td><td>Arrastar área vazia</td><td>Um dedo na área vazia</td></tr><tr><td>Mover peça</td><td>Arrastar alça X/Y/Z</td><td>Arrastar a alça ampliada</td></tr><tr><td>Zoom</td><td>Roda do mouse</td><td>Pinça</td></tr><tr><td>Precisão</td><td>Shift e campos numéricos</td><td>Toque longo e painel numérico</td></tr></table></section>
+
+<section id="visao"><h2>Como o Xodó enxerga: olhos como câmeras</h2><div class="grid">
+<article class="card"><h3>Duas câmeras reais</h3><p>Cada olho é uma câmera no modelo 3D, preso à cabeça e orientado junto com ela. Os dois fluxos formam visão binocular e permitem estimar profundidade.</p></article>
+<article class="card"><h3>Campo de visão</h3><p>Campo central com maior precisão e periferia com menor detalhe. O Xodó só percebe diretamente o que está dentro do cone visual e não está escondido por outro sólido.</p></article>
+<article class="card"><h3>Profundidade</h3><p>Diferença entre olho esquerdo e direito estima distância. Objetos muito perto, muito longe, escuros ou parcialmente escondidos têm confiança menor.</p></article>
+<article class="card"><h3>Movimento dos olhos e cabeça</h3><p>Olhos podem fixar um alvo; depois a cabeça acompanha. Sons e toques fazem a cabeça procurar a origem antes de reconhecer o objeto.</p></article>
+<article class="card"><h3>Reconhecimento</h3><p>A visão produz registros: forma, cor, tamanho aparente, posição, movimento e identidade provável. O nome só é aprendido por experiência, fala, livro ou confirmação.</p></article>
+<article class="card"><h3>Memória visual</h3><p>Ao encontrar o mesmo objeto novamente, compara características e contexto. Erros e acertos ajustam a confiança; ele não recebe conhecimento perfeito automaticamente.</p></article>
+<article class="card"><h3>Oclusão e permanência</h3><p>Se uma pilha passa atrás da cama, ela deixa de estar visível, mas pode continuar na memória por algum tempo. Reaparecer confirma permanência do objeto.</p></article>
+<article class="card"><h3>Orçamento de desempenho</h3><p>Renderização interna em baixa resolução (ex.: 64×48 px), alternando olho esquerdo/direito por evento ou a cada 250 ms, mantendo 60 FPS no celular e privacidade total.</p></article>
+</div><table><tr><th>Entrada visual</th><th>Interpretação</th><th>Aprendizado possível</th></tr><tr><td>Comida colocada no chão</td><td>Objeto novo, posição e distância</td><td>Associar aparência, fome e energia recebida</td></tr><tr><td>Estação de carga</td><td>Local fixo e contato</td><td>Aprender a procurar a estação quando energia cai</td></tr><tr><td>Objeto lançado</td><td>Trajetória, impacto e dano</td><td>Evitar, brincar ou repetir conforme consequência</td></tr><tr><td>Livro</td><td>Objeto manipulável e páginas</td><td>Incorporar o grafo de conhecimento após leitura</td></tr></table></section>
+
+<section id="evolucao"><h2>Evolução e desbloqueios</h2><div class="grid" id="evo"></div><h3>Todas as formas e ramificações atuais</h3><p class="visual-note">Galeria ligada à árvore ampliada do código (<code>evolucoes/&lt;id&gt;.png</code>): bebê, criança, jovem, adulto, mestre e lenda.</p><div class="filters"><input id="formQ" placeholder="Filtrar forma"><select id="formStage"><option value="">Todos os estágios</option></select><span id="formCount"></span></div><div class="catalog" id="formList"></div>
+<details><summary>Regra de apresentação</summary><p>A interface mostra apenas <b>estado atual</b> e <b>próximo estágio</b>, em tamanho legível. A árvore completa pertence ao caderno/consulta, não ao HUD inicial. A evolução combina tempo real, cuidado, vínculo, alimentação, saúde, experiências, erros, interesses e conhecimento; não é apenas uma barra de XP.</p></details>
+<details><summary>Morte e reinício real</summary><p>Vida zerada faz o Xodó morrer e voltar ao ovo. Memórias, aprendizado e grafo pessoal daquele indivíduo são apagados. O jogo deve advertir e exibir causa/dano. Itens da conta podem seguir regras separadas, mas não podem restaurar a personalidade perdida sem uma mecânica explicitamente aprovada.</p></details></section>
+
+<section id="salas"><h2>Catálogo de 400 combinações de cômodos</h2><p>20 funções × 20 estilos. Cada sala exibe a captura 3D gerada em <code>comodos/&lt;id&gt;.png</code> e exige composição própria de móveis, circulação e iluminação.</p><div class="filters"><input id="roomQ" placeholder="Filtrar cômodo ou estilo"><select id="roomType"><option value="">Todos os tipos</option></select><span id="roomCount"></span></div><div class="catalog" id="roomList"></div>
+<details><summary>Regras dos cômodos</summary><p>O quarto principal começa mínimo e pode expandir. Novos cômodos exigem evolução, recursos ou construção. Toda sala deve garantir rota livre, parede/chão sólidos, porta utilizável, zonas de repouso e alcance do Xodó. Estilos: pastel, madeira, espacial, mecânico, florestal, aquático, doce, cristal, acolhedor, minimalista, retrô, brinquedo, industrial, mágico, solar, noturno, nuvem, subterrâneo, japonês e colorido.</p></details></section>
+
+<section id="mundos"><h2>Catálogo de 300 mundos candidatos</h2><p>60 famílias temáticas × 5 variantes (renders 3D em <code>mundos/&lt;id&gt;.png</code>). A porta é gratuita para acessar, mas pode exigir depósito/energia para sortear um destino específico. Comida, remédio, livros e materiais vêm de desafios.</p><div class="filters"><input id="worldQ" placeholder="Filtrar mundo"><select id="worldTheme"><option value="">Todas as famílias</option></select><span id="worldCount"></span></div><div class="catalog" id="worldList"></div>
+<details><summary>Regras gerais de exploração</summary><p>A dificuldade de obter comida aumenta com o tempo/progresso. Cada mundo tem objetivo, risco, clima, recursos, encontros e saída. O mapa diário atual usa grade 5×5 e famílias como horta, cidade, mar, doceria e floresta; climas incluem sol, chuva, nublado e vento. Combate considera força, agilidade, vida, disciplina e saúde. A porta continua sendo o elo fixo do quarto com a exploração.</p></details></section>
+
+<section id="sistemas"><h2>Funções completas do produto e Grafo de Aprendizado</h2><div class="grid">
+<article class="card rule"><h3>Aprendizado em Grafo (GEP V1)</h3><p>Todo comportamento aprendido é salvo em <code>E:\NERAEL_GEP\xodo.gep.sqlite</code> (nós <code>xodo:</code>, arestas <code>causa</code>, <code>coativacao</code>, <code>evita</code>). Quando o Xodó morre, os pesos individuais daquela vida são zerados; o histórico de espécies fica separado.</p></article>
+<article class="card"><h3>Zoom e informações</h3><p>Duplo clique, ou clique + Informações, abre o corpo 3D girável: nome, anatomia, energia, vida, alimentação, inteligência, conhecimento, personalidade, vínculos, doenças e histórico.</p></article>
+<article class="card"><h3>Aprendizado por consequência</h3><p>O Xodó aprende com consequências: comida, estação, objetos, quedas, broncas, carinho, linguagem e rotinas. O aprendizado é individual e afeta decisões futuras.</p></article>
+<article class="card"><h3>Livros e estante</h3><p>Estante é desbloqueada por conhecimento. Livros comprados ou encontrados contêm grafos pré-treinados por assunto. Depois da leitura, o conhecimento entra no grafo pessoal. Diário é o livro autobiográfico do Xodó.</p></article>
+<article class="card"><h3>Saúde</h3><p>Doença precisa de feedback, diagnóstico, remédio disponível por mundo/loja e regra de uso. Sem remédio no inventário, a interface indica onde obter — sem criar item mágico.</p></article>
+<article class="card"><h3>Trabalho</h3><p>Desbloqueia depois da base de cuidado e exploração. Gera dinheiro por atividades específicas e aprendizagem; financia móveis, remédios, livros, comida e expansão.</p></article>
+<article class="card"><h3>Construção</h3><p>Amplia o espaço inicial, cria cômodos e posiciona sólidos. Editor valida colisão, acesso, apoio e custo. O layout deve ser salvo.</p></article>
+<article class="card"><h3>Ferramentas e Diário</h3><p>Tocar, agarrar, limpar e consertar aparecem como ícones grandes, sem texto permanente. Histórico e diário abrem sob demanda sem poluir o HUD inicial.</p></article>
+</div></section>
+
+<section id="qa"><h2>Critérios de aceite antes de finalizar</h2><div class="grid">
+<article class="card rule"><h3>Teste de início</h3><p>Novo perfil exibe somente a área mínima. Alimentar e acariciar fazem a incubação avançar. Reabrir mostra “Bem-vindo de novo” e preserva o estado.</p></article>
+<article class="card rule"><h3>Teste de sólidos</h3><p>Pilha, alimentos, Xodó e dez objetos lançados contra corpo, cama, parede, porta e outros itens nunca atravessam. Repetir no PC e celular.</p></article>
+<article class="card rule"><h3>Teste de controles</h3><p>Arrastar nas quatro direções, altura e profundidade. Sem inversão, zigue-zague ou rotação de câmera. Testar mouse, touchpad e dois dedos.</p></article>
+<article class="card rule"><h3>Teste de alimentação</h3><p>Com fome: percebe, aproxima, anima consumo e sobe energia gradualmente. Sem fome: não consome. Item pode ser solto em qualquer ponto válido.</p></article>
+<article class="card rule"><h3>Teste de dano</h3><p>Quedas pequenas, médias e grandes têm resultados proporcionais e feedback. Vida e durabilidade visíveis; nenhuma morte inesperada por pequena soltura.</p></article>
+<article class="card rule"><h3>Teste visual e catálogos</h3><p>Porta sem fundo preto; recorte exato; folha abre pela dobradiça. Imagens 3D de comidas, móveis, cômodos, formas e mundos carregando corretamente.</p></article>
+</div><p class="stamp">Este documento separa regras aprovadas, estado implementado e direção pendente. Qualquer mudança futura deve atualizar a data, o critério e a referência visual correspondente.</p></section>
+</main>
+<script src="XODO_Revise_e_Feedback_V2_assets/catalogo_comidas.js"></script>
+<script src="XODO_Revise_e_Feedback_V2_assets/catalogo_evolucoes.js"></script>
+<script src="XODO_Revise_e_Feedback_V2_assets/catalogo_moveis.js"></script>
+<script>
+const ASSETS='XODO_Revise_e_Feedback_V2_assets';
+const E=[
+['Ovo-cápsula','Estado inicial','Área mínima; alimentação e carinho iniciam incubação.','Inventário mínimo, vida, energia, incubação e vínculo.'],
+['Bebê','Primeira forma móvel','Começa com necessidades reais, explora o quarto e aprende causa/efeito.','Porta dos mundos, cuidados básicos, poucos objetos e informações ampliadas.'],
+['Criança','Curiosidade e hábito','Interesses dominantes começam a diferenciar corpo e personalidade.','Brinquedos, mais alimentos, pequenas tarefas e primeiros livros.'],
+['Jovem','Especialização','Ramos de música, leitura, jardim, arte, tecnologia, esporte, sono, comida e limpeza.','Trabalho inicial, estante, construção e exploração mais difícil.'],
+['Adulto','Autonomia','Decisões complexas baseadas em aprendizado, disciplina, saúde e vínculo.','Cômodos avançados, profissões, equipamentos e missões próprias.'],
+['Maduro','Identidade consolidada','Forma rara derivada da história real do indivíduo, não apenas escolha de menu.','Conhecimento profundo, criação, mentoria e mundos de alto risco.']
+];
+const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,2166136261);
+const svgUrl=s=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(s);
+
+function evoArt(i,n){let h=(285+i*37)%360,parts=Array.from({length:3+i},(_,k)=>`<circle cx="${45+k*28}" cy="${148-(k%2)*12}" r="${10+i}" fill="hsl(${h+k*12} 75% 70%)"/>`).join('');return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${h} 42% 23%)"/><stop offset="1" stop-color="hsl(${h+45} 50% 10%)"/></linearGradient></defs><rect width="220" height="170" rx="18" fill="url(#g)"/><ellipse cx="110" cy="145" rx="70" ry="13" fill="#000" opacity=".3"/><path d="M75 128 Q55 72 84 39 Q110 13 136 39 Q165 72 145 128Z" fill="hsl(${h} 72% ${82-i*4}%)" stroke="hsl(${h} 85% 63%)" stroke-width="5"/><rect x="84" y="67" width="52" height="36" rx="18" fill="#17131f"/><circle cx="101" cy="84" r="5" fill="#ff87c8"/><circle cx="120" cy="84" r="5" fill="#71f4ed"/>${parts}<text x="110" y="24" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="13" font-weight="700">${n}</text></svg>`)}
+
+function worldArt(w){let z=hash(w.t+w.v),h=z%360,h2=(h+60+w.v*17)%360,stars=Array.from({length:8+w.v},(_,k)=>`<circle cx="${15+(z+k*47)%190}" cy="${18+(z+k*29)%75}" r="${1+(k%3)}" fill="#fff" opacity=".7"/>`).join('');return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150"><defs><linearGradient id="s" y2="1"><stop stop-color="hsl(${h} 55% 28%)"/><stop offset="1" stop-color="hsl(${h2} 65% 11%)"/></linearGradient></defs><rect width="240" height="150" rx="15" fill="url(#s)"/>${stars}<circle cx="${175-w.v*8}" cy="${35+w.v*3}" r="${18+w.v}" fill="hsl(${h2} 90% 70%)"/><path d="M0 125 Q45 ${70+w.v*6} 88 119 T170 100 T240 112V150H0Z" fill="hsl(${h+20} 45% 30%)"/><path d="M0 137 Q52 106 103 133 T240 122V150H0Z" fill="hsl(${h2} 55% 22%)"/><path d="M99 117V72Q120 45 141 72V117Z" fill="none" stroke="#ffd879" stroke-width="6"/><text x="12" y="22" fill="#fff" font-family="Segoe UI" font-size="12" font-weight="700">${w.t} · ${w.v}</text></svg>`)}
+
+function foodArt(f){let z=hash(f.id),h=z%360,h2=(h+80)%360;return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150"><defs><radialGradient id="b"><stop stop-color="hsl(${h} 48% 34%)"/><stop offset="1" stop-color="hsl(${h2} 55% 12%)"/></radialGradient></defs><rect width="240" height="150" rx="15" fill="url(#b)"/><circle cx="120" cy="70" r="46" fill="#17131f" opacity=".7" stroke="hsl(${h} 80% 70%)" stroke-width="3"/><text x="120" y="88" text-anchor="middle" font-size="52">${f.emoji||'🔋'}</text><text x="120" y="136" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="11" font-weight="700">${(f.nome||'').slice(0,26)}</text></svg>`)}
+
+function itemArt(m){let z=hash(m.id||m.nome),h=z%360,h2=(h+55)%360;return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150"><rect width="240" height="150" rx="15" fill="hsl(${h} 38% 18%)"/><ellipse cx="120" cy="122" rx="68" ry="14" fill="hsl(${h2} 45% 42%)"/><text x="120" y="86" text-anchor="middle" font-size="56">${m.emoji||'📦'}</text><text x="120" y="140" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="11" font-weight="700">${(m.nome||'').slice(0,26)}</text></svg>`)}
+
+function roomArt(r){let z=hash(r.id),h=z%360,h2=(h+40)%360;return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150"><rect width="240" height="150" rx="15" fill="hsl(${h} 35% 16%)"/><polygon points="20,125 120,90 220,125 120,145" fill="hsl(${h} 42% 58%)"/><polygon points="20,40 120,15 120,90 20,125" fill="hsl(${h2} 45% 42%)"/><polygon points="220,40 120,15 120,90 220,125" fill="hsl(${h2} 40% 34%)"/><text x="120" y="138" text-anchor="middle" fill="#17131f" font-family="Segoe UI" font-size="11" font-weight="700">${r.n}</text></svg>`)}
+
+document.querySelector('#evo').innerHTML=E.map((x,i)=>`<article class="card"><img class="thumb" src="${evoArt(i,x[0])}" alt="Forma visual ${x[0]}"><span class="chip">Estágio ${i}</span><h3>${x[0]}</h3><b>${x[1]}</b><p>${x[2]}</p><p><strong>Libera:</strong> ${x[3]}</p></article>`).join('');
+
+/* 305 COMIDAS (comidas/<id>.png + fallback SVG) */
+const foods=window.XODO_COMIDAS||[],cats=window.XODO_CATEGORIAS||{};
+foodCat.innerHTML+=Object.entries(cats).map(([id,c])=>`<option value="${id}">${c.emoji} ${c.nome}</option>`).join('');
+function renderFoods(){
+  let q=foodQ.value.toLowerCase(),c=foodCat.value;
+  let a=foods.filter(f=>(!c||f.categoria===c)&&(!q||(`${f.nome} ${f.nomeRobo}`).toLowerCase().includes(q)));
+  foodCount.textContent=`${a.length} de ${foods.length}`;
+  foodList.innerHTML=a.map(f=>{
+    const fb=foodArt(f);
+    return `<article class="mini"><img class="thumb" loading="lazy" src="${ASSETS}/comidas/${f.id}.png" onerror="this.onerror=null;this.src='${fb}'" alt="${f.nome}"><b>${f.nome}</b><br><small>${f.nomeRobo} • ${cats[f.categoria]?.nome||f.categoria}</small><p>${Object.entries(f.efeito||{}).map(([k,v])=>`${k} ${v>0?'+':''}${v}`).join(' · ')}</p></article>`;
+  }).join('');
+}
+foodQ.oninput=foodCat.onchange=renderFoods;renderFoods();
+
+/* MÓVEIS E ITENS FALTANDO (itens/<id>.png + fallback SVG) */
+const MOVEIS_PADRAO=[
+  {id:'cama_simples',nome:'Cama simples',categoria:'descanso',emoji:'🛏️',desc:'Superfície macia inicial para repouso e recuperação de energia.'},
+  {id:'abajur_pequeno',nome:'Abajur pequeno',categoria:'iluminacao',emoji:'🪔',desc:'Iluminação suave presente desde o estado de ovo.'},
+  {id:'estacao_carga',nome:'Estação de carga',categoria:'energia',emoji:'🔌',desc:'Base fixa de recarga elétrica por contato.'},
+  {id:'bolsa_inventario',nome:'Bolsa de inventário',categoria:'armazenamento',emoji:'🎒',desc:'Recipiente inicial com capacidade limitada para itens essenciais.'},
+  {id:'porta_mundos',nome:'Porta dos mundos',categoria:'exploracao',emoji:'🚪',desc:'Moldura fixa + folha articulada por dobradiça para acessar mundos.'},
+  {id:'mesa_madeira',nome:'Mesa de apoio',categoria:'mobiliario',emoji:'🪑',desc:'Superfície sólida elevada para empilhar objetos e refeições.'},
+  {id:'estante_livros',nome:'Estante de livros',categoria:'conhecimento',emoji:'📚',desc:'Desbloqueada por conhecimento; armazena grafos temáticos.'},
+  {id:'bancada_oficina',nome:'Bancada de oficina',categoria:'trabalho',emoji:'🛠️',desc:'Permite consertar itens danificados e criar peças.'},
+  {id:'notebook_trabalho',nome:'Notebook de trabalho',categoria:'trabalho',emoji:'💻',desc:'Ferramenta para tarefas remuneradas e estudo avançado.'},
+  {id:'bolinha_tenis',nome:'Bolinha de tênis',categoria:'brinquedo',emoji:'🎾',desc:'Brinquedo físico quicante para treino de agilidade e alegria.'},
+  {id:'tapete_macio',nome:'Tapete do quarto',categoria:'decoracao',emoji:'🧶',desc:'Conforto térmico e amortecimento leve de quedas.'},
+  {id:'kit_medico',nome:'Caixa de remédios',categoria:'saude',emoji:'🩹',desc:'Armazena diagnósticos e curativos obtidos em mundos.'}
+];
+const items=window.XODO_MOVEIS||window.MOVEIS||MOVEIS_PADRAO;
+const itemCats=[...new Set(items.map(m=>m.categoria||'geral'))];
+itemCat.innerHTML+=itemCats.map(c=>`<option value="${c}">${c}</option>`).join('');
+function renderItems(){
+  let q=itemQ.value.toLowerCase(),c=itemCat.value;
+  let a=items.filter(m=>(!c||(m.categoria||'geral')===c)&&(!q||(`${m.nome} ${m.desc||''} ${m.id}`).toLowerCase().includes(q)));
+  itemCount.textContent=`${a.length} de ${items.length}`;
+  itemList.innerHTML=a.map(m=>{
+    const fb=itemArt(m);
+    return `<article class="mini"><img class="thumb" loading="lazy" src="${ASSETS}/itens/${m.id}.png" onerror="this.onerror=null;this.src='${fb}'" alt="${m.nome}"><b>${m.nome}</b><br><small>${m.id} • ${m.categoria||'geral'}</small><p>${m.desc||'Item físico interativo com massa, colisão e durabilidade.'}</p></article>`;
+  }).join('');
+}
+itemQ.oninput=itemCat.onchange=renderItems;renderItems();
+
+/* EVOLUÇÕES E FORMAS (evolucoes/<id>.png + fallback SVG) */
+const forms=Object.entries(window.XODO_FORMAS||{}).map(([id,f])=>({id,...f}));
+const stages=[...new Set(forms.map(f=>f.estagio))];formStage.innerHTML+=stages.map(s=>`<option>${s}</option>`).join('');
+function formArt(f){let c=f.corpo||{},h=hash(f.id)%360,extras=Object.entries(c).filter(([k,v])=>v===true).map(([k])=>k).join(', ');return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170"><rect width="220" height="170" rx="18" fill="hsl(${h} 40% 16%)"/><ellipse cx="110" cy="145" rx="62" ry="12" fill="#000" opacity=".4"/><path d="M70 132 Q58 78 78 48 Q110 19 142 48 Q162 78 150 132Z" fill="${c.cor||'#ddd'}" stroke="${c.cor2||'#888'}" stroke-width="7"/><rect x="81" y="70" width="58" height="38" rx="17" fill="#17131f"/><circle cx="100" cy="88" r="6" fill="#ff87c8"/><circle cx="121" cy="88" r="6" fill="#71f4ed"/><path d="M98 101Q110 110 122 101" fill="none" stroke="#fff" stroke-width="3"/><text x="110" y="25" text-anchor="middle" fill="#fff" font-family="Segoe UI" font-size="14" font-weight="700">${f.nome}</text><text x="110" y="160" text-anchor="middle" fill="#ddd" font-family="Segoe UI" font-size="10">${c.tipo||'corpo'} • ${extras.slice(0,35)}</text></svg>`)}
+function renderForms(){
+  let q=formQ.value.toLowerCase(),s=formStage.value;
+  let a=forms.filter(f=>(!s||f.estagio===s)&&(!q||(`${f.nome} ${f.desc}`).toLowerCase().includes(q)));
+  formCount.textContent=`${a.length} formas`;
+  formList.innerHTML=a.map(f=>{
+    const fb=formArt(f);
+    return `<article class="mini"><img class="thumb" loading="lazy" src="${ASSETS}/evolucoes/${f.id}.png" onerror="this.onerror=null;this.src='${fb}'" alt="Forma ${f.nome}"><b>${f.nome}</b><br><small>${f.estagio} • ${f.corpo?.tipo||'corpo'} • tamanho ${f.corpo?.tam||'—'}</small><p>${f.desc}</p></article>`;
+  }).join('');
+}
+formQ.oninput=formStage.onchange=renderForms;renderForms();
+
+/* 400 CÔMODOS (comodos/<id>.png + fallback SVG) */
+const RT=['quarto','cozinha','estudo','oficina','jardim','brinquedos','treino','biblioteca','música','descanso','aquário','observatório','laboratório','galeria','circuito','piscina','torre','ponte','labirinto','doca'];
+const RS=['pastel','madeira','espacial','mecânico','florestal','aquático','doce','cristal','acolhedor','minimalista','retrô','brinquedo','industrial','mágico','solar','noturno','nuvem','subterrâneo','japonês','colorido'];
+const rooms=RT.flatMap((t,ti)=>RS.map((s,si)=>({id:`sala_${ti}_${si}`,t,s,n:`${t} ${s}`,size:`${2+(ti+si)%5}×${2+(ti*3+si)%5}`,rule:(ti+si)%6===0?'elevada':'térrea'})));
+roomType.innerHTML+=[...RT].map(x=>`<option>${x}</option>`).join('');
+function renderRooms(){
+  let q=roomQ.value.toLowerCase(),t=roomType.value;
+  let a=rooms.filter(x=>(!t||x.t===t)&&(!q||x.n.includes(q)));
+  roomCount.textContent=`${a.length} de 400`;
+  roomList.innerHTML=a.map(x=>{
+    const fb=roomArt(x);
+    return `<div class="mini"><img class="thumb" loading="lazy" src="${ASSETS}/comodos/${x.id}.png" onerror="this.onerror=null;this.src='${fb}'" alt="${x.n}"><b>${x.n}</b><br><small>${x.id} • ${x.size} • ${x.rule}</small><p>Função: ${x.t}. Composição e circulação adaptadas ao estilo ${x.s}.</p></div>`;
+  }).join('');
+}
+roomQ.oninput=roomType.onchange=renderRooms;renderRooms();
+
+/* 300 MUNDOS (mundos/<id>.png + fallback SVG) */
+const WT=['Horta Mecânica','Cidade de Neon','Mar de Circuitos','Doceria Orbital','Floresta de Cristal','Deserto Solar','Nuvens Magnéticas','Caverna de Dados','Vila dos Livros','Oficina Abandonada','Jardim Lunar','Pântano de Óleo','Montanha Sonora','Ilha dos Brinquedos','Aquário Cósmico','Torre do Relógio','Metrô Fantasma','Fazenda de Robôs','Museu Vivo','Praia Pixel','Castelo Elétrico','Planície de Sucata','Laboratório Gelado','Mercado Flutuante','Templo das Cores','Bosque Noturno','Estação Submersa','Circo Mecânico','Biblioteca Infinita','Vulcão de Vidro','Cidade Miniatura','Ponte dos Ventos','Vale das Baterias','Fábrica de Sonhos','Jardim Japonês','Cânion Musical','Observatório Antigo','Ilha Tropical','Mina de Cristais','Porto Espacial','Labirinto Doce','Parque Retrô','Pico Nevado','Mundo de Papel','Estufa Alienígena','Rio de Luz','Arena de Engrenagens','Pântano Luminoso','Cidade Chuvosa','Planeta dos Peixes','Vale das Frutas','Subsolo Industrial','Nuvem Acolhedora','Galeria Mágica','Circuito de Corrida','Doca dos Autômatos','Ruínas de Código','Palácio Solar','Bosque dos Remédios','Fronteira Desconhecida'];
+const worlds=WT.flatMap((t,ti)=>Array.from({length:5},(_,v)=>({id:`m${ti}_${v}`,t,v:v+1,d:['coleta com desafio','quebra-cabeça','travessia e clima','encontro/combate','missão rara'][v]})));
+worldTheme.innerHTML+=WT.map(x=>`<option>${x}</option>`).join('');
+function renderWorlds(){
+  let q=worldQ.value.toLowerCase(),t=worldTheme.value;
+  let a=worlds.filter(x=>(!t||x.t===t)&&(!q||(`${x.t} ${x.d}`).toLowerCase().includes(q)));
+  worldCount.textContent=`${a.length} de 300`;
+  worldList.innerHTML=a.map(x=>{
+    const fb=worldArt(x);
+    return `<article class="mini"><img class="thumb" loading="lazy" src="${ASSETS}/mundos/${x.id}.png" onerror="this.onerror=null;this.src='${fb}'" alt="Cenário ${x.t} variante ${x.v}"><b>${x.t} ${x.v}</b><br><small>${x.id} • variante ${x.v}</small><p>Mecânica: ${x.d}. Recompensas dependem de risco, necessidade e progresso.</p></article>`;
+  }).join('');
+}
+worldQ.oninput=worldTheme.onchange=renderWorlds;renderWorlds();
+</script>
+</body></html>

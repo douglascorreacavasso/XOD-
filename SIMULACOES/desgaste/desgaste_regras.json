@@ -1,0 +1,665 @@
+{
+ "cenarios": 100000000,
+ "violacoes": {
+  "nao_finito": 0,
+  "nao_positivo": 0,
+  "monotonia_v": 0,
+  "monotonia_carga": 0,
+  "monotonia_incl": 0,
+  "monotonia_choque": 0,
+  "nivel_baixo_com_dano": 0,
+  "vida_menor_1min": 0,
+  "vida_muito_longa_info": 94936
+ },
+ "vida_media_horas": {
+  "liso": {
+   "roda": 4.44,
+   "esteira": 6.67,
+   "perna": 3.69,
+   "braco": 5.18,
+   "garra": 2.95,
+   "motor": 5.9
+  },
+  "grama": {
+   "roda": 4.03,
+   "esteira": 6.66,
+   "perna": 3.69,
+   "braco": 5.16,
+   "garra": 2.96,
+   "motor": 5.63
+  },
+  "terra": {
+   "roda": 3.4,
+   "esteira": 6.04,
+   "perna": 3.36,
+   "braco": 5.17,
+   "garra": 2.69,
+   "motor": 5.14
+  },
+  "areia": {
+   "roda": 2.61,
+   "esteira": 5.54,
+   "perna": 2.64,
+   "braco": 4.7,
+   "garra": 2.28,
+   "motor": 4.54
+  },
+  "lama": {
+   "roda": 2.77,
+   "esteira": 5.55,
+   "perna": 2.47,
+   "braco": 4.32,
+   "garra": 2.11,
+   "motor": 4.23
+  },
+  "gelo": {
+   "roda": 5.53,
+   "esteira": 7.38,
+   "perna": 2.84,
+   "braco": 5.18,
+   "garra": 2.96,
+   "motor": 5.4
+  },
+  "neve": {
+   "roda": 3.42,
+   "esteira": 6.65,
+   "perna": 2.64,
+   "braco": 5.18,
+   "garra": 2.68,
+   "motor": 4.92
+  },
+  "cascalho": {
+   "roda": 2.22,
+   "esteira": 4.43,
+   "perna": 2.46,
+   "braco": 4.7,
+   "garra": 2.47,
+   "motor": 4.56
+  },
+  "pedra": {
+   "roda": 2.11,
+   "esteira": 4.16,
+   "perna": 2.06,
+   "braco": 4.71,
+   "garra": 2.46,
+   "motor": 4.37
+  },
+  "degraus": {
+   "roda": 1.71,
+   "esteira": 3.9,
+   "perna": 2.31,
+   "braco": 4.71,
+   "garra": 2.69,
+   "motor": 4.23
+  },
+  "rampa": {
+   "roda": 3.41,
+   "esteira": 5.54,
+   "perna": 2.84,
+   "braco": 5.17,
+   "garra": 2.96,
+   "motor": 3.94
+  },
+  "ponte": {
+   "roda": 4.43,
+   "esteira": 6.66,
+   "perna": 3.36,
+   "braco": 5.17,
+   "garra": 2.96,
+   "motor": 5.91
+  },
+  "agua_rasa": {
+   "roda": 3.17,
+   "esteira": 5.53,
+   "perna": 2.84,
+   "braco": 4.31,
+   "garra": 2.46,
+   "motor": 3.7
+  },
+  "esteira_rolante": {
+   "roda": 6.34,
+   "esteira": 9.48,
+   "perna": 4.63,
+   "braco": 5.17,
+   "garra": 2.95,
+   "motor": 7.37
+  },
+  "lava": {
+   "roda": 1.11,
+   "esteira": 1.9,
+   "perna": 0.97,
+   "braco": 1.73,
+   "garra": 0.93,
+   "motor": 1.31
+  }
+ },
+ "vida_minima_horas": {
+  "liso": {
+   "roda": 0.098,
+   "esteira": 0.15,
+   "perna": 0.089,
+   "braco": 0.118,
+   "garra": 0.067,
+   "motor": 0.13
+  },
+  "grama": {
+   "roda": 0.093,
+   "esteira": 0.15,
+   "perna": 0.082,
+   "braco": 0.123,
+   "garra": 0.067,
+   "motor": 0.123
+  },
+  "terra": {
+   "roda": 0.083,
+   "esteira": 0.143,
+   "perna": 0.075,
+   "braco": 0.115,
+   "garra": 0.059,
+   "motor": 0.12
+  },
+  "areia": {
+   "roda": 0.058,
+   "esteira": 0.123,
+   "perna": 0.056,
+   "braco": 0.107,
+   "garra": 0.054,
+   "motor": 0.104
+  },
+  "lama": {
+   "roda": 0.068,
+   "esteira": 0.13,
+   "perna": 0.058,
+   "braco": 0.098,
+   "garra": 0.05,
+   "motor": 0.097
+  },
+  "gelo": {
+   "roda": 0.125,
+   "esteira": 0.167,
+   "perna": 0.064,
+   "braco": 0.116,
+   "garra": 0.068,
+   "motor": 0.13
+  },
+  "neve": {
+   "roda": 0.076,
+   "esteira": 0.144,
+   "perna": 0.06,
+   "braco": 0.112,
+   "garra": 0.063,
+   "motor": 0.112
+  },
+  "cascalho": {
+   "roda": 0.052,
+   "esteira": 0.101,
+   "perna": 0.056,
+   "braco": 0.116,
+   "garra": 0.055,
+   "motor": 0.102
+  },
+  "pedra": {
+   "roda": 0.048,
+   "esteira": 0.097,
+   "perna": 0.044,
+   "braco": 0.107,
+   "garra": 0.058,
+   "motor": 0.106
+  },
+  "degraus": {
+   "roda": 0.04,
+   "esteira": 0.089,
+   "perna": 0.051,
+   "braco": 0.11,
+   "garra": 0.063,
+   "motor": 0.092
+  },
+  "rampa": {
+   "roda": 0.079,
+   "esteira": 0.128,
+   "perna": 0.069,
+   "braco": 0.117,
+   "garra": 0.066,
+   "motor": 0.089
+  },
+  "ponte": {
+   "roda": 0.1,
+   "esteira": 0.157,
+   "perna": 0.07,
+   "braco": 0.106,
+   "garra": 0.068,
+   "motor": 0.135
+  },
+  "agua_rasa": {
+   "roda": 0.075,
+   "esteira": 0.124,
+   "perna": 0.064,
+   "braco": 0.099,
+   "garra": 0.054,
+   "motor": 0.084
+  },
+  "esteira_rolante": {
+   "roda": 0.146,
+   "esteira": 0.226,
+   "perna": 0.108,
+   "braco": 0.122,
+   "garra": 0.071,
+   "motor": 0.164
+  },
+  "lava": {
+   "roda": 0.025,
+   "esteira": 0.044,
+   "perna": 0.022,
+   "braco": 0.038,
+   "garra": 0.021,
+   "motor": 0.029
+  }
+ },
+ "vida_maxima_horas": {
+  "liso": {
+   "roda": 159.0,
+   "esteira": 236.0,
+   "perna": 131.1,
+   "braco": 196.4,
+   "garra": 107.5,
+   "motor": 205.5
+  },
+  "grama": {
+   "roda": 136.5,
+   "esteira": 246.5,
+   "perna": 129.5,
+   "braco": 178.9,
+   "garra": 108.5,
+   "motor": 206.2
+  },
+  "terra": {
+   "roda": 123.4,
+   "esteira": 222.1,
+   "perna": 110.6,
+   "braco": 182.8,
+   "garra": 91.6,
+   "motor": 186.0
+  },
+  "areia": {
+   "roda": 88.2,
+   "esteira": 191.1,
+   "perna": 95.0,
+   "braco": 157.2,
+   "garra": 87.3,
+   "motor": 163.8
+  },
+  "lama": {
+   "roda": 96.1,
+   "esteira": 191.5,
+   "perna": 86.1,
+   "braco": 145.2,
+   "garra": 74.3,
+   "motor": 149.9
+  },
+  "gelo": {
+   "roda": 196.8,
+   "esteira": 262.5,
+   "perna": 103.8,
+   "braco": 192.7,
+   "garra": 101.8,
+   "motor": 188.0
+  },
+  "neve": {
+   "roda": 115.1,
+   "esteira": 221.9,
+   "perna": 87.1,
+   "braco": 184.4,
+   "garra": 89.7,
+   "motor": 168.2
+  },
+  "cascalho": {
+   "roda": 75.3,
+   "esteira": 147.1,
+   "perna": 87.2,
+   "braco": 150.1,
+   "garra": 87.6,
+   "motor": 155.0
+  },
+  "pedra": {
+   "roda": 70.7,
+   "esteira": 154.4,
+   "perna": 71.6,
+   "braco": 161.4,
+   "garra": 89.7,
+   "motor": 141.1
+  },
+  "degraus": {
+   "roda": 59.5,
+   "esteira": 138.2,
+   "perna": 76.2,
+   "braco": 159.9,
+   "garra": 96.8,
+   "motor": 148.0
+  },
+  "rampa": {
+   "roda": 123.6,
+   "esteira": 211.4,
+   "perna": 102.1,
+   "braco": 184.5,
+   "garra": 101.6,
+   "motor": 132.7
+  },
+  "ponte": {
+   "roda": 155.7,
+   "esteira": 245.2,
+   "perna": 124.3,
+   "braco": 170.6,
+   "garra": 108.8,
+   "motor": 212.8
+  },
+  "agua_rasa": {
+   "roda": 111.5,
+   "esteira": 175.9,
+   "perna": 108.6,
+   "braco": 152.6,
+   "garra": 80.7,
+   "motor": 133.2
+  },
+  "esteira_rolante": {
+   "roda": 248.6,
+   "esteira": 307.3,
+   "perna": 159.6,
+   "braco": 182.1,
+   "garra": 102.0,
+   "motor": 255.5
+  },
+  "lava": {
+   "roda": 39.1,
+   "esteira": 68.9,
+   "perna": 33.4,
+   "braco": 59.0,
+   "garra": 32.0,
+   "motor": 45.8
+  }
+ },
+ "uso_tipico_horas": {
+  "liso": {
+   "roda": 7.9,
+   "esteira": 11.8,
+   "perna": 6.6,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 10.5
+  },
+  "grama": {
+   "roda": 7.2,
+   "esteira": 11.8,
+   "perna": 6.6,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 10.0
+  },
+  "terra": {
+   "roda": 6.1,
+   "esteira": 10.8,
+   "perna": 6.0,
+   "braco": 9.2,
+   "garra": 4.8,
+   "motor": 9.2
+  },
+  "areia": {
+   "roda": 4.6,
+   "esteira": 9.9,
+   "perna": 4.7,
+   "braco": 8.4,
+   "garra": 4.0,
+   "motor": 8.1
+  },
+  "lama": {
+   "roda": 4.9,
+   "esteira": 9.9,
+   "perna": 4.4,
+   "braco": 7.7,
+   "garra": 3.8,
+   "motor": 7.5
+  },
+  "gelo": {
+   "roda": 9.9,
+   "esteira": 13.2,
+   "perna": 5.1,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 9.6
+  },
+  "neve": {
+   "roda": 6.1,
+   "esteira": 11.8,
+   "perna": 4.7,
+   "braco": 9.2,
+   "garra": 4.8,
+   "motor": 8.8
+  },
+  "cascalho": {
+   "roda": 3.9,
+   "esteira": 7.9,
+   "perna": 4.4,
+   "braco": 8.4,
+   "garra": 4.4,
+   "motor": 8.1
+  },
+  "pedra": {
+   "roda": 3.8,
+   "esteira": 7.4,
+   "perna": 3.7,
+   "braco": 8.4,
+   "garra": 4.4,
+   "motor": 7.8
+  },
+  "degraus": {
+   "roda": 3.0,
+   "esteira": 7.0,
+   "perna": 4.1,
+   "braco": 8.4,
+   "garra": 4.8,
+   "motor": 7.5
+  },
+  "rampa": {
+   "roda": 6.1,
+   "esteira": 9.9,
+   "perna": 5.1,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 7.0
+  },
+  "ponte": {
+   "roda": 7.9,
+   "esteira": 11.8,
+   "perna": 6.0,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 10.5
+  },
+  "agua_rasa": {
+   "roda": 5.6,
+   "esteira": 9.9,
+   "perna": 5.1,
+   "braco": 7.7,
+   "garra": 4.4,
+   "motor": 6.6
+  },
+  "esteira_rolante": {
+   "roda": 11.3,
+   "esteira": 16.9,
+   "perna": 8.2,
+   "braco": 9.2,
+   "garra": 5.3,
+   "motor": 13.2
+  },
+  "lava": {
+   "roda": 2.0,
+   "esteira": 3.4,
+   "perna": 1.7,
+   "braco": 3.1,
+   "garra": 1.6,
+   "motor": 2.3
+  }
+ },
+ "regras": {
+  "versao": 1,
+  "vida_ref_min": {
+   "roda": 600,
+   "esteira": 900,
+   "perna": 500,
+   "braco": 700,
+   "garra": 400,
+   "motor": 800
+  },
+  "terrenos": {
+   "liso": {
+    "roda": 1.0,
+    "esteira": 1.0,
+    "perna": 1.0,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 1.0
+   },
+   "grama": {
+    "roda": 1.1,
+    "esteira": 1.0,
+    "perna": 1.0,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 1.05
+   },
+   "terra": {
+    "roda": 1.3,
+    "esteira": 1.1,
+    "perna": 1.1,
+    "braco": 1.0,
+    "garra": 1.1,
+    "motor": 1.15
+   },
+   "areia": {
+    "roda": 1.7,
+    "esteira": 1.2,
+    "perna": 1.4,
+    "braco": 1.1,
+    "garra": 1.3,
+    "motor": 1.3
+   },
+   "lama": {
+    "roda": 1.6,
+    "esteira": 1.2,
+    "perna": 1.5,
+    "braco": 1.2,
+    "garra": 1.4,
+    "motor": 1.4
+   },
+   "gelo": {
+    "roda": 0.8,
+    "esteira": 0.9,
+    "perna": 1.3,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 1.1
+   },
+   "neve": {
+    "roda": 1.3,
+    "esteira": 1.0,
+    "perna": 1.4,
+    "braco": 1.0,
+    "garra": 1.1,
+    "motor": 1.2
+   },
+   "cascalho": {
+    "roda": 2.0,
+    "esteira": 1.5,
+    "perna": 1.5,
+    "braco": 1.1,
+    "garra": 1.2,
+    "motor": 1.3
+   },
+   "pedra": {
+    "roda": 2.1,
+    "esteira": 1.6,
+    "perna": 1.8,
+    "braco": 1.1,
+    "garra": 1.2,
+    "motor": 1.35
+   },
+   "degraus": {
+    "roda": 2.6,
+    "esteira": 1.7,
+    "perna": 1.6,
+    "braco": 1.1,
+    "garra": 1.1,
+    "motor": 1.4
+   },
+   "rampa": {
+    "roda": 1.3,
+    "esteira": 1.2,
+    "perna": 1.3,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 1.5
+   },
+   "ponte": {
+    "roda": 1.0,
+    "esteira": 1.0,
+    "perna": 1.1,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 1.0
+   },
+   "agua_rasa": {
+    "roda": 1.4,
+    "esteira": 1.2,
+    "perna": 1.3,
+    "braco": 1.2,
+    "garra": 1.2,
+    "motor": 1.6
+   },
+   "esteira_rolante": {
+    "roda": 0.7,
+    "esteira": 0.7,
+    "perna": 0.8,
+    "braco": 1.0,
+    "garra": 1.0,
+    "motor": 0.8
+   },
+   "lava": {
+    "roda": 4.0,
+    "esteira": 3.5,
+    "perna": 3.8,
+    "braco": 3.0,
+    "garra": 3.2,
+    "motor": 4.5
+   }
+  },
+  "zona_para_terreno": {
+   "z_escadaria": "degraus",
+   "z_rampas": "rampa",
+   "z_irregular": "pedra",
+   "z_ponte": "ponte",
+   "z_pedras": "pedra",
+   "z_vala": "lama",
+   "z_zigurate": "degraus",
+   "z_espiral": "rampa",
+   "z_pisos": "gelo",
+   "z_tunel": "liso",
+   "z_labirinto": "liso",
+   "z_obstaculos": "cascalho"
+  },
+  "nivel_inicio": 9,
+  "nivel_cheio": 31,
+  "fatores": {
+   "velocidade": "(v/1)^1.5",
+   "carga": "1+1.2*min(carga,3)^2",
+   "inclinacao": "1+0.8*graus/45 (até 60°)",
+   "choque": "1+0.5*choque",
+   "bateria_baixa": "x1.4 se bateria<20",
+   "manutencao": "x(1-0.4*manut)"
+  },
+  "estados": {
+   "boa": ">25",
+   "desgastada": "<=25 (velocidade -15%)",
+   "quase_quebrando": "<=10 (velocidade -40%)",
+   "quebrada": "0 (a peça para de funcionar)"
+  }
+ }
+}

@@ -1,0 +1,467 @@
+// app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
+  podeEvoluir, evoluir, proximaForma, registrar, marcarDiaCuidado, renascer, validar, fichaRobo, registrarUso, limparUma, registrarComida, TREINOS, DIA_DE, treinarAtributo } from './xodo.js';
+import { receitaEvolucao, regraBatalha, regraTreino, regraCuidado } from './minerador.js';
+import { MotorEmocional } from '/nucleo/emocao.js';
+import { Voz } from '/nucleo/voz.js';
+import { Conversa } from '/nucleo/conversa.js';
+import { Aprendiz, api } from '/nucleo/aprendizado.js';
+import { NOMES_PT } from '/nucleo/rosto.js';
+import { mat, caixa, cilindro, esfera, torno } from '/nucleo/pecas.js';
+import { montarForma } from './formas.js';
+import { criarQuarto, SALA } from './quarto.js';
+import { iniciarTour } from './tour.js';
+import { criarInteracao, MODOS } from './interacao.js';
+import { Cerebro, POR_ID, CATALOGO, NEC, aplicarUso, nosDoUso, interesseDoCriado, efeitoVerdadeiro, COMIDAS, comer } from './objetos.js';
+import { montarObjeto, specPrimitiva, specDesenho, specDeArquivo, comoObjeto, FORMAS_PRONTAS } from './meus_objetos.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PARAM = new URLSearchParams(location.search);
+
+// ------------------------------------------------------------ cena 3D (quartinho)
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: PARAM.has('foto') });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('#cena').prepend(renderer.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color(0x24172e);
+cena.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(34, 1, 2, 20000); camera.position.set(0, 260, 600);
+const controles = new OrbitControls(camera, renderer.domElement); controles.target.set(0, 70, -30); controles.enableDamping = true; controles.maxPolarAngle = Math.PI * 0.48; controles.minDistance = 150; controles.maxDistance = 1800;
+const hemi = new THREE.HemisphereLight(0xfff0f6, 0x3a2848, 0.7); cena.add(hemi);
+const sol = new THREE.DirectionalLight(0xffffff, 2); sol.position.set(200, 500, 300); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -560, right: 560, top: 520, bottom: -520, far: 1800 }); cena.add(sol);
+const quarto = criarQuarto(cena);      // 01/12: quartinho com objetos de verdade (quarto.js)
+
+// ------------------------------------------------------------ estado
+let X = null, modelo = null, emocao = new MotorEmocional('brincalhao'), voz = new Voz('xodo'), conversa = new Conversa('Xodó');
+const aprendiz = new Aprendiz('xodo'); conversa.aprendiz = aprendiz;
+const cerebro = new Cerebro(); let meus = [], inter = null;
+let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual = 'neutro', pos = new THREE.Vector2(0, 0), alvo = null, ang = 0, fase = 0, evoluindo = 0;
+// ?forma= é só para ver uma forma: não grava por cima do seu Xodó
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; } };
+
+function trocarModelo() {
+  if (modelo) cena.remove(modelo);
+  modelo = montarForma(X.forma, FORMAS[X.forma]); cena.add(modelo);
+  voz = new Voz(FORMAS[X.forma].corpo.rosto || 'xodo'); voz.perfil = { ...voz.perfil, tom: { ovo: 2, bebe: 2, crianca: 1.9, jovem: 1.7, adulto: 1.45, mestre: 1.25, lenda: 1.1 }[X.estagio] || 1.6 };
+  voz.ligada = vozLigada; voz.sons = vozLigada;
+  conversa.nome = X.nome;
+  renderLateral();
+}
+function expr(nome, s = 3) { const r = modelo?.userData.rosto; if (r && r.definir(nome)) { exprAtual = nome; exprAte = performance.now() + s * 1000; } }
+let balaoT = 0;
+function falar(texto, e) {
+  if (!texto) return;
+  const t = falaDoEstagio(X, texto);
+  if (e) expr(e, Math.max(2, t.length / 12));
+  const b = $('#balao'); b.innerHTML = `${esc(t)}<small>${esc(FORMAS[X.forma].nome)} · ${esc(NOMES_PT[exprAtual] || exprAtual)}</small>`; b.style.display = 'block';
+  clearTimeout(balaoT); balaoT = setTimeout(() => { b.style.display = 'none'; }, Math.max(3500, t.length * 70));
+  const ch = $('#chat'); if (ch) { ch.insertAdjacentHTML('beforeend', `<div class="m ele">${esc(t)}</div>`); ch.scrollTop = 1e9; }
+  if (X.estagio === 'ovo' || X.estagio === 'bebe') voz.bipes(e || 'neutro'); else voz.falar(t, { emocao: e });
+}
+
+// ------------------------------------------------------------ quartinho: usar objetos e aprender com eles (01/12)
+let chegada = null, tempoAuto = 8, pulsos = [], motivoAtual = 'pedido do doug';
+const SEM_USO = new Set(['abajur', 'janela', 'lixeira']);
+const FALAS_USO = { cama: 'Hmm, que caminha gostosa…', carregador: 'Nhac! Bateria cheinha!', banheira: 'Splash! Limpinho!', almofada: 'Macio demais!', caixa: 'Olha quanto brinquedo!', bola: 'Gol! Pega a bola!',
+  estante: 'Li uma coisa nova!', teclado: 'Plim plim plim!', telinha: 'Fase nova! Quase!', planta: 'Cresce, plantinha!', cavalete: 'Olha o meu quadro!', espelho: 'Que lindo eu sou!', esteira: 'Corre, corre, corre!' };
+const nomeNec = { alegria: 'alegria', energia: 'energia', higiene: 'higiene', sono: 'sono', saude: 'saúde', disciplina: 'disciplina' };
+function objetoDe(id) { const b = POR_ID[id]; if (b) return { id, nome: b.nome, cat: b.cat, interesse: b.interesse }; const m = meus.find(q => q.id === id); if (!m) return null; const o = comoObjeto(m); o.interesse = interesseDoCriado(o); return o; }
+function pulsar(info) { if (info && info.grupo) pulsos.push({ g: info.grupo, t0: performance.now(), s0: info.grupo.scale.x }); }
+function irAte(id, depois) {
+  const o = quarto.objs.get(id); if (!o) return; const dx = pos.x - o.x, dz = pos.y - o.z, d = Math.hypot(dx, dz) || 1, k = Math.min(o.raio * 0.55, d);
+  alvo = new THREE.Vector2(Math.max(SALA.xmin, Math.min(SALA.xmax, o.x + dx / d * k)), Math.max(SALA.zmin, Math.min(SALA.zmax, o.z + dz / d * k))); chegada = depois;
+}
+function usarObjeto(id, quem = 'doug', semAndar = false) {
+  if (!X || evoluindo) return; const info = quarto.objs.get(id); if (!info) return;
+  if (id === 'abajur') { pulsar(info); cuidar('luz'); return; }
+  if (id === 'lixeira') { pulsar(info); falar('A lixeirinha! Arraste a sujeira até ela (mãozinha) ou clique na sujeira.', 'curioso'); return; }
+  if (id === 'janela') { falar(X.luzApagada ? 'Lá fora é noite! Olha as estrelas!' : 'Que dia bonito lá fora!', 'surpreso'); return; }
+  if (X.estagio === 'ovo') { falar('A cápsula ainda não abriu. Faça carinho e espere.', 'sono'); return; }
+  if (X.hibernando) { falar('Ele está hibernando: faça carinho e dê comida primeiro.', 'sono'); return; }
+  if (X.dormindo && id !== 'cama') { falar('Zzz… ele está dormindo.', 'sono'); return; }
+  pulsar(info); motivoAtual = quem === 'xodo' ? motivoAtual : 'pedido do doug';
+  if (semAndar) executarUso(id, quem); else irAte(id, () => executarUso(id, quem));
+}
+function executarUso(id, quem) {
+  const o = objetoDe(id); if (!o || !X) return; const antes = { ...X.n }; let real = {};
+  const info = quarto.objs.get(id);
+  if (id === 'carregador') { cuidar('refeicao'); registrarComida(X, 'bateria'); }
+  else if (id === 'banheira') { cuidar('limpar'); }
+  else if (id === 'cama') { if (!X.luzApagada) cuidar('luz'); X.dormindo = true; pos.set(info.x + 10, info.z); alvo = null; falar(FALAS_USO.cama, 'sono'); }
+  else { real = aplicarUso(X, o); }
+  if (!Object.keys(real).length) for (const k of NEC) { const d = +(X.n[k] - antes[k]).toFixed(2); if (d) real[k] = d; }
+  if (id === 'cama') { real = { sono: 28 }; }
+  registrarUso(X, o.interesse, id); marcarDiaCuidado(X);
+  const saturadas = NEC.filter(k => X.n[k] >= 99.9 || X.n[k] <= 0.1), erro = cerebro.aprender(o, real, saturadas);
+  const baixa = Object.entries(antes).filter(([k]) => k !== 'disciplina' && k !== 'peso').sort((a, b) => a[1] - b[1])[0];
+  ultimoEp = aprendiz.episodio(`obj_${baixa ? baixa[0] : 'livre'}`, `usa_${id}`, `${quem === 'xodo' ? 'ele escolheu' : 'o doug pediu'}: ${o.nome} ${JSON.stringify(real)}`, 'uso_programa', nosDoUso(o, real, quem === 'xodo' ? motivoAtual : 'pedido do doug', antes));
+  if (!['carregador', 'banheira', 'cama'].includes(id)) { emocao.evento('brincar'); falar(FALAS_USO[id] || `Brinquei com ${o.nome}!`, 'feliz'); }
+  registrar(X, `Usou ${o.nome} (${Object.entries(real).map(([k, v]) => k + ' ' + (v > 0 ? '+' : '') + v).join(', ') || 'nada'}). Erro do que ele esperava: ${erro}.`);
+  $('#ultima').textContent = o.nome; renderLateral(); if (['objetos', 'cuidar', 'diario'].includes(abaAtual)) renderPainel();
+}
+function autonomo(dt) {
+  if (!X || !modelo || evoluindo || X.dormindo || X.hibernando || X.estagio === 'ovo' || X.estagio === 'bebe' || alvo || chegada || (inter && inter.est.segurando)) return;
+  tempoAuto -= dt * (fatorTempo >= 60 ? 6 : 1); if (tempoAuto > 0) return; tempoAuto = 9 + Math.random() * 9;
+  const opcoes = [...quarto.objs.keys()].filter(id => !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
+  const esc = cerebro.escolher(opcoes, X.n); if (!esc) return;
+  motivoAtual = esc.motivo === 'curiosidade' ? 'curiosidade' : 'o que mais ajuda agora';
+  usarObjeto(esc.obj.id, 'xodo');
+}
+function removerSujeira(g) { const i = quarto.sujeiras.indexOf(g); if (i >= 0) { quarto.sujeiras.splice(i, 1); quarto.raiz.remove(g); } }
+function aoSujeira(g) {
+  if (!X || !X.cocos || !quarto.sujeiras.includes(g)) return; const r = limparUma(X); removerSujeira(g); voz.bipes('feliz'); emocao.evento('carinho_cabeca', 0.3);
+  ultimoEp = aprendiz.episodio(`${X.estagio}_sujeira`, 'limpar_uma', 'limpou uma sujeira', 'douglas_feedback', regraCuidado('sujeira', 'limpar_uma', true));
+  falar(r.texto, r.emocao); renderLateral();
+}
+function aoSoltarPet(zona, altura) {
+  if (!X) return;
+  if (zona && !SEM_USO.has(zona) && X.estagio !== 'ovo') { usarObjeto(zona, 'doug', true); return; }
+  if (altura > 40) { falar(['Uiiii! Que altura!', 'Eita! Voando!', 'Wheee!'][Math.floor(Math.random() * 3)], 'surpreso'); X.n.alegria = Math.min(100, X.n.alegria + 2); registrarUso(X, 'esporte', 'mao'); }
+}
+function aoSoltarObjeto(id, zona, o) {
+  if (id === 'sujeira') { if (zona === 'lixeira') { aoSujeira(o); falar('Direto na lixeira! Que organizado!', 'orgulhoso'); } return; }
+  const m = meus.find(q => q.id === id); if (m) { m.x = o.x; m.z = o.z; salvarObjetos(); }
+  if (X && !X.dormindo && X.estagio !== 'ovo' && Math.hypot(o.x - pos.x, o.z - pos.y) < 110) usarObjeto(id, 'doug');
+}
+function nomeDoPet() { return { nome: `${X.nome} (${FORMAS[X.forma].nome})`, desc: 'Clique para fazer carinho. Com a mãozinha dá para segurá-lo e soltá-lo onde quiser.' }; }
+
+// objetos criados pelo doug: guardados à parte (slot "objetos")
+function adicionarMeuObjeto(spec, novo = true) {
+  const g = montarObjeto(spec), x = spec.x ?? (-150 + Math.random() * 300), z = spec.z ?? (40 + Math.random() * 120); spec.x = x; spec.z = z;
+  quarto.adicionar(spec.id, g, x, z, Math.max(30, g.userData.raio || 40), { nome: spec.nome, desc: 'Objeto criado por você. Ele não sabe o que faz: aprende brincando.', movel: true });
+  if (novo) {
+    meus.push(spec); X.criados = (X.criados || 0) + 1; registrar(X, `O doug criou um objeto novo: ${spec.nome}.`); salvarObjetos();
+    const o = comoObjeto(spec), p = cerebro.prever(o), top = Object.entries(p).sort((a, b) => b[1] - a[1])[0];
+    aprendiz.episodio('objeto_novo', `cria_${spec.tipo}`, `${spec.nome} (${spec.tipo})`, 'douglas_feedback');
+    falar(`Que objeto novo! Acho que vai me dar ${nomeNec[top[0]]}… vou testar!`, 'curioso');
+  }
+}
+function removerMeuObjeto(id) { const o = quarto.objs.get(id); if (o) { quarto.raiz.remove(o.grupo); quarto.objs.delete(id); } meus = meus.filter(q => q.id !== id); salvarObjetos(); }
+async function salvarObjetos() { try { await api('/api/estado/gravar', { slot: 'objetos', estado: { versao: 1, itens: meus } }); } catch (e) { /* sem servidor: o quarto continua, só não grava */ } }
+async function carregarObjetos() {
+  let lista = []; try { lista = ((await api('/api/estado/ler', { slot: 'objetos' })).estado || {}).itens || []; } catch (e) {}
+  for (const spec of lista.slice(0, 60)) { try { meus.push(spec); adicionarMeuObjeto(spec, false); } catch (err) { meus = meus.filter(q => q !== spec); } }
+}
+
+// cardápio: cada comida tem efeito próprio e soma no interesse que abre evoluções (ideia estudada no Nanomon, versão 3D do XODÓ)
+function comerCardapio(id) {
+  if (!X || evoluindo) return; if (X.estagio === 'ovo') { falar('A cápsula ainda não abriu.', 'sono'); return; }
+  const r = comer(X, id); if (!r.ok) { falar(r.texto, 'nojo'); return; }
+  registrarComida(X, id); registrarUso(X, r.comida.interesse, 'comida_' + id); marcarDiaCuidado(X); animarComer(); voz.bipes('feliz'); emocao.evento('comida');
+  ultimoEp = aprendiz.episodio(`${X.estagio}_comida`, `come_${id}`, `comeu ${r.comida.nome} ${JSON.stringify(r.real)}`, 'uso_programa',
+    [{ nome: `regra_comida_${id}`, tipo: 'regra', camada: 'regras', texto: `Regra medida: ${r.comida.nome} muda ${JSON.stringify(r.real)}; soma 1 ponto em ${r.comida.interesse} (isso muda a evolução).` }]);
+  falar(r.texto, 'feliz'); registrar(X, `Comeu ${r.comida.nome}.`); renderLateral(); renderPainel();
+}
+// ------------------------------------------------------------ ações de cuidado
+function cuidar(nome, fn = CUIDADOS[nome]) {
+  if (!X || evoluindo) return;
+  if (X.estagio === 'ovo' && nome !== 'carinho') { falar('A cápsula ainda não abriu. Faça carinho e espere um pouquinho!', 'sono'); return; }
+  const r = fn(X);
+  if (r.evento) emocao.evento(r.evento);
+  marcarDiaCuidado(X);
+  const ctx = `${X.estagio}_${X.alerta || (X.manha ? 'manha' : 'ok')}`;
+  ultimoEp = aprendiz.episodio(ctx, nome, `cuidado: ${nome} (${r.ok ? 'aceitou' : 'recusou'})`, 'douglas_feedback', regraCuidado(X.alerta, nome, r.ok));
+  if (r.ok && r.evento === 'comida') animarComer();
+  falar(r.texto || conversa.frase(r.evento === 'carinho_cabeca' ? 'carinho_cabeca' : 'elogio'), r.emocao);
+  registrar(X, `${nome}: ${r.texto || 'carinho'}`);
+  $('#ultima').textContent = nome;
+  renderLateral(); if (['cuidar', 'diario'].includes(abaAtual)) renderPainel();
+}
+function animarComer() { const J = modelo.userData.J; let i = 0; const t = setInterval(() => { if (J.tronco) J.tronco.rotation.x = (i % 2 ? 0.18 : -0.05); if (++i > 6) { clearInterval(t); if (J.tronco) J.tronco.rotation.x = 0; } }, 180); }
+
+// ------------------------------------------------------------ evolução (animação)
+async function fazerEvolucao() {
+  if (!podeEvoluir(X) || evoluindo) return;
+  evoluindo = 1; voz.bipes('surpreso');
+  const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
+  falar('Eita… tô sentindo uma coisa diferente!', 'surpreso');
+  for (let i = 0; i < 40; i++) { flash.intensity = 4e4 * (i / 40); if (modelo) { modelo.rotation.y += 0.25 + i * 0.02; modelo.scale.setScalar(1 + 0.1 * Math.sin(i)); } await new Promise(r => setTimeout(r, 50)); }
+  const c0 = { ...X.c }, v0 = { ...X.vida };
+  const r = evoluir(X); trocarModelo(); modelo.position.set(pos.x, 0, pos.y);
+  for (let i = 40; i >= 0; i--) { flash.intensity = 4e4 * (i / 40); modelo.rotation.y += 0.2; await new Promise(r2 => setTimeout(r2, 40)); }
+  cena.remove(flash); evoluindo = 0; emocao.evento('vitoria');
+  aprendiz.episodio(`evolucao_${FORMAS[r.de].estagio}`, `forma_${r.para}`, `evoluiu de ${r.de} para ${r.para}`, 'uso_programa', receitaEvolucao(r.de, r.para, c0, v0));
+  voz.bipes('muito_feliz'); falar(`Evoluí! Agora eu sou ${FORMAS[r.para].nome}! ${FORMAS[r.para].desc}`, 'muito_feliz');
+  salvarEstado(); renderPainel();
+}
+
+// ------------------------------------------------------------ painéis
+function barra(nome, v, cor) { return `<div class="nec"><span>${nome}</span><div class="barra"><i style="width:${Math.round(v)}%;${cor ? 'background:' + cor : ''}"></i></div><b>${Math.round(v)}</b></div>`; }
+function idadeTexto(min) { if (min < 60) return `${Math.floor(min)} min`; if (min < 1440) return `${Math.floor(min / 60)} h ${Math.floor(min % 60)} min`; return `${Math.floor(min / 1440)} dias ${Math.floor((min % 1440) / 60)} h`; }
+function renderLateral() {
+  if (!X) return; const F = FORMAS[X.forma];
+  $('#nomeXodo').textContent = X.nome; $('#formaXodo').textContent = `${F.nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
+  $('#hudEstagio').textContent = `${F.nome} (${NOME_ESTAGIO[X.estagio]})`;
+  const al = X.hibernando ? '😴 Hibernando: faça carinho e dê comida para ele acordar (ele nunca morre).' : X.alerta ? { fome: '🍔 Está com fome!', tristeza: '💔 Está triste, quer atenção!', luz: '💡 Quer dormir: apague a luz.', doente: '🤒 Está doente: dê remédio.' }[X.alerta] : X.manha ? '📣 Está chamando… será manha? (bronca ou atender)' : (X.cocos ? `🧹 ${X.cocos} sujeirinha(s) para limpar.` : '');
+  $('#alerta').innerHTML = al ? `<div class="alerta">${esc(al)}</div>` : '';
+  const n = X.n;
+  $('#necessidades').innerHTML = barra('Energia', n.energia) + barra('Alegria', n.alegria) + barra('Higiene', n.higiene) + barra('Sono', n.sono) + barra('Saúde', n.saude, n.saude < 40 ? '#f87171' : '') + barra('Disciplina', n.disciplina, '#a78bfa') + barra('Peso', n.peso, n.peso > 60 ? '#f59e0b' : '#94a3b8') + `<h3>Atributos</h3>` + barra('Força', Math.min(100, X.atrib.forca), '#e8a0a0') + barra('Agilidade', Math.min(100, X.atrib.agil), '#a0d0e8') + barra('Vida', Math.min(100, X.atrib.vida), '#a0e8b8');
+  const falta = Math.max(0, DURACAO_MIN[X.estagio] - X.minutosEstagio);
+  $('#vida').innerHTML = `<p>Idade: ${idadeTexto(X.minutosVida)}</p><p>Neste estágio: ${idadeTexto(X.minutosEstagio)}${Number.isFinite(falta) ? ` (pode evoluir em ${idadeTexto(falta)})` : ''}</p><p>Erros de cuidado: ${X.c.erros} (vida: ${X.vida.erros})</p><p>Treinos ${X.c.treinos} · batalhas ${X.c.batalhas} (${X.c.vitorias} vitórias)</p><p>Carinhos ${X.c.carinhos} · conversas ${X.c.conversas} · palavras ${X.vocabulario.length}</p>${X.dormindo ? '<p>💤 dormindo</p>' : ''}`;
+  $('#stIdade').textContent = `idade ${idadeTexto(X.minutosVida)}`;
+}
+function irPara(a) { abaAtual = a; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === a)); renderPainel(); }
+document.querySelectorAll('#fita .b').forEach(b => b.onclick = () => irPara(b.dataset.aba));
+let jogo = null;
+function renderPainel() {
+  const p = $('#painel'); if (!X) return;
+  if (abaAtual === 'cuidar') {
+    const B = (id, txt, dica) => `<button class="cap" data-c="${id}">${txt}<small>${dica}</small></button>`;
+    p.innerHTML = `<h3>Cuidar do ${esc(X.nome)}</h3><div class="grade">
+      ${B('refeicao', '🔋 Refeição', 'bateria: enche a energia')}${B('lanche', '🍬 Parafuso doce', 'alegria, mas engorda')}${B('oleo', '🛢️ Óleo', 'saúde e juntas lisas')}${B('limpar', '🧹 Limpar', 'tira a sujeira')}
+      ${B('luz', X.luzApagada ? '💡 Acender a luz' : '🌙 Apagar a luz', 'para dormir à noite')}${B('remedio', '💊 Remédio', 'quando estiver doente')}${B('carinho', '🤗 Carinho', 'ou clique nele')}${B('acordar', '⏰ Acordar', 'deixa ele ranzinza')}
+      ${B('bronca', '😠 Bronca', 'só quando for manha')}${B('atender', '📣 Atender o chamado', 'mima um pouco')}</div>
+      <div class="dica">Como no Tamagotchi: se uma necessidade urgente fica 30 minutos sem atenção, conta 1 erro de cuidado (muda a evolução). Diferente dele: o XODÓ nunca morre; sem cuidado ele hiberna.</div>
+      ${podeEvoluir(X) ? '<div class="alerta" style="background:rgba(255,211,107,.2);border-color:#ffd36b">✨ Ele está pronto para evoluir! Veja a aba Evolução.</div>' : ''}`;
+    p.insertAdjacentHTML('beforeend', `<h3>Cardápio</h3><div class="dica">Cada comida muda o Xodó de um jeito e conta para a evolução (cogumelo → jardim, peixinho → esporte, dango → arte…).</div><div class="grade">${COMIDAS.filter(c => c.id !== 'bateria').map(c => `<button class="cap" data-comida="${c.id}">${c.emoji} ${esc(c.nome)}<small>${esc(Object.entries(c.efeito).map(([k, v]) => k + ' ' + (v > 0 ? '+' : '') + v).join(', '))}</small></button>`).join('')}</div>`);
+    p.querySelectorAll('[data-c]').forEach(b => b.onclick = () => cuidar(b.dataset.c));
+    p.querySelectorAll('[data-comida]').forEach(b => b.onclick = () => comerCardapio(b.dataset.comida));
+  } else if (abaAtual === 'brincar') {
+    p.innerHTML = `<h3>Brincar e treinar</h3>
+      <div class="jogo"><b>Lado certo</b><div class="dica">Ele vai olhar para um lado. Adivinhe qual! (5 rodadas)</div><div class="linha"><button class="btn s" data-lado="-1">⬅ Esquerda</button><button class="btn s" data-lado="1">Direita ➡</button><span id="placarLado"></span></div></div>
+      <div class="jogo"><b>Treino de força</b><div class="dica">Pare a barrinha na faixa verde.</div><div class="forca"><i id="cursor" style="left:0"></i></div><div class="linha"><button class="btn" id="bForca">Começar / Parar</button></div></div>
+      <div class="jogo"><b>Batalha</b><div class="dica">Contra um Xodó rival. Força vem dos treinos, da disciplina e da saúde. Vitórias contam para a evolução.</div><button class="btn" id="bBatalha">⚔ Batalhar</button></div>
+      <div class="jogo"><b>Treino do dia</b><div class="dica" id="diaTreino"></div><div class="grade">${Object.entries(TREINOS).map(([k, t]) => `<button class="cap" data-treino="${k}">${t.emoji} ${t.nome}<small>sobe ${t.sobe}, baixa ${t.desce}</small></button>`).join('')}</div></div>
+      <div class="jogo"><b>Dançar</b><button class="btn s" id="bDancar">💃 Música!</button></div>`;
+    let rodada = 0, acertos = 0;
+    p.querySelectorAll('[data-lado]').forEach(b => b.onclick = () => {
+      if (X.estagio === 'ovo') return falar('A cápsula ainda não abriu.', 'sono');
+      const ele = Math.random() < 0.5 ? -1 : 1, palpite = +b.dataset.lado; rodada++;
+      const J = modelo.userData.J; if (J.tronco) J.tronco.rotation.y = ele * 0.7; setTimeout(() => { if (J.tronco) J.tronco.rotation.y = 0; }, 900);
+      if (ele === palpite) { acertos++; voz.bipes('feliz'); expr('feliz', 1); } else { voz.bipes('triste'); expr('desconfiado', 1); }
+      $('#placarLado').textContent = `rodada ${rodada}/5 · acertos ${acertos}`;
+      if (rodada >= 5) { const r = brincar(X, acertos >= 3); emocao.evento(r.evento || 'brincar'); falar(r.texto, r.emocao); ultimoEp = aprendiz.episodio(`${X.estagio}_brincar`, 'lado_certo', `acertos ${acertos}/5`); rodada = 0; acertos = 0; renderLateral(); }
+    });
+    let anima = null, posF = 0, dir = 1;
+    $('#bForca').onclick = () => {
+      if (anima) { cancelAnimationFrame(anima); anima = null; const r = treinar(X, posF >= 60 && posF <= 80 ? 1 : 0.3); falar(r.texto, r.emocao); if (r.evento) emocao.evento(r.evento); ultimoEp = aprendiz.episodio(`${X.estagio}_treino`, 'treino_forca', `parou em ${Math.round(posF)}%`, 'uso_programa', regraTreino(posF, r)); renderLateral(); return; }
+      const passo = () => { posF += dir * 1.6; if (posF > 100 || posF < 0) dir *= -1; $('#cursor').style.left = `calc(${Math.max(0, Math.min(100, posF))}% - 3px)`; anima = requestAnimationFrame(passo); }; passo();
+    };
+    { const dia = DIA_DE[new Date().getDay()]; $('#diaTreino').textContent = `Hoje é dia de ${dia === 'livre' ? 'treino livre (qualquer um rende normal)' : TREINOS[dia].nome + ' (rende +50%)'}. O treino favorito dele é ${TREINOS[X.treinoFav].nome}; o objetivo de vida é ser ${({ forte: 'o mais forte', rapido: 'o mais rápido', saudavel: 'o mais saudável', curtir: 'só curtir a vida' })[X.objetivo]}.`; }
+    p.querySelectorAll('[data-treino]').forEach(b => b.onclick = () => { const r = treinarAtributo(X, b.dataset.treino); if (r.ok) { emocao.evento('vitoria', 0.4); ultimoEp = aprendiz.episodio(`${X.estagio}_treino_dia`, `treino_${b.dataset.treino}`, r.texto, 'uso_programa', [{ nome: `regra_treino_${b.dataset.treino}_${r.dia}`, tipo: 'regra', camada: 'regras', texto: `Regra medida: ${r.texto} (dia ${r.dia}).` }]); registrar(X, r.texto); } falar(r.texto, r.ok ? 'determinado' : 'triste'); renderLateral(); });
+    $('#bBatalha').onclick = async () => {
+      const r = batalhar(X); if (!r.ok) return falar(r.texto, r.emocao);
+      const J = modelo.userData.J; for (let i = 0; i < 6; i++) { if (J.tronco) J.tronco.rotation.z = (i % 2 ? 0.25 : -0.25); voz.motor(0.1, 220); await new Promise(res => setTimeout(res, 160)); } if (J.tronco) J.tronco.rotation.z = 0;
+      emocao.evento(r.evento); falar(r.texto, r.emocao); ultimoEp = aprendiz.episodio(`${X.estagio}_batalha`, r.evento, r.texto, 'uso_programa', regraBatalha(X, r)); renderLateral();
+    };
+    $('#bDancar').onclick = () => { if (X.dormindo) return falar('Zzz…', 'sono'); voz.musica(6); emocao.evento('musica'); expr('musica', 6); const r = brincar(X, true); renderLateral(); dancando = performance.now() + 6000; ultimoEp = aprendiz.episodio(`${X.estagio}_musica`, 'dancar', 'dança'); falar('Solta o som!', 'musica'); };
+  } else if (abaAtual === 'conversar') {
+    p.innerHTML = `<h3>Conversar</h3><div class="chat" id="chat"></div><div class="linha"><input type="text" id="txt" placeholder="Fale com ele (ele aprende as palavras que você usa)"></div>
+      <div class="dica">Ovo: não fala. Bebê: "bip" e "mã". Criança: repete palavras que aprendeu com você. Jovem em diante: conversa de verdade (e aprende "quando eu disser X, responda Y"). Sem modelo de fora: as respostas vêm das intenções, do que você ensinou e dos pesos aprendidos.</div>
+      <h3>Palavras que ele conhece (${X.vocabulario.length})</h3><div class="log">${esc(X.vocabulario.slice(-120).join(', '))}</div>`;
+    const t = $('#txt'); t.focus();
+    t.onkeydown = e => { if (e.key !== 'Enter' || !t.value.trim()) return; const txt = t.value; t.value = '';
+      $('#chat').insertAdjacentHTML('beforeend', `<div class="m eu">${esc(txt)}</div>`);
+      const novas = aprenderPalavras(X, txt); emocao.evento('conversa'); marcarDiaCuidado(X);
+      const r = conversa.responder(txt); ultimoEp = aprendiz.episodio(`conversa_${X.estagio}_${r.intencao}`, r.intencao, txt);
+      if (novas && X.estagio !== 'ovo') registrar(X, `aprendeu ${novas} palavra(s) nova(s)`);
+      falar(r.texto, r.emocao); renderLateral(); };
+  } else if (abaAtual === 'evolucao') {
+    const prox = proximaForma(X);
+    const porEstagio = ESTAGIOS.map(e => [e, Object.entries(FORMAS).filter(([, f]) => f.estagio === e)]);
+    p.innerHTML = `<h3>Evolução</h3><div class="texto"><p>Agora: <b>${esc(FORMAS[X.forma].nome)}</b> (${NOME_ESTAGIO[X.estagio]}).</p>
+      <p>${podeEvoluir(X) ? `Pronto para evoluir${X.estagio === 'crianca' || X.estagio === 'adulto' ? '' : ''}!` : X.estagio === 'lenda' ? 'Chegou ao topo: Lenda.' : `Ainda não pode evoluir (tempo no estágio: ${idadeTexto(X.minutosEstagio)} de ${idadeTexto(DURACAO_MIN[X.estagio])}).`}</p>
+      <p class="dica">Como decide (estilo Digimon + o que ele faz no quarto): a cápsula vira Bebê conforme a hora em que nasce e o carinho; Bebê→Criança pelos erros de cuidado; Criança→Jovem pelo que você mais fez (carinho, treino ou conversa) ou pelo interesse dele no quarto (música, leitura, jardim, arte, tecnologia, esporte, sono, comida, limpeza); Jovem→Adulto pelos erros, vitórias ou palavras; Adulto→Mestre pela vida inteira e pelos interesses; Lenda só com 45 dias cuidados e até 10 erros, e cada Lenda pede um jeito de viver (de tudo um pouco, criar objetos, dormir bem, música com carinho).</p></div>
+      ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}
+      <div class="arvore">${porEstagio.map(([e, fs]) => `<h4>${NOME_ESTAGIO[e]}</h4>${fs.map(([k, f]) => { const viu = X.descobertas.includes(k); return `<div class="forma ${viu ? '' : 'nao'}"><span class="bol" style="background:${viu ? f.corpo.cor : '#333'}"></span><div><b>${viu ? esc(f.nome) : '???'}</b>${k === X.forma ? ' ← agora' : ''}<br><small class="dica">${viu ? esc(f.desc) : 'ainda não descoberta'}</small></div></div>`; }).join('')}`).join('')}</div>
+      <div class="dica">Formas descobertas: ${X.descobertas.length} de ${Object.keys(FORMAS).length}. Próxima provável: ${prox ? (X.descobertas.includes(prox) ? esc(FORMAS[prox].nome) : 'uma forma nova') : '—'}.</div>`;
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);
+  } else if (abaAtual === 'diario') {
+    p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
+  } else if (abaAtual === 'objetos') {
+    painelObjetos(p);
+  } else if (abaAtual === 'ajustes') {
+    p.innerHTML = `<h3>Ajustes</h3><div class="linha"><label>nome</label><input type="text" id="nome" value="${esc(X.nome)}"></div>
+      <div class="linha"><label>tempo</label><div class="chips">${[[1, 'real'], [60, '×60 (teste)'], [600, '×600 (teste)']].map(([v, n]) => `<span class="chip ${fatorTempo === v ? 'on' : ''}" data-t="${v}">${n}</span>`).join('')}</div></div>
+      <div class="dica">Tempo acelerado é só para testar: com ele, 1 minuto vale 1 hora (×60) ou 10 horas (×600).</div>
+      <h3>Renascer</h3><div class="dica">Opcional: começa uma nova geração herdando 10% da vida e todas as formas descobertas. Ele não morre; isso é só se você quiser recomeçar.</div><button class="btn s" id="bRenascer">Renascer (pede confirmação)</button>
+      <h3>Corpo de robô</h3><div class="dica">O XODÓ é o robô no estágio infantil. Este botão grava uma ficha (nome, forma, personalidade e palavras dele) para o corpo da ROBOFICINA nascer com a história dele. Não muda nada no bichinho.</div><button class="btn s" id="bFicha">Gerar ficha para a ROBOFICINA</button><div class="dica" id="fichaMsg"></div>
+      <h3>Pasta</h3><button class="btn s" id="bPasta">Abrir pasta dos dados</button>`;
+    $('#bFicha').onclick = async () => { try { const f = fichaRobo(X); const nomeArq = 'ponte_roboficina/ficha_' + (X.nome.normalize('NFD').replace(/[^A-Za-z0-9]/g, '') || 'xodo') + '.json';
+      const r = await api('/api/salvar', { caminho: nomeArq, texto: JSON.stringify(f, null, 1) }); $('#fichaMsg').textContent = 'Ficha salva: ' + r.salvo; registrar(X, 'gerou a ficha para o corpo de robô (' + f.fase_do_robo + ')'); }
+      catch (e) { $('#fichaMsg').textContent = 'Não salvou: ' + e.message; } };
+    $('#nome').onchange = e => { X.nome = e.target.value.slice(0, 24) || 'Xodó'; conversa.nome = X.nome; renderLateral(); salvarEstado(); };
+    p.querySelectorAll('[data-t]').forEach(c => c.onclick = () => { fatorTempo = +c.dataset.t; $('#hudTempo').textContent = fatorTempo === 1 ? 'tempo real' : `tempo ×${fatorTempo} (teste)`; renderPainel(); });
+    $('#bRenascer').onclick = () => { if (!confirm('Começar uma nova geração? O Xodó atual vira memória (herança).')) return; X = renascer(X); trocarModelo(); salvarEstado(); renderPainel(); };
+    $('#bPasta').onclick = () => api('/api/abrir_pasta', { qual: 'dados' });
+  } else if (abaAtual === 'ajuda') {
+    p.innerHTML = `<h3>Como funciona</h3><div class="texto"><p>O XODÓ é um bichinho robô que nasce de uma cápsula e evolui por 7 estágios (Ovo, Bebê, Criança, Jovem, Adulto, Mestre, Lenda), com ${Object.keys(FORMAS).length} formas diferentes. A forma depende de como você cuida: carinho, treino, batalhas, conversa e erros de cuidado (ideia do V-Pet Digimon).</p>
+      <p>Diferente do Tamagotchi e dos bichinhos de Discord, ele <b>não morre</b> e vive meses: os estágios finais levam semanas, e quando você fecha o programa ele entra em modo soneca (as necessidades caem bem devagar).</p>
+      <p>Ele aprende: as palavras que você usa entram no vocabulário dele; 👍/👎 ensinam do que você gosta; tudo fica no grafo do programa (E:\\NERAEL_GEP\\xodo.gep.sqlite), no formato do cérebro do Nerael, sem modelo de fora.</p>
+      <p>Clique nele para fazer carinho. Arraste o fundo para girar a câmera.</p></div>`;
+  }
+}
+
+
+// ------------------------------------------------------------ aba Objetos: criar, desenhar, importar e ver o que ele aprendeu
+function painelObjetos(p) {
+  const prev = o => { const q = cerebro.prever(o); return Object.entries(q).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2).map(([k, v]) => `${nomeNec[k]} ${v > 0 ? '+' : ''}${v.toFixed(1)}`).join(', '); };
+  const err = cerebro.erroRecente(20), err0 = cerebro.erro[0];
+  p.innerHTML = `<h3>Criar um objeto</h3><div class="dica">O Xodó não sabe o que o objeto faz: ele prevê, testa e corrige o palpite (aprendizado dele, sem modelo de fora).</div>
+    <div class="linha"><label>forma</label><select id="oForma">${FORMAS_PRONTAS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
+    <div class="linha"><label>tamanho</label><input type="range" id="oTam" min="0" max="100" value="45"></div>
+    <div class="linha"><label>cor</label><input type="color" id="oCor" value="#ffb3d1" style="width:56px;height:30px"><input type="text" id="oNome" placeholder="nome do objeto" maxlength="24"></div>
+    <button class="btn" id="oCriar">Colocar no quarto</button>
+    <h3>Desenhar (vira 3D)</h3><div class="dica">Desenhe o contorno com o dedo ou o mouse. Ele vira um recorte em 3D.</div>
+    <canvas id="oTela" width="260" height="200" style="width:100%;max-width:300px;border-radius:12px;background:#fff7ec;touch-action:none;border:1px solid var(--borda)"></canvas>
+    <div class="linha"><button class="btn s" id="oLimpa">Apagar desenho</button><button class="btn" id="oDesenho">Transformar em 3D</button></div>
+    <h3>Importar um arquivo 3D</h3><div class="dica">OBJ, STL ou GLB (até 12 000 triângulos). Vale o que você fez no SCAN3D ou no Blender.</div>
+    <input type="file" id="oArq" accept=".obj,.stl,.glb" style="width:100%"><div class="dica" id="oMsg"></div>
+    <h3>Meus objetos (${meus.length})</h3>${meus.map(m => `<div class="forma"><span class="bol" style="background:${esc(m.cor || '#ccc')}"></span><div><b>${esc(m.nome)}</b> <small class="dica">${esc(m.tipo)}</small><br><small class="dica">ele espera: ${esc(prev(comoObjeto(m)))} · usou ${(cerebro.n[m.id] || 0)}×</small></div><button class="btn s" data-rm="${esc(m.id)}" style="margin-left:auto">tirar</button></div>`).join('') || '<div class="dica">Nenhum ainda.</div>'}
+    <h3>O que ele aprendeu</h3><div class="texto"><p>Usos de objetos: ${cerebro.usos} · erro do palpite (últimos 20): ${err == null ? '—' : err}${err0 != null && err != null ? ` (no começo era ${err0})` : ''}</p></div>
+    <table><thead><tr><th>Objeto</th><th>O que ele espera</th><th>Usos</th></tr></thead><tbody>${CATALOGO.filter(o => !['abajur', 'lixeira'].includes(o.id)).map(o => `<tr><td>${esc(o.nome)}</td><td>${esc(prev(o))}</td><td>${cerebro.n[o.id] || 0}</td></tr>`).join('')}</tbody></table>
+    <div class="dica">Cada uso muda os pesos dele; objetos parecidos passam a ter palpites parecidos. O que ele mais faz decide como ele evolui (música, leitura, jardim, arte…).</div>`;
+  const cor = () => $('#oCor').value, tam = () => +$('#oTam').value / 100;
+  $('#oCriar').onclick = () => { try { const f = $('#oForma'); adicionarMeuObjeto(specPrimitiva({ forma: f.value, tamanho: tam(), cor: cor(), nome: $('#oNome').value || f.options[f.selectedIndex].text })); renderPainel(); } catch (e) { $('#oMsg').textContent = 'Não deu: ' + e.message; } };
+  const tela = $('#oTela'), c = tela.getContext('2d'); let pts = [], desenhando = false;
+  const redesenha = () => { c.clearRect(0, 0, 260, 200); c.strokeStyle = '#c0306a'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x * 260, y * 200) : c.moveTo(x * 260, y * 200)); c.stroke(); };
+  const ponto = ev => { const r = tela.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height]; };
+  tela.onpointerdown = ev => { desenhando = true; pts = [ponto(ev)]; tela.setPointerCapture(ev.pointerId); };
+  tela.onpointermove = ev => { if (!desenhando) return; pts.push(ponto(ev)); redesenha(); };
+  tela.onpointerup = () => { desenhando = false; };
+  $('#oLimpa').onclick = () => { pts = []; redesenha(); };
+  $('#oDesenho').onclick = () => { try { adicionarMeuObjeto(specDesenho({ pontos: pts, tamanho: tam(), cor: cor(), nome: $('#oNome').value || 'Desenho' })); renderPainel(); } catch (e) { $('#oMsg').textContent = 'Não deu: ' + e.message; } };
+  $('#oArq').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; try { $('#oMsg').textContent = 'lendo…'; adicionarMeuObjeto(await specDeArquivo(f, { tamanho: tam(), cor: cor() })); renderPainel(); } catch (e) { $('#oMsg').textContent = 'Não consegui ler: ' + e.message; } };
+  p.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { removerMeuObjeto(b.dataset.rm); renderPainel(); });
+}
+
+
+// ------------------------------------------------------------ tour guiado (regra do doug: balões que apontam cada controle, na ordem)
+function projetar(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera), r = renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }
+const naTela = (id, y = 40, tam = 90) => () => { const o = quarto.objs.get(id); if (!o) return null; const [sx, sy] = projetar(o.x, y, o.z); return { left: sx - tam / 2, top: sy - tam / 2, width: tam, height: tam }; };
+const comAba = (aba) => () => irPara(aba);
+let tourAtivo = null;
+function fazerTour() {
+  if (tourAtivo) tourAtivo.fim();
+  tourAtivo = iniciarTour([
+    { alvo: '#cena', antes: comAba('cuidar'), texto: '<b style="display:none"></b>Bem-vindo ao quartinho do <u>' + esc(X.nome) + '</u>! Este tour mostra cada parte na ordem em que vale a pena mexer. Use Próximo, ou as setas do teclado.' },
+    { alvo: '#necessidades', texto: '<b>1. Olhe as barras</b>Elas mostram o que ele precisa agora: energia, alegria, higiene, sono, saúde… Quando uma fica baixa, ele chama você.' },
+    { alvo: '#ferramentas', texto: '<b>2. Suas ferramentas</b>Estes três botões mudam o que o mouse (ou o dedo) faz dentro do quarto.' },
+    { alvo: '#ferramentas [data-modo="tocar"]', texto: '<b>👆 Tocar</b>Passe o mouse em qualquer objeto para ver o nome e para que serve. Clique para o Xodó ir lá e usar.' },
+    { alvo: '#ferramentas [data-modo="mao"]', texto: '<b>✋ Mãozinha</b>Segure o Xodó, a bola, o almofadão ou um objeto seu e solte onde quiser. Solte o Xodó na caminha para ele dormir, na banheira para o banho.' },
+    { alvo: '#ferramentas [data-modo="vassoura"]', texto: '<b>🧹 Vassoura</b>Limpa a sujeirinha que ele faz. Também dá para arrastar a sujeira até a lixeira com a mãozinha.' },
+    { alvo: naTela('abajur', 70, 110), texto: '<b>3. O abajur</b>Clique para apagar ou acender a luz do quarto. Repare na janela: de noite aparecem a lua e as estrelas.' },
+    { alvo: naTela('cama', 30, 150), texto: '<b>4. A caminha</b>Aqui ele dorme. Clique, ou solte o Xodó nela com a mãozinha.' },
+    { alvo: naTela('carregador', 20, 90), texto: '<b>5. A estação de bateria</b>A comida básica dele. Há mais comidas no Cardápio da aba Cuidar.' },
+    { alvo: '#fita [data-aba="cuidar"]', antes: comAba('cuidar'), texto: '<b>6. Aba Cuidar</b>Refeição, óleo, limpar, luz, remédio, carinho… e o <u>Cardápio</u>: cada comida muda o Xodó de um jeito e conta para a evolução.' },
+    { alvo: '#fita [data-aba="brincar"]', antes: comAba('brincar'), texto: '<b>7. Brincar e treinar</b>Lado certo, treino de força, batalha e dança. Vitórias e treinos contam para a evolução.' },
+    { alvo: '#fita [data-aba="conversar"]', antes: comAba('conversar'), texto: '<b>8. Conversar</b>Cada palavra nova que você usa entra no vocabulário dele. Do estágio Jovem em diante ele conversa de verdade.' },
+    { alvo: '#fita [data-aba="objetos"]', antes: comAba('objetos'), texto: '<b>9. Objetos</b>Crie uma forma, <u>desenhe</u> (o contorno vira 3D) ou <u>importe</u> um arquivo 3D (OBJ, STL, GLB). Ele não sabe o que o objeto faz: prevê, testa e corrige o palpite.' },
+    { alvo: '#painel', texto: '<b>O que ele aprendeu</b>No fim desta aba você vê o erro do palpite caindo e o que ele espera de cada objeto. É o aprendizado dele, sem modelo de fora.' },
+    { alvo: '#fita [data-aba="evolucao"]', antes: comAba('evolucao'), texto: '<b>10. Evolução</b>Mais de 60 formas. O que decide: erros de cuidado, treino, carinho, conversa e, agora, o que ele mais faz no quarto (música, leitura, jardim, arte, esporte…).' },
+    { alvo: '#fita [data-aba="diario"]', antes: comAba('diario'), texto: '<b>11. Diário</b>Tudo que aconteceu com ele, com dia e hora.' },
+    { alvo: '#bGostei', antes: comAba('cuidar'), texto: '<b>12. 👍 Gostei / 👎 Não gostei</b>Diga se gostou da última coisa que ele fez. Isso ensina o que você prefere e vai para o grafo dele.' },
+    { alvo: '#fita [data-aba="ajustes"]', antes: comAba('ajustes'), texto: '<b>13. Ajustes</b>Nome, tempo acelerado (só para teste), renascer (opcional) e a ficha para o corpo de robô da ROBOFICINA.' },
+    { alvo: '#bLetra', antes: comAba('cuidar'), texto: '<b>14. A+</b>Aumenta a letra (3 tamanhos). O botão ❓ Tour refaz este passeio quando você quiser. Divirta-se!' },
+  ], { aoFim: () => { tourAtivo = null; try { localStorage.setItem('xodo_tour_visto', '1'); } catch (e) {} } });
+}
+
+// ------------------------------------------------------------ mouse/dedo: interacao.js (nome ao passar, clique usa, mãozinha, vassoura)
+
+// ------------------------------------------------------------ botões fixos
+let vozLigada = true, dancando = 0;
+$('#bVoz').onclick = () => { vozLigada = !vozLigada; voz.ligada = vozLigada; voz.sons = vozLigada; if (!vozLigada) voz.calar(); $('#bVoz').textContent = vozLigada ? '🔊 Voz' : '🔇 Mudo'; };
+const nota = n => { if (!ultimoEp) return; aprendiz.nota(ultimoEp, n, n ? 'gostei' : 'não gostei'); emocao.evento(n ? 'elogio' : 'xingamento', 0.5); expr(n ? 'orgulhoso' : 'envergonhado', 1.5); ultimoEp = null; };
+$('#bGostei').onclick = () => nota(1); $('#bNao').onclick = () => nota(0);
+
+// ------------------------------------------------------------ laço
+let ultimo = performance.now(), acumulado = 0, quadros = 0, tq = performance.now(), salvarEm = performance.now() + 20000;
+let usouCamera = false; controles.addEventListener('start', () => { usouCamera = true; });
+// enquadra o quarto inteiro conforme o formato da janela (celular em pé, janela larga…), até o doug mexer na câmera
+function enquadrar() { const asp = camera.aspect, tg = controles.target, dir = new THREE.Vector3(0, 0.42, 0.91).normalize(), d = Math.max(760, Math.min(2300, 640 / (Math.tan(17 * Math.PI / 180) * Math.min(asp, 1.7)))); camera.position.copy(tg).addScaledVector(dir, d); controles.update(); }
+function redim() { const el = $('#cena'); renderer.setSize(el.clientWidth, el.clientHeight, false); camera.aspect = el.clientWidth / Math.max(1, el.clientHeight); camera.updateProjectionMatrix(); if (!usouCamera) enquadrar(); }
+new ResizeObserver(redim).observe($('#cena'));
+function laco(agora) {
+  requestAnimationFrame(laco);
+  const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
+  if (!X || !modelo) return;
+  acumulado += dt;
+  if (acumulado >= 1) {      // regras andam a cada 1 s
+    const ev = passarTempo(X, (acumulado / 60) * fatorTempo); acumulado = 0;
+    for (const e of ev) {
+      if (e === 'erro_cuidado') { registrar(X, 'Erro de cuidado (ficou 30 min sem atenção).'); falar('Ninguém cuidou de mim…', 'triste'); }
+      if (e === 'manha') { falar(['Ei! Olha pra mim!', 'Me dá atenção!', 'Tô entediado…'][Math.floor(Math.random() * 3)], 'desconfiado'); voz.bipes('curioso'); }
+      if (e === 'doente') { registrar(X, 'Ficou doente.'); falar('Atchim! Tô doentinho…', 'doente'); }
+      if (e === 'dormiu') registrar(X, 'Dormiu.'); if (e === 'acordou') { registrar(X, 'Acordou.'); falar(conversa.frase('acordar'), 'feliz'); }
+      if (e === 'hibernou') { registrar(X, 'Entrou em hibernação (nunca morre: volte e cuide dele).'); }
+      if (e === 'sujeira') voz.bipes('nojo');
+    }
+    renderLateral();
+    if (X.estagio === 'ovo' && podeEvoluir(X)) fazerEvolucao();
+  }
+  emocao.passo(dt);
+  // necessidades puxam o humor
+  if (X.n.energia < 25) emocao.ponto[0] = Math.min(emocao.ponto[0], -0.3); if (X.n.sono < 25) emocao.ponto[1] = Math.min(emocao.ponto[1], -0.6);
+  const ro = modelo.userData.rosto;
+  if (agora > exprAte) {
+    const alvoExpr = X.hibernando || X.dormindo ? 'dormindo' : X.doente ? 'doente' : X.n.energia < 15 ? 'faminto' : X.manha ? 'desconfiado' : emocao.rotulo().nome;
+    if (alvoExpr !== exprAtual && ro.definir(alvoExpr)) exprAtual = alvoExpr;
+  }
+  ro.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
+  // movimento: anda pelo tapete quando acordado
+  const J = modelo.userData.J;
+  if (!X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
+    if (!alvo && !chegada && Math.random() < dt * 0.1) alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280);
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6)); ang = Math.atan2(d.x, d.y); pos.add(d.normalize().multiplyScalar(v)); fase += dt * 9; } }
+  }
+  const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
+  modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0), pos.y);
+  if (!evoluindo) modelo.rotation.y += ((dancando > agora ? agora / 300 : (alvo ? ang : Math.atan2(camera.position.x - pos.x, camera.position.z - pos.y))) - modelo.rotation.y) * Math.min(1, dt * 3);
+  for (const [k, o] of Object.entries(J)) {
+    if (k.startsWith('perna_')) o.rotation.x = alvo ? Math.sin(fase + (k.endsWith('-1') ? 0 : Math.PI)) * 0.5 : 0;
+    if (k.startsWith('braco_')) o.rotation.z = (o.userData.lado || 1) * ((dancando > agora ? 1.6 + Math.sin(agora / 200) * 0.5 : 0.15 + Math.sin(agora / 700) * 0.1));
+    if (k.startsWith('orelha_')) o.rotation.z = (o.userData.lado || 1) * Math.sin(agora / 400) * 0.15;
+    if (k === 'antena') o.rotation.z = Math.sin(agora / 300) * 0.2;
+    if (k === 'aura') o.rotation.z = agora / 900;
+  }
+  for (const r of modelo.userData.rodas) r.rotation.x = fase;
+  for (const e of modelo.userData.esteiras) e.userData.posicionar(fase * 6);
+  if (X.estagio === 'ovo') modelo.rotation.z = Math.sin(agora / 180) * (X.minutosEstagio > 1 ? 0.08 : 0.03);
+  else modelo.rotation.z = (inter && inter.est.segurando && inter.est.segurando.tipo === 'pet') ? Math.sin(agora / 80) * 0.18 : 0;
+  // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
+  quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
+  quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
+  if (inter) inter.passo(dt); autonomo(dt);
+  for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
+  controles.update(); renderer.render(cena, camera);
+  quadros++; if (agora - tq > 1000) { $('#stFps').textContent = `${quadros} qps`; quadros = 0; tq = agora; $('#hudEmocao').textContent = NOMES_PT[exprAtual] || exprAtual; }
+  if (agora > salvarEm) { salvarEm = agora + 20000; salvarEstado(); }
+}
+window.addEventListener('beforeunload', salvarEstado);
+
+// ------------------------------------------------------------ início
+(async function iniciar() {
+  const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); const nomePlaca = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'WebGL';
+  $('#stMotor').textContent = /swiftshader|llvmpipe|basic render/i.test(nomePlaca) ? '3D: processador (modo leve)' : '3D: placa de vídeo — ' + String(nomePlaca).replace(/ANGLE \(|\)$/g, '').slice(0, 50);
+  let salvo = null; try { salvo = (await api('/api/estado/ler', { slot: 'xodo' })).estado; } catch (e) {}
+  if (PARAM.get('forma') && FORMAS[PARAM.get('forma')]) { X = novoXodo('Xodó'); X.forma = PARAM.get('forma'); X.estagio = FORMAS[X.forma].estagio; X.descobertas.push(X.forma); }
+  else if (salvo) {
+    X = validar(salvo); emocao.importar(salvo.emocao); conversa.importar(salvo.conversa);
+    const fora = (Date.now() - (X.ultimoTick || Date.now())) / 60000;
+    if (fora > 1) { passarTempo(X, fora, { ausente: true }); registrar(X, `Você ficou fora ${idadeTexto(fora)}. Ele tirou uma soneca e te esperou.`); }
+  } else { X = novoXodo('Xodó'); registrar(X, 'Uma cápsula apareceu no tapete…'); }
+  const ok = await aprendiz.carregar(); $('#pillGep').textContent = ok ? 'aprendizado: grafo ligado' : 'aprendizado: só na memória'; $('#stGep').textContent = ok ? 'grafo: E:\\NERAEL_GEP\\xodo.gep.sqlite' : 'grafo: fora do ar';
+  if (salvo && salvo.cerebro) cerebro.importar(salvo.cerebro);
+  await carregarObjetos();
+  trocarModelo(); redim(); renderPainel(); requestAnimationFrame(laco);
+  inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet() });
+  window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
+  $('#bTour').onclick = fazerTour; { let visto = false; try { visto = !!localStorage.getItem('xodo_tour_visto'); } catch (e) {} if (!visto && !PARAM.get('forma')) setTimeout(fazerTour, 2500); }
+  document.querySelectorAll('#ferramentas [data-modo]').forEach(b => b.onclick = () => { inter.modo(b.dataset.modo); clearTimeout(window.__dicaT); window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 7000); $('#dicaFerr').style.opacity = 1; document.querySelectorAll('#ferramentas [data-modo]').forEach(c => c.classList.toggle('on', c === b)); $('#dicaFerr').textContent = MODOS[b.dataset.modo].dica; });
+  if (PARAM.get('expr')) expr(PARAM.get('expr'), 3600);
+  setTimeout(() => { window.__pronto = true; }, 1500);
+  window.__xodo = { get X() { return X; }, cuidar, fazerEvolucao, irPara, setFator: f => { fatorTempo = f; }, usarObjeto, quarto, cerebro, get inter() { return inter; }, adicionarMeuObjeto, aoSujeira, pos, fazerTour,
+    proj: (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera), r = renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; } };      // proj: só para testes na tela
+  if (X.estagio === 'ovo') falar('…a cápsula está quentinha. Faça carinho nela!', 'sono'); else falar(conversa.frase('oi'), 'feliz');
+})();
+
+// letra maior (conforto visual, 17/11): 3 tamanhos, lembra no navegador
+{ let i = 0; try { i = +localStorage.getItem('xodo_letra') || 0; } catch (e) {}
+  const b = document.getElementById('bLetra');
+  const aplicar = () => { document.body.classList.remove('letra-1', 'letra-2'); if (i % 3) document.body.classList.add('letra-' + (i % 3)); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); if (b) b.textContent = i % 3 === 2 ? 'A−' : 'A+'; };
+  aplicar(); if (b) b.onclick = () => { i = (i + 1) % 3; try { localStorage.setItem('xodo_letra', i); } catch (e) {} aplicar(); }; }

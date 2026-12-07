@@ -1,0 +1,101 @@
+// interacao.js — mexer no quartinho do XODÓ: passar o mouse mostra o nome, clicar usa, a mãozinha pega e solta, a vassoura limpa.
+// Funciona com mouse e com dedo (eventos de ponteiro). Escrito pelo Claude em 01/12/2026 (infraestrutura), a pedido do doug.
+import * as THREE from 'three';
+import { SALA } from './quarto.js';
+
+export const MODOS = { tocar: { icone: '👆', nome: 'Tocar', dica: 'Clique nos objetos para usar; passe o mouse para ver o nome.' },
+  mao: { icone: '✋', nome: 'Agarrar', dica: 'Segure o Xodó ou um objeto e solte onde quiser. Um lançamento forte pode quebrar um móvel ou manchar a parede.' },
+  vassoura: { icone: '🧹', nome: 'Limpar', dica: 'Clique ou passe por cima da sujeira para limpar.' },
+  martelo: { icone: '🔨', nome: 'Consertar', dica: 'Clique em um objeto quebrado para consertá-lo.' } };
+
+export function criarInteracao(deps) {
+  const { renderer, camera, controles, quarto, pet, pos, dica, aoUsar, aoSujeira, aoPetToque, aoSoltarPet, aoSoltarObjeto, aoNomear, aoConsertar } = deps;
+  const el = renderer.domElement; el.style.touchAction = 'none';
+  const ray = new THREE.Raycaster(), p = new THREE.Vector2(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ponto = new THREE.Vector3();
+  const est = { modo: 'tocar', segurando: null, elevacao: 0, queda: null, sobre: null };
+  let ini = null;
+
+  const alvos = () => { const l = [...quarto.objs.values()].map(o => o.grupo); l.push(...quarto.sujeiras); const m = pet(); if (m) l.push(m); return l; };
+  function achar(ev) {
+    const r = el.getBoundingClientRect(); p.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(p, camera);
+    const hits = ray.intersectObjects(alvos(), true);
+    for (const h of hits) { let o = h.object; while (o) { if (o === pet()) return { tipo: 'pet', o }; if (o.userData && o.userData.sujeira) return { tipo: 'sujeira', o }; if (o.userData && o.userData.objId) return { tipo: 'objeto', o, id: o.userData.objId }; o = o.parent; } }
+    return null;
+  }
+  const noPlano = (ev, y) => { const r = el.getBoundingClientRect(); p.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(p, camera); plano.constant = -y; return ray.ray.intersectPlane(plano, ponto) ? ponto : null; };
+  const preso = (x, z) => ({ x: Math.max(SALA.xmin, Math.min(SALA.xmax, x)), z: Math.max(SALA.zmin, Math.min(SALA.zmax, z)) });
+  function solido(x, z, raio, ignorar) {
+    let px=x,pz=z;
+    for(let volta=0;volta<3;volta++) for(const o of quarto.objs.values()) {
+      if(o.id===ignorar||o.id==='janela'||o.id==='espelho') continue;
+      const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=Math.max(12,raio)+Math.max(12,o.raio*.72);
+      if(d<min){ const ux=d>0.01?dx/d:1,uz=d>0.01?dz/d:0; px=o.x+ux*min; pz=o.z+uz*min; }
+    }
+    return preso(px,pz);
+  }
+
+  function mostrarDica(ev, a) {
+    if (!a) { dica.style.display = 'none'; est.sobre = null; el.style.cursor = est.modo === 'mao' ? 'grab' : 'default'; return; }
+    let nome = '', desc = '';
+    if (a.tipo === 'pet') { nome = aoNomear('pet').nome; desc = aoNomear('pet').desc; }
+    else if (a.tipo === 'sujeira') { nome = 'Sujeira'; desc = 'O Xodó fez isso. Clique (vassoura ou dedo) ou arraste até a lixeira.'; }
+    else { const o = quarto.objs.get(a.id); nome = o.nome; desc = o.desc; }
+    const r = el.getBoundingClientRect(); dica.innerHTML = `<b>${nome}</b><br><span>${desc}</span>`; dica.style.display = 'block';
+    dica.style.left = Math.min(r.width - 230, Math.max(6, ev.clientX - r.left + 14)) + 'px'; dica.style.top = Math.max(6, ev.clientY - r.top + 14) + 'px';
+    est.sobre = a; el.style.cursor = est.modo === 'mao' && (a.tipo === 'pet' || (a.tipo === 'sujeira') || (a.tipo === 'objeto' && quarto.objs.get(a.id).movel)) ? 'grab' : 'pointer';
+  }
+
+  el.addEventListener('pointermove', ev => {
+    if (est.segurando) { arrastar(ev); return; }
+    const a = achar(ev); if (ev.pointerType !== 'touch') mostrarDica(ev, a);
+    if (est.modo === 'vassoura' && ev.buttons && a && a.tipo === 'sujeira') aoSujeira(a.o);
+  });
+  el.addEventListener('pointerleave', () => { if (!est.segurando) dica.style.display = 'none'; });
+  el.addEventListener('pointerdown', ev => {
+    const a = achar(ev); ini = { x: ev.clientX, y: ev.clientY, t: performance.now(), a };
+    if (!a) return;
+    if (est.modo === 'mao' && (a.tipo === 'pet' || a.tipo === 'sujeira' || (a.tipo === 'objeto' && quarto.objs.get(a.id).movel))) {
+      est.segurando = a; controles.enabled = false; el.setPointerCapture(ev.pointerId); el.style.cursor = 'grabbing'; dica.style.display = 'none';
+      if (a.tipo === 'pet') est.queda = null;
+    } else if (est.modo === 'vassoura' && a.tipo === 'sujeira') { aoSujeira(a.o); ini.a = null; }
+    else if (a.tipo !== 'pet' || est.modo !== 'tocar') { /* deixa a câmera girar se for fundo */ }
+  });
+  function arrastar(ev) {
+    const s = est.segurando, alvoY = s.tipo === 'pet' ? 70 : 38, q = noPlano(ev, alvoY); if (!q) return;
+    const c = s.tipo==='pet' ? solido(q.x,q.z,34,null) : s.tipo==='objeto' ? solido(q.x,q.z,quarto.objs.get(s.id)?.raio*.72||30,s.id) : preso(q.x,q.z);
+    if (s.tipo === 'pet') { pos.set(c.x, c.z); est.elevacao = alvoY + Math.sin(performance.now() / 90) * 3; }
+    else if (s.tipo === 'sujeira') { s.o.position.set(c.x, alvoY - 20, c.z); }
+    else { const o = quarto.objs.get(s.id); o.x = c.x; o.z = c.z; o.grupo.position.set(c.x, alvoY - 10, c.z); }
+  }
+  function soltar(ev) {
+    const s = est.segurando; if (!s) return; est.segurando = null; controles.enabled = true; el.style.cursor = est.modo === 'mao' ? 'grab' : 'default';
+    if (s.tipo === 'pet') { est.queda = { y: est.elevacao, v: 0 }; aoSoltarPet(zonaEm(pos.x, pos.y, null), est.elevacao); }
+    else if (s.tipo === 'sujeira') { const z = zonaEm(s.o.position.x, s.o.position.z, null); s.o.position.y = 0; aoSoltarObjeto('sujeira', z, s.o); }
+    else { const o = quarto.objs.get(s.id); o.grupo.position.y = o.y0; aoSoltarObjeto(s.id, zonaEm(o.x, o.z, s.id), o); }
+  }
+  function zonaEm(x, z, ignorar) {
+    let melhor = null, md = 1e9;
+    for (const o of quarto.objs.values()) { if (o.id === ignorar || o.id === 'janela' || o.id === 'espelho') continue; const d = Math.hypot(o.x - x, o.z - z); if (d < o.raio && d < md) { md = d; melhor = o.id; } }
+    return melhor;
+  }
+  el.addEventListener('pointerup', ev => {
+    if (est.segurando) { soltar(ev); ini = null; return; }
+    if (!ini) return; const mov = Math.hypot(ev.clientX - ini.x, ev.clientY - ini.y), dur = performance.now() - ini.t;
+    if (mov < 8 && dur < 600 && ini.a) {
+      const a = ini.a;
+      if (a.tipo === 'sujeira') aoSujeira(a.o);
+      else if (a.tipo === 'objeto' && est.modo === 'tocar') { if (ev.pointerType === 'touch') mostrarDica(ev, a); aoUsar(a.id); }
+      else if (a.tipo === 'objeto' && est.modo === 'martelo') aoConsertar?.(a.id);
+      else if (a.tipo === 'pet' && est.modo === 'tocar') aoPetToque();
+    }
+    ini = null;
+  });
+  el.addEventListener('pointercancel', ev => { if (est.segurando) soltar(ev); });
+
+  // queda depois de soltar: gravidade e quiquinho (chamado todo quadro pelo laço)
+  function passo(dt) {
+    if (est.queda) { const q = est.queda; q.v -= 900 * dt; q.y += q.v * dt; if (q.y <= 0) { q.y = 0; if (Math.abs(q.v) > 120) { q.v = -q.v * 0.35; } else { est.queda = null; est.elevacao = 0; aoSoltarPet.aterrissou && aoSoltarPet.aterrissou(); return; } } est.elevacao = q.y; }
+  }
+  function modo(m) { est.modo = m; el.style.cursor = m === 'mao' ? 'grab' : 'default'; }
+  return { est, passo, modo };
+}

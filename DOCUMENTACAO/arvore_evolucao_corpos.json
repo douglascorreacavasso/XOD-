@@ -1,0 +1,1791 @@
+{
+ "gerado": "2026-12-07",
+ "regra": "nivel_min = NIVEL_FASE[fase]; corpo só abre quando o nível do Xodó >= nivel_min",
+ "NIVEL_FASE": [
+  0,
+  0,
+  4,
+  9,
+  16,
+  31,
+  47,
+  63,
+  79,
+  95
+ ],
+ "corpos": [
+  {
+   "id": "c_ovo_0",
+   "nome": "Ovo sensorial",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "nenhuma",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_ovo_1",
+   "nome": "Ovo sensorial (var. 2)",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "nenhuma",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_ovo_2",
+   "nome": "Ovo sensorial (var. 3)",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "nenhuma",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_ovo_3",
+   "nome": "Ovo sensorial (var. 4)",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "nenhuma",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_oscilante_0",
+   "nome": "Corpo oscilante",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "balanço",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_oscilante_1",
+   "nome": "Corpo oscilante (var. 2)",
+   "grupo": "Formatos",
+   "fase": 0,
+   "loco": "balanço",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "c_duas_rodas_0",
+   "nome": "Duas rodas",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_duas_rodas_1",
+   "nome": "Duas rodas (var. 2)",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_duas_rodas_2",
+   "nome": "Duas rodas (var. 3)",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_duas_rodas_3",
+   "nome": "Duas rodas (var. 4)",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_quatro_rodas_0",
+   "nome": "Quatro rodas",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_quatro_rodas_1",
+   "nome": "Quatro rodas (var. 2)",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_quatro_rodas_2",
+   "nome": "Quatro rodas (var. 3)",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "c_seis_rodas_0",
+   "nome": "Seis rodas (rover)",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "rodas",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "c_seis_rodas_1",
+   "nome": "Seis rodas (rover) (var. 2)",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "rodas",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "c_esteiras_0",
+   "nome": "Esteiras",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "esteira",
+   "nivel_min": 4,
+   "de": "m_esteiras_sensor"
+  },
+  {
+   "id": "c_esteiras_1",
+   "nome": "Esteiras (var. 2)",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "esteira",
+   "nivel_min": 4,
+   "de": "m_esteiras_sensor"
+  },
+  {
+   "id": "c_esteira_garra_0",
+   "nome": "Esteira com garra",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "esteira",
+   "nivel_min": 9,
+   "de": "c_esteiras_0"
+  },
+  {
+   "id": "c_bracos_rodas_0",
+   "nome": "Braços e rodas",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "rodas",
+   "nivel_min": 9,
+   "de": "c_seis_rodas_0"
+  },
+  {
+   "id": "c_bracos_rodas_1",
+   "nome": "Braços e rodas (var. 2)",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "rodas",
+   "nivel_min": 9,
+   "de": "c_seis_rodas_0"
+  },
+  {
+   "id": "c_bracos_garras_0",
+   "nome": "Braços de garra",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "c_bracos_rodas_0"
+  },
+  {
+   "id": "c_bracos_articulados_0",
+   "nome": "Braços articulados",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "fixo",
+   "nivel_min": 16,
+   "de": "c_bancada_0"
+  },
+  {
+   "id": "c_pernas_simples_0",
+   "nome": "Pernas simples",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "c_lagarta_0"
+  },
+  {
+   "id": "c_pernas_simples_1",
+   "nome": "Pernas simples (var. 2)",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "c_lagarta_0"
+  },
+  {
+   "id": "c_pernas_simples_2",
+   "nome": "Pernas simples (var. 3)",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "c_lagarta_0"
+  },
+  {
+   "id": "c_quatro_pernas_0",
+   "nome": "Quatro pernas",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_quatro_pernas_1",
+   "nome": "Quatro pernas (var. 2)",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_quatro_pernas_2",
+   "nome": "Quatro pernas (var. 3)",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_seis_pernas_0",
+   "nome": "Seis pernas",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_oito_pernas_0",
+   "nome": "Oito pernas (aranha)",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "c_quatro_pernas_0"
+  },
+  {
+   "id": "c_tripe_0",
+   "nome": "Tripé",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_humanoide_inicial_0",
+   "nome": "Humanoide inicial",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "c_quatro_pernas_0"
+  },
+  {
+   "id": "c_humanoide_inicial_1",
+   "nome": "Humanoide inicial (var. 2)",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "c_quatro_pernas_0"
+  },
+  {
+   "id": "c_humanoide_completo_0",
+   "nome": "Humanoide completo",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_humanoide_completo_1",
+   "nome": "Humanoide completo (var. 2)",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_humanoide_completo_2",
+   "nome": "Humanoide completo (var. 3)",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_humanoide_completo_3",
+   "nome": "Humanoide completo (var. 4)",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_multi_manipulador_0",
+   "nome": "Manipulador múltiplo",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "fixo",
+   "nivel_min": 63,
+   "de": "c_bracos_articulados_0"
+  },
+  {
+   "id": "c_multi_manipulador_1",
+   "nome": "Manipulador múltiplo (var. 2)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "fixo",
+   "nivel_min": 63,
+   "de": "c_bracos_articulados_0"
+  },
+  {
+   "id": "c_multi_manipulador_2",
+   "nome": "Manipulador múltiplo (var. 3)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "fixo",
+   "nivel_min": 63,
+   "de": "c_bracos_articulados_0"
+  },
+  {
+   "id": "c_hibrido_0",
+   "nome": "Híbrido centauro",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_hibrido_1",
+   "nome": "Híbrido centauro (var. 2)",
+   "grupo": "Formatos",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "c_polvo_0"
+  },
+  {
+   "id": "c_mecha_0",
+   "nome": "Mecha pesado",
+   "grupo": "Formatos",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "c_humanoide_completo_0"
+  },
+  {
+   "id": "c_mecha_1",
+   "nome": "Mecha pesado (var. 2)",
+   "grupo": "Formatos",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "c_humanoide_completo_0"
+  },
+  {
+   "id": "c_mecha_2",
+   "nome": "Mecha pesado (var. 3)",
+   "grupo": "Formatos",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "c_humanoide_completo_0"
+  },
+  {
+   "id": "c_garras_caranguejo_0",
+   "nome": "Caranguejo",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "c_lagarta_0"
+  },
+  {
+   "id": "c_bola_rolante_0",
+   "nome": "Bola rolante",
+   "grupo": "Formatos",
+   "fase": 1,
+   "loco": "rolar",
+   "nivel_min": 0,
+   "de": "m_bola_sensor"
+  },
+  {
+   "id": "c_cubo_saltador_0",
+   "nome": "Cubo saltador",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "salto",
+   "nivel_min": 4,
+   "de": "m_mola_sensor"
+  },
+  {
+   "id": "c_drone_0",
+   "nome": "Drone",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "voo",
+   "nivel_min": 63,
+   "de": "m_helices_garra"
+  },
+  {
+   "id": "c_drone_1",
+   "nome": "Drone (var. 2)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "voo",
+   "nivel_min": 63,
+   "de": "m_helices_garra"
+  },
+  {
+   "id": "c_drone_2",
+   "nome": "Drone (var. 3)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "voo",
+   "nivel_min": 63,
+   "de": "m_helices_garra"
+  },
+  {
+   "id": "c_disco_0",
+   "nome": "Disco flutuante",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "flutuar",
+   "nivel_min": 47,
+   "de": "m_disco_garra"
+  },
+  {
+   "id": "c_lagarta_0",
+   "nome": "Lagarta",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "c_lagarta_1",
+   "nome": "Lagarta (var. 2)",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "c_cobra_0",
+   "nome": "Cobra",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "serpentear",
+   "nivel_min": 16,
+   "de": "c_esteira_garra_0"
+  },
+  {
+   "id": "c_cobra_1",
+   "nome": "Cobra (var. 2)",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "serpentear",
+   "nivel_min": 16,
+   "de": "c_esteira_garra_0"
+  },
+  {
+   "id": "c_polvo_0",
+   "nome": "Polvo",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "c_oito_pernas_0"
+  },
+  {
+   "id": "c_polvo_1",
+   "nome": "Polvo (var. 2)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "c_oito_pernas_0"
+  },
+  {
+   "id": "c_polvo_2",
+   "nome": "Polvo (var. 3)",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "c_oito_pernas_0"
+  },
+  {
+   "id": "c_tartaruga_0",
+   "nome": "Tartaruga",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "c_passaro_0",
+   "nome": "Pássaro",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "c_quatro_pernas_0"
+  },
+  {
+   "id": "c_guindaste_0",
+   "nome": "Guindaste",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "esteira",
+   "nivel_min": 31,
+   "de": "m_esteiras_garra"
+  },
+  {
+   "id": "c_escavadeira_0",
+   "nome": "Escavadeira",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "esteira",
+   "nivel_min": 31,
+   "de": "m_esteiras_garra"
+  },
+  {
+   "id": "c_empilhadeira_0",
+   "nome": "Empilhadeira",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "c_bracos_rodas_0"
+  },
+  {
+   "id": "c_pogo_0",
+   "nome": "Pogo saltador",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "salto",
+   "nivel_min": 4,
+   "de": "m_mola_sensor"
+  },
+  {
+   "id": "c_lancha_0",
+   "nome": "Lancha",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "água",
+   "nivel_min": 31,
+   "de": "c_bracos_garras_0"
+  },
+  {
+   "id": "c_peixe_0",
+   "nome": "Peixe",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "água",
+   "nivel_min": 31,
+   "de": "c_bracos_garras_0"
+  },
+  {
+   "id": "c_libelula_0",
+   "nome": "Libélula",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "voo",
+   "nivel_min": 63,
+   "de": "m_helices_garra"
+  },
+  {
+   "id": "c_cabeca_flutuante_0",
+   "nome": "Cabeça flutuante",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "flutuar",
+   "nivel_min": 47,
+   "de": "m_disco_garra"
+  },
+  {
+   "id": "c_totem_0",
+   "nome": "Totem de módulos",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "c_bracos_rodas_0"
+  },
+  {
+   "id": "c_totem_1",
+   "nome": "Totem de módulos (var. 2)",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "c_bracos_rodas_0"
+  },
+  {
+   "id": "c_totem_2",
+   "nome": "Totem de módulos (var. 3)",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "c_bracos_rodas_0"
+  },
+  {
+   "id": "c_aranha_esfera_0",
+   "nome": "Aranha-esfera",
+   "grupo": "Formatos",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "c_quatro_pernas_0"
+  },
+  {
+   "id": "c_escorpiao_0",
+   "nome": "Escorpião",
+   "grupo": "Formatos",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "c_oito_pernas_0"
+  },
+  {
+   "id": "c_blocos_0",
+   "nome": "Corpo de blocos",
+   "grupo": "Formatos",
+   "fase": 2,
+   "loco": "rodas",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "c_guincho_0",
+   "nome": "Guincho",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "rodas",
+   "nivel_min": 9,
+   "de": "c_seis_rodas_0"
+  },
+  {
+   "id": "c_gato_0",
+   "nome": "Gato robô",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "c_pernas_simples_0"
+  },
+  {
+   "id": "c_tatu_0",
+   "nome": "Tatu",
+   "grupo": "Formatos",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "c_lagarta_0"
+  },
+  {
+   "id": "c_escudo_0",
+   "nome": "Defensor com escudo",
+   "grupo": "Formatos",
+   "fase": 5,
+   "loco": "rodas",
+   "nivel_min": 31,
+   "de": "c_bracos_garras_0"
+  },
+  {
+   "id": "c_bancada_0",
+   "nome": "Bot-bancada",
+   "grupo": "Formatos",
+   "fase": 3,
+   "loco": "fixo",
+   "nivel_min": 9,
+   "de": "c_seis_rodas_0"
+  },
+  {
+   "id": "m_rodas2_cabeca",
+   "nome": "Duas rodas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "m_rodas2_garra",
+   "nome": "Duas rodas + Garra",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "rodas",
+   "nivel_min": 9,
+   "de": "m_rodas6_cabeca"
+  },
+  {
+   "id": "m_rodas2_bracos",
+   "nome": "Duas rodas + Braços",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "m_rodas2_garra"
+  },
+  {
+   "id": "m_rodas2_garras2",
+   "nome": "Duas rodas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "rodas",
+   "nivel_min": 31,
+   "de": "m_rodas2_bracos"
+  },
+  {
+   "id": "m_rodas2_torso",
+   "nome": "Duas rodas + Torso",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rodas",
+   "nivel_min": 63,
+   "de": "m_rodas2_canhao"
+  },
+  {
+   "id": "m_rodas2_canhao",
+   "nome": "Duas rodas + Canhões",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas2_asas",
+   "nome": "Duas rodas + Asas",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas2_sensor",
+   "nome": "Duas rodas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 0,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "m_rodas4_cabeca",
+   "nome": "Quatro rodas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "m_rodas4_garra",
+   "nome": "Quatro rodas + Garra",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "rodas",
+   "nivel_min": 9,
+   "de": "m_rodas6_cabeca"
+  },
+  {
+   "id": "m_rodas4_bracos",
+   "nome": "Quatro rodas + Braços",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "m_rodas2_garra"
+  },
+  {
+   "id": "m_rodas4_garras2",
+   "nome": "Quatro rodas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "rodas",
+   "nivel_min": 31,
+   "de": "m_rodas2_bracos"
+  },
+  {
+   "id": "m_rodas4_torso",
+   "nome": "Quatro rodas + Torso",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rodas",
+   "nivel_min": 63,
+   "de": "m_rodas2_canhao"
+  },
+  {
+   "id": "m_rodas4_multi",
+   "nome": "Quatro rodas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rodas",
+   "nivel_min": 63,
+   "de": "m_rodas2_canhao"
+  },
+  {
+   "id": "m_rodas4_canhao",
+   "nome": "Quatro rodas + Canhões",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas4_guindaste",
+   "nome": "Quatro rodas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "rodas",
+   "nivel_min": 31,
+   "de": "m_rodas2_bracos"
+  },
+  {
+   "id": "m_rodas4_asas",
+   "nome": "Quatro rodas + Asas",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas4_sensor",
+   "nome": "Quatro rodas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 0,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "m_rodas6_cabeca",
+   "nome": "Seis rodas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "rodas",
+   "nivel_min": 4,
+   "de": "m_rodas2_cabeca"
+  },
+  {
+   "id": "m_rodas6_garra",
+   "nome": "Seis rodas + Garra",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "rodas",
+   "nivel_min": 16,
+   "de": "m_rodas2_garra"
+  },
+  {
+   "id": "m_rodas6_bracos",
+   "nome": "Seis rodas + Braços",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "rodas",
+   "nivel_min": 31,
+   "de": "m_rodas2_bracos"
+  },
+  {
+   "id": "m_rodas6_garras2",
+   "nome": "Seis rodas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas6_torso",
+   "nome": "Seis rodas + Torso",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "rodas",
+   "nivel_min": 79,
+   "de": "m_rodas2_torso"
+  },
+  {
+   "id": "m_rodas6_multi",
+   "nome": "Seis rodas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "rodas",
+   "nivel_min": 79,
+   "de": "m_rodas2_torso"
+  },
+  {
+   "id": "m_rodas6_canhao",
+   "nome": "Seis rodas + Canhões",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rodas",
+   "nivel_min": 63,
+   "de": "m_rodas2_canhao"
+  },
+  {
+   "id": "m_rodas6_guindaste",
+   "nome": "Seis rodas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rodas",
+   "nivel_min": 47,
+   "de": "m_rodas2_garras2"
+  },
+  {
+   "id": "m_rodas6_asas",
+   "nome": "Seis rodas + Asas",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rodas",
+   "nivel_min": 63,
+   "de": "m_rodas2_canhao"
+  },
+  {
+   "id": "m_rodas6_sensor",
+   "nome": "Seis rodas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "rodas",
+   "nivel_min": 0,
+   "de": "m_rodas2_sensor"
+  },
+  {
+   "id": "m_esteiras_cabeca",
+   "nome": "Esteiras + Cabeça",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "esteira",
+   "nivel_min": 4,
+   "de": "m_esteiras_sensor"
+  },
+  {
+   "id": "m_esteiras_garra",
+   "nome": "Esteiras + Garra",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "esteira",
+   "nivel_min": 16,
+   "de": "c_esteira_garra_0"
+  },
+  {
+   "id": "m_esteiras_bracos",
+   "nome": "Esteiras + Braços",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "esteira",
+   "nivel_min": 31,
+   "de": "m_esteiras_garra"
+  },
+  {
+   "id": "m_esteiras_garras2",
+   "nome": "Esteiras + Duas garras",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "esteira",
+   "nivel_min": 47,
+   "de": "m_esteiras_bracos"
+  },
+  {
+   "id": "m_esteiras_torso",
+   "nome": "Esteiras + Torso",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "esteira",
+   "nivel_min": 79,
+   "de": "m_esteiras_canhao"
+  },
+  {
+   "id": "m_esteiras_multi",
+   "nome": "Esteiras + Multibraços",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "esteira",
+   "nivel_min": 79,
+   "de": "m_esteiras_canhao"
+  },
+  {
+   "id": "m_esteiras_canhao",
+   "nome": "Esteiras + Canhões",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "esteira",
+   "nivel_min": 63,
+   "de": "m_esteiras_garras2"
+  },
+  {
+   "id": "m_esteiras_guindaste",
+   "nome": "Esteiras + Guindaste",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "esteira",
+   "nivel_min": 47,
+   "de": "m_esteiras_bracos"
+  },
+  {
+   "id": "m_esteiras_asas",
+   "nome": "Esteiras + Asas",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "esteira",
+   "nivel_min": 63,
+   "de": "m_esteiras_garras2"
+  },
+  {
+   "id": "m_esteiras_sensor",
+   "nome": "Esteiras + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "esteira",
+   "nivel_min": 0,
+   "de": "c_ovo_0"
+  },
+  {
+   "id": "m_pernas2_cabeca",
+   "nome": "Duas pernas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "m_pernas2_garra",
+   "nome": "Duas pernas + Garra",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "m_pernas6_cabeca"
+  },
+  {
+   "id": "m_pernas2_bracos",
+   "nome": "Duas pernas + Braços",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "m_pernas2_garra"
+  },
+  {
+   "id": "m_pernas2_garras2",
+   "nome": "Duas pernas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas2_torso",
+   "nome": "Duas pernas + Torso",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas2_multi",
+   "nome": "Duas pernas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas2_canhao",
+   "nome": "Duas pernas + Canhões",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas2_guindaste",
+   "nome": "Duas pernas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas2_asas",
+   "nome": "Duas pernas + Asas",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas2_sensor",
+   "nome": "Duas pernas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "pernas",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "m_pernas4_cabeca",
+   "nome": "Quatro pernas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "m_pernas4_garra",
+   "nome": "Quatro pernas + Garra",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "pernas",
+   "nivel_min": 31,
+   "de": "m_pernas6_cabeca"
+  },
+  {
+   "id": "m_pernas4_bracos",
+   "nome": "Quatro pernas + Braços",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "m_pernas2_garra"
+  },
+  {
+   "id": "m_pernas4_garras2",
+   "nome": "Quatro pernas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas4_torso",
+   "nome": "Quatro pernas + Torso",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas4_multi",
+   "nome": "Quatro pernas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas4_canhao",
+   "nome": "Quatro pernas + Canhões",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas4_guindaste",
+   "nome": "Quatro pernas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas4_asas",
+   "nome": "Quatro pernas + Asas",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas4_sensor",
+   "nome": "Quatro pernas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "pernas",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "m_pernas6_cabeca",
+   "nome": "Seis pernas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "m_pernas2_cabeca"
+  },
+  {
+   "id": "m_pernas6_garra",
+   "nome": "Seis pernas + Garra",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "m_pernas2_garra"
+  },
+  {
+   "id": "m_pernas6_bracos",
+   "nome": "Seis pernas + Braços",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas6_garras2",
+   "nome": "Seis pernas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas6_torso",
+   "nome": "Seis pernas + Torso",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas6_multi",
+   "nome": "Seis pernas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas6_canhao",
+   "nome": "Seis pernas + Canhões",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas6_guindaste",
+   "nome": "Seis pernas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas6_asas",
+   "nome": "Seis pernas + Asas",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas6_sensor",
+   "nome": "Seis pernas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "m_pernas8_cabeca",
+   "nome": "Oito pernas + Cabeça",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "pernas",
+   "nivel_min": 16,
+   "de": "m_pernas2_cabeca"
+  },
+  {
+   "id": "m_pernas8_garra",
+   "nome": "Oito pernas + Garra",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "pernas",
+   "nivel_min": 47,
+   "de": "m_pernas2_garra"
+  },
+  {
+   "id": "m_pernas8_bracos",
+   "nome": "Oito pernas + Braços",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "pernas",
+   "nivel_min": 63,
+   "de": "m_pernas2_bracos"
+  },
+  {
+   "id": "m_pernas8_garras2",
+   "nome": "Oito pernas + Duas garras",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas8_torso",
+   "nome": "Oito pernas + Torso",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas8_multi",
+   "nome": "Oito pernas + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas8_canhao",
+   "nome": "Oito pernas + Canhões",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas8_guindaste",
+   "nome": "Oito pernas + Guindaste",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "pernas",
+   "nivel_min": 79,
+   "de": "m_pernas2_garras2"
+  },
+  {
+   "id": "m_pernas8_asas",
+   "nome": "Oito pernas + Asas",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "pernas",
+   "nivel_min": 95,
+   "de": "m_pernas2_canhao"
+  },
+  {
+   "id": "m_pernas8_sensor",
+   "nome": "Oito pernas + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "pernas",
+   "nivel_min": 9,
+   "de": "m_pernas2_sensor"
+  },
+  {
+   "id": "m_bola_cabeca",
+   "nome": "Bola rolante + Cabeça",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "rolar",
+   "nivel_min": 0,
+   "de": "m_bola_sensor"
+  },
+  {
+   "id": "m_bola_garra",
+   "nome": "Bola rolante + Garra",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "rolar",
+   "nivel_min": 9,
+   "de": "m_bola_cabeca"
+  },
+  {
+   "id": "m_bola_bracos",
+   "nome": "Bola rolante + Braços",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "rolar",
+   "nivel_min": 16,
+   "de": "m_bola_garra"
+  },
+  {
+   "id": "m_bola_garras2",
+   "nome": "Bola rolante + Duas garras",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "rolar",
+   "nivel_min": 31,
+   "de": "m_bola_bracos"
+  },
+  {
+   "id": "m_bola_torso",
+   "nome": "Bola rolante + Torso",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "rolar",
+   "nivel_min": 63,
+   "de": "m_bola_asas"
+  },
+  {
+   "id": "m_bola_asas",
+   "nome": "Bola rolante + Asas",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "rolar",
+   "nivel_min": 47,
+   "de": "m_bola_garras2"
+  },
+  {
+   "id": "m_bola_sensor",
+   "nome": "Bola rolante + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 0,
+   "loco": "rolar",
+   "nivel_min": 0,
+   "de": null
+  },
+  {
+   "id": "m_disco_cabeca",
+   "nome": "Disco flutuante + Cabeça",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "flutuar",
+   "nivel_min": 9,
+   "de": "m_disco_sensor"
+  },
+  {
+   "id": "m_disco_garra",
+   "nome": "Disco flutuante + Garra",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "flutuar",
+   "nivel_min": 31,
+   "de": "m_disco_cabeca"
+  },
+  {
+   "id": "m_disco_bracos",
+   "nome": "Disco flutuante + Braços",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "flutuar",
+   "nivel_min": 47,
+   "de": "m_disco_garra"
+  },
+  {
+   "id": "m_disco_garras2",
+   "nome": "Disco flutuante + Duas garras",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "flutuar",
+   "nivel_min": 63,
+   "de": "m_disco_bracos"
+  },
+  {
+   "id": "m_disco_torso",
+   "nome": "Disco flutuante + Torso",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "flutuar",
+   "nivel_min": 95,
+   "de": "m_disco_canhao"
+  },
+  {
+   "id": "m_disco_multi",
+   "nome": "Disco flutuante + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "flutuar",
+   "nivel_min": 95,
+   "de": "m_disco_canhao"
+  },
+  {
+   "id": "m_disco_canhao",
+   "nome": "Disco flutuante + Canhões",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "flutuar",
+   "nivel_min": 79,
+   "de": "m_disco_garras2"
+  },
+  {
+   "id": "m_disco_asas",
+   "nome": "Disco flutuante + Asas",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "flutuar",
+   "nivel_min": 79,
+   "de": "m_disco_garras2"
+  },
+  {
+   "id": "m_disco_sensor",
+   "nome": "Disco flutuante + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "flutuar",
+   "nivel_min": 4,
+   "de": "c_duas_rodas_0"
+  },
+  {
+   "id": "m_mola_cabeca",
+   "nome": "Mola saltadora + Cabeça",
+   "grupo": "Modulares",
+   "fase": 2,
+   "loco": "salto",
+   "nivel_min": 4,
+   "de": "m_mola_sensor"
+  },
+  {
+   "id": "m_mola_garra",
+   "nome": "Mola saltadora + Garra",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "salto",
+   "nivel_min": 16,
+   "de": "m_mola_cabeca"
+  },
+  {
+   "id": "m_mola_bracos",
+   "nome": "Mola saltadora + Braços",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "salto",
+   "nivel_min": 31,
+   "de": "m_mola_garra"
+  },
+  {
+   "id": "m_mola_garras2",
+   "nome": "Mola saltadora + Duas garras",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "salto",
+   "nivel_min": 47,
+   "de": "m_mola_bracos"
+  },
+  {
+   "id": "m_mola_canhao",
+   "nome": "Mola saltadora + Canhões",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "salto",
+   "nivel_min": 63,
+   "de": "m_mola_garras2"
+  },
+  {
+   "id": "m_mola_asas",
+   "nome": "Mola saltadora + Asas",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "salto",
+   "nivel_min": 63,
+   "de": "m_mola_garras2"
+  },
+  {
+   "id": "m_mola_sensor",
+   "nome": "Mola saltadora + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "salto",
+   "nivel_min": 0,
+   "de": "c_ovo_0"
+  },
+  {
+   "id": "m_helices_cabeca",
+   "nome": "Hélices + Cabeça",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "voo",
+   "nivel_min": 16,
+   "de": "m_helices_sensor"
+  },
+  {
+   "id": "m_helices_garra",
+   "nome": "Hélices + Garra",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "voo",
+   "nivel_min": 47,
+   "de": "m_helices_cabeca"
+  },
+  {
+   "id": "m_helices_bracos",
+   "nome": "Hélices + Braços",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "voo",
+   "nivel_min": 63,
+   "de": "m_helices_garra"
+  },
+  {
+   "id": "m_helices_garras2",
+   "nome": "Hélices + Duas garras",
+   "grupo": "Modulares",
+   "fase": 8,
+   "loco": "voo",
+   "nivel_min": 79,
+   "de": "m_helices_bracos"
+  },
+  {
+   "id": "m_helices_multi",
+   "nome": "Hélices + Multibraços",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "voo",
+   "nivel_min": 95,
+   "de": "m_helices_garras2"
+  },
+  {
+   "id": "m_helices_canhao",
+   "nome": "Hélices + Canhões",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "voo",
+   "nivel_min": 95,
+   "de": "m_helices_garras2"
+  },
+  {
+   "id": "m_helices_asas",
+   "nome": "Hélices + Asas",
+   "grupo": "Modulares",
+   "fase": 9,
+   "loco": "voo",
+   "nivel_min": 95,
+   "de": "m_helices_garras2"
+  },
+  {
+   "id": "m_helices_sensor",
+   "nome": "Hélices + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "voo",
+   "nivel_min": 9,
+   "de": "c_seis_rodas_0"
+  },
+  {
+   "id": "m_trilho_cabeca",
+   "nome": "Trilho + Cabeça",
+   "grupo": "Modulares",
+   "fase": 1,
+   "loco": "trilho",
+   "nivel_min": 0,
+   "de": "m_trilho_sensor"
+  },
+  {
+   "id": "m_trilho_garra",
+   "nome": "Trilho + Garra",
+   "grupo": "Modulares",
+   "fase": 3,
+   "loco": "trilho",
+   "nivel_min": 9,
+   "de": "m_trilho_cabeca"
+  },
+  {
+   "id": "m_trilho_bracos",
+   "nome": "Trilho + Braços",
+   "grupo": "Modulares",
+   "fase": 4,
+   "loco": "trilho",
+   "nivel_min": 16,
+   "de": "m_trilho_garra"
+  },
+  {
+   "id": "m_trilho_garras2",
+   "nome": "Trilho + Duas garras",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "trilho",
+   "nivel_min": 31,
+   "de": "m_trilho_bracos"
+  },
+  {
+   "id": "m_trilho_multi",
+   "nome": "Trilho + Multibraços",
+   "grupo": "Modulares",
+   "fase": 7,
+   "loco": "trilho",
+   "nivel_min": 63,
+   "de": "m_trilho_canhao"
+  },
+  {
+   "id": "m_trilho_canhao",
+   "nome": "Trilho + Canhões",
+   "grupo": "Modulares",
+   "fase": 6,
+   "loco": "trilho",
+   "nivel_min": 47,
+   "de": "m_trilho_garras2"
+  },
+  {
+   "id": "m_trilho_guindaste",
+   "nome": "Trilho + Guindaste",
+   "grupo": "Modulares",
+   "fase": 5,
+   "loco": "trilho",
+   "nivel_min": 31,
+   "de": "m_trilho_bracos"
+  },
+  {
+   "id": "m_trilho_sensor",
+   "nome": "Trilho + Olho sensor",
+   "grupo": "Modulares",
+   "fase": 0,
+   "loco": "trilho",
+   "nivel_min": 0,
+   "de": null
+  }
+ ]
+}

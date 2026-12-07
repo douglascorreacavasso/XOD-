@@ -1,0 +1,4 @@
+Origem: https://github.com/yelouafi/petit-dom
+Licença: MIT
+Baixado em: 17/11/2026 19:02 (zip do GitHub, sem executar nada)
+minimalist virtual dom library

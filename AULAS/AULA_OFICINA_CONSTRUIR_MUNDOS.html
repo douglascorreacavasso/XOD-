@@ -1,0 +1,90 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula: Oficina do XODÓ (construir mundos e móveis)</title>
+<style>:root{--bg:#f6f3f8;--card:#fffdfd;--tx:#3a3340;--sub:#76707c;--ac:#8a6fb0;--bd:#e5dfea}
+@media (prefers-color-scheme:dark){:root{--bg:#262230;--card:#2f2a3a;--tx:#ece8f2;--sub:#b7b0c2;--ac:#c1a9e6;--bd:#443d52}}
+body{font:16px/1.6 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);margin:0}main{max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:26px}h2{font-size:20px;border-bottom:1px solid var(--bd);padding-bottom:4px;margin-top:1.6em}section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--sub)}
+code{background:rgba(127,127,127,.14);border-radius:5px;padding:1px 5px}.sub{color:var(--sub)}.aviso{border-left:4px solid var(--ac);padding:4px 12px;background:rgba(138,111,176,.1);border-radius:6px}</style></head><body><main>
+<h1>Aula: Oficina do XODÓ (construir terrenos e móveis)</h1>
+<p class="sub">A Oficina é um programa <b>separado</b> do XODÓ, feito para você (desenvolvedor) construir mundos e móveis. Ela salva arquivos; o XODÓ abre esses arquivos. Aula do jogo: <code>AULA_XODO_O_JOGO.html</code>. Versão atual: V33 (PC e celular). Esta aula foi escrita pelos nomes dos botões da V33 e pelo resumo do GPT; o que ainda não conferi clicando está marcado <b>(a conferir)</b>.</p>
+
+<section><h2>1. Para abrir</h2>
+<p>Pasta: <code>C:\Users\Douglas\Documents\GitHub\Studio XODO</code>. Dê dois cliques em <code>XODO_V33_PC.html</code> (computador) ou <code>XODO_V33_Celular.html</code> (celular). Funciona sem internet, num arquivo só. A pasta é um repositório do GitHub; os mundos ficam em <code>mundos\</code> (310) e os cômodos em <code>comodos\</code> (400).</p></section>
+
+<section><h2>2. A tela (computador)</h2>
+<table><tr><th>Onde</th><th>O que tem</th></tr>
+<tr><td>Topo</td><td><b>Novo</b>, <b>Abrir projeto</b> (um .json salvo), ↶ ↷ (desfazer/refazer), <b>Salvar projeto</b>, <b>PNG</b>.</td></tr>
+<tr><td>Barra de ferramentas</td><td><b>Selecionar</b>, <b>Construir</b>, <b>Mover peça</b>, <b>Girar vista</b>, ◀ ▶, <b>Zoom +/−</b> (só a câmera, os objetos não crescem), <b>Centralizar</b>, <b>Topo</b>, <b>Panorâmica</b>, <b>Desenhar peça</b>, <b>Medidas</b>.</td></tr>
+<tr><td>Cubo de navegação</td><td>Arraste para girar; clique numa face (Frente, Trás, Esq., Dir., Topo, Base) ou em <b>Isométrica</b>.</td></tr>
+<tr><td>Painel da direita</td><td>Abas: <b>Construir</b>, <b>Peça</b>, <b>Superfície</b>, <b>Biblioteca</b>, <b>Recortar / Grupos</b>, <b>Território</b>, <b>Regras</b>, <b>Móveis</b>.</td></tr>
+<tr><td>Rodapé</td><td>Fechar, <b>Mundo</b>, <b>Modo</b>, <b>Área</b>, <b>Câmera</b>, <b>Catálogo</b>, <b>Itens</b>, <b>Salvar</b>. Na linha de baixo: Desfazer, Refazer, ↶90°, ↷90°.</td></tr></table>
+<p>Passe o mouse num botão: aparece um balão explicando (pode fechar).</p></section>
+
+<section><h2>3. Construir seu primeiro mundo</h2>
+<ol><li><b>Território</b> → escolha o tamanho (2×2 quarto, 30×30 mundo, ou digite outro; o limite é 1000×1000). Mudar o tamanho não muda o tamanho dos objetos nem do bichinho.</li>
+<li><b>Construir</b> → clique numa peça (Cubo, Plataforma, Parede, Rampa, Coluna, Escada, Microbloco, Placa fina, Triângulo, Cone, Esfera, Arredondado, Hexágono, Octógono, Pentágono, Estrela, Trapézio) e depois toque no chão: ela encaixa com uma prévia.</li>
+<li>Selecione uma peça → aba <b>Peça</b> → mude tamanho, cor, nome, posição. Arraste com <b>Mover peça</b> (ela respeita os sólidos).</li>
+<li><b>Superfície</b>: pinte e aplique texturas.</li>
+<li>Gire peças com <b>↶90° ↷90°</b> ou teclas <b>Q</b> e <b>E</b> (ou ângulo livre no painel).</li>
+<li><b>Salvar projeto</b> guarda o arquivo .json (é ele que o XODÓ abre).</li></ol></section>
+
+<section><h2>4. Seleção (V32)</h2>
+<table><tr><th>Ferramenta</th><th>Faz</th></tr>
+<tr><td>Selecionar área</td><td>Marca todo o território e abre as configurações dele.</td></tr>
+<tr><td>Selecionar terreno</td><td>Marca o chão inteiro.</td></tr>
+<tr><td>Selecionar peça</td><td>Abre as configurações do objeto.</td></tr>
+<tr><td>Várias peças</td><td>Seleciona arrastando, sem incluir o terreno.</td></tr></table>
+<p>Atalhos: <b>Ctrl+Z</b> desfaz, <b>Ctrl+Shift+Z</b> ou <b>Ctrl+Y</b> refaz.</p></section>
+
+<section><h2>5. Camadas, alturas e cavernas</h2>
+<table><tr><th>Camada</th><th>Para que serve</th></tr>
+<tr><td>Evolutiva</td><td>Em que nível do bichinho a peça passa a existir. Padrão <b>0</b>: aparece já. Só mude se quiser esconder até certa evolução.</td></tr>
+<tr><td>De textura</td><td>Imagens, desenhos e pinturas sobrepostos.</td></tr>
+<tr><td>Altura física</td><td>Posição vertical: plataformas e andares. O corte visual (Superfície, Caverna I, Caverna II) deixa editar um andar de cada vez.</td></tr></table></section>
+
+<section><h2>6. Móveis (ateliê)</h2>
+<p>Aba <b>Móveis</b>: monte um móvel com peças, dê nome, categoria, dimensões, textura, preço (X$), durabilidade, finalidade e revenda, e inclua no catálogo <b>(a conferir: nome exato do botão)</b>. Há 15 modelos prontos para começar.</p></section>
+
+<section><h2>7. Regras e movimento</h2>
+<p>Aba <b>Regras</b> <b>(a conferir)</b>: dê a uma peça uma função (baú de moedas, livro de conhecimento, criatura, luz…) e programe movimentos com vários estados nos 3 eixos (tempo de espera, duração da transição, velocidade). Uma plataforma pode andar só quando o bichinho embarca. Exemplos prontos: <i>Labirinto vivo</i>, <i>Serpente das alturas</i>, <i>Cidadela subterrânea</i>.</p></section>
+
+<section><h2>8. Céu, luz e sombras</h2>
+<p>Nos botões do rodapé (<b>Mundo</b>/<b>Câmera</b>) <b>(a conferir qual)</b> você escolhe diurna, noturna, pôr do sol ou ambiente misterioso, e ajusta cor do céu, intensidade, direção e altura da luz e quais peças projetam sombra.</p></section>
+
+<section><h2>9. Testar com o Tamagotchi</h2>
+<p>Botão <b>▶ Testar com Tamagotchi</b>. Escolha <b>Continuar de onde parei</b>, <b>Começar da entrada</b> ou <b>Baixar/Importar ponto salvo</b>. O ovo nasce sobre uma superfície segura, anda e coleta. Se ele ficar <b>atrás de uma parede</b>, aparece um <b>círculo pulsante</b> em volta dele. Controles de baixo: setas, Saltar, Pausar, Reiniciar, Sair.</p></section>
+
+<section><h2>10. Levar o mundo para o XODÓ</h2>
+<ol><li>Salve com <b>Salvar projeto</b>.</li>
+<li>Abra o XODÓ → aba <b>Mundos de fora</b> → <b>📂 Abrir mundo da Oficina (.json)</b>.</li></ol>
+<p class="aviso">O XODÓ lê tipo, posição, tamanho, rotação e cor de cada peça. Formas muito especiais entram como caixa, texturas ainda não aparecem e mecanismos ficam parados. Se algo estiver diferente, a Oficina manda: o jogo só mostra.</p></section>
+
+<section><h2>11. Catálogo e teste de percursos</h2>
+<p><b>Catálogo</b> abre os 310 mundos e 400 cômodos para usar de base. Para checar se um mundo tem o que o bichinho alcança andando, o XODÓ tem a ferramenta <code>E:\PROJETOS\XODO\PROGRAMA\ferramentas\percursos_studio.mjs</code> (relatório em <code>PERCURSOS_STUDIO.md</code>): mostra quais mundos têm baús ou criaturas fora de alcance.</p></section>
+
+<section><h2>12. Para quem quer mexer no código</h2>
+<table><tr><th>Arquivo (<code>js\</code>)</th><th>O que faz</th></tr>
+<tr><td><code>00-core.js</code></td><td>motor do editor, peças e desenho das faces</td></tr>
+<tr><td><code>v32-render.js</code></td><td>desenho 3D com profundidade (WebGL) e o círculo pulsante do personagem atrás de parede</td></tr>
+<tr><td><code>v32-editor.js</code>, <code>v32-selection-help.js</code></td><td>edição, seleção e balões</td></tr>
+<tr><td><code>v33-motion.js</code>, <code>v33-tools.js</code>, <code>v33-furniture-data.js</code></td><td>movimentos, ferramentas novas e modelos de móveis</td></tr>
+<tr><td><code>23-simulation.js</code></td><td>teste com o Tamagotchi</td></tr>
+<tr><td><code>ferramentas\compilar-offline.py</code></td><td>junta tudo nos HTMLs de um arquivo só (rode com <code>python -X utf8</code>)</td></tr></table>
+<p>Depois de editar um arquivo em <code>js\</code>, rode o compilador e copie os três HTMLs <code>XODO_V33_*.html</code> para a raiz. Copie o arquivo antes de mexer; o GitHub guarda o histórico, mas só envie (commit/push) quando decidir.</p></section>
+
+<section><h2>13. Exercícios</h2>
+<ol><li>Faça um quarto 2×2 com cama (cubo), parede e um baú; salve e abra no XODÓ.</li>
+<li>Faça duas plataformas ligadas por uma rampa; veja pelo corte visual por altura.</li>
+<li>Gire a vista até uma parede ficar na frente do ovo e confira o círculo pulsante.</li>
+<li>Crie um móvel no ateliê, ponha preço e catalogue.</li></ol></section>
+<section><h2>14. Fábrica de objetos (5.419 itens)</h2>
+<p>Na aba <b>Biblioteca</b> (e no botão <b>Itens</b> do rodapé) há, logo abaixo do catálogo de peças prontas, o painel <b>🏭 Fábrica de objetos</b>. Ele traz os itens da loja do XODÓ (móveis, comida, peças de robô, ferramentas, gemas, livros, poções, plataformas de trabalho…) e os <b>197 corpos do bichinho</b>.</p>
+<ol><li>Escolha a <b>categoria</b>, a <b>raridade</b> ou pesquise pelo nome. A lista tem 24 itens por página (← →).</li>
+<li>Toque no cartão: a Oficina pede para você tocar no chão. O contorno fica <b>vermelho</b> se estiver bloqueado (parede, outra peça ou fora da área) e normal quando pode colocar.</li>
+<li>Gire com <b>Girar 90°</b>, confirme em <b>✓ Colocar</b>. O item vira um grupo de peças <b>editáveis uma a uma</b> (cor, tamanho, posição).</li>
+<li>Para um item grande (plataformas de trabalho ficam com ~2 u) use uma <b>Área</b> maior que 2×2.</li></ol>
+<p class="aviso">As peças da Oficina são uma versão <b>simples</b> (caixas, cilindros, cones e esferas) do desenho bonito que a fábrica faz. Inclinações fortes viram caixas, cápsulas diagonais viram fileiras de esferas e anéis finos somem. A galeria com as prévias bonitas está em <code>fabrica_saida\itens\galeria_itens.html</code> (abre sem servidor).</p>
+<p><b>Para quem quer gerar mais:</b> a fábrica é Python em <code>ferramentas\fabrica\</code>. <code>catalogo.py especificar</code> monta o catálogo e as peças, <code>catalogo.py renderizar</code> desenha as prévias (cerca de 8 minutos), <code>galeria.py</code> refaz a galeria e <code>exportar_studio.py</code> grava <code>js\fabrica-data.js</code> (depois rode <code>ferramentas\compilar-offline.py</code>). Para um desenho novo, acrescente uma função em <code>itens_b.py</code> (veja as vizinhas: caixas <code>rbox</code>, cilindros <code>cyl</code>, esferas <code>sph</code>, cápsulas <code>cap</code>, anéis <code>tor</code>) e registre-a no dicionário da família. Os preços, a revenda (máximo 75 %) e a raridade são <b>propostas</b> em <code>catalogo.py</code>, feitas para você ajustar.</p></section>
+<section><h2>15. Os 60 mundos de terreno novos</h2>
+<p>Além dos 310 mundos antigos, há 60 terrenos para ensinar o bichinho a andar: degraus, ladeiras, pontes, cavernas, andares, plataformas altas e planícies, em <code>mundos\</code> com os nomes <code>t00</code> a <code>t59</code> (aparecem no catálogo). O gerador é <code>ferramentas\gerador-terrenos.py</code>; rode de novo para refazer os 60 sem tocar nos outros. A conferência de alcance (dá para chegar em tudo?) é só por geometria, não prova que o bichinho consegue subir cada degrau.</p></section>
+</main></body></html>

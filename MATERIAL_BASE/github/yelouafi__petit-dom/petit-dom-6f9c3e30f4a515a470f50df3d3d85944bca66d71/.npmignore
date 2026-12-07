@@ -1,0 +1,14 @@
+# dev-oly folders
+.babelrc*
+.eslintrc*
+.bookignore
+.vscode
+book.json
+test
+examples
+
+# doc folders
+test
+docs
+examples
+_book

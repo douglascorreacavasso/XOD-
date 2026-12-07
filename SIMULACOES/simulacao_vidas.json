@@ -1,0 +1,278 @@
+{
+ "quando": "2026-12-06T12:30:24.062Z",
+ "vidas": 300,
+ "dias": 90,
+ "segundos": 45.1,
+ "formas": 63,
+ "alcancadas": 51,
+ "nunca_alcancadas": [
+  "rabisco",
+  "corisco",
+  "vagalume",
+  "pluma",
+  "carvaozinho",
+  "nevoeiro",
+  "algodao",
+  "penugem",
+  "morcegao",
+  "espanador",
+  "lenda_arcoiris",
+  "lenda_maestra"
+ ],
+ "invariantesQuebrados": 0,
+ "por_forma": {
+  "capsula": {
+   "vidas": 300,
+   "dias_medios": null
+  },
+  "faisca": {
+   "vidas": 114,
+   "dias_medios": 0
+  },
+  "pipoquinha": {
+   "vidas": 114,
+   "dias_medios": 0.1
+  },
+  "rabisco": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "bolota": {
+   "vidas": 51,
+   "dias_medios": 1.1
+  },
+  "parafuso": {
+   "vidas": 45,
+   "dias_medios": 1.1
+  },
+  "pirilampo": {
+   "vidas": 45,
+   "dias_medios": 1.1
+  },
+  "xodozao": {
+   "vidas": 45,
+   "dias_medios": 4.1
+  },
+  "ranzinza": {
+   "vidas": 6,
+   "dias_medios": 4.1
+  },
+  "trator": {
+   "vidas": 45,
+   "dias_medios": 4.1
+  },
+  "corisco": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "professor": {
+   "vidas": 45,
+   "dias_medios": 4.1
+  },
+  "vagalume": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "guardiao": {
+   "vidas": 49,
+   "dias_medios": 11.1
+  },
+  "inventor": {
+   "vidas": 15,
+   "dias_medios": 11.1
+  },
+  "maestro": {
+   "vidas": 18,
+   "dias_medios": 11.1
+  },
+  "lendario": {
+   "vidas": 91,
+   "dias_medios": 44
+  },
+  "brasa": {
+   "vidas": 58,
+   "dias_medios": 0
+  },
+  "luar": {
+   "vidas": 128,
+   "dias_medios": 0
+  },
+  "pluma": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "fagulha": {
+   "vidas": 58,
+   "dias_medios": 0.1
+  },
+  "carvaozinho": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "estrelinha": {
+   "vidas": 128,
+   "dias_medios": 0.1
+  },
+  "nevoeiro": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "algodao": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "penugem": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "violinha": {
+   "vidas": 36,
+   "dias_medios": 1.1
+  },
+  "ledor": {
+   "vidas": 24,
+   "dias_medios": 1.1
+  },
+  "brotinho": {
+   "vidas": 23,
+   "dias_medios": 1.1
+  },
+  "pincel": {
+   "vidas": 21,
+   "dias_medios": 1.1
+  },
+  "pixel": {
+   "vidas": 11,
+   "dias_medios": 1.1
+  },
+  "saltitao": {
+   "vidas": 19,
+   "dias_medios": 1.1
+  },
+  "corujinha": {
+   "vidas": 16,
+   "dias_medios": 1.1
+  },
+  "gulosinho": {
+   "vidas": 5,
+   "dias_medios": 1.1
+  },
+  "faxineiro": {
+   "vidas": 4,
+   "dias_medios": 1.1
+  },
+  "cantarolo": {
+   "vidas": 23,
+   "dias_medios": 4.1
+  },
+  "zumbidor": {
+   "vidas": 13,
+   "dias_medios": 4.1
+  },
+  "sabichao": {
+   "vidas": 19,
+   "dias_medios": 4.1
+  },
+  "distraido": {
+   "vidas": 5,
+   "dias_medios": 4.1
+  },
+  "girassolzao": {
+   "vidas": 20,
+   "dias_medios": 4.1
+  },
+  "trepadeira": {
+   "vidas": 3,
+   "dias_medios": 4.1
+  },
+  "pintor": {
+   "vidas": 19,
+   "dias_medios": 4.1
+  },
+  "rabiscador": {
+   "vidas": 2,
+   "dias_medios": 4.1
+  },
+  "androide": {
+   "vidas": 9,
+   "dias_medios": 4.1
+  },
+  "glitch": {
+   "vidas": 2,
+   "dias_medios": 4.1
+  },
+  "velocista": {
+   "vidas": 16,
+   "dias_medios": 4.1
+  },
+  "pulador": {
+   "vidas": 3,
+   "dias_medios": 4.1
+  },
+  "corujamor": {
+   "vidas": 16,
+   "dias_medios": 4.1
+  },
+  "morcegao": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "barrigudo": {
+   "vidas": 1,
+   "dias_medios": 4.1
+  },
+  "chef": {
+   "vidas": 4,
+   "dias_medios": 4.1
+  },
+  "brilhante": {
+   "vidas": 4,
+   "dias_medios": 4.1
+  },
+  "espanador": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "cientista": {
+   "vidas": 39,
+   "dias_medios": 11.1
+  },
+  "jardineiro": {
+   "vidas": 47,
+   "dias_medios": 11.1
+  },
+  "artista": {
+   "vidas": 35,
+   "dias_medios": 11.1
+  },
+  "atleta": {
+   "vidas": 41,
+   "dias_medios": 11.1
+  },
+  "cozinheiro": {
+   "vidas": 22,
+   "dias_medios": 11.1
+  },
+  "sonhador": {
+   "vidas": 34,
+   "dias_medios": 11.1
+  },
+  "lenda_arcoiris": {
+   "vidas": 0,
+   "dias_medios": null
+  },
+  "lenda_criador": {
+   "vidas": 23,
+   "dias_medios": 44
+  },
+  "lenda_noturna": {
+   "vidas": 16,
+   "dias_medios": 44
+  },
+  "lenda_maestra": {
+   "vidas": 0,
+   "dias_medios": null
+  }
+ },
+ "erros": []
+}

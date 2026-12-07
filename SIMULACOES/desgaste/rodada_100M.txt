@@ -1,0 +1,2 @@
+cenários: 100000000
+violações: {'nao_finito': 0, 'nao_positivo': 0, 'monotonia_v': 0, 'monotonia_carga': 0, 'monotonia_incl': 0, 'monotonia_choque': 0, 'nivel_baixo_com_dano': 0, 'vida_menor_1min': 0, 'vida_muito_longa_info': 94936}

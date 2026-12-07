@@ -1,0 +1,4 @@
+Origem: https://github.com/mille-okws/pestinha
+Licença: GPL-3.0
+Baixado em: 17/11/2026 19:02 (zip do GitHub, sem executar nada)
+Pestinha é um pet virtual de desktop para Windows, com rede neural pulsada, emoções e personalidade que evolui com o usuário. Ele aprende com carinho e consequê

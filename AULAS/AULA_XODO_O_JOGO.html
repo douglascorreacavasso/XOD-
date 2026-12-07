@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula: XODÓ (o bichinho)</title>
+<style>:root{--bg:#f6f3f8;--card:#fffdfd;--tx:#3a3340;--sub:#76707c;--ac:#8a6fb0;--bd:#e5dfea;--ok:#5f9378}
+@media (prefers-color-scheme:dark){:root{--bg:#262230;--card:#2f2a3a;--tx:#ece8f2;--sub:#b7b0c2;--ac:#c1a9e6;--bd:#443d52;--ok:#8fcaa6}}
+body{font:16px/1.6 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);margin:0}main{max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:26px}h2{font-size:20px;border-bottom:1px solid var(--bd);padding-bottom:4px;margin-top:1.6em}section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--sub)}
+code{background:rgba(127,127,127,.14);border-radius:5px;padding:1px 5px}.sub{color:var(--sub)}.aviso{border-left:4px solid var(--ac);padding:4px 12px;background:rgba(138,111,176,.1);border-radius:6px}</style></head><body><main>
+<h1>Aula: XODÓ, o bichinho virtual</h1>
+<p class="sub">Para o doug aprender a mexer no jogo. O <b>XODÓ</b> é um programa. A <b>Oficina</b> (onde você constrói terrenos e móveis) é <b>outro</b> programa, com aula própria (<code>AULA_OFICINA_CONSTRUIR_MUNDOS.html</code>). Um não depende do outro: o XODÓ só recebe o que a Oficina entrega, em arquivo.</p>
+
+<section><h2>1. Para abrir</h2>
+<p>Atalho <b>XODÓ</b> na pasta <code>E:\PROJETOS NERAEL\32 - XODÓ – bichinho virtual que evolui</code>. Abre numa janela e o jogo salva sozinho. No celular, use a pasta <code>CELULAR</code> (a mesma vida, versão compacta).</p>
+<p class="aviso">Perdeu-se? Clique em <b>❓ Tour</b> (barra de abas): balões apontam cada controle, na ordem.</p></section>
+
+<section><h2>2. A vida do bichinho</h2>
+<table><tr><th>O que você vê</th><th>Para que serve</th></tr>
+<tr><td>Barras Energia, Alegria, Higiene, Sono, Saúde</td><td>Quando uma cai muito, ele fica mal-humorado ou doente. Não deixe zerar: sem cuidado ele hiberna e, se a integridade acaba, a vida termina.</td></tr>
+<tr><td>"Pode evoluir em N min"</td><td>Cada estágio tem um tempo mínimo. Cuidar bem, treinar e conversar decidem <b>em qual forma</b> ele evolui (são 63 formas).</td></tr>
+<tr><td>Erros de cuidado</td><td>Cada falha de cuidado conta. Poucos erros levam a formas melhores.</td></tr></table></section>
+
+<section><h2>3. Aba por aba</h2>
+<table><tr><th>Aba</th><th>O que fazer lá</th></tr>
+<tr><td><b>Cuidar</b></td><td>🛢️ Óleo, 🧹 Limpar, 💡 Luz (para dormir), 💊 Remédio, 🤗 Carinho, ⏰ Acordar, 😠 Bronca, 📣 Atender o chamado. E o <b>inventário de comida</b>: busque pelo nome, escolha a categoria (De robô, Frutas, Carnes…). Você começa com poucas unidades; mais comida só vem vencendo desafios.</td></tr>
+<tr><td><b>Brincar e treinar</b></td><td>Treinos (boxe no saco de pancada, etc.) sobem atributos. Alguns treinos só abrem em certo nível ("Desbloqueia no nível N").</td></tr>
+<tr><td><b>Conversar</b></td><td>Ensine palavras novas. Ele aprende e guarda.</td></tr>
+<tr><td><b>Objetos</b></td><td>Objetos que ele gosta, com nome ao passar o mouse. Ele aprende (aprendizado de máquina simples) quais objetos ajudam em que necessidade, e também aprende com o que você ignora.</td></tr>
+<tr><td><b>Mundo</b></td><td>Mapa do dia, pesca, masmorra, achados e passeios. Achados aparecem enquanto ele anda: <b>clique a tempo</b> ou ele ignora.</td></tr>
+<tr><td><b>Trabalho</b> / <b>Construir</b></td><td>Moedas e habitat (casa desenhável, porta dos mundos). Foram feitos na outra conversa; veja o ❓ Tour.</td></tr>
+<tr><td><b>Roupas</b></td><td>22 peças e a seção <b>Corpos</b>: padrão, bichinho, meio bicho/meio robô, robô e <b>humanoide</b> (versão simples do Nerael).</td></tr>
+<tr><td><b>Mundos de fora</b></td><td>Recebe mundos prontos (ver seção 5).</td></tr>
+<tr><td><b>Evolução</b>, <b>Diário</b>, <b>Ajustes</b></td><td>Árvore de formas, o que aconteceu, voz/sons e velocidade do tempo.</td></tr></table></section>
+
+<section><h2>4. Ferramentas da tela</h2>
+<p>Na barra sobre o bichinho: <b>Tocar nos objetos</b>, <b>Agarrar e soltar</b> (pegue o Xodó e solte na cama, por exemplo), <b>Limpar sujeira e manchas</b> (vassoura) e <b>Consertar</b>. Clique na lâmpada para mudar o ambiente. Botão 🔍 abre o Xodó de perto para girar em 360°.</p></section>
+
+<section><h2>5. Visitar um mundo feito na Oficina</h2>
+<ol><li>Na Oficina, salve o mundo (<b>Salvar projeto</b>): sai um arquivo <code>.json</code>.</li>
+<li>No XODÓ, aba <b>Mundos de fora</b> → <b>📂 Abrir mundo da Oficina (.json)</b> → escolha o arquivo.</li>
+<li>O Xodó aparece no ponto de nascimento do mundo, anda sozinho, desvia das peças e a câmera o segue. Se ele ficar <b>atrás de uma parede</b>, aparece um círculo rosa pulsante em volta dele.</li>
+<li><b>🏠 Voltar para casa</b> sai do mundo.</li></ol>
+<p class="aviso">Limites de hoje: ele não sobe plataformas altas; mecanismos (muros que andam) ficam parados; só a cor das peças vale (sem textura). Peças de formas raras (estrela, trapézio…) entram como caixas.</p>
+<p>Se a biblioteca com os 310 mundos estiver no computador, a mesma aba lista e abre por nome.</p></section>
+
+<section><h2>6. Como mexer no programa (para quem quer editar)</h2>
+<p>Pasta: <code>E:\PROJETOS\XODO\PROGRAMA\web</code>. Cada arquivo tem uma função só:</p>
+<table><tr><th>Arquivo</th><th>Mexa aqui para…</th></tr>
+<tr><td><code>xodo.js</code></td><td>regras da vida: necessidades, evolução, cuidado</td></tr>
+<tr><td><code>evolucoes.js</code></td><td>as 63 formas e a tabela de quem evolui para quem</td></tr>
+<tr><td><code>comidas.js</code> / <code>objetos.js</code></td><td>comidas e objetos (efeitos e categorias)</td></tr>
+<tr><td><code>roupas.js</code> / <code>corpos.js</code></td><td>roupas e estilos de corpo</td></tr>
+<tr><td><code>mundo.js</code> / <code>achados.js</code></td><td>mapa do dia, pesca, masmorra, achados</td></tr>
+<tr><td><code>quarto.js</code></td><td>o quarto 3D e seus objetos</td></tr>
+<tr><td><code>studio_dados.js</code> / <code>studio3d.js</code></td><td>ler e desenhar mundos vindos da Oficina</td></tr>
+<tr><td><code>app.js</code></td><td>a tela (abas e laço principal)</td></tr></table>
+<p><b>Regras de segurança:</b> copie o arquivo antes (<code>arquivo.antes_AAAAMMDD</code>); não renomeie nem apague tabelas do grafo; depois de mexer, rode o estresse: <code>node E:\PROJETOS\_COMUM\_NUCLEO_ROBOS\testes\estresse_logica.mjs</code> (deve dar 445/445). O jogo tem também o aprendizado em grafo (<code>xodo.gep.sqlite</code>) que o Nerael vai absorver depois.</p></section>
+
+<section><h2>7. Exercícios</h2>
+<ol><li>Cuide do bichinho por um dia simulado (Ajustes → velocidade) e veja em qual forma ele evolui.</li>
+<li>Ensine duas palavras e veja no Diário.</li>
+<li>Abra um mundo da Oficina e faça ele ficar atrás de uma parede (gire a câmera) para ver o círculo.</li>
+<li>Edite <code>comidas.js</code>: acrescente uma comida de robô, abra o jogo e ache no inventário.</li></ol></section>
+<section><h2>8. Corpos novos do bichinho (06/12)</h2>
+<p>Na aba <b>Roupas</b> (libera com o nível de desenvolvimento) há agora uma seção de <b>corpos</b>: 197 opções, bem além das 15 formas esquemáticas antes. São <b>80 formatos</b> diferentes (ovo, aranha, cobra, polvo, escavadeira, guindaste, drone, libélula, tartaruga, mecha, humanoide…) e <b>117 corpos modulares</b> (base de bola, disco, esteiras, rodas, pernas, hélices ou mola, com braços e garras).</p>
+<ol><li>Filtre pelo <b>grupo</b> (Formatos ou Modulares). Cada corpo tem uma <b>fase</b> de 0 a 9: do corpo só com visão e motores simples, passando pela primeira garra, braços, rodas e pernas, até o humanoide completo.</li>
+<li>Toque no cartão para ver a prévia e vestir. <b>Abrir no 3D</b> mostra o corpo girando (zoom de 360°).</li>
+<li>A fase de cada corpo aparece no cartão. <b>Hoje todos estão liberados</b>; trancar por fase (começar só com visão e motores simples e ganhar a garra, o 2º braço e as pernas com dinheiro) é a próxima etapa, ainda não feita.</li></ol>
+<p class="aviso">As roupas ainda <b>não</b> se ajustam aos corpos novos (só ao corpo padrão e ao humanoide). O rosto vivo aparece na tela dos corpos que têm tela.</p>
+<p><b>Para quem quer criar corpo novo:</b> os desenhos ficam em <code>ferramentas\fabrica\corpos.py</code> e <code>corpos_mod.py</code> na pasta do Studio; <code>exportar_corpos.py</code> gera <code>web\corpos_v2.js</code> e as prévias em <code>web\assets\corpos\</code>. O jogo monta o corpo em <code>web\corpos_modelos.js</code>. Depois de mexer, rode o estresse (deve dar 445/445).</p></section>
+</main></body></html>

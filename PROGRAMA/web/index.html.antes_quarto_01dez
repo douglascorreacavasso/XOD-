@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XODÓ — bichinho virtual que evolui</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.nec{display:grid;grid-template-columns:78px 1fr 30px;gap:6px;align-items:center;font-size:12px;margin:5px 0}
+.nec .barra{height:10px}.nec b{font-weight:600;text-align:right;color:var(--sub)}
+.alerta{padding:8px 10px;border-radius:10px;background:rgba(255,80,80,.18);border:1px solid rgba(255,80,80,.45);font-size:12.5px;margin:6px 0}
+.forma{display:flex;gap:8px;align-items:center;padding:7px;border-radius:10px;border:1px solid var(--borda);margin:4px 0;font-size:12.5px}
+.forma.nao{opacity:.45}.forma .bol{width:22px;height:22px;border-radius:50%;flex:none}
+.arvore h4{font-size:11px;color:var(--sub);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.6px}
+.jogo{padding:10px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid var(--borda);margin:6px 0}
+.forca{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#3a2a40,#3a2a40 60%,#2fbf6a 60%,#2fbf6a 80%,#3a2a40 80%)}
+.forca i{position:absolute;top:-3px;width:6px;height:28px;border-radius:3px;background:#fff}
+</style>
+<script type="importmap">{"imports":{"three":"/nucleo/vendor/three/three.module.min.js","three/addons/":"/nucleo/vendor/three/addons/"}}</script>
+</head>
+<body>
+<div class="janela">
+  <div class="fita" id="fita">
+    <span class="marca"><i>✦</i>XODÓ</span>
+    <button class="b on" data-aba="cuidar">Cuidar</button>
+    <button class="b" data-aba="brincar">Brincar e treinar</button>
+    <button class="b" data-aba="conversar">Conversar</button>
+    <button class="b" data-aba="evolucao">Evolução</button>
+    <button class="b" data-aba="diario">Diário</button>
+    <span class="sep"></span>
+    <button class="b" data-aba="ajustes">Ajustes</button>
+    <button class="b" data-aba="ajuda">Ajuda</button>
+    <button class="b" id="bLetra" title="Letra maior ou menor">A+</button>
+  </div>
+  <div class="corpo">
+    <div class="vidro lateral" id="lateral">
+      <h3 id="nomeXodo">—</h3>
+      <div class="dica" id="formaXodo"></div>
+      <div id="alerta"></div>
+      <div id="necessidades"></div>
+      <h3>Vida</h3>
+      <div class="texto" id="vida"></div>
+    </div>
+    <div class="vidro cena" id="cena">
+      <div class="hud"><span class="pill" id="hudEstagio">—</span><span class="pill" id="hudEmocao">—</span><span class="pill" id="hudTempo">tempo real</span></div>
+      <div class="hud-dir"><button class="btn s" id="bVoz">🔊 Voz</button></div>
+      <div class="balao" id="balao"></div>
+      <div class="rodape-cena"><span class="pill" id="ultima">pronto</span><button class="btn ok" id="bGostei">👍 Gostei</button><button class="btn ruim" id="bNao">👎 Não gostei</button><span class="pill" id="pillGep">aprendizado: …</span></div>
+    </div>
+    <div class="vidro painel" id="painel"></div>
+  </div>
+  <div class="status"><span id="stMotor">3D: …</span><span id="stFps">— qps</span><span id="stIdade">—</span><span id="stGep">grafo: …</span><span id="stSalvo">—</span></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
