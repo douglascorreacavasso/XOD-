@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import * as R from '../web/regras_jogo.js';
 import * as D from '../web/desgaste.js';
-import { novoXodo } from '../web/xodo.js';
+import { novoXodo, validar } from '../web/xodo.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 let ok = 0, falhas = [];
@@ -85,6 +85,31 @@ T('NIVEL_FASE crescente', R.NIVEL_FASE.every((n, i, a) => !i || n >= a[i - 1]));
 T('carregador rende pouco', R.CARREGADOR_ENERGIA_POR_USO < 30);
 { const X = novoXodo('t'); X.n.energia = 10; T('comida sem encostar não alimenta', !R.comerSeEncostou(X, 'maca', 20, false).ok && X.n.energia === 10); T('encostando, alimenta', R.comerSeEncostou(X, 'maca', 20, true).ok && X.n.energia === 30); }
 
+// ---- 07/12 2ª leva: 1ª viagem grátis, mundo lembrado, apontar (Livro Mestre 18.2, 18.3, 5.2)
+{ const X = novoXodo('t'); T('1ª viagem é grátis', R.primeiraViagemGratis(X)); T('usa a 1ª viagem uma vez', R.usarPrimeiraViagem(X) && !R.primeiraViagemGratis(X) && !R.usarPrimeiraViagem(X));
+  const Y = novoXodo('t'); Y.portal = { pagos: 2 }; T('quem já pagou não ganha a 1ª grátis', !R.primeiraViagemGratis(Y));
+  const Z = novoXodo('t'); R.lembrarMundo(Z, 'm1', 'Ilha', 1000); const m = R.lembrarMundo(Z, 'm1', 'Ilha', 2000); T('mundo lembrado entre visitas', m.visitas === 2 && m.primeira === 1000 && m.ultima === 2000);
+  for (let i = 0; i < 260; i++) R.lembrarMundo(Z, 'w' + i, 'w', 3000 + i); T('memória de mundos limitada a 200', Object.keys(Z.mundosLembrados).length <= 200);
+  const V = validar(JSON.parse(JSON.stringify(Z))); T('validar conserva mundos lembrados', V.mundosLembrados?.w259?.visitas === 1 && Object.keys(V.mundosLembrados).length <= 200);
+  const O = novoXodo('t'); T('ovo não anda quando apontam', R.decidirApontar(O, 0).acao === 'nao_consegue');
+  const A = novoXodo('t'); A.estagio = 'crianca'; A.n.energia = 80; A.n.alegria = 80; A.apontar = { foi: 20 }; T('treinado e disposto vai', R.decidirApontar(A, 0.1).acao === 'vai');
+  T('mesmo treinado, às vezes recusa (não é obediência)', R.decidirApontar(A, 0.999).acao === 'recusa');
+  A.n.energia = 5; T('sem energia recusa', R.decidirApontar(A, 0).acao === 'recusa');
+  A.n.energia = 80; A.dormindo = true; T('dormindo ignora', R.decidirApontar(A, 0).acao === 'ignora'); A.dormindo = false;
+  const N = novoXodo('t'); N.estagio = 'bebe'; N.n.energia = 80; T('sem treino às vezes não entende', R.decidirApontar(N, 0.05).acao === 'nao_entende');
+  R.registrarApontar(N, 'vai'); R.registrarApontar(N, 'recusa'); T('conta os pedidos', N.apontar.pedidos === 2 && N.apontar.foi === 1 && N.apontar.recusou === 1);
+  let foi = 0; for (let i = 0; i < 400; i++) { const d = R.decidirApontar(N); R.registrarApontar(N, d.acao); if (d.acao === 'vai') foi++; } T('aprende o gesto com o tempo', N.apontar.foi > 40 && foi > 100, `foi=${foi}`); }
+
+// ---- 14.3 trabalho
+T('fórmula do livro (4 certos, tudo 1)', R.pagamentoTrabalho({ N: 4, Q: 1, V: 1, U: 1, E: 1 }) === 4);
+T('cansado rende metade', R.pagamentoTrabalho({ N: 4, Q: 1, V: 1, U: 1, E: 0 }) === 2);
+T('lixo não paga', R.pagamentoTrabalho({ N: NaN, Q: Infinity }) === 0);
+{ const X = novoXodo('t'); X.n.energia = 80; const m0 = X.economia.moedas; const a = R.concluirTrabalho(X, { chave: 's1', N: 4, total: 4 }); const b = R.concluirTrabalho(X, { chave: 's1', N: 4, total: 4 });
+  T('paga uma vez só o mesmo pedido', a.ganho > 0 && b.ganho === 0 && b.repetido && X.economia.moedas === m0 + a.ganho);
+  T('trabalho gasta energia', X.n.energia === 80 - 2 * R.TRABALHO_ENERGIA);
+  X.n.energia = 10; T('sem energia não trabalha', !R.concluirTrabalho(X, { chave: 's2', N: 4, total: 4 }).ok);
+  const V = validar(JSON.parse(JSON.stringify(X))); T('validar guarda o que já foi pago', V.economia.pagos.includes('s1')); }
+
 // ---- 100 mil ciclos de ataque: entradas lixo, extremas e sequências aleatórias; nada pode lançar erro nem gerar NaN/negativo/estouro
 const ciclos = Math.max(1000, Math.floor(+process.argv[2] || 100000));
 let s = 123456789; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -104,7 +129,7 @@ const checar = (op) => {
   if (bad.length) { erros++; if (erros < 6) falhas.push(`ataque após ${op}: ${bad.join('; ')}`); }
 };
 for (let i = 0; i < ciclos; i++) {
-  const op = Math.floor(rnd() * 14); ultimaOp = 'op' + op;
+  const op = Math.floor(rnd() * 16); ultimaOp = 'op' + op;
   try {
     switch (op) {
       case 0: X.estagio = pick(estagios); X.inventarioComida = R.guardarNaBolsa(X.inventarioComida, X.estagio, pick(['maca', 'bateria', '__proto__', 'x']), Math.floor(rnd() * 80) - 10).inv; break;
@@ -120,6 +145,8 @@ for (let i = 0; i < ciclos; i++) {
       case 10: R.garantirPecas(X, pick(['rodas', 'esteira', 'pernas', 'voo', 'xx', undefined, 123]), rnd() < .5); break;
       case 11: R.desgastarTrecho(X, { terreno: pick(terrenos), minutos: pick([lixo(), rnd() * 120, 1e7]), v: pick([lixo(), rnd() * 4]), carga: pick([lixo(), rnd() * 5]), incl: pick([lixo(), rnd() * 90]), choque: pick([lixo(), rnd() * 3]), bateria: pick([lixo(), rnd() * 100]), manut: pick([lixo(), rnd()]), nivel: pick([lixo(), Math.floor(rnd() * 100)]) }); break;
       case 12: { const peca = pick(['roda', 'motor', 'perna', 'xx']); R.consertarPeca(X, peca, pick([lixo(), 60, 5000])); R.eficienciaDaLocomocao(X, pick(['rodas', 'xx', undefined])); R.resumoDesgaste(X); break; }
+      case 14: { R.lembrarMundo(X, pick(['a', lixo(), 'b']), pick([lixo(), 'n'])); R.usarPrimeiraViagem(X); const d = R.decidirApontar(X, pick([lixo(), rnd()])); R.registrarApontar(X, d.acao); if (!d.acao) throw new Error('apontar sem ação'); break; }
+      case 15: { const r = R.concluirTrabalho(X, { chave: pick(['a', lixo(), 'b']), N: pick([lixo(), 3, 1e9]), total: pick([lixo(), 4]) }); if (r.ok && !(r.ganho >= 0 && Number.isFinite(X.economia.moedas))) throw new Error('trabalho quebrou moedas'); break; }
       case 13: R.comerSeEncostou(X, 'maca', pick([lixo(), 20]), rnd() < .5); R.corpoLiberado({ fase: pick([lixo(), 3, 12]) }, pick([lixo(), 40])); R.precoMundo(pick([lixo(), 3]), pick([lixo(), 400])); break;
     }
     checar(ultimaOp);

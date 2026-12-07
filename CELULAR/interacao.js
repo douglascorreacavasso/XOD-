@@ -9,11 +9,11 @@ export const MODOS = { tocar: { icone: '👆', nome: 'Tocar', dica: 'Clique nos 
   martelo: { icone: '🔨', nome: 'Consertar', dica: 'Clique em um objeto quebrado para consertá-lo.' } };
 
 export function criarInteracao(deps) {
-  const { renderer, camera, controles, quarto, pet, pos, dica, aoUsar, aoSujeira, aoPetToque, aoPetDuplo, aoSoltarPet, aoSoltarObjeto, aoNomear, aoConsertar, aoImpactoPet, aoImpactoObjeto } = deps;
+  const { aoApontar, renderer, camera, controles, quarto, pet, pos, dica, aoUsar, aoSujeira, aoPetToque, aoPetDuplo, aoSoltarPet, aoSoltarObjeto, aoNomear, aoConsertar, aoImpactoPet, aoImpactoObjeto } = deps;
   const el = renderer.domElement; el.style.touchAction = 'none';
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ponto = new THREE.Vector3();
   const est = { modo: 'tocar', segurando: null, selecionado:null, elevacao: 0, queda: null, voos: [], sobre: null, movimento:null };
-  let ini = null,toquePetT=0,toquePetTimer=0,secundario=null,ultimoCarinho=null,carinhoDist=0;
+  let apontarT=0,apontarXZ=null,ini = null,toquePetT=0,toquePetTimer=0,secundario=null,ultimoCarinho=null,carinhoDist=0;
 
   const alvos = () => { const l = quarto.oculto ? [] : [...quarto.objs.values()].filter(o=>o.grupo.visible&&!o.quebrado).map(o => o.grupo); if (!quarto.oculto) l.push(...quarto.sujeiras); const m = pet(); if (m) l.push(m); return l; };
   function achar(ev) {
@@ -101,6 +101,13 @@ export function criarInteracao(deps) {
       else if (a.tipo === 'objeto' && est.modo === 'tocar') { if (ev.pointerType === 'touch') mostrarDica(ev, a); aoUsar(a.id); }
       else if (a.tipo === 'objeto' && est.modo === 'martelo') aoConsertar?.(a.id);
       else if (a.tipo === 'pet' && est.modo === 'tocar'){const agora=performance.now();if(agora-toquePetT<360){clearTimeout(toquePetTimer);toquePetT=0;aoPetDuplo?.();}else{toquePetT=agora;toquePetTimer=setTimeout(()=>{aoPetToque();toquePetT=0;},360);}}
+    }
+    // Livro Mestre 5.2: um toque no chão chama a atenção; dois toques no mesmo lugar = "vá até ali".
+    // Ele pode aceitar, hesitar, recusar ou não entender (quem decide é o app, pelas necessidades e memória dele).
+    else if (mov < 8 && dur < 600 && !ini.a && est.modo === 'tocar' && aoApontar) {
+      const pt = noPlano(ev, 0);
+      if (pt) { const agora = performance.now(), perto = apontarXZ && Math.hypot(pt.x - apontarXZ.x, pt.z - apontarXZ.z) < 60;
+        const duplo = agora - apontarT < 420 && perto; apontarT = duplo ? 0 : agora; apontarXZ = { x: pt.x, z: pt.z }; aoApontar(pt.x, pt.z, duplo); }
     }
     ini = null;
   });

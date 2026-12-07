@@ -171,3 +171,54 @@ export { intensidade, estadoDaVida };
 // Base de carregamento: fixa e grátis, mas rende pouco. Comida só dá energia quando ele ENCOSTA nela.
 export const CARREGADOR_ENERGIA_POR_USO = 8;                         // antes 30
 export function comerSeEncostou(X, id, energia, encostou) { if (!encostou) return { ok: false, texto: 'Ele só come se encostar na comida.' }; X.n.energia = clamp(num(X.n.energia) + num(energia), 0, 100); return { ok: true }; }
+
+// ---------------------------------------------------------------- 07/12 (2ª leva, conferência com o Livro Mestre)
+// 18.2: a primeira viagem pela porta é grátis (depois cada ida é paga; a volta é sempre grátis).
+export function primeiraViagemGratis(X) { return !(X && X.portal && (X.portal.usouPrimeira || (X.portal.pagos || 0) > 0)); }
+export function usarPrimeiraViagem(X) { if (!primeiraViagemGratis(X)) return false; X.portal = X.portal || {}; X.portal.usouPrimeira = true; return true; }
+// 18.3: o mundo é lembrado entre visitas (quantas vezes foi, quando, o que trouxe de lá).
+export function lembrarMundo(X, id, nome, agora = Date.now()) {
+  if (!X || !id) return null; X.mundosLembrados = X.mundosLembrados && typeof X.mundosLembrados === 'object' ? X.mundosLembrados : {};
+  const k = String(id).slice(0, 40), m = X.mundosLembrados[k] || { nome: String(nome || k).slice(0, 60), visitas: 0, primeira: agora, ultima: 0, trouxe: 0 };
+  m.visitas++; m.ultima = agora; X.mundosLembrados[k] = m;
+  const ks = Object.keys(X.mundosLembrados); if (ks.length > 200) { ks.sort((a, b) => X.mundosLembrados[a].ultima - X.mundosLembrados[b].ultima); delete X.mundosLembrados[ks[0]]; }
+  return m;
+}
+// 5.2: um toque chama a atenção; dois toques = "vá até ali". Ele pode aceitar, hesitar, recusar ou não entender.
+// A decisão vem do estado dele (estágio, sono, descanso, energia, vínculo) e do quanto já aprendeu o gesto — não é obediência automática.
+export function decidirApontar(X, r = Math.random()) {
+  if (!X) return { acao: 'ignora', motivo: 'sem xodó' };
+  if (X.estagio === 'ovo') return { acao: 'nao_consegue', motivo: 'ainda é ovo: percebe, mas não anda' };
+  if (X.dormindo || X.hibernando) return { acao: 'ignora', motivo: 'está dormindo' };
+  if (descansando(X)) return { acao: 'recusa', motivo: 'está zonzo, descansando' };
+  const n = X.n || {}, energia = num(n.energia, 50), alegria = num(n.alegria, 50);
+  if (energia < 12) return { acao: 'recusa', motivo: 'sem energia' };
+  const ap = X.apontar && typeof X.apontar === 'object' ? X.apontar : {}, aprendido = Math.min(1, (num(ap.foi, 0)) / 12);
+  if (aprendido < 0.25 && r < 0.35 * (1 - aprendido * 4)) return { acao: 'nao_entende', motivo: 'ainda não entende bem o gesto' };
+  const vontade = Math.max(0.15, Math.min(0.9, 0.45 + aprendido * 0.35 + (alegria - 50) / 250 + (energia - 50) / 300));
+  if (r > vontade + 0.07 + (1 - aprendido) * 0.15) return { acao: 'recusa', motivo: 'não quis agora' };
+  if (r > vontade) return { acao: 'hesita', motivo: 'pensou um pouco antes de ir' };
+  return { acao: 'vai', motivo: 'entendeu e foi' };
+}
+export function registrarApontar(X, acao) {
+  if (!X) return; const ap = X.apontar && typeof X.apontar === 'object' ? X.apontar : { pedidos: 0, foi: 0, recusou: 0 };
+  ap.pedidos = (ap.pedidos || 0) + 1; if (acao === 'vai' || acao === 'hesita') ap.foi = (ap.foi || 0) + 1; else if (acao === 'recusa') ap.recusou = (ap.recusou || 0) + 1; X.apontar = ap;
+}
+// 14.3: pagamento do trabalho = arredondar(N × Q × V × U × (0,5 + E/2)), tudo de 0 a 1 menos N (resultados válidos).
+// Repetir um resultado já pago não paga de novo; trabalho gasta energia; sem energia não trabalha.
+export const TRABALHO_ENERGIA = 4;
+export function pagamentoTrabalho({ N = 0, Q = 0, V = 1, U = 1, E = 1 } = {}) {
+  const c = (v) => Math.max(0, Math.min(1, num(v, 0)));
+  return Math.max(0, Math.round(Math.max(0, Math.min(1000, Math.floor(num(N, 0)))) * c(Q) * c(V) * c(U) * (0.5 + c(E) / 2)));
+}
+export function concluirTrabalho(X, { chave, N, total }) {
+  if (!X) return { ok: false, texto: 'sem xodó' }; X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; X.n = X.n || {};
+  if (num(X.n.energia, 0) < 15) return { ok: false, texto: 'Ele está cansado demais para trabalhar.' };
+  const t = Math.max(1, Math.floor(num(total, 1))), n = Math.max(0, Math.min(t, Math.floor(num(N, 0))));
+  const pagos = Array.isArray(X.economia.pagos) ? X.economia.pagos : []; const k = String(chave || '').slice(0, 60), repetido = !!k && pagos.includes(k);
+  const ganho = repetido ? 0 : pagamentoTrabalho({ N: n, Q: n / t, V: 1, U: 1, E: num(X.n.energia, 0) / 100 });
+  X.n.energia = Math.max(0, num(X.n.energia, 0) - TRABALHO_ENERGIA); X.economia.moedas += ganho; X.economia.trabalhos = (X.economia.trabalhos || 0) + 1;
+  X.economia.qualidade = Math.round(((X.economia.qualidade || 0) * (X.economia.trabalhos - 1) + (n / t) * 100) / X.economia.trabalhos);
+  if (k && !repetido && ganho > 0) { pagos.push(k); X.economia.pagos = pagos.slice(-300); }
+  return { ok: true, ganho, repetido, acertos: n, total: t };
+}

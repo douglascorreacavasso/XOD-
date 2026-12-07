@@ -261,9 +261,11 @@ export function validar(x) {
   // 07/12: regras novas (carrinho, portal, descanso após morte, desgaste das peças). Tudo conferido: lixo vira o padrão.
   { const n0 = (v) => Math.max(0, Math.floor(Number(v) || 0)), obj = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}); const mapa = (o, max) => Object.fromEntries(Object.entries(obj(o)).slice(0, max).map(([k, v]) => [String(k).slice(0, 30), n0(v)]));
     const ca = obj(x.carrinho); r.carrinho = { construido: !!ca.construido, onde: String(ca.onde || 'casa').slice(0, 40), itens: mapa(ca.itens, 100) };
-    const po = obj(x.portal); r.portal = { ultimoGiro: n0(po.ultimoGiro), pagos: n0(po.pagos), ultimo: po.ultimo && typeof po.ultimo === 'object' ? { numero: n0(po.ultimo.numero), id: String(po.ultimo.id || '').slice(0, 40), preco: n0(po.ultimo.preco) } : null };
+    const po = obj(x.portal); r.portal = { usouPrimeira: !!po.usouPrimeira, ultimoGiro: n0(po.ultimoGiro), pagos: n0(po.pagos), ultimo: po.ultimo && typeof po.ultimo === 'object' ? { numero: n0(po.ultimo.numero), id: String(po.ultimo.id || '').slice(0, 40), preco: n0(po.ultimo.preco) } : null };
     const de = obj(x.descanso); r.descanso = Number(de.ate) > 0 ? { ate: Number(de.ate), minutos: n0(de.minutos), motivo: String(de.motivo || '').slice(0, 100) } : null;
-    r.sessaoMundo = { itens: mapa(obj(x.sessaoMundo).itens, 100) }; r.mortes = n0(x.mortes);
+    r.sessaoMundo = { itens: mapa(obj(x.sessaoMundo).itens, 100) }; r.mortes = n0(x.mortes); if (r.economia && typeof r.economia === 'object') r.economia.pagos = Array.isArray(x.economia?.pagos) ? x.economia.pagos.filter(k => typeof k === 'string').map(k => k.slice(0, 60)).slice(-300) : [];
+    { const ap = obj(x.apontar); r.apontar = { pedidos: n0(ap.pedidos), foi: n0(ap.foi), recusou: n0(ap.recusou) }; }
+    r.mundosLembrados = Object.fromEntries(Object.entries(obj(x.mundosLembrados)).slice(0, 200).map(([k, v]) => { const m = obj(v); return [String(k).slice(0, 40), { nome: String(m.nome || k).slice(0, 60), visitas: n0(m.visitas), primeira: n0(m.primeira), ultima: n0(m.ultima), trouxe: n0(m.trouxe) }]; }));
     r.desgaste = { pecas: Object.fromEntries(Object.entries(obj(obj(x.desgaste).pecas)).slice(0, 12).map(([k, v]) => [String(k).slice(0, 12), Math.max(0, Math.min(100, Number(v) || 0))])) }; }
   r.inventarioComida = {}; const inv=x.inventarioComida&&typeof x.inventarioComida==='object'?x.inventarioComida:base.inventarioComida; for(const [k,n] of Object.entries(inv).slice(0,600)) r.inventarioComida[String(k).slice(0,30)]=Math.max(0,Math.floor(Number(n)||0));
   r.inventarioRemedios={kit:Math.max(0,Math.floor(Number(x.inventarioRemedios?.kit??base.inventarioRemedios.kit)||0))};

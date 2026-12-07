@@ -104,3 +104,4 @@ if __name__ == '__main__':
     copiar()
     n = sum(len(f) for _, _, f in os.walk(SAIDA))
     print(f'CELULAR pronto: {SAIDA} ({n} arquivos)')
+    import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ferramentas', 'gerar_index_github.py'))   # index.html da raiz (GitHub)

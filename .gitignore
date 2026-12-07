@@ -1,0 +1,14 @@
+# XODÓ — o que não vai para o GitHub
+# save pessoal do jogo no PC (cada um tem o seu)
+PROGRAMA/DADOS/
+# cópias de segurança feitas antes de cada mudança
+*.antes_*
+*.bak
+__pycache__/
+*.pyc
+# saídas de teste e capturas
+PROGRAMA/SAIDA/
+SIMULACOES/**/rodada_*.txt
+.claude/
+Thumbs.db
+desktop.ini

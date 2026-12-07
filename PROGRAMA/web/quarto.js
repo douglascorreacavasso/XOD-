@@ -50,11 +50,16 @@ export function criarQuarto(cena) {
   janela.userData.reqNivel=2;
 
   // Porta em duas camadas: moldura vazada e folha articulada na dobradiça.
-  let portalFolha=null;
+  let portalFolha=null, vortice=null, alavanca=null;
   { const carrega=u=>{const t=new THREE.TextureLoader().load(u);t.colorSpace=THREE.SRGBColorSpace;return t;},g=new THREE.Group(),matM=new THREE.MeshBasicMaterial({map:carrega('./assets/porta_moldura_v2.png'),transparent:true,alphaTest:.08,side:THREE.DoubleSide,toneMapped:false});
     const moldura=new THREE.Mesh(new THREE.PlaneGeometry(130,220),matM);moldura.position.set(0,110,1);g.add(moldura);
     portalFolha=new THREE.Group();portalFolha.position.set(-48,0,3);const folha=new THREE.Mesh(new THREE.PlaneGeometry(98,190),new THREE.MeshBasicMaterial({map:carrega('./assets/porta_folha_v2.png'),transparent:true,alphaTest:.08,side:THREE.DoubleSide,toneMapped:false}));folha.position.set(49,96,0);portalFolha.add(folha);g.add(portalFolha);
-    regs('portal',g,265,-323,67,{movel:false,nome:'Porta dos mundos',desc:'Porta mágica fixa na parede. A folha abre pela dobradiça para acessar os mundos.',reqNivel:1}); }
+    // 07/12: vórtice atrás da folha (aparece depois de escolher o destino) e alavanca ao lado da moldura
+    { const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d'),gr=c.createRadialGradient(128,128,6,128,128,128);gr.addColorStop(0,'#fff6fb');gr.addColorStop(.35,'#d9b8f0');gr.addColorStop(.75,'#8fb8e8');gr.addColorStop(1,'rgba(90,70,140,0)');c.fillStyle=gr;c.fillRect(0,0,256,256);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=5;for(let b=0;b<4;b++){c.beginPath();for(let i=0;i<90;i++){const a=i*.13+b*Math.PI/2,r=i*1.35;c.lineTo(128+Math.cos(a)*r,128+Math.sin(a)*r);}c.stroke();}
+      const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;vortice=new THREE.Mesh(new THREE.CircleGeometry(46,48),new THREE.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false,depthWrite:false}));vortice.scale.set(1,1.85,1);vortice.position.set(0,96,1.5);vortice.visible=false;g.add(vortice); }
+    { alavanca=new THREE.Group();alavanca.position.set(86,0,10);const mb=new THREE.MeshStandardMaterial({color:0xb99ab0,roughness:.6}),mk=new THREE.MeshStandardMaterial({color:0xf2a7c9,roughness:.35,emissive:0x4a2238,emissiveIntensity:.25});
+      const base=new THREE.Mesh(new THREE.BoxGeometry(18,12,12),mb);base.position.y=62;alavanca.add(base);const haste=new THREE.Group();haste.position.y=66;const h=new THREE.Mesh(new THREE.CylinderGeometry(2,2,38,10),mb);h.position.y=19;haste.add(h);const k=new THREE.Mesh(new THREE.SphereGeometry(6,16,12),mk);k.position.y=40;haste.add(k);haste.rotation.z=.55;alavanca.add(haste);alavanca.userData.haste=haste;alavanca.visible=false;g.add(alavanca); }
+    regs('portal',g,265,-323,67,{movel:false,nome:'Porta dos mundos',desc:'Porta mágica fixa na parede. Toque para abrir; toque de novo e ele vai até ela e puxa a alavanca do sorteio.',reqNivel:1}); }
 
   // ---- caminha (com travesseiro e cobertor)
   { const g = new THREE.Group();
@@ -208,6 +213,10 @@ export function criarQuarto(cena) {
   }
   function aplicarProgressao(nivel){nivel=Math.max(0,Number(nivel)||0);baseOvo.visible=nivel<1;for(const o of raiz.children){if(o===baseOvo)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;}for(const o of objs.values())o.grupo.visible=nivel>=o.reqNivel;}
   function abrirPortal(){return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y,ate=-Math.PI*.72;const q=t=>{const k=Math.min(1,(t-ini)/720),s=k*k*(3-2*k);portalFolha.rotation.y=de+(ate-de)*s;if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
+  function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y;const q=t=>{const k=Math.min(1,(t-ini)/650),s=k*k*(3-2*k);portalFolha.rotation.y=de*(1-s);if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
+  let girando=false;function mostrarVortice(on){if(!vortice)return;vortice.visible=!!on;if(on&&!girando){girando=true;const q=()=>{if(!vortice.visible){girando=false;return;}vortice.rotation.z-=.035;requestAnimationFrame(q);};q();}}
+  function mostrarAlavanca(on){if(alavanca)alavanca.visible=!!on;}
+  function puxarAlavanca(){return new Promise(resolve=>{if(!alavanca)return resolve();alavanca.visible=true;const h=alavanca.userData.haste,ini=performance.now();const q=t=>{const k=Math.min(1,(t-ini)/900),ida=k<.45?k/.45:1-(k-.45)/.55;h.rotation.z=.55-1.1*Math.sin(Math.min(1,ida)*Math.PI/2);if(k<1)requestAnimationFrame(q);else{h.rotation.z=.55;resolve();}};requestAnimationFrame(q);});}
   aplicarProgressao(0);
-  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, abrirPortal };
+  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, abrirPortal, fecharPortal, mostrarVortice, mostrarAlavanca, puxarAlavanca };
 }

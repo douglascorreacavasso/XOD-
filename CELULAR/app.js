@@ -116,7 +116,7 @@ function irAte(id, depois) {
 function usarObjeto(id, quem = 'doug', semAndar = false) {
   if (String(id).startsWith('achado_')) { pegarAchado(id, 'doug'); return; }
   if (!X || evoluindo) return; const info = quarto.objs.get(id); if (!info) return;
-  if (id === 'portal') { falar('Abrindo a porta dos mundos…','curioso');quarto.abrirPortal().then(()=>irPara('mundo'));return; }
+  if (id === 'portal') { cliqueNaPorta(); return; }        // 07/12: abre; 2º toque ele anda até ela e puxa a alavanca (Livro Mestre 18.1)
   if(id==='estante'&&livrosEstado().inventario.length){const livro=livrosEstado().inventario[0];lerLivro(livro);renderPainel();return;}
   if (id === 'abajur') { pulsar(info); cuidar('luz'); return; }
   if (id === 'lixeira') { pulsar(info); falar('A lixeirinha! Arraste a sujeira até ela (mãozinha) ou clique na sujeira.', 'curioso'); return; }
@@ -503,26 +503,142 @@ async function visitarMundoStudio(w, { gratis = true } = {}) {
   return { ok: true, mundo: m };
 }
 function sairMundoStudio(silencioso = false) {
-  if (!visita) return; if (!silencioso && X) X.sessaoMundo = { itens: {} }; cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
+  if (!visita) return; if (!silencioso && X) X.sessaoMundo = { itens: {} }; { const bv = $('#bVoltarPorta'); if (bv) bv.style.display = 'none'; } cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
   pos.set(0, 60); alvo = null; chegada = null; controles.maxDistance = 1800; usouCamera = false; enquadrar(); if (!silencioso) falar('Voltei pra casa!', 'feliz');
 }
 let listaStudio = null;
 async function listarStudio() { if (!listaStudio) listaStudio = (await api('/api/studio/listar', {})).mundos || []; return listaStudio; }
 async function abrirStudioPorId(id, gratis = true) { const r = await api('/api/studio/mundo', { id }); return visitarMundoStudio(r.mundo, { gratis }); }
 // cada mundo da porta do habitat ganha um mundo do Studio fixo (pela semente dele), para a porta virar um lugar de verdade
-async function studioParaMundoDaPorta(m) { try { const l = await listarStudio(); if (!l.length) return; const e = l[(m.semente || 0) % l.length]; await abrirStudioPorId(e.id, true); registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
+async function studioParaMundoDaPorta(m) { try { const todos = await listarStudio(); if (!todos.length) return; const tema = `${m.nome} ${m.tema || ''}`.toLowerCase(), pref = /pesca|mar|ilha|aqu/.test(tema) ? /canais|água|agua|ilha|lago/i : /doce|fábrica|fabrica|cozinha/.test(tema) ? /jardins e coleta|vila|coleta/i : /jardim|floresta|horta/.test(tema) ? /jardins|bosque|floresta/i : null; const l0 = pref ? todos.filter(w => pref.test(`${w.categoria || ''} ${w.nome}`)) : [], l = l0.length ? l0 : todos; const e = l[(m.semente || 0) % l.length]; /* 07/12: o mundo do Studio combina com o tema da porta */ await abrirStudioPorId(e.id, true); registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
+// ------------------------------------------------------------ 07/12: PORTA DOS MUNDOS DE VERDADE (pedido do doug + Livro Mestre 18.1/18.2)
+// 1º toque abre a folha. 2º toque (ou "ir até a porta") ele ANDA até ela. Chegando, aparece a alavanca: puxar = dado de 100 lados → mundo, nome e preço.
+// Pagou: o vórtice aparece, ele ENTRA pela abertura e a cena muda. A volta é pela porta do mundo (grátis). Nada de teleporte por clique.
+const porta = { aberta: false, indo: false, perto: false, destino: null };
+const PORTA_XZ = { x: 265, z: -323 };
+function painelPorta(html) {
+  let el = $('#portaPainel'); if (!el) { el = document.createElement('div'); el.id = 'portaPainel'; el.className = 'porta-painel'; $('#cena').appendChild(el); }
+  el.innerHTML = html || ''; el.style.display = html ? 'block' : 'none'; return el;
+}
+function listaDestinosBase() { return [['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
+async function cliqueNaPorta() {
+  if (!X || visita || evoluindo) return;
+  if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
+  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
+  if (pertoDaPorta()) { painelAlavanca(); return; }
+  irAtePorta(() => { painelAlavanca(); });
+}
+function pertoDaPorta() { const o = quarto.objs.get('portal'); return !visita && porta.perto && !!o && Math.hypot(pos.x - o.x, pos.y - o.z) < (o.raio || 60) + 90; }
+function irAtePorta(depois) {
+  if (porta.indo && performance.now() - (porta.indoT || 0) < 15000 && chegada === porta.chegada) return;     // já está indo (sem travar para sempre se outra coisa tomou o caminho)
+  porta.indo = true; porta.indoT = performance.now(); falar('Indo até a porta…', 'animado');
+  irAte('portal', () => { porta.indo = false; porta.perto = true; ang = Math.atan2(PORTA_XZ.x - pos.x, PORTA_XZ.z - pos.y); depois && depois(); }); porta.chegada = chegada;
+}
+function painelAlavanca(extra = '') {
+  const pg = RJ.podeGirar(X), base = listaDestinosBase().map(([id, n]) => `<button class="btn s" data-pbase="${id}">${n}</button>`).join(' ');
+  painelPorta(`<div class="pp-topo"><b>🚪 Porta dos mundos</b><button class="pp-x" id="ppFechar" title="Fechar a porta">×</button></div>
+    <div class="pp-linha"><div id="ppDado" class="dadoBox"></div><div><button class="btn" id="ppPuxar" ${pg.ok ? '' : 'disabled'}>🎚️ Puxar a alavanca</button><div class="dica">${pg.ok ? 'O dado de 100 lados escolhe o mundo, o nome e o preço da ida. A volta é grátis.' : `A alavanca esfria: mais ${pg.faltaMin} min.`} 🪙 ${X.economia?.moedas || 0}${RJ.primeiraViagemGratis(X) ? ' · <b>a 1ª viagem é grátis</b>' : ''}${Object.keys(X.mundosLembrados || {}).length ? ` · conhece ${Object.keys(X.mundosLembrados).length} mundo(s)` : ''}</div></div></div>
+    <div id="ppRes">${extra}</div><div class="dica">Mundo base (sempre grátis):</div><div class="pp-base">${base}</div>`);
+  $('#ppFechar').onclick = fecharPorta;
+  const b = $('#ppPuxar'); if (b) b.onclick = puxarAlavancaNaPorta;
+  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
+}
+async function fecharPorta() { painelPorta(''); porta.perto = false; porta.aberta = false; porta.destino = null; await quarto.fecharPortal(); }
+async function listaMundosSorteio() {
+  let lista = []; try { lista = (await listarStudio()).map(w => ({ id: w.id, nome: w.nome, dificuldade: w.dificuldade || 3, pecas: w.pecas || 0, studio: true })); } catch (e) {}
+  if (!lista.length) lista = MUNDOS.map(m => ({ id: m.id, nome: m.nome, dificuldade: 1 + m.perigo + (m.tamanho > 6 ? 1 : 0), pecas: m.tamanho * 60, studio: false }));
+  return lista;
+}
+async function girarDado(el, numeroFinal) {
+  el.innerHTML = `<svg viewBox="0 0 100 100" width="92" height="92"><polygon class="dadoPoli" points="50,4 88,22 96,62 70,94 30,94 4,62 12,22" fill="#f7e9f0" stroke="#d9a7c0" stroke-width="3"/><text class="dadoNum" x="50" y="60" text-anchor="middle" font-size="30" fill="#7a5a6a">?</text></svg>`;
+  const poli = el.querySelector('.dadoPoli'), num = el.querySelector('.dadoNum'); poli.style.transformOrigin = '50% 50%'; poli.style.transformBox = 'fill-box';
+  poli.animate([{ transform: 'rotate(0deg) scale(1)' }, { transform: 'rotate(900deg) scale(1.12)' }, { transform: 'rotate(1080deg) scale(1)' }], { duration: 1500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  for (let i = 0; i < 12; i++) { num.textContent = String(1 + Math.floor(Math.random() * 100)); await new Promise(r => setTimeout(r, 90 + i * 14)); } num.textContent = String(numeroFinal);
+}
+async function puxarAlavancaNaPorta() {
+  const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();
+  $('#ppPuxar').disabled = true; falar('Vou puxar a alavanca!', 'animado'); await quarto.puxarAlavanca();
+  const lista = await listaMundosSorteio(), n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
+  if (!sort) { $('#ppRes').textContent = 'Nenhum mundo disponível agora.'; return; }
+  RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);
+  const niv = nivelDesenvolvimento(), rec = RJ.nivelRecomendado(sort.dificuldade);
+  $('#ppRes').innerHTML = `<div class="pp-sorteio"><b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b><br>dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv < rec ? '<br><i>Ele ainda é fraco para esse mundo; se não der conta, volta de graça.</i>' : ''}</div><div class="pp-linha"><button class="btn" id="ppPagar">${RJ.primeiraViagemGratis(X) ? 'Atravessar (1ª viagem grátis' + ')' : 'Pagar 🪙 ' + sort.preco + ' e atravessar'}</button><button class="btn s" id="ppNao">Agora não</button></div>`;
+  $('#ppNao').onclick = () => { falar('Fica para outra vez.', 'neutro'); painelAlavanca(); };
+  $('#ppPagar').onclick = () => { const gr = RJ.primeiraViagemGratis(X); const r = gr ? (RJ.usarPrimeiraViagem(X), { ok: true }) : RJ.pagarEntrada(X, sort); if (gr) sort.preco = 0; if (!r.ok) { falar(r.texto, 'triste'); $('#ppRes').insertAdjacentHTML('beforeend', `<div class="dica">${esc(r.texto)}</div>`); return; } registrar(X, `Pagou ${sort.preco} moedas na porta e vai para ${sort.mundo.nome} (dado ${sort.numero}).`); salvarEstado(); atravessar({ ...sort.mundo, preco: sort.preco }); };
+}
+// leva o Xodó pela porta até o destino (mundo do Studio ou mundo da porta). destino.preco já foi pago antes de chamar.
+async function atravessar(destino) {
+  if (!destino || visita) return; painelPorta(''); porta.destino = destino;
+  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); }
+  const entrar = async () => {
+    quarto.mostrarVortice(true); falar(`Lá vou eu para ${destino.nome}!`, 'surpreso'); await new Promise(r => setTimeout(r, 500));
+    await entrarNaAbertura(PORTA_XZ.x, PORTA_XZ.z); await fade(true);
+    X.sessaoMundo = { itens: {} }; const h = habitat();
+    let ok = true;
+    try { if (destino.obj) { const r = await visitarMundoStudio(destino.obj, { gratis: true }); ok = !!(r && r.ok); } else if (destino.studio) { const r = await abrirStudioPorId(destino.id, true); ok = !!(r && r.ok); } else { const m = MUNDOS.find(q => q.id === destino.id); h.mundoAtual = m.id; if (!h.mundosVisitados.includes(m.id)) h.mundosVisitados.push(m.id); X.habitat = h; registrar(X, `Atravessou a porta para ${m.nome}.`); await studioParaMundoDaPorta(m); ok = !!visita; } } catch (e) { ok = false; }
+    if (ok) { const lm = RJ.lembrarMundo(X, destino.id || (destino.obj && destino.obj.id) || destino.nome, destino.nome); if (lm && lm.visitas > 1) setTimeout(() => falar(`Já estive aqui ${lm.visitas - 1} ${lm.visitas === 2 ? 'vez' : 'vezes'}!`, 'feliz'), 1800); }
+    if (!ok && destino.preco) { X.economia.moedas += destino.preco; registrar(X, `O mundo ${destino.nome} não abriu; as ${destino.preco} moedas voltaram.`); falar('Esse mundo não abriu. Devolvi as moedas.', 'triste'); }   // Livro Mestre: nunca cobrar duas vezes por falha
+    if (modelo) modelo.scale.setScalar(1);
+    quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
+    if (visita) colocarPortaDeVolta(); await fade(false); salvarEstado(); renderPainel();
+  };
+  if (pertoDaPorta()) entrar(); else irAtePorta(entrar);
+}
+function fade(escurecer) { let f = $('#fadeMundo'); if (!f) { f = document.createElement('div'); f.id = 'fadeMundo'; $('#cena').appendChild(f); } f.classList.toggle('on', !!escurecer); return new Promise(r => setTimeout(r, 450)); }
+// caminha para dentro da abertura (sem colisão: é a travessia) e encolhe um pouco, como quem entra
+function entrarNaAbertura(x, z) {
+  return new Promise(resolve => { alvo = null; chegada = null; const ini = performance.now(), p0 = pos.clone(), dur = 900;
+    const q = t => { const k = Math.min(1, (t - ini) / dur); pos.set(p0.x + (x - p0.x) * k, p0.y + (z - p0.y) * k); ang = Math.atan2(x - p0.x, z - p0.y); if (modelo) modelo.scale.setScalar(1 - 0.35 * k); if (k < 1) requestAnimationFrame(q); else resolve(); }; requestAnimationFrame(q); });
+}
+// no mundo: a mesma porta fica no ponto de chegada; voltar = andar até ela e atravessar (grátis)
+function colocarPortaDeVolta() {
+  if (!visita) return; const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0xd9a7c0, roughness: .5 }), v = new THREE.MeshBasicMaterial({ color: 0xcdb8f0, transparent: true, opacity: .75, toneMapped: false });
+  const px = pos.x, pz = pos.y - 70; for (const [w, h, x, y] of [[12, 200, -55, 100], [12, 200, 55, 100], [122, 12, 0, 206]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), m); b.position.set(x, y, 0); g.add(b); }
+  const d = new THREE.Mesh(new THREE.CircleGeometry(46, 40), v); d.scale.set(1, 1.9, 1); d.position.set(0, 98, 1); g.add(d); g.position.set(px, visita.chaoY, pz); visita.grupo.add(g); visita.portaVolta = { x: px, z: pz + 30, g, disco: d };
+  const b = $('#bVoltarPorta') || (() => { const e = document.createElement('button'); e.id = 'bVoltarPorta'; e.className = 'btn porta-voltar'; e.textContent = '🚪 Voltar pela porta (grátis)'; $('#cena').appendChild(e); return e; })();
+  b.style.display = 'block'; b.onclick = voltarPelaPorta;
+}
+function voltarPelaPorta() {
+  if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
+  let feito = false; const ir = async () => { if (feito) return; feito = true; chegada = null; alvo = null; porta.indo = false; await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
+    if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); salvarEstado(); renderPainel(); };
+  alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) ir(); }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
+}
+// ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
+// 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
+let marcaApontar = null, marcaAte = 0;
+function marcarPonto(x, z, cor) {
+  if (!marcaApontar) { marcaApontar = new THREE.Mesh(new THREE.RingGeometry(10, 16, 32), new THREE.MeshBasicMaterial({ color: 0xffd6f0, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide })); marcaApontar.rotation.x = -Math.PI / 2; cena.add(marcaApontar); }
+  marcaApontar.material.color.set(cor || 0xffd6f0); marcaApontar.position.set(x, (visita ? visita.chaoY : 0) + 1.5, z); marcaApontar.visible = true; marcaAte = performance.now() + 1400;
+  const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
+}
+function aoApontar(x, z, duplo) {
+  if (!X || !modelo || evoluindo || passeando || (inter && inter.est.segurando)) return;
+  if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }
+  else if (bloqueia(visita.caixas, x, z, visita.chaoY)) { const l = pontoLivre(visita.caixas, x, z, visita.chaoY); if (!l) return; x = l.x; z = l.z; }
+  if (!duplo) { marcarPonto(x, z, 0xffd6f0); if (X.estagio !== 'ovo' && !X.dormindo) { ang = Math.atan2(x - pos.x, z - pos.y); expr('curioso', 1.2); } return; }
+  const d = RJ.decidirApontar(X); RJ.registrarApontar(X, d.acao); marcarPonto(x, z, d.acao === 'vai' || d.acao === 'hesita' ? 0xc8f0d8 : 0xf0c8c8);
+  const ir = () => { porta.indo = false; porta.perto = false; alvo = new THREE.Vector2(x, z); chegada = () => { expr('feliz', 1.2); }; };
+  if (d.acao === 'vai') { motivoAtual = 'apontado pelo doug'; ir(); falar('Vou ali!', 'animado'); }
+  else if (d.acao === 'hesita') { expr('desconfiado', 1.2); falar('Hum… ali?', 'curioso'); setTimeout(() => { if (!alvo && !passeando) ir(); }, 900 + Math.random() * 1100); }
+  else if (d.acao === 'nao_entende') { ang = Math.atan2(x - pos.x, z - pos.y); expr('curioso', 1.5); falar('?', 'curioso'); }
+  else if (d.acao === 'nao_consegue') { expr('curioso', 1.5); }
+  else if (d.acao === 'recusa') { expr('triste', 1.5); falar(d.motivo === 'sem energia' ? 'Estou cansado demais…' : d.motivo.startsWith('está zonzo') ? 'Ainda estou zonzo…' : 'Agora não…', 'triste'); }
+  aprendiz.episodio('apontar', `apontar_${d.acao}`, `o doug apontou um lugar; ele ${d.motivo}`, 'douglas_feedback');
+  salvarEstado();
+}
 function painelStudio(p) {
   p.innerHTML = `<h3>Mundos de fora</h3><div class="dica">O XODÓ e a <b>Oficina</b> (onde você constrói terrenos e móveis) são programas separados, um não depende do outro. Aqui o XODÓ só <b>recebe</b> um mundo pronto: abra o arquivo .json que a Oficina salvou ou escolha um da biblioteca de mundos (se a pasta estiver no computador). O Xodó anda e desvia das peças; subir em plataformas altas ainda depende de uma física que não existe aqui.</div>
     <div class="linha"><input type="text" id="stBusca" placeholder="buscar mundo (ex.: labirinto, ilha, serpente)"></div><div class="linha"><select id="stLista" size="8" style="height:160px"><option>carregando…</option></select></div>
     <div class="linha"><label><input type="checkbox" id="stGratis" checked> modo ateliê (entrada grátis, sem gastar moedas)</label></div>
-    <div class="linha"><button class="btn" id="stVisitar">🚪 Visitar</button><button class="btn s" id="stSair">🏠 Voltar para casa</button></div>
+    <div class="linha"><button class="btn" id="stVisitar">🚪 Ir pela porta até este mundo</button><button class="btn s" id="stSair">🏠 Voltar pela porta</button></div>
     <div class="linha"><label class="btn s">📂 Abrir mundo da Oficina (.json)<input class="oculto" type="file" id="stArq" accept=".json,application/json"></label></div><div class="dica" id="stMsg">${visita ? 'Visitando: ' + esc(visita.mundo.nome) : ''}</div>`;
   let todos = []; const desenhar = () => { const t = $('#stBusca').value.toLowerCase(); const l = todos.filter(m => !t || (m.nome + ' ' + m.id).toLowerCase().includes(t)).slice(0, 250); $('#stLista').innerHTML = l.map(m => `<option value="${esc(m.id)}">${esc(m.nome)} · ${m.pecas ?? '?'} peças</option>`).join('') || '<option disabled>nenhum</option>'; };
   listarStudio().then(l => { todos = l; desenhar(); if (!visita) $('#stMsg').textContent = `${l.length} mundos encontrados.`; }).catch(e => { $('#stLista').innerHTML = '<option disabled>biblioteca de mundos indisponível</option>'; $('#stMsg').textContent = 'Não achei a biblioteca de mundos (' + e.message + '). Use "Abrir mundo da Oficina".'; });
   $('#stBusca').oninput = desenhar;
-  $('#stVisitar').onclick = async () => { const id = $('#stLista').value; if (!id) return; $('#stMsg').textContent = 'abrindo…'; try { const r = await abrirStudioPorId(id, $('#stGratis').checked); $('#stMsg').textContent = r.ok ? `Visitando: ${r.mundo.nome}. ${r.mundo.objetivo}` : r.erro; } catch (e) { $('#stMsg').textContent = 'Não abriu: ' + e.message; } };
-  $('#stSair').onclick = () => { sairMundoStudio(); $('#stMsg').textContent = 'De volta em casa.'; };
-  $('#stArq').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { $('#stMsg').textContent = 'Arquivo grande demais (6 MB).'; return; } try { const r = await visitarMundoStudio(JSON.parse(await f.text()), { gratis: true }); $('#stMsg').textContent = r.ok ? `Visitando: ${r.mundo.nome}` : r.erro; } catch (err) { $('#stMsg').textContent = 'Não consegui ler o arquivo: ' + err.message; } };
+  $('#stVisitar').onclick = async () => { const id = $('#stLista').value; if (!id) return; if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const w = todos.find(m => m.id === id) || { id, nome: id, dificuldade: 3, pecas: 0 }; let preco = 0; if (!$('#stGratis').checked) { preco = RJ.precoMundo(w.dificuldade || 3, w.pecas || 0); const r = RJ.pagarEntrada(X, { mundo: w, preco }); if (!r.ok) { $('#stMsg').textContent = r.texto; return; } } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ id, nome: w.nome, studio: true, preco }); };
+  $('#stSair').onclick = () => { if (!visita) { $('#stMsg').textContent = 'Ele já está em casa.'; return; } voltarPelaPorta(); $('#stMsg').textContent = 'Ele está indo até a porta do mundo para voltar.'; };
+  $('#stArq').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { $('#stMsg').textContent = 'Arquivo grande demais (6 MB).'; return; } try { if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const obj = JSON.parse(await f.text()), v = validarMundo(obj); if (!v.ok) { $('#stMsg').textContent = v.erro; return; } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ obj, nome: v.mundo.nome, preco: 0 }); } catch (err) { $('#stMsg').textContent = 'Não consegui ler o arquivo: ' + err.message; } };
 }
 
 // ------------------------------------------------------------ habitat, móveis, planta baixa e portal aleatório
@@ -535,7 +651,7 @@ function painelHabitat(p) {
     <div class="linha"><input id="habNome" type="text" placeholder="nome do cômodo"><input id="habLarg" type="text" value="2" aria-label="largura"><input id="habAlt" type="text" value="2" aria-label="altura"><button class="btn s" id="habCriar">＋ Materializar</button></div>
     <h3>Aberturas e corredores</h3><div class="linha"><select id="portaA">${h.comodos.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select><select id="portaB">${h.comodos.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select><input id="portaL" type="text" value="1" aria-label="largura da abertura"><button class="btn s" id="habPorta">Abrir vão</button></div>
     <h3>Biblioteca e decoração</h3><div class="chips">${inv}</div><div class="grade moveis">${moveis}</div><div class="linha"><label class="btn s">🖼️ Desenho do piso<input class="oculto" type="file" id="habPiso" accept="image/*"></label></div>
-    <h3>Porta especial de mundos</h3><div class="dica">A porta fica guardada nesta área e só se materializa quando você manda abrir — ela não aparece espalhada pelo quarto. O <b>mundo base</b> (três destinos de comida) é sempre grátis. Os outros mundos são sorteados: gire o dado de 100 lados e o número revela o mundo, o nome e o preço. A ida é paga; a volta é grátis. Os mundos são difíceis de verdade e escondem tesouros maiores quanto mais caros forem.</div><div class="grade"><button class="cap" data-mundo-gratis="m2_0">🎣 Ilha de pesca<small>grátis · comida e peixes</small></button><button class="cap" data-mundo-gratis="m4_0">🍬 Fábrica de doces<small>grátis · comida e ingredientes</small></button><button class="cap" data-mundo-gratis="m0_0">🌿 Jardim suspenso<small>grátis · frutas e sementes</small></button></div><div id="habDado" class="dadoBox"></div><button class="btn" id="habPortal">🎲 Girar a alavanca (dado de 100 lados)</button><div id="habSorteio" class="dica"></div>${atual ? `<div class="mundo-atual"><b>${atual.emoji} ${esc(atual.nome)}</b><small>${esc(atual.elementos.join(' · '))} · perigo ${atual.perigo}/3 · semente ${atual.semente}</small></div>` : ''}
+    <h3>Porta especial de mundos</h3><div class="dica">A porta fica guardada nesta área e só se materializa quando você manda abrir — ela não aparece espalhada pelo quarto. O <b>mundo base</b> (três destinos de comida) é sempre grátis. Os outros mundos são sorteados: gire o dado de 100 lados e o número revela o mundo, o nome e o preço. A ida é paga; a volta é grátis. Os mundos são difíceis de verdade e escondem tesouros maiores quanto mais caros forem.</div><div class="grade"><button class="cap" data-mundo-gratis="m2_0">🎣 Ilha de pesca<small>grátis · comida e peixes</small></button><button class="cap" data-mundo-gratis="m4_0">🍬 Fábrica de doces<small>grátis · comida e ingredientes</small></button><button class="cap" data-mundo-gratis="m0_0">🌿 Jardim suspenso<small>grátis · frutas e sementes</small></button></div><button class="btn" id="habPortal">🚪 Abrir a porta e ir até a alavanca</button><div class="dica">A alavanca fica ao lado da porta do quarto: ele precisa ir até lá para puxar.</div>${atual ? `<div class="mundo-atual"><b>${atual.emoji} ${esc(atual.nome)}</b><small>${esc(atual.elementos.join(' · '))} · perigo ${atual.perigo}/3 · semente ${atual.semente}</small></div>` : ''}
     <h3>Regras físicas ativas</h3><div class="grade"><div class="cap">✋ Agarrar e lançar<small>impacto forte quebra; objetos sólidos empurram vizinhos</small></div><div class="cap">🔨 Martelo<small>conserta itens marcados como quebrados</small></div><div class="cap">🧹 Limpeza<small>remove sujeira e manchas das paredes</small></div><div class="cap">👁️ Atenção<small>dois toques no chão chamam o olhar, sem obrigar o Xodó a ir</small></div></div><div class="dica" id="habMsg"></div>`;
   const msg=t=>{ $('#habMsg').textContent=t; salvarEstado(); };
   $('#habCriar').onclick=()=>{ const r=adicionarComodo(h,{nome:$('#habNome').value||'Cômodo novo',w:+$('#habLarg').value,altura:+$('#habAlt').value,x:Math.min(4,h.comodos.length%5),z:Math.min(4,Math.floor(h.comodos.length/5))}); if(r.habitat)X.habitat=r.habitat; msg(r.texto); renderPainel(); };
@@ -544,23 +660,8 @@ function painelHabitat(p) {
   p.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=()=>{const r=comprarMovel(h,b.dataset.comprar);if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   p.querySelectorAll('[data-colocar]').forEach(b=>b.onclick=()=>{const id=h.inventario[+b.dataset.colocar],r=colocarMovel(h,id,'principal');if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   const entrarMundo=m=>{if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);X.sessaoMundo={itens:{}};h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);X.habitat=h;registrar(X,`Entrou no mundo ${m.nome}.`);falar(`A porta abriu para ${m.nome}!`,'surpreso');renderPainel();salvarEstado();studioParaMundoDaPorta(m);};
-  p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>entrarMundo(MUNDOS.find(m=>m.id===b.dataset.mundoGratis)));
-  $('#habPortal').onclick=async()=>{
-    if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);
-    const pg=RJ.podeGirar(X);if(!pg.ok)return msg(`A alavanca precisa esfriar: espere ${pg.faltaMin} min. O mundo base continua grátis.`);
-    let lista=[];try{lista=(await listarStudio()).map(w=>({id:w.id,nome:w.nome,dificuldade:w.dificuldade||3,pecas:w.pecas||0,studio:true}));}catch(e){}
-    if(!lista.length)lista=MUNDOS.map(m=>({id:m.id,nome:m.nome,dificuldade:1+m.perigo+(m.tamanho>6?1:0),pecas:m.tamanho*60,studio:false}));
-    const n=RJ.rolarD100(),sort=RJ.mundoDoNumero(n,lista,(X.geracao||1)*131+(X.portal?.pagos||0)); if(!sort)return msg('Nenhum mundo disponível agora.');
-    RJ.registrarGiro(X,sort);const dado=$('#habDado');dado.innerHTML=`<svg viewBox="0 0 100 100" width="96" height="96"><polygon id="dadoPoli" points="50,4 88,22 96,62 70,94 30,94 4,62 12,22" fill="#f7e9f0" stroke="#d9a7c0" stroke-width="3"/><text id="dadoNum" x="50" y="60" text-anchor="middle" font-size="30" fill="#7a5a6a">?</text></svg>`;
-    const poli=$('#dadoPoli'),num=$('#dadoNum');poli.style.transformOrigin='50% 50%';poli.animate([{transform:'rotate(0deg) scale(1)'},{transform:'rotate(900deg) scale(1.12)'},{transform:'rotate(1080deg) scale(1)'}],{duration:1500,easing:'cubic-bezier(.2,.8,.2,1)'});
-    for(let i=0;i<12;i++){num.textContent=String(1+Math.floor(Math.random()*100));await new Promise(r=>setTimeout(r,90+i*14));}num.textContent=String(sort.numero);
-    const niv=nivelDesenvolvimento(),rec=RJ.nivelRecomendado(sort.dificuldade);
-    $('#habSorteio').innerHTML=`<b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b> · dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv<rec?' <i>(ele ainda é fraco para esse mundo; se não der conta, volta de graça)</i>':''}<div class="linha"><button class="btn" id="habPagar">Pagar e entrar</button><button class="btn s" id="habDesistir">Desistir (o dado esfria ${RJ.PORTAL_ESPERA_MIN} min)</button></div>`;
-    $('#habDesistir').onclick=()=>{$('#habSorteio').textContent='Ele ficou em casa.';$('#habDado').innerHTML='';};
-    $('#habPagar').onclick=async()=>{const pg2=RJ.pagarEntrada(X,sort);if(!pg2.ok)return msg(pg2.texto);registrar(X,`Pagou ${sort.preco} moedas e entrou em ${sort.mundo.nome} (dado ${sort.numero}).`);X.sessaoMundo={itens:{}};
-      if(sort.mundo.studio){try{await abrirStudioPorId(sort.mundo.id,true);}catch(e){X.economia.moedas+=sort.preco;return msg('Esse mundo não abriu; devolvi as moedas.');}salvarEstado();renderPainel();}
-      else entrarMundo(MUNDOS.find(m=>m.id===sort.mundo.id));};
-    salvarEstado();};
+  p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min.`); const m=MUNDOS.find(q=>q.id===b.dataset.mundoGratis); if(m)atravessar({id:m.id,nome:m.nome,studio:false,preco:0}); });
+  $('#habPortal').onclick=async()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`); if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
   $('#habPiso').onchange=e=>{const f=e.target.files?.[0];if(!f||f.size>1_400_000)return msg('Use uma imagem de até 1,4 MB.');const rd=new FileReader();rd.onload=()=>{h.decoracaoChao=String(rd.result);X.habitat=h;msg('Desenho do piso guardado.');};rd.readAsDataURL(f);};
 }
 
@@ -669,8 +770,8 @@ function renderPainel() {
     painelMundo(p);
   } else if (abaAtual === 'trabalho') {
     const seq=Array.from({length:4},()=>1+Math.floor(Math.random()*6)), op=[...seq].sort(()=>Math.random()-.5);
-    p.innerHTML=`<h3>Trabalho</h3><div class="dica">Desbloqueado só quando o XODÓ já desenvolveu autonomia. Memorize a sequência e monte-a na ordem certa. O pagamento depende do acerto, não de esperar ou clicar repetidamente.</div><div class="jogo"><b>Pedido da oficina</b><p id="trabModelo" style="font-size:26px;letter-spacing:12px">${seq.join(' ')}</p><div class="linha" id="trabPecas">${op.map((n,i)=>`<button class="btn s" data-peca="${n}" data-i="${i}">${n}</button>`).join('')}</div><p id="trabFeito" style="font-size:26px"></p><button class="btn" id="trabEntregar">Entregar trabalho</button><div class="dica" id="trabMsg"></div></div>`;
-    let resp=[];setTimeout(()=>{const m=$('#trabModelo');if(m)m.textContent='? ? ? ?';},2200);p.querySelectorAll('[data-peca]').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;resp.push(+b.dataset.peca);$('#trabFeito').textContent=resp.join(' ');});$('#trabEntregar').onclick=()=>{if(resp.length!==4)return $('#trabMsg').textContent='Use as quatro peças.';const ac=resp.filter((n,i)=>n===seq[i]).length,ganho=ac*3;X.economia.moedas+=ganho;X.economia.trabalhos++;X.economia.qualidade=Math.round(((X.economia.qualidade*(X.economia.trabalhos-1))+ac*25)/X.economia.trabalhos);registrar(X,`Trabalho concluído: ${ac}/4, ganhou ${ganho} moedas.`);$('#trabMsg').textContent=`${ac}/4 corretos · ganhou 🪙 ${ganho}. Saldo: ${X.economia.moedas}`;salvarEstado();};
+    p.innerHTML=`<h3>Trabalho</h3><div class="dica">Desbloqueado só quando o XODÓ já desenvolveu autonomia. Memorize a sequência e monte-a na ordem certa. O pagamento segue o Livro Mestre (acertos × qualidade × disposição): não paga duas vezes o mesmo pedido e cada trabalho gasta energia.</div><div class="jogo"><b>Pedido da oficina</b><p id="trabModelo" style="font-size:26px;letter-spacing:12px">${seq.join(' ')}</p><div class="linha" id="trabPecas">${op.map((n,i)=>`<button class="btn s" data-peca="${n}" data-i="${i}">${n}</button>`).join('')}</div><p id="trabFeito" style="font-size:26px"></p><button class="btn" id="trabEntregar">Entregar trabalho</button><div class="dica" id="trabMsg"></div></div>`;
+    let resp=[];setTimeout(()=>{const m=$('#trabModelo');if(m)m.textContent='? ? ? ?';},2200);p.querySelectorAll('[data-peca]').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;resp.push(+b.dataset.peca);$('#trabFeito').textContent=resp.join(' ');});$('#trabEntregar').onclick=()=>{if(resp.length!==4)return $('#trabMsg').textContent='Use as quatro peças.';const ac=resp.filter((n,i)=>n===seq[i]).length,rt=RJ.concluirTrabalho(X,{chave:'seq_'+seq.join(''),N:ac,total:4});if(!rt.ok)return $('#trabMsg').textContent=rt.texto;$('#trabEntregar').disabled=true;registrar(X,`Trabalho concluído: ${ac}/4, ganhou ${rt.ganho} moedas.`);$('#trabMsg').textContent=`${ac}/4 corretos · ganhou 🪙 ${rt.ganho}${rt.repetido?' (esse pedido já tinha sido pago)':''} · gastou ${RJ.TRABALHO_ENERGIA} de energia. Saldo: ${X.economia.moedas}`;salvarEstado();};
   } else if (abaAtual === 'habitat') {
     painelHabitat(p);
   } else if (abaAtual === 'studio') {
@@ -875,7 +976,7 @@ window.addEventListener('beforeunload', salvarEstado);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
   await carregarObjetos();
   presenteInicial(); trocarModelo(); redim(); renderPainel(); requestAnimationFrame(laco);
-  inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
+  inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
   $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto)setTimeout(fazerTour,350);}),500); }
   document.querySelectorAll('#ferramentas [data-modo]').forEach(b => b.onclick = () => { inter.modo(b.dataset.modo);$('#moveGizmo').classList.toggle('oculto',b.dataset.modo!=='mao');clearTimeout(window.__dicaT); window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 7000); $('#dicaFerr').style.opacity = 1; document.querySelectorAll('#ferramentas [data-modo]').forEach(c => c.classList.toggle('on', c === b)); $('#dicaFerr').textContent = MODOS[b.dataset.modo].dica; });

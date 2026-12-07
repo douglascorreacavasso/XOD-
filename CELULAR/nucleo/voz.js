@@ -59,9 +59,13 @@ export class Voz {
         buf = await ac.decodeAudioData(b.buffer); this._cachePiper.set(texto, buf); if (this._cachePiper.size > 60) this._cachePiper.delete(this._cachePiper.keys().next().value);
       }
       this.piper = true;
+      if (ac.state !== 'running') return false;           // sem permissão de áudio ainda (autoplay): usa a voz do Windows em vez de travar
       return await new Promise(res => {
         const fonte = ac.createBufferSource(); fonte.buffer = buf; const g = ac.createGain(); g.gain.value = Math.min(1, this.volume);
-        fonte.connect(g); g.connect(ac.destination); this._fonte = fonte; fonte.onended = () => res(true); fonte.start();
+        fonte.connect(g); g.connect(ac.destination); this._fonte = fonte; let feito = false;
+        const fim = () => { if (!feito) { feito = true; res(true); } };
+        fonte.onended = fim; setTimeout(fim, buf.duration * 1000 + 1500);   // nunca fica esperando para sempre (ex.: teste sem placa de som)
+        fonte.start();
       });
     } catch (e) { if (this.piper === null) this.piper = false; return false; }
   }
