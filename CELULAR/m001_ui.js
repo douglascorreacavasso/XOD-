@@ -14,7 +14,7 @@ export function criarEstacao({THREE,escala,cena,renderer,camera,controles,estado
   const cubes=M.ESTEIRAS.map(()=>{const o=new THREE.Mesh(new THREE.BoxGeometry(21,21,21),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.65}));group.add(o);return o});
   const [cx,cz]=M.local(13.8,49.1).map(x=>x*escala);
   const s={el,owner,group,cubes,oldCam:camera.position.clone(),oldTarget:controles.target.clone(),enabled:controles.enabled,pointer:renderer.domElement.style.pointerEvents,cam:new THREE.Vector3(cx,510,cz-265),target:new THREE.Vector3(cx,42,cz),flight:null,coop:false};
-  q=s;controles.enabled=false;renderer.domElement.style.pointerEvents='none';btn.hidden=true;
+  q=s;document.body.classList.add('m001-em-trabalho');controles.enabled=false;renderer.domElement.style.pointerEvents='none';btn.hidden=true;
   el.querySelector('[data-sair]').onclick=fechar;
   el.querySelector('[data-coop]').onchange=e=>{if(!s.flight)s.coop=e.target.checked};
   for(const [i,n] of M.NOMES.entries()){
@@ -24,7 +24,7 @@ export function criarEstacao({THREE,escala,cena,renderer,camera,controles,estado
   }
  }
  function fechar(){
-  if(!q)return;const s=q;q=null;s.el.remove();
+  if(!q)return;const s=q;q=null;s.el.remove();document.body.classList.remove('m001-em-trabalho');
   for(const o of s.cubes){s.group.remove(o);o.geometry.dispose();o.material.dispose()}
   camera.position.copy(s.oldCam);controles.target.copy(s.oldTarget);controles.enabled=s.enabled;renderer.domElement.style.pointerEvents=s.pointer;controles.update();btn.hidden=!disponivel();
  }
@@ -53,4 +53,19 @@ export function renderArvore({X,n,limites,aba,irPara}){
  const h=document.createElement('h3');h.textContent='Árvore de ferramentas · nível '+n;el.append(h);
  for(const f of M.arvoreFerramentas(n,limites)){const d=document.createElement('details');d.dataset.nome=f.nome;d.open=antes.has(f.nome)||f.ids.includes(aba);const s=document.createElement('summary');s.textContent=f.nome+' · '+f.ids.length;d.append(s);
   for(const id of f.ids){const origem=document.querySelector('#fita [data-aba="'+id+'"]');if(!origem)continue;const b=document.createElement('button');b.className='btn s';b.textContent=origem.textContent;b.onclick=()=>irPara(id);d.append(b)}el.append(d)}
+}
+
+export function adicionarCatalogo(p,tipo,n=0){
+ const d=document.createElement('details');d.className='ed63-catalogo';const h=document.createElement('summary');h.textContent=tipo==='mundos'?'Catálogo de 413 mundos (Documento Mestre)':'Árvore de 121 marcos · 0 a 120';d.append(h);p.append(d);
+ d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.loaded)return;d.dataset.loaded='1';
+ const msg=document.createElement('p');msg.className='dica';msg.textContent='Carregando referência…';d.append(msg);
+ try{const {MARCOS,MUNDOS_DOCUMENTADOS}=await import('./catalogo_ed63.js');if(!d.isConnected)return;
+ msg.textContent=tipo==='mundos'?'M001 tem trecho jogável. As demais fichas são propostas documentais, não novos mundos executáveis.':'Marcos de teste documentados; não concedem XP nem mudam o corpo ou o save.';
+ const busca=document.createElement('input');busca.type='search';busca.placeholder=tipo==='mundos'?'Buscar por mundo, ID ou objetivo':'Buscar por nível, grupo ou competência';busca.setAttribute('aria-label',busca.placeholder);d.append(busca);
+ const lista=document.createElement('div'),nav=document.createElement('div'),prev=document.createElement('button'),next=document.createElement('button'),num=document.createElement('span');prev.className=next.className='btn s';prev.textContent='Anterior';next.textContent='Próximo';nav.append(prev,num,next);d.append(lista,nav);
+ let pag=0;const rows=tipo==='mundos'?MUNDOS_DOCUMENTADOS:MARCOS;
+ function render(){const t=busca.value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');const f=rows.filter(r=>Object.values(r).join(' ').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(t));const max=Math.max(0,Math.ceil(f.length/24)-1);pag=Math.min(pag,max);lista.replaceChildren();for(const r of f.slice(pag*24,pag*24+24)){let card=document.createElement('details'),title=document.createElement('summary'),info=document.createElement('p');title.textContent=tipo==='mundos'?r.id+' · '+r.nome:r.n+' · '+r.label;info.textContent=tipo==='mundos'?r.family+' · '+r.descricao+' (p. '+r.page+')':r.group+' · '+(r.n<=n?'marco de referência até o nível atual (não homologado)':'marco futuro')+' · p. '+r.page;card.append(title,info);lista.append(card)}num.textContent=f.length+' resultados · '+(pag+1)+'/'+(max+1);prev.disabled=pag===0;next.disabled=pag>=max}
+ busca.oninput=()=>{pag=0;render()};prev.onclick=()=>{pag--;render()};next.onclick=()=>{pag++;render()};render()
+ }catch(e){delete d.dataset.loaded;msg.textContent='Não foi possível carregar a referência: '+e.message}
+ })
 }
