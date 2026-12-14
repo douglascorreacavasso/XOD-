@@ -196,6 +196,7 @@ export function proximaForma(x) {
 }
 export function podeEvoluir(x) {
   if (x.estagio === 'lenda' || x.hibernando) return false;
+  if(x.estagio==='ovo'&&(!x.inicio?.alimentou||!x.inicio?.acariciou))return false;
   if (x.minutosEstagio < DURACAO_MIN[x.estagio]) return false;
   if (x.estagio === 'jovem' && x.forma === 'parafuso' && x.c.batalhas < 3) return false;   // precisa batalhar (Digimon)
   return proximaForma(x) !== null;
