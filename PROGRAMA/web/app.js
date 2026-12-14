@@ -1,7 +1,7 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
 import * as M001 from './m001_v5.js';
-import { criarEstacao, renderArvore } from './m001_ui.js';
+import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
@@ -442,7 +442,7 @@ function animarComer() { const J = modelo.userData.J; let i = 0; const t = setIn
 
 // ------------------------------------------------------------ evolução (animação)
 async function fazerEvolucao() {
-  if (!podeEvoluir(X) || evoluindo) return;
+  estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo) return;
   evoluindo = 1; voz.bipes('surpreso');
   const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
   falar('Eita… tô sentindo uma coisa diferente!', 'surpreso');
@@ -694,7 +694,7 @@ function renderLateral() {
   $('#stIdade').textContent = `idade ${idadeTexto(X.minutosVida)}`;
   renderBolsa();
 }
-function irPara(a) { const req=NIVEL_ABA[a]||0,n=nivelDesenvolvimento(); if(n<req){falar(`Isso desbloqueia no nível ${req}. Eu ainda estou no nível ${n}.`,'neutro');return;} abaAtual = a; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === a)); renderPainel(); }
+function irPara(a) {estacaoM001?.fechar(); const req=NIVEL_ABA[a]||0,n=nivelDesenvolvimento(); if(n<req){falar(`Isso desbloqueia no nível ${req}. Eu ainda estou no nível ${n}.`,'neutro');return;} abaAtual = a; document.querySelectorAll('#fita .b').forEach(b => b.classList.toggle('on', b.dataset.aba === a)); renderPainel(); }
 document.querySelectorAll('#fita .b').forEach(b => b.onclick = () => irPara(b.dataset.aba));
 let jogo = null;
 function renderPainel() {
@@ -766,13 +766,13 @@ function renderPainel() {
       <p>${podeEvoluir(X) ? `Pronto para evoluir${X.estagio === 'crianca' || X.estagio === 'adulto' ? '' : ''}!` : X.estagio === 'lenda' ? 'Chegou ao topo: Lenda.' : `Ainda não pode evoluir (tempo no estágio: ${idadeTexto(X.minutosEstagio)} de ${idadeTexto(DURACAO_MIN[X.estagio])}).`}</p>
       <p class="dica">A forma exata do próximo estágio não é mostrada antes da evolução. Ela depende de como você cuidou, ensinou e brincou com o XODÓ.</p></div>
       ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}`;
-    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
   } else if (abaAtual === 'diario') {
     p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
   } else if (abaAtual === 'objetos') {
     painelObjetos(p);
   } else if (abaAtual === 'mundo') {
-    painelMundo(p);
+    painelMundo(p);adicionarCatalogo(p,'mundos');
   } else if (abaAtual === 'trabalho') {
     const seq=Array.from({length:4},()=>1+Math.floor(Math.random()*6)), op=[...seq].sort(()=>Math.random()-.5);
     p.innerHTML=`<h3>Trabalho</h3><div class="dica">Desbloqueado só quando o XODÓ já desenvolveu autonomia. Memorize a sequência e monte-a na ordem certa. O pagamento segue o Livro Mestre (acertos × qualidade × disposição): não paga duas vezes o mesmo pedido e cada trabalho gasta energia.</div><div class="jogo"><b>Pedido da oficina</b><p id="trabModelo" style="font-size:26px;letter-spacing:12px">${seq.join(' ')}</p><div class="linha" id="trabPecas">${op.map((n,i)=>`<button class="btn s" data-peca="${n}" data-i="${i}">${n}</button>`).join('')}</div><p id="trabFeito" style="font-size:26px"></p><button class="btn" id="trabEntregar">Entregar trabalho</button><div class="dica" id="trabMsg"></div></div>`;
