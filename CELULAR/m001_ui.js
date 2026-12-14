@@ -41,7 +41,7 @@ export function criarEstacao({THREE,escala,cena,renderer,camera,controles,estado
   s.el.querySelector('[data-msg]').textContent=f?'Bloco em movimento…':'Separe pela cor. XODÓ '+(coop?'tenta classificar pelo que observou.':'observa suas demonstrações.');
   s.el.querySelectorAll('[data-opcoes] button,[data-coop]').forEach(b=>b.disabled=!!f||x.n.energia<1);
   if(f&&t===1){s.flight=null;const r=M.concluirRodada(x,f.round,f.dest,f.coop);s.el.querySelector('[data-resultado]').textContent=r.ok?(r.acerto?'Classificação correta · +'+r.ganho+' X$':'Caixa incorreta · sem pagamento'):'Rodada cancelada, sem pagamento.';if(r.ok){registrar('M001 rodada '+f.round+': '+(r.acerto?'acerto':'erro')+' · '+r.ganho+' moedas');salvar();atualizar()}}
-  camera.position.lerp(s.cam,Math.min(1,dt*4));controles.target.lerp(s.target,Math.min(1,dt*4));return true;
+  const fov=1.25*Math.max(1,1.2/Math.max(.35,camera.aspect||1));const cam=s.cam.clone().sub(s.target).multiplyScalar(fov).add(s.target);camera.position.lerp(cam,Math.min(1,dt*4));controles.target.lerp(s.target,Math.min(1,dt*4));return true;
  }
  return {passo,fechar,get ativa(){return !!q}};
 }
