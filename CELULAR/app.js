@@ -1,5 +1,7 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
+import * as M001 from './m001_v5.js';
+import { criarEstacao, renderArvore } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
@@ -63,9 +65,11 @@ const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; X.emoca
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
-function nivelDesenvolvimento() { if(!X)return 0; const b=NIVEL_BASE[X.estagio]||0, a=Math.floor(((X.competencias?.inteligencia||0)+(X.competencias?.autonomia||0)+(X.vida?.diasCuidados||0))/15); return Math.min(100,b+a); }
-const NIVEL_ABA = { cuidar:0, brincar:4, conversar:2, objetos:8, trabalho:8, roupas:8, habitat:13, mundo:0, evolucao:0, diario:0, ajustes:0, ajuda:0 };
+function nivelDesenvolvimento() { if(!X||X.estagio==='ovo')return 0; const b=NIVEL_BASE[X.estagio]||0, a=Math.floor(((X.competencias?.inteligencia||0)+(X.competencias?.autonomia||0)+(X.vida?.diasCuidados||0))/15); return Math.min(100,b+a); }
+const NIVEL_ABA = { cuidar:0, brincar:4, conversar:2, objetos:8, trabalho:8, roupas:8, habitat:13, mundo:0, studio:2, evolucao:0, diario:0, ajustes:0, ajuda:0 };
 function atualizarDesbloqueios() { if(!X)return; const n=nivelDesenvolvimento(); document.querySelectorAll('#fita [data-aba]').forEach(b=>{const req=NIVEL_ABA[b.dataset.aba]||0,off=n<req;b.disabled=off;b.classList.toggle('bloq',off);b.title=off?`Desbloqueia no nível ${req}`:'';}); }
+let estacaoM001=null;
+function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();alvo=new THREE.Vector2(x,z);chegada=()=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)abrir()};falar('Vou até a estação. Se o caminho estiver bloqueado, ajude-me a contornar.','curioso')},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
 function voltarUltimaEvolucao() {
   const hist = Array.isArray(X.evolucoesAnteriores) ? X.evolucoesAnteriores : [], e = hist.pop();
   if (!e || !FORMAS[e.forma]) return falar('Não há uma evolução anterior para restaurar.', 'triste');
@@ -108,7 +112,7 @@ const FALAS_USO = { cama: 'Hmm, que caminha gostosa…', carregador: 'Carregando
 const nomeNec = { alegria: 'alegria', energia: 'energia', higiene: 'higiene', sono: 'sono', saude: 'saúde', disciplina: 'disciplina' };
 function objetoDe(id) { const b = POR_ID[id]; if (b) return { id, nome: b.nome, cat: b.cat, interesse: b.interesse }; const m = meus.find(q => q.id === id); if (!m) return null; const o = comoObjeto(m); o.interesse = interesseDoCriado(o); return o; }
 function pulsar(info) { if (info && info.grupo) pulsos.push({ g: info.grupo, t0: performance.now(), s0: info.grupo.scale.x }); }
-function posicaoSolida(x,z,ignorar=null,raio=34){let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
+function posicaoSolida(x,z,ignorar=null,raio=34){if(visita?.mundo.id==='M001'){const m=visita.mundo.area*ESC_STUDIO/2-40;return new THREE.Vector2(Math.max(-m,Math.min(m,x)),Math.max(-m,Math.min(m,z)));}let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
 function irAte(id, depois) {
   const o = quarto.objs.get(id); if (!o) return; const dx = pos.x - o.x, dz = pos.y - o.z, d = Math.hypot(dx, dz) || 1, k = Math.min(o.raio * .72 + 34, d);
   alvo = new THREE.Vector2(Math.max(SALA.xmin, Math.min(SALA.xmax, o.x + dx / d * k)), Math.max(SALA.zmin, Math.min(SALA.zmax, o.z + dz / d * k))); chegada = depois;
@@ -503,7 +507,7 @@ async function visitarMundoStudio(w, { gratis = true } = {}) {
   return { ok: true, mundo: m };
 }
 function sairMundoStudio(silencioso = false) {
-  if (!visita) return; if (!silencioso && X) X.sessaoMundo = { itens: {} }; { const bv = $('#bVoltarPorta'); if (bv) bv.style.display = 'none'; } cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
+  estacaoM001?.fechar();if (!visita) return; if (!silencioso && X) X.sessaoMundo = { itens: {} }; { const bv = $('#bVoltarPorta'); if (bv) bv.style.display = 'none'; } cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
   pos.set(0, 60); alvo = null; chegada = null; controles.maxDistance = 1800; usouCamera = false; enquadrar(); if (!silencioso) falar('Voltei pra casa!', 'feliz');
 }
 let listaStudio = null;
@@ -520,9 +524,9 @@ function painelPorta(html) {
   let el = $('#portaPainel'); if (!el) { el = document.createElement('div'); el.id = 'portaPainel'; el.className = 'porta-painel'; $('#cena').appendChild(el); }
   el.innerHTML = html || ''; el.style.display = html ? 'block' : 'none'; return el;
 }
-function listaDestinosBase() { return [['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
+function listaDestinosBase() { return [['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
 async function cliqueNaPorta() {
-  if (!X || visita || evoluindo) return;
+  if (!X || X.estagio==='ovo' || visita || evoluindo) return;
   if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
   if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
   if (pertoDaPorta()) { painelAlavanca(); return; }
@@ -541,7 +545,7 @@ function painelAlavanca(extra = '') {
     <div id="ppRes">${extra}</div><div class="dica">Mundo base (sempre grátis):</div><div class="pp-base">${base}</div>`);
   $('#ppFechar').onclick = fecharPorta;
   const b = $('#ppPuxar'); if (b) b.onclick = puxarAlavancaNaPorta;
-  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
+  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
 }
 async function fecharPorta() { painelPorta(''); porta.perto = false; porta.aberta = false; porta.destino = null; await quarto.fecharPortal(); }
 async function listaMundosSorteio() {
@@ -568,7 +572,7 @@ async function puxarAlavancaNaPorta() {
 }
 // leva o Xodó pela porta até o destino (mundo do Studio ou mundo da porta). destino.preco já foi pago antes de chamar.
 async function atravessar(destino) {
-  if (!destino || visita) return; painelPorta(''); porta.destino = destino;
+  if (!destino || visita || X.estagio==='ovo') return; painelPorta(''); porta.destino = destino;
   if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); }
   const entrar = async () => {
     quarto.mostrarVortice(true); falar(`Lá vou eu para ${destino.nome}!`, 'surpreso'); await new Promise(r => setTimeout(r, 500));
@@ -599,7 +603,7 @@ function colocarPortaDeVolta() {
   b.style.display = 'block'; b.onclick = voltarPelaPorta;
 }
 function voltarPelaPorta() {
-  if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
+  estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
   let feito = false; const ir = async () => { if (feito) return; feito = true; chegada = null; alvo = null; porta.indo = false; await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); salvarEstado(); renderPainel(); };
   alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) ir(); }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
@@ -613,7 +617,7 @@ function marcarPonto(x, z, cor) {
   const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
 }
 function aoApontar(x, z, duplo) {
-  if (!X || !modelo || evoluindo || passeando || (inter && inter.est.segurando)) return;
+  if (!X || !modelo || estacaoM001?.ativa || evoluindo || passeando || (inter && inter.est.segurando)) return;
   if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }
   else if (bloqueia(visita.caixas, x, z, visita.chaoY)) { const l = pontoLivre(visita.caixas, x, z, visita.chaoY); if (!l) return; x = l.x; z = l.z; }
   if (!duplo) { marcarPonto(x, z, 0xffd6f0); if (X.estagio !== 'ovo' && !X.dormindo) { ang = Math.atan2(x - pos.x, z - pos.y); expr('curioso', 1.2); } return; }
@@ -651,7 +655,7 @@ function painelHabitat(p) {
     <div class="linha"><input id="habNome" type="text" placeholder="nome do cômodo"><input id="habLarg" type="text" value="2" aria-label="largura"><input id="habAlt" type="text" value="2" aria-label="altura"><button class="btn s" id="habCriar">＋ Materializar</button></div>
     <h3>Aberturas e corredores</h3><div class="linha"><select id="portaA">${h.comodos.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select><select id="portaB">${h.comodos.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select><input id="portaL" type="text" value="1" aria-label="largura da abertura"><button class="btn s" id="habPorta">Abrir vão</button></div>
     <h3>Biblioteca e decoração</h3><div class="chips">${inv}</div><div class="grade moveis">${moveis}</div><div class="linha"><label class="btn s">🖼️ Desenho do piso<input class="oculto" type="file" id="habPiso" accept="image/*"></label></div>
-    <h3>Porta especial de mundos</h3><div class="dica">A porta fica guardada nesta área e só se materializa quando você manda abrir — ela não aparece espalhada pelo quarto. O <b>mundo base</b> (três destinos de comida) é sempre grátis. Os outros mundos são sorteados: gire o dado de 100 lados e o número revela o mundo, o nome e o preço. A ida é paga; a volta é grátis. Os mundos são difíceis de verdade e escondem tesouros maiores quanto mais caros forem.</div><div class="grade"><button class="cap" data-mundo-gratis="m2_0">🎣 Ilha de pesca<small>grátis · comida e peixes</small></button><button class="cap" data-mundo-gratis="m4_0">🍬 Fábrica de doces<small>grátis · comida e ingredientes</small></button><button class="cap" data-mundo-gratis="m0_0">🌿 Jardim suspenso<small>grátis · frutas e sementes</small></button></div><button class="btn" id="habPortal">🚪 Abrir a porta e ir até a alavanca</button><div class="dica">A alavanca fica ao lado da porta do quarto: ele precisa ir até lá para puxar.</div>${atual ? `<div class="mundo-atual"><b>${atual.emoji} ${esc(atual.nome)}</b><small>${esc(atual.elementos.join(' · '))} · perigo ${atual.perigo}/3 · semente ${atual.semente}</small></div>` : ''}
+    <h3>Porta especial de mundos</h3><div class="dica">A porta fica guardada nesta área e só se materializa quando você manda abrir — ela não aparece espalhada pelo quarto. O <b>mundo base</b> (M001 e três destinos de comida) é sempre grátis. Os outros mundos são sorteados: gire o dado de 100 lados e o número revela o mundo, o nome e o preço. A ida é paga; a volta é grátis. Os mundos são difíceis de verdade e escondem tesouros maiores quanto mais caros forem.</div><div class="grade"><button class="cap" data-mundo-gratis="M001">Mundo Free M001<small>grátis · trabalho inicial</small></button><button class="cap" data-mundo-gratis="m2_0">🎣 Ilha de pesca<small>grátis · comida e peixes</small></button><button class="cap" data-mundo-gratis="m4_0">🍬 Fábrica de doces<small>grátis · comida e ingredientes</small></button><button class="cap" data-mundo-gratis="m0_0">🌿 Jardim suspenso<small>grátis · frutas e sementes</small></button></div><button class="btn" id="habPortal">🚪 Abrir a porta e ir até a alavanca</button><div class="dica">A alavanca fica ao lado da porta do quarto: ele precisa ir até lá para puxar.</div>${atual ? `<div class="mundo-atual"><b>${atual.emoji} ${esc(atual.nome)}</b><small>${esc(atual.elementos.join(' · '))} · perigo ${atual.perigo}/3 · semente ${atual.semente}</small></div>` : ''}
     <h3>Regras físicas ativas</h3><div class="grade"><div class="cap">✋ Agarrar e lançar<small>impacto forte quebra; objetos sólidos empurram vizinhos</small></div><div class="cap">🔨 Martelo<small>conserta itens marcados como quebrados</small></div><div class="cap">🧹 Limpeza<small>remove sujeira e manchas das paredes</small></div><div class="cap">👁️ Atenção<small>dois toques no chão chamam o olhar, sem obrigar o Xodó a ir</small></div></div><div class="dica" id="habMsg"></div>`;
   const msg=t=>{ $('#habMsg').textContent=t; salvarEstado(); };
   $('#habCriar').onclick=()=>{ const r=adicionarComodo(h,{nome:$('#habNome').value||'Cômodo novo',w:+$('#habLarg').value,altura:+$('#habAlt').value,x:Math.min(4,h.comodos.length%5),z:Math.min(4,Math.floor(h.comodos.length/5))}); if(r.habitat)X.habitat=r.habitat; msg(r.texto); renderPainel(); };
@@ -660,7 +664,7 @@ function painelHabitat(p) {
   p.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=()=>{const r=comprarMovel(h,b.dataset.comprar);if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   p.querySelectorAll('[data-colocar]').forEach(b=>b.onclick=()=>{const id=h.inventario[+b.dataset.colocar],r=colocarMovel(h,id,'principal');if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   const entrarMundo=m=>{if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);X.sessaoMundo={itens:{}};h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);X.habitat=h;registrar(X,`Entrou no mundo ${m.nome}.`);falar(`A porta abriu para ${m.nome}!`,'surpreso');renderPainel();salvarEstado();studioParaMundoDaPorta(m);};
-  p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min.`); const m=MUNDOS.find(q=>q.id===b.dataset.mundoGratis); if(m)atravessar({id:m.id,nome:m.nome,studio:false,preco:0}); });
+  p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min.`); if(b.dataset.mundoGratis==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m=MUNDOS.find(q=>q.id===b.dataset.mundoGratis); if(m)atravessar({id:m.id,nome:m.nome,studio:false,preco:0}); });
   $('#habPortal').onclick=async()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`); if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
   $('#habPiso').onchange=e=>{const f=e.target.files?.[0];if(!f||f.size>1_400_000)return msg('Use uma imagem de até 1,4 MB.');const rd=new FileReader();rd.onload=()=>{h.decoracaoChao=String(rd.result);X.habitat=h;msg('Desenho do piso guardado.');};rd.readAsDataURL(f);};
 }
@@ -677,7 +681,7 @@ function renderLateral() {
   $('#hudEstagio').textContent = `${F.nome} (${NOME_ESTAGIO[X.estagio]})`;
   const al = X.hibernando ? '😴 Hibernando por falta de cuidado: faça carinho e dê comida para ele acordar.' : X.alerta ? { fome: '🍔 Está com fome!', tristeza: '💔 Está triste, quer atenção!', luz: '💡 Quer dormir: apague a luz.', doente: '🤒 Está doente: dê remédio.' }[X.alerta] : X.manha ? '📣 Está chamando… será manha? (bronca ou atender)' : (X.cocos ? `🧹 ${X.cocos} sujeirinha(s) para limpar.` : '');
   $('#alerta').innerHTML = (al ? `<div class="alerta">${esc(al)}</div>` : '') + (RJ.descansando(X) ? `<div class="alerta">😵‍💫 Zonzo e abatido: precisa descansar mais ${RJ.minutosDeDescanso(X)} min.</div>` : '');
-  const n = X.n, nv=nivelDesenvolvimento(), c=X.competencias||{}; atualizarDesbloqueios();
+  const n = X.n, nv=nivelDesenvolvimento(), c=X.competencias||{}; atualizarDesbloqueios();renderArvore({X,n:nv,limites:NIVEL_ABA,aba:abaAtual,irPara});
   let necessidades = barra('Vida física', c.integridade??100,(c.integridade??100)<35?'#ef6666':'#8ed1a7') + barra('Energia', n.energia) + (nv===0 ? barra('Incubação', Math.min(100,X.minutosEstagio/Math.max(1,DURACAO_MIN.ovo)*100)) + barra('Vínculo', c.vinculo||1) : '');
   if(nv>=1) necessidades += barra('Alegria',n.alegria)+barra('Higiene',n.higiene)+barra('Sono',n.sono)+barra('Saúde',n.saude,n.saude<40?'#f87171':'');
   if(nv>=4) necessidades += barra('Disciplina',n.disciplina,'#a78bfa')+barra('Peso',n.peso,n.peso>60?'#f59e0b':'#94a3b8')+`<h3>Atributos</h3>`+barra('Força',Math.min(100,X.atrib.forca),'#e8a0a0')+barra('Agilidade',Math.min(100,X.atrib.agil),'#a0d0e8')+barra('Vida',Math.min(100,X.atrib.vida),'#a0e8b8');
@@ -924,7 +928,7 @@ function laco(agora) {
   ro.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
   // movimento: anda pelo tapete quando acordado
   const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y;
-  if (!X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
+  if (!estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
     if (!alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
     if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
@@ -949,10 +953,10 @@ function laco(agora) {
   // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
   quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
   quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
-  if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt); quarto.aplicarProgressao(nivelDesenvolvimento());
+  if(!estacaoM001?.ativa){if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt);} quarto.aplicarProgressao(nivelDesenvolvimento());
   // Comida nunca aparece espalhada na sala: só entra no inventário por desafios dos mundos.
   for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
-  if (visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }
+  if(!estacaoM001?.passo(agora,dt) && visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }
   controles.update(); renderer.render(cena, camera);
   quadros++; if (agora - tq > 1000) { $('#stFps').textContent = `${quadros} qps`; quadros = 0; tq = agora; $('#hudEmocao').textContent = NOMES_PT[exprAtual] || exprAtual; }
   if (agora > salvarEm) { salvarEm = agora + 20000; salvarEstado(); }
@@ -975,10 +979,10 @@ window.addEventListener('beforeunload', salvarEstado);
   if (salvo && salvo.atencao) atencao.importar(salvo.atencao);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
   await carregarObjetos();
-  presenteInicial(); trocarModelo(); redim(); renderPainel(); requestAnimationFrame(laco);
+  presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); requestAnimationFrame(laco);
   inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
-  $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto)setTimeout(fazerTour,350);}),500); }
+  $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto&&X.estagio!=='ovo')setTimeout(fazerTour,350);}),500); }
   document.querySelectorAll('#ferramentas [data-modo]').forEach(b => b.onclick = () => { inter.modo(b.dataset.modo);$('#moveGizmo').classList.toggle('oculto',b.dataset.modo!=='mao');clearTimeout(window.__dicaT); window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 7000); $('#dicaFerr').style.opacity = 1; document.querySelectorAll('#ferramentas [data-modo]').forEach(c => c.classList.toggle('on', c === b)); $('#dicaFerr').textContent = MODOS[b.dataset.modo].dica; });
   document.querySelectorAll('#moveGizmo [data-move]').forEach(b=>b.onclick=()=>inter.nudge(b.dataset.move));
   if (PARAM.get('expr')) expr(PARAM.get('expr'), 3600);
