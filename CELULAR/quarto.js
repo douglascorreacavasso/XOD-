@@ -12,7 +12,7 @@ const M = (c, o = {}) => mat(c, { rugosidade: 0.7, ...o });
 export function criarQuarto(cena) {
   const objs = new Map();     // id -> { id, grupo, x, z, raio, movel, nome, desc }
   const raiz = new THREE.Group(); cena.add(raiz);
-  const REQ = { portal:1, carregador:1, abajur:1, cama:1, almofada:4, bola:8, caixa:4, banheira:4, espelho:4, lixeira:4, estante:8, telinha:8, planta:8, cavalete:8, teclado:13, esteira:13, janela:4 };
+  const REQ = { portal:1, carregador:8, abajur:4, cama:1, almofada:4, bola:8, caixa:4, banheira:4, espelho:4, lixeira:4, estante:8, telinha:8, planta:8, cavalete:8, teclado:13, esteira:13, janela:4 };
   function texturaRecortada(url,centro=false){const tex=new THREE.CanvasTexture(document.createElement('canvas'));const im=new Image();im.onload=()=>{const w=512,h=Math.round(512*im.height/im.width),cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0,w,h);const d=c.getImageData(0,0,w,h),q=new Int32Array(w*h),v=new Uint8Array(w*h);let a=0,b=0;const add=i=>{if(i>=0&&i<w*h&&!v[i]){v[i]=1;q[b++]=i;}};for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}if(centro)add((h*.52|0)*w+(w*.5|0));while(a<b){const i=q[a++],p=i*4,r=d.data[p],g=d.data[p+1],bl=d.data[p+2];d.data[p+3]=0;const ns=[i-1,i+1,i-w,i+w];for(const n of ns){if(n<0||n>=w*h||v[n])continue;const np=n*4,dr=d.data[np]-r,dg=d.data[np+1]-g,db=d.data[np+2]-bl;if(dr*dr+dg*dg+db*db<900)add(n);}}c.putImageData(d,0,0);tex.image=cv;tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;};im.src=url;return tex;}
   const regs = (id, grupo, x, z, raio, extra = {}) => {
     const d = POR_ID[id] || {}; grupo.position.set(x, grupo.position.y || 0, z);
@@ -211,7 +211,7 @@ export function criarQuarto(cena) {
       g.userData.moscas.forEach((f, i) => { f.position.set(Math.cos(t / 200 + i * 3) * 18, 30 + Math.sin(t / 150 + i) * 6, Math.sin(t / 200 + i * 3) * 18); });
     }
   }
-  function aplicarProgressao(nivel){nivel=Math.max(0,Number(nivel)||0);baseOvo.visible=nivel<1;for(const o of raiz.children){if(o===baseOvo)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;}for(const o of objs.values())o.grupo.visible=nivel>=o.reqNivel;}
+  function aplicarProgressao(nivel){nivel=Math.max(0,Number(nivel)||0);baseOvo.visible=nivel<1;for(const o of raiz.children){if(o===baseOvo)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;else if(o.userData?.sujeira)o.visible=nivel>=1;}for(const o of objs.values())o.grupo.visible=nivel>=o.reqNivel;}
   function abrirPortal(){return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y,ate=-Math.PI*.72;const q=t=>{const k=Math.min(1,(t-ini)/720),s=k*k*(3-2*k);portalFolha.rotation.y=de+(ate-de)*s;if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
   function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y;const q=t=>{const k=Math.min(1,(t-ini)/650),s=k*k*(3-2*k);portalFolha.rotation.y=de*(1-s);if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
   let girando=false;function mostrarVortice(on){if(!vortice)return;vortice.visible=!!on;if(on&&!girando){girando=true;const q=()=>{if(!vortice.visible){girando=false;return;}vortice.rotation.z-=.035;requestAnimationFrame(q);};q();}}
