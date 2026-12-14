@@ -5,7 +5,7 @@ export const NOMES=['Vermelho','Amarelo','Azul'];
 export const ESTEIRAS=[18,9.6];
 export const TORAS=[[63.5,25.5,4.6,1.18],[63.5,29,4.6,1.65],[63.5,32.5,4.6,2.3],[63.5,36,4.6,3.65],[63.5,39.5,4.6,5.2],[63.5,43,4.6,7],[63.5,46.5,4.6,9.1],[63.5,50,4.6,11.6],[63.5,53.5,4.6,14.4],[63.5,57,4.6,17.5],[51.7,28,4.1,1.14],[56.1,31.1,3.3,1.65],[51,32.8,3.5,1.8],[47,34.5,3.8,2.8],[42.6,35.6,5.1,4.2],[40.5,40.2,3.6,6],[43,43.7,3.3,8.5],[46.6,44.9,4.2,12]];
 export const local=(x,z)=>[x-33,z-30];
-export const posto=local(21.5,47.5);
+export const posto=local(7.4,43.8);
 export function coletores(){return ESTEIRAS.flatMap((x,lane)=>CORES.map((color,i)=>({lane,i,color,x:x+.72-i*.72,z:45.25,w:.66,d:.88,y:1.08,h:.42})))}
 export function mundoM001(){
  const objects=[];const add=(id,type,x,z,w,h,d,y,color)=>{const [a,b]=local(x,z);objects.push({id,name:id,type,x:a,z:b,w,h,d,y,color,rot:0})};
@@ -33,3 +33,12 @@ export function escolhaRobo(e,c){const v=e.votes[c],m=Math.max(...v);return m>=2
 export function concluirRodada(x,round,dest,coop=false){const e=estadoTrabalho(x);if(e.round!==round||round>=1000000||!Number.isInteger(dest)||dest<0||dest>2||!Number.isFinite(x.n?.energia)||x.n.energia<1||!Number.isSafeInteger(x.economia?.moedas)||x.economia.moedas>Number.MAX_SAFE_INTEGER-2)return {ok:false};const cor=corPeca(round),robo=coop?escolhaRobo(e,corPeca(round,1)):-1;const acerto=dest===cor,acertoRobo=robo===corPeca(round,1);const ganho=acerto?(acertoRobo?2:1):0;e.round++;if(acerto){e.acertos++;e.votes[cor][dest]=Math.min(1000000,e.votes[cor][dest]+1)}else e.erros++;x.m001Work=e;x.n.energia=Math.max(0,x.n.energia-1);x.economia.moedas+=ganho;return {ok:true,ganho,acerto,robo}}
 export const FAMILIAS=[['Vida',['cuidar','brincar','conversar']],['Casa',['habitat','objetos','roupas']],['Mundos',['mundo','studio']],['Produção',['trabalho']],['Corpo e inteligência',['evolucao','diario']],['Registro',['ajustes','ajuda']]];
 export function arvoreFerramentas(n,limites,ovo=false){return FAMILIAS.map(([nome,ids])=>({nome,ids:ovo?ids.filter(id=>id==='cuidar'):ids.filter(id=>n>=(limites[id]||0))})).filter(f=>f.ids.length)}
+
+// Grafo de rotas de solo: verifica segmentos com a mesma colisão do jogo.
+export function rotaM001(inicio,fim,escala,ocupado){
+ const pts=[inicio,fim,...[[31,50],[29,43],[25,42],[20,42],[14,42],[7.4,42],[31,57],[25,58],[6,46],[32,41]].map(p=>local(...p).map(v=>v*escala))];
+ const livre=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/10));for(let k=0;k<=n;k++){let t=k/n;if(ocupado(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))return false}return true};
+ const dist=pts.map(()=>Infinity),prev=pts.map(()=>-1),seen=new Set();dist[0]=0;
+ for(let k=0;k<pts.length;k++){let i=-1;for(let j=0;j<pts.length;j++)if(!seen.has(j)&&Number.isFinite(dist[j])&&(i<0||dist[j]<dist[i]))i=j;if(i<0)break;if(i===1)break;seen.add(i);for(let j=1;j<pts.length;j++){if(seen.has(j)||i===j)continue;const d=dist[i]+Math.hypot(pts[j][0]-pts[i][0],pts[j][1]-pts[i][1]);if(d<dist[j]&&livre(pts[i],pts[j])){dist[j]=d;prev[j]=i}}}
+ if(!Number.isFinite(dist[1]))return null;const caminho=[];for(let i=1;i!==0;i=prev[i])caminho.unshift(pts[i]);return caminho;
+}
