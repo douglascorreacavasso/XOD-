@@ -50,3 +50,7 @@ python PROGRAMA/build_celular.py
 ```
 
 Isso atualiza `CELULAR/` e o `index.html` da raiz. Testes das regras: `node PROGRAMA/ferramentas/testes_regras.mjs 100000`.
+
+## Integração V5 (14/12/2026)
+
+M001 gratuito, estação de trabalho, árvore cumulativa, referências de 413 mundos e 121 marcos. Consulte [o relatório de integração, testes e limites](DOCUMENTACAO/INTEGRACAO_V5_APROVADA_14DEZ.md). A geometria jogável é paramétrica, não o GLB integral; a física vertical e a homologação em dispositivos reais seguem pendentes.
