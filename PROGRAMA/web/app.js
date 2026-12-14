@@ -69,7 +69,8 @@ function nivelDesenvolvimento() { if(!X||X.estagio==='ovo')return 0; const b=NIV
 const NIVEL_ABA = { cuidar:0, brincar:4, conversar:2, objetos:8, trabalho:8, roupas:8, habitat:13, mundo:0, studio:2, evolucao:0, diario:0, ajustes:0, ajuda:0 };
 function atualizarDesbloqueios() { if(!X)return; const n=nivelDesenvolvimento(); document.querySelectorAll('#fita [data-aba]').forEach(b=>{const req=NIVEL_ABA[b.dataset.aba]||0,off=n<req;b.disabled=off;b.classList.toggle('bloq',off);b.title=off?`Desbloqueia no nível ${req}`:'';}); }
 let estacaoM001=null;
-function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();alvo=new THREE.Vector2(x,z);chegada=()=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)abrir()};falar('Vou até a estação. Se o caminho estiver bloqueado, ajude-me a contornar.','curioso')},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
+function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();irRotaM001([x,z],abrir);},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
+function irRotaM001(dest,final){const v=visita;if(!v||v.mundo.id!=='M001')return false;const r=M001.rotaM001([pos.x,pos.y],dest,ESC_STUDIO,(x,z)=>bloqueia(v.caixas,x,z,v.chaoY));if(!r){falar('Não encontrei uma rota livre. Ajude-me a contornar.','curioso');return false}const proximo=()=>{if(visita!==v)return;const p=r.shift();if(!p){final();return}alvo=new THREE.Vector2(...p);chegada=proximo};proximo();return true}
 function voltarUltimaEvolucao() {
   const hist = Array.isArray(X.evolucoesAnteriores) ? X.evolucoesAnteriores : [], e = hist.pop();
   if (!e || !FORMAS[e.forma]) return falar('Não há uma evolução anterior para restaurar.', 'triste');
@@ -607,7 +608,7 @@ function voltarPelaPorta() {
   estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
   let feito = false; const ir = async () => { if (feito) return; feito = true; chegada = null; alvo = null; porta.indo = false; await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); salvarEstado(); renderPainel(); };
-  alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) {if(visita.mundo.id==='M001'){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else {porta.indo=false;falar('O caminho está bloqueado; tente contornar até a porta.','curioso');}}else ir();} }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
+  if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],ir))porta.indo=false;return;}alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) {if(visita.mundo.id==='M001'){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else {porta.indo=false;falar('O caminho está bloqueado; tente contornar até a porta.','curioso');}}else ir();} }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
@@ -933,7 +934,7 @@ function laco(agora) {
     if (!alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
     if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
-  if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null; }
+  if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
   const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
   modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)
