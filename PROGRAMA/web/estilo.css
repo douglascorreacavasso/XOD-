@@ -160,3 +160,14 @@ body.letra-2 .painel,body.letra-2 .lateral,body.letra-2 .fita,body.letra-2 .stat
 @keyframes m001fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:650px){.m001-trabalho{padding:5px}.m001-trabalho header,.m001-instrucao{padding:6px;font-size:12px}.m001-trabalho header small{display:none}.m001-entrar{top:70px;right:5px;font-size:12px}.m001-instrucao [data-opcoes] button{min-height:36px;padding:4px}}
 @media(prefers-reduced-motion:reduce){.m001-trabalho{animation:none}}
+
+body.m001-em-trabalho .janela{position:fixed;inset:0;display:grid;grid-template-rows:1fr}
+body.m001-em-trabalho .corpo{display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:0;min-height:0;height:100%;overflow:hidden}
+body.m001-em-trabalho #cena{height:100%;min-height:0;border:0;border-radius:0}
+body.m001-em-trabalho #fita,body.m001-em-trabalho #lateral,body.m001-em-trabalho #painel,body.m001-em-trabalho .status,body.m001-em-trabalho .hud,body.m001-em-trabalho .hud-dir,body.m001-em-trabalho .bolsa-inv,body.m001-em-trabalho .bolsa-gaveta,body.m001-em-trabalho .ferramentas,body.m001-em-trabalho .rodape-cena,body.m001-em-trabalho #moveGizmo,body.m001-em-trabalho #bVoltarPorta{display:none!important}
+.ed63-catalogo{padding:10px;margin:12px 0;border:1px solid var(--borda);border-radius:12px}
+.ed63-catalogo summary{cursor:pointer;font-weight:600;line-height:1.4}
+.ed63-catalogo input{width:100%;margin:8px 0}
+.ed63-catalogo details{padding:7px 0;border-bottom:1px solid var(--borda);font-size:12px}
+.ed63-catalogo p{font-size:12px;line-height:1.5;padding:5px 0}
+.ed63-catalogo>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px;font-size:11px}
