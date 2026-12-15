@@ -78,3 +78,6 @@ O motor antes isolado agora recebe eventos de entrada validada, distância realm
 
 ## Vigésima quinta rodada: isolamento de tentativas de retorno
 Cada tentativa tem identidade e fase; timeout antigo e recuperação obsoleta não interferem numa nova tentativa. Bloqueio durante marcha aciona recuperação explícita, chegada valida altura e posição, travessia interrompida não consolida recompensas, apontamento atrasado não interrompe portal. Rejeição de níveis não finitos em museu/oficina. 10004 verificações em bancada (1000 sequências); sem execução DOM/servidor ou temporizadores reais. Persistem limitações de planejamento e de travessia animada dos mundos legados.
+
+## Vigésima sexta rodada: encontros com criaturas
+Integração de contato geométrico, disposições declaradas e memória por identidade; dano de exposição hostil em integridade, retorno por morte existente e eventos de fluxo. Política piloto: amigável/curiosa/neutra sem dano; hostil aplica damage por segundo; nenhuma recompensa automática enquanto cooperação/defesa não é especificada. Não replica a regra genérica do runtime Studio que aplica dano também em criaturas amigáveis. 746 verificações incluindo cinco arquivos reais, 20 criaturas. Sem IA de criatura, perseguição, combate ou homologação gráfica. Contatos persistem como aprendizado mesmo sem retorno físico; não há dinheiro.

@@ -1,0 +1,41 @@
+{
+  "checks": 746,
+  "real": [
+    {
+      "path": "mundos/t00.json",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "tipos": {
+        "curious": 1
+      }
+    },
+    {
+      "path": "mundos/m0_0.json",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "tipos": {
+        "friendly": 5
+      }
+    },
+    {
+      "path": "mundos/m18_0.json",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "tipos": {
+        "friendly": 2
+      }
+    },
+    {
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "tipos": {
+        "friendly": 4
+      }
+    },
+    {
+      "path": "mundos/v31island.json",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e",
+      "tipos": {
+        "hostile": 8
+      }
+    }
+  ],
+  "scope": "Contato estático. Disposição hostil aplica dano por segundo; demais observação; sem prêmio."
+}
