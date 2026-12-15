@@ -403,9 +403,9 @@ function abrirLabMecanismos(){
 function painelMecanismos(p){
  const s=visita.mecanismos;
  p.innerHTML='<h3>Laboratório de mecanismos móveis</h3><div class="dica">Plataforma por embarque: aproximação física, transporte automático, desembarque e retorno sem atravessar obstáculos. Motor do Studio integrado neste piloto.</div><p>Estado: '+(s.actor.ground===ME.ID?'Embarcado':'No solo')+'</p><div class="linha"><button class="btn" id="meEmbarcar">Embarcar</button><button class="btn" id="meSair">Desembarcar ao lado</button><button class="btn s" id="meVoltar">Voltar pela porta</button></div>';
- const mover=(x,z)=>{if(porta.indo||porta.transitando)return;alvo=new THREE.Vector2(x*ESC_STUDIO,z*ESC_STUDIO);chegada=()=>{if(abaAtual==='mundo')renderPainel();};};
- p.querySelector('#meEmbarcar').onclick=()=>{const o=s.objects.find(o=>o.id===ME.ID);mover(o.x,o.z);};
- p.querySelector('#meSair').onclick=()=>mover(6,0);
+ const mover=(x,z)=>{if(porta.indo||porta.transitando)return;visita.querEmbarcar=false;alvo=new THREE.Vector2(x*ESC_STUDIO,z*ESC_STUDIO);chegada=()=>{if(abaAtual==='mundo')renderPainel();};};
+ p.querySelector('#meEmbarcar').onclick=()=>{if(porta.indo||porta.transitando||ME.embarcou(s))return;const o=ME.alvoEmbarque(s);if(o){mover(o.x,o.z);visita.querEmbarcar=true;}};
+ p.querySelector('#meSair').onclick=()=>mover(s.actor.x,-3);
  p.querySelector('#meVoltar').onclick=voltarPelaPorta;
 }
 function painelMundo(p) {
@@ -710,7 +710,7 @@ function voltarPelaPorta() {
   let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');}else if(mundoAtual.mundo.pendentes?.length)registrar(X,'Recuperação: moedas não consolidadas retornam ao mundo.'); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
-  if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
+  if(visita.mecanismos){visita.querEmbarcar=false;const pts=[[pos.x,-3*ESC_STUDIO],[pv.x,-3*ESC_STUDIO],[pv.x,pv.z]];const proximo=()=>{if(visita!==mundoAtual||feito)return;const p=pts.shift();if(!p){ir();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();}else if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
   setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},[MU.MUSEU,FV.LAB,ME.LAB].includes(visita.mundo.id)?60000:20000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
@@ -1036,10 +1036,11 @@ function laco(agora) {
   const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y; let locomocaoV6 = false;
   if(visita?.mecanismos&&!porta.transitando){
     const s=visita.mecanismos,ativo=!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo&&!passeando,vel=(40+ESTAGIOS.indexOf(X.estagio)*6)/ESC_STUDIO*RJ.eficienciaDaLocomocao(X,locoDoCorpo());
-    const r=ME.atualizar(s,dt,ativo&&alvo?{x:alvo.x/ESC_STUDIO,z:alvo.y/ESC_STUDIO}:null,ativo?vel:0);pos.set(s.actor.x*ESC_STUDIO,s.actor.z*ESC_STUDIO);visita.chaoY=s.actor.y*ESC_STUDIO;locomocaoV6=r.andou;
+    const objetivo=visita.querEmbarcar?ME.alvoEmbarque(s):alvo?{x:alvo.x/ESC_STUDIO,z:alvo.y/ESC_STUDIO}:null;
+    const r=ME.atualizar(s,dt,ativo?objetivo:null,ativo?vel:0);pos.set(s.actor.x*ESC_STUDIO,s.actor.z*ESC_STUDIO);visita.chaoY=s.actor.y*ESC_STUDIO;locomocaoV6=r.andou;
     for(const o of ME.posicoes(s)){const mesh=visita.grupo.userData.pecasPorId.get(o.id);if(mesh)mesh.position.set(o.x*ESC_STUDIO,(o.y+o.h/2)*ESC_STUDIO,o.z*ESC_STUDIO);}
     if(s.actor.dead){morteFisica('queda no laboratório');return;}
-    if(r.chegou){alvo=null;if(chegada){const f=chegada;chegada=null;f();}}if(r.andou)fase+=dt*9;
+    if(visita.querEmbarcar?ME.embarcou(s):r.chegou){visita.querEmbarcar=false;alvo=null;if(chegada){const f=chegada;chegada=null;f();}}if(r.andou)fase+=dt*9;
   } else if (!visita?.mecanismos && !estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
     if (visita?.mundo.id!==FV.LAB && !alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
     if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB){const r=FV.passoSolo(visita.mundo.pecas,{x:pos.x,z:pos.y,y:visita.chaoY},{x:prox.x,z:prox.y},FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }

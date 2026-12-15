@@ -23,3 +23,7 @@ export function atualizar(s,dt,alvo,velocidade){
 }
 export function posicoes(s){return s.objects.map(o=>({id:o.id,x:o.x,y:o.y,z:o.z,h:o.h}));}
 export function validarMovimentos(w){return w.objects.filter(o=>o.motionCycle).map(o=>({id:o.id,valido:motion.valid(o.motionCycle),modo:o.motionCycle.mode}));}
+
+// O primeiro contato de borda não é embarque completo: exigir toda a base sobre a plataforma piloto.
+export function embarcou(s){const o=s.objects.find(q=>q.id===ID),a=s.actor,r=s.profile.diameter/2;return !!(o&&a.ground===ID&&Math.abs(a.x-o.x)<=o.w/2-r&&Math.abs(a.z-o.z)<=o.d/2-r);}
+export function alvoEmbarque(s){const o=s.objects.find(q=>q.id===ID);return o&&!embarcou(s)?{x:o.x,z:o.z}:null;}
