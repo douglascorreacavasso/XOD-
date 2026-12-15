@@ -23,6 +23,7 @@ export function estadoMuseu(s){
  return {registros};
 }
 export function liberadas(s,n){
+ if(!Number.isFinite(n))return [];
  const r=estadoMuseu(s).registros,a=[];
  for(const e of ESTACOES){if(n<e.n)break;a.push(e);if(!r[e.id]?.concluido)break;}
  return a;
