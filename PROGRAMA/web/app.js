@@ -484,7 +484,7 @@ function irManutencao() {
 }
 function painelOficinaAvancada(){
  const s=MV6.estadoOficina(X.oficinaV6),q=s.servico,perto=MV6.emEstacao(contextoManutencao()),btn=(acao,tipo,txt)=>'<button class="btn s" data-oficina="'+acao+'" data-tipo="'+tipo+'" '+(perto||acao==='cancelar'?'':'disabled')+'>'+txt+'</button>';
- if(q)return '<h3>Serviço avançado</h3><p>'+esc(q.tipo)+' · '+esc(q.fase)+' · integridade original '+q.antes.toFixed(1)+'%</p>'+ (q.fase==='diagnostico'?btn('desmontar',q.tipo,'Desmontar'):q.fase==='desmontado'?btn('reparo',q.tipo,'Preparar reparo')+btn('troca',q.tipo,'Preparar substituição'):btn('testar',q.tipo,'Confirmar teste de montagem'))+btn('cancelar',q.tipo,'Cancelar e remontar original')+'<div class="dica">Locomoção bloqueada durante o serviço. O teste é paramétrico; desmontagem visual ainda não implementada.</div>';
+ if(q)return '<h3>Serviço avançado</h3><p>'+esc(q.tipo)+' · '+esc(q.fase)+' · integridade original '+q.antes.toFixed(1)+'%</p>'+ (q.fase==='diagnostico'?btn('desmontar',q.tipo,'Desmontar'):q.fase==='desmontado'?btn('reparo',q.tipo,'Preparar reparo')+btn('troca',q.tipo,'Preparar substituição'):btn('testar',q.tipo,'Confirmar teste de montagem'))+btn('cancelar',q.tipo,'Cancelar e remontar original')+'<div class="dica">Locomoção bloqueada durante o serviço. A vista explodida separa somente grupos identificados no catálogo. Motor interno e peças sem identificação continuam paramétricos.</div>';
  return '<h3>Oficina avançada · estoque de sobressalentes</h3><div class="dica">Compre uma peça compatível ou repare a existente; o serviço usa etapas de diagnóstico, desmontagem, montagem e teste.</div>'+RJ.resumoDesgaste(X).filter(o=>o.ativa&&Object.hasOwn(PRECO_PECA,o.peca)).map(o=>'<div class="linha">'+esc(o.peca)+' · estoque '+(s.estoque[o.peca]||0)+' '+btn('comprar',o.peca,'Comprar 🪙 '+PRECO_PECA[o.peca])+(o.vida<100?btn('diagnosticar',o.peca,'Diagnosticar'):'')+'</div>').join('')+'<div class="dica">Serviços registrados: '+s.historico.length+'</div>';
 }
 function secaoPecasBolsa() {
@@ -1087,6 +1087,7 @@ function laco(agora) {
     if(visita&&!porta.transitando){const m=visita.mundo;for(const p of m.coletas||[]){if(WM.recolher(m,p,pos.x,pos.y,visita.chaoY)){const mesh=visita.grupo.userData.pecasPorId?.get(p.id);if(mesh)mesh.visible=false;registrar(X,'Coletou '+WM.recompensaMoedas(p)+' moedas; consolidação ao retornar pela porta.');falar('Encontrei moedas!','feliz');}}}
   }
   const pulo = [FV.LAB,ME.LAB].includes(visita?.mundo.id)?0:dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
+  const servicoVisual=X.oficinaV6?.servico; modelo.userData.vistaOficina?.aplicar(servicoVisual?.tipo,MV6.emEstacao(contextoManutencao())?servicoVisual?.fase:null);
   modelo.position.set(pos.x, Math.max(0, pulo) + ([FV.LAB,ME.LAB].includes(visita?.mundo.id)?0:inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)
   if (visita) { oclusaoAnel(dt, agora); } else if (anelOclusao) anelOclusao.visible = false;

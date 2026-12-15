@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Rosto } from '/nucleo/rosto.js';
 import { mat, caixa } from '/nucleo/pecas.js';
 import { CORPOS_V2 } from './corpos_v2.js';
+import { criarVistaExplodida } from './desmontagem_visual_v6.js';
 import './player-malhas-core.js';
 import './studio-games-mesh.js';
 import './studio-games-quality.js';
@@ -61,7 +62,8 @@ export function montarCorpoModelo(chave, forma, p) {
   // Garras descendem do braço: o pivô permanece ligado durante toda a animação.
   for(const [nome,gd] of Object.entries(spec.grupos||{})){if(gd.parent&&grupos[gd.parent]){const gr=grupos[nome],pa=grupos[gd.parent],pv=spec.grupos[gd.parent].pv;gr.position.set(...gd.pv.map((v,i)=>(v-pv[i])*K));pa.add(gr);}}
   let rosto = null, tela = null, topo = 0; const olhos=[];
-  for (const pc of spec.pecas) {
+  const pecasPorIndice=[];
+  for (const [indice,pc] of spec.pecas.entries()) {
     const pai = pc.j && grupos[pc.j] ? grupos[pc.j] : corpo;
     const off = pai === corpo ? null : new THREE.Vector3(...spec.grupos[pc.j].pv).multiplyScalar(K);
     topo = Math.max(topo, (pc.p?.[1] || 0) + (pc.s?.[1] || 0));
@@ -78,11 +80,11 @@ export function montarCorpoModelo(chave, forma, p) {
     }
     const mesh = malha(pc, K, c1, c2); if (!mesh) continue;
     if (off) mesh.position.sub(off);
-    pai.add(mesh); if(pc.n==='olho'&&spec.id==='c_ovo_0')olhos.push(mesh);
+    pai.add(mesh); pecasPorIndice[indice]=mesh; if(pc.n==='olho'&&spec.id==='c_ovo_0')olhos.push(mesh);
     if ((pc.g || 0) > 0 && mesh.material) luzes.push(mesh);
   }
   if(spec.id==='c_ovo_0'){J.cabeca=corpo;let target=1;rosto={definir(nome){target=/sono|dormindo/.test(nome)?.20:1;return true},passo(dt){for(const eye of olhos)eye.scale.y+=(target-eye.scale.y)*Math.min(1,dt*10)}};}
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15, liberarN5(){const geometries=new Set(),materials=new Set(),textures=new Set();corpo.traverse(o=>{if(!o.isMesh)return;if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m)materials.add(m);if(o.userData?.textura)textures.add(o.userData.textura);});for(const geo of geometries)geo.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();} };
+  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15, vistaOficina:criarVistaExplodida(spec,grupos,pecasPorIndice,K), liberarN5(){const geometries=new Set(),materials=new Set(),textures=new Set();corpo.traverse(o=>{if(!o.isMesh)return;if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m)materials.add(m);if(o.userData?.textura)textures.add(o.userData.textura);});for(const geo of geometries)geo.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();} };
   return g;
 }

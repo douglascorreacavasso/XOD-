@@ -48,3 +48,6 @@ Verificada igualdade de dados dos 197 corpos entre jogo e Studio, 5482 peças e 
 
 ## Décima quinta rodada: isolamento da interação do quarto
 A mão e o deslocamento manual do quarto não se aplicam durante visitas, transições e manutenção ativa; cancelar manipulação na mudança de mundo, prevenir uso de móveis invisíveis, botão de cancelamento da oficina disponível mesmo fora de alcance para recuperar estado. 8 combinações da regra de bloqueio verificadas em bancada; integração DOM e gestos ainda precisam de teste real. Restrição provisória até existir interação física própria dos mundos.
+
+## Décima sexta rodada: vista explodida na oficina
+Integração com os nós existentes N5: deslocamento reversível de grupos explicitamente identificados e carcaças de esteiras nomeadas durante a fase desmontado. 4728 verificações em 197 corpos × 6 categorias (nós simulados); cobertura por categoria {"roda":43,"perna":72,"braco":96,"garra":14,"esteira":15,"motor":0}. Sem inventar identificação de motores internos. Não altera hierarquia, identidade, geometria original ou estoque. Ainda é representação visual de desmontagem, não simulação de ferramentas, acessos internos ou troca individual física. Afastamentos provisórios, não verificados em render ou quanto a interpenetração. Peças internas de esteira não identificadas ficam montadas.

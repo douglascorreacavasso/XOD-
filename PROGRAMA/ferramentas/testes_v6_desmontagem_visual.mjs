@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {CORPOS_V2} from '../web/corpos_v2.js';import * as D from '../web/desmontagem_visual_v6.js';
+for(const spec of CORPOS_V2)for(const tipo of ['roda','perna','braco','garra','esteira','motor']){
+const node=arr=>({position:{x:arr[0],y:arr[1],z:arr[2],set(x,y,z){Object.assign(this,{x,y,z})}}}),groups=Object.fromEntries(Object.entries(spec.grupos||{}).map(([k,g])=>[k,node(g.pv)])),parts=spec.pecas.map(p=>node(p.p)),all=[...Object.values(groups),...parts],before=JSON.stringify(all.map(o=>o.position)),plan=D.planoVisual(spec,tipo),v=D.criarVistaExplodida(spec,groups,parts,70);
+assert.equal(v.aplicar(tipo,'desmontado'),plan.grupos.length+plan.indices.length);const first=JSON.stringify(all.map(o=>o.position));v.aplicar(tipo,'desmontado');assert.equal(JSON.stringify(all.map(o=>o.position)),first);v.aplicar(tipo,'montado');assert.equal(JSON.stringify(all.map(o=>o.position)),before);v.aplicar(tipo,'desmontado');v.restaurar();assert.equal(JSON.stringify(all.map(o=>o.position)),before);}
+console.log('V6 vista explodida: OK');
