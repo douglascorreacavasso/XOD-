@@ -12,3 +12,6 @@ Reserva identificada e estorno único; pagamento após chegada à porta, primeir
 
 ## Terceira rodada: oficina piloto
 Acesso gratuito, bancada física com área de serviço, reparo apenas no mundo correto e ao alcance da estação, peças guardadas identificadas e protegidas, transporte emergencial explicitamente escolhido para corpo imobilizado. 213 verificações de lógica e amostragem do caminho/entrada/área de retorno com o colisor atual (não é teste de navegador nem comprovação física 3D). O reparo ainda é restauração paramétrica, não desmontagem, troca individual ou estoque físico. A oficina é piloto, não homologação integral da manutenção.
+
+## Quarta rodada: ambiente e quarto
+Motor E0–E4 (limiares provisórios 0/1/9/31/63), camada conquistada persistente, lista de móveis ativos por identidade, posições e durabilidade armazenadas no save. Ativação adiada se houver sobreposição com personagem ou móveis e se o caminho de saída não for confirmado pela grade 2D. Cama e piso com detalhes visuais em camadas, sem ampliar seu colisor. 410 verificações executadas em bancada JS. Não validado no navegador; não é ainda evolução física/material completa nem garantia de rota 3D. Móveis com posições originais conflitantes podem ficar pendentes; precisa auditoria do layout real e migração de saves antigos. Não mesclar até homologação.

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import * as M001 from './m001_v5.js';
 import * as MV6 from './manutencao_v6.js';
+import { normalizarAmbiente } from './ambiente_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -63,7 +64,7 @@ let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual
 const comidasNoChao=new Map();
 let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 // ?forma= é só para ver uma forma: não grava por cima do seu Xodó
-const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; } };
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; if(X.ambienteV6)quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; } };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -990,7 +991,7 @@ function laco(agora) {
   // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
   quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
   quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
-  if(!estacaoM001?.ativa){if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt);} quarto.aplicarProgressao(nivelDesenvolvimento());
+  if(!estacaoM001?.ativa){if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
   // Comida nunca aparece espalhada na sala: só entra no inventário por desafios dos mundos.
   for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
   if(!estacaoM001?.passo(agora,dt) && visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }
@@ -1015,7 +1016,7 @@ window.addEventListener('beforeunload', salvarEstado);
   if (salvo && salvo.cerebro) cerebro.importar(salvo.cerebro);
   if (salvo && salvo.atencao) atencao.importar(salvo.atencao);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
-  await carregarObjetos();
+  await carregarObjetos(); X.ambienteV6=normalizarAmbiente(X.ambienteV6); quarto.restaurarAmbiente(X.ambienteV6);
   presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); requestAnimationFrame(laco);
   inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);

@@ -43,6 +43,7 @@ const zerosGosto = () => Object.fromEntries(INTERESSES.map(k => [k, 0]));
 const lim = (v, a = 0, b = 100) => Math.max(a, Math.min(b, Number.isFinite(v) ? v : a));
 
 import { SALDO_INICIAL } from './regras_jogo.js';
+import { normalizarAmbiente } from './ambiente_v6.js';
 export function novoXodo(nome = 'Xodó', agora = Date.now()) {
   return {
     versao: 1, nome: String(nome).slice(0, 24) || 'Xodó', forma: 'capsula', estagio: 'ovo', nascimento: agora, ultimoTick: agora,
@@ -248,7 +249,7 @@ export function morrerEVoltarAoOvo(x, motivo = 'dano físico', agora = Date.now(
 export function validar(x) {
   const base = novoXodo(x && x.nome);
   if (!x || typeof x !== 'object') return base;
-  const r = { ...base, ...x };
+  const r = { ...base, ...x }; r.ambienteV6=normalizarAmbiente(x.ambienteV6);
   r.n = { ...base.n }; for (const k of Object.keys(base.n)) r.n[k] = lim(Number(x.n?.[k] ?? base.n[k]), k === 'peso' ? 1 : 0, k === 'peso' ? 99 : 100);
   r.c = { ...base.c }; for (const k of Object.keys(base.c)) r.c[k] = Math.max(0, Math.floor(Number(x.c?.[k]) || 0));
   r.vida = { ...base.vida }; for (const k of Object.keys(base.vida)) r.vida[k] = Math.max(0, Math.floor(Number(x.vida?.[k]) || 0));
