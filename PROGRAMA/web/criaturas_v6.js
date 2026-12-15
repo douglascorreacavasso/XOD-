@@ -24,7 +24,7 @@ export function especificacao(p){
 }
 export function iniciarEncontros(m){
  const freq=new Map();for(const p of m.pecas)freq.set(p.id,(freq.get(p.id)||0)+1);
- return {id:m.id,criaturas:m.pecas.filter(p=>freq.get(p.id)===1&&especificacao(p)),contatos:new Map(),vistos:new Set()};
+ return {id:m.id,criaturas:m.pecas.filter(p=>freq.get(p.id)===1&&especificacao(p)),contatos:new Set(),saldo:new Map(),vistos:new Set()};
 }
 export function atualizarEncontros(X,s,p,dt){
  if(!s||!idOk(s.id)||![p?.x,p?.z,p?.y,dt,X?.competencias?.integridade].every(Number.isFinite)||dt<=0||X.competencias.integridade<=0)return {eventos:[],dano:0,morte:false};
@@ -35,14 +35,14 @@ export function atualizarEncontros(X,s,p,dt){
   const spec=especificacao(c);
   if(!spec||!tocou(c,p.x,p.z,p.y)){s.contatos.delete(c.id);continue;}
   if(!s.contatos.has(c.id)){
-   s.contatos.set(c.id,0);
+   s.contatos.add(c.id);
    if(!s.vistos.has(c.id)){
     s.vistos.add(c.id);let q=memoria?.[c.id];if(!q&&memoria&&Object.keys(memoria).length<500)q=memoria[c.id]={tipo:spec.tipo,encontros:0,dano:0};
     if(q){q.tipo=spec.tipo;q.encontros=Math.min(1000000,q.encontros+1);}
     eventos.push({id:c.id,tipo:spec.tipo,nome:c.nome});
    }
   }
-  if(spec.dano>0){const saldo=(s.contatos.get(c.id)||0)+spec.dano*dt,inteiro=Math.floor(saldo+1e-9);s.contatos.set(c.id,Math.max(0,saldo-inteiro));
+  if(spec.dano>0){const saldo=(s.saldo.get(c.id)||0)+spec.dano*dt,inteiro=Math.floor(saldo+1e-9);s.saldo.set(c.id,Math.max(0,saldo-inteiro));
    const d=Math.min(inteiro,Math.max(0,X.competencias.integridade-dano));dano+=d;const q=memoria?.[c.id];if(q)q.dano=Math.min(1e6,q.dano+d);}
  }
  X.competencias.integridade=Math.max(0,X.competencias.integridade-dano);

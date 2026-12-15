@@ -1,0 +1,36 @@
+{
+  "checks": 1294,
+  "real": [
+    {
+      "path": "mundos/t00.json",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "rays": 160,
+      "hits": 28
+    },
+    {
+      "path": "mundos/m0_0.json",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "rays": 160,
+      "hits": 19
+    },
+    {
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "rays": 160,
+      "hits": 19
+    },
+    {
+      "path": "mundos/m18_0.json",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "rays": 160,
+      "hits": 8
+    },
+    {
+      "path": "mundos/v31island.json",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e",
+      "rays": 160,
+      "hits": 8
+    }
+  ],
+  "scope": "Raios horizontais sobre envelopes, não sensor visual ou colisão exata."
+}

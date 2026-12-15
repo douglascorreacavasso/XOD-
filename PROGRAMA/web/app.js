@@ -14,6 +14,7 @@ import * as VV from './vale_vertical_v6.js';
 import * as FL from './fluxo_visita_v6.js';
 import * as RT from './retorno_v6.js';
 import * as CR from './criaturas_v6.js';
+import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -478,6 +479,7 @@ function painelMundo(p) {
   const livrosStudio=Object.entries(X.mundosV6?.livros||{});if(livrosStudio.length)p.insertAdjacentHTML('beforeend','<h3>Acervo encontrado no Studio</h3><div class="dica">Identidades originais preservadas; leitura e conhecimento aguardam correspondência documental.</div>'+livrosStudio.map(([id,v])=>'<div class="linha">'+esc(id)+' · '+esc(v.mundo)+'</div>').join(''));
   const fluxos=Object.entries(X.fluxosV6?.mundos||{});if(fluxos.length)p.insertAdjacentHTML('beforeend','<h3>Histórico de exploração V6</h3><div class="dica">Resultados de ações observadas. Coletas durante visita não significam recompensa consolidada; objetivos integrais não homologados.</div>'+fluxos.slice(-20).map(([id,v])=>'<div class="linha">'+esc(id)+' · '+v.visitas+' visitas · '+v.fisicos+' retornos físicos · '+v.emergencias+' recuperações</div><div class="dica">'+Object.entries(v.acoes).map(([k,q])=>esc(k)+' '+q.ok+'✓ / '+q.erro+' erros').join(' · ')+'</div>').join(''));
   const encontros=Object.entries(X.criaturasV6?.mundos||{});if(encontros.length)p.insertAdjacentHTML('beforeend','<h3>Memória de criaturas</h3><div class="dica">Contatos observados, sem prêmio automático. Criaturas hostis causam dano por exposição; as demais são observações sem combate.</div>'+encontros.slice(-20).map(([id,qs])=>'<div class="linha">'+esc(id)+' · '+Object.keys(qs).length+' criaturas conhecidas</div><div class="dica">'+Object.values(qs).reduce((s,q)=>s+q.encontros,0)+' encontros · '+Object.values(qs).reduce((s,q)=>s+q.dano,0)+' dano acumulado</div>').join(''));
+  painelSensorV6(p);
   const obs=Object.entries(X.sensoresV6?.apoio||{});if(obs.length)p.insertAdjacentHTML('beforeend','<h3>Memória de superfícies</h3><div class="dica">'+obs.map(([k,v])=>esc(k)+' · '+v.distancia.toFixed(1)+' u percorridas'+(v.friccaoSegundos?' · atrito declarado médio '+(v.friccaoSoma/v.friccaoSegundos).toFixed(2):'')).join('<br>')+'</div>');
   p.insertAdjacentHTML('beforeend','<h3>Museu Vivo</h3><button class="btn s" id="bMuseuV6">Visitar museu evolutivo (grátis)</button>');$('#bMuseuV6').onclick=abrirMuseu;
   if(nivelDesenvolvimento()>=9){p.insertAdjacentHTML('beforeend','<h3>Laboratório V6</h3><button class="btn s" id="bLabFisica">Testar física vertical (piloto grátis)</button>');$('#bLabFisica').onclick=abrirLabFisica;p.insertAdjacentHTML('beforeend','<button class="btn s" id="bLabMecanismos">Testar plataforma móvel (piloto grátis)</button>');$('#bLabMecanismos').onclick=abrirLabMecanismos;}
@@ -659,7 +661,7 @@ async function visitarMundoStudio(w, { gratis = true } = {}) {
   const grupo = montarMundo3D(m); sairMundoStudio(true);
   inter?.cancelarManipulacao(); quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
   pos.set(mecanismos?mecanismos.actor.x*ESC_STUDIO:px, mecanismos?mecanismos.actor.z*ESC_STUDIO:pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, pecasPorId:new Map(m.pecas.map(p=>[p.id,p])), chaoY:mecanismos?mecanismos.actor.y*ESC_STUDIO:vertical?vertical.trilha[0].y:chaoY,mecanismos,vertical,encontros:CR.iniciarEncontros(m) };
-  visita.fluxo=FL.iniciarVisita(m,{posicaoValidada:true,museu:m.id===MU.MUSEU,criaturas:visita.encontros.criaturas.length>0});
+  visita.fluxo=FL.iniciarVisita(m,{posicaoValidada:true,museu:m.id===MU.MUSEU,criaturas:visita.encontros.criaturas.length>0,sensor:!mecanismos&&m.id!=='M001'});
   const A = m.area * ESC_STUDIO; usouCamera = true; controles.target.set(px, chaoY + 40, pz); camera.position.set(px + 380, chaoY + 520, pz + 820); controles.maxDistance = A * 2.5; controles.update();      // a câmera segue o Xodó no mundo
   registrar(X, `Visitou o mundo ${m.nome} (${m.pecas.length} peças).`); falar(`Cheguei em ${m.nome}!`, 'surpreso'); aprendiz.episodio('studio_visita', `mundo_${m.id}`, m.nome, 'douglas_feedback');
   return { ok: true, mundo: m };
@@ -804,12 +806,25 @@ function aoApontar(x, z, duplo) {
   aprendiz.episodio('apontar', `apontar_${d.acao}`, `o doug apontou um lugar; ele ${d.motivo}`, 'douglas_feedback');
   salvarEstado();
 }
+function painelSensorV6(p){
+ if(!visita||visita.mecanismos||visita.mundo.id==='M001')return;
+ const habilitado=nivelDesenvolvimento()>=9&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!porta.indo&&!porta.transitando&&!alvo&&!chegada;
+ const v=visita,q=v.ultimaLeituraV6;
+ p.insertAdjacentHTML('beforeend','<h3>Sensor de proximidade V6</h3><div class="dica">Oito raios horizontais a partir da posição atual, até 3 unidades. Primeiro envelope encontrado; não é reconhecimento visual nem prova de passagem livre. Disponível a partir do nível 9, parado.</div><button class="btn s" id="sensorV6Ler" '+(habilitado?'':'disabled')+'>Observar arredores</button>'+(q?'<div class="dica">'+q.raios.map(r=>esc(r.direcao)+': '+(r.hit?esc(r.hit.id)+' · '+r.hit.distancia.toFixed(3)+' u':'sem retorno')).join('<br>')+'</div>':''));
+ p.querySelector('#sensorV6Ler').onclick=()=>{
+  if(visita!==v||nivelDesenvolvimento()<9||X.dormindo||X.hibernando||RJ.descansando(X)||porta.indo||porta.transitando||alvo||chegada)return;
+  const ocultas=new Set(v.mundo.pecas.filter(o=>v.grupo.userData.pecasPorId.get(o.id)?.visible===false).map(o=>o.id));
+  const q=PX.observar(v.mundo,{x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO,y:v.chaoY/ESC_STUDIO},{ocultas});if(!q)return;
+  v.ultimaLeituraV6=q;if(PX.guardar(X,q)){FL.resultado(v.fluxo,'sensor_proximidade',true,true);const msg='Sensor em '+v.mundo.nome+': '+q.raios.filter(r=>r.hit).length+' retornos em 8 direções.';registrar(X,msg);aprendiz.episodio('sensor_v6','proximidade_'+v.mundo.id,msg,'uso_programa');salvarEstado();}renderPainel();
+ };
+}
 function painelStudio(p) {
   p.innerHTML = `<h3>Mundos de fora</h3><div class="dica">O XODÓ e a <b>Oficina</b> (onde você constrói terrenos e móveis) são programas separados, um não depende do outro. Aqui o XODÓ só <b>recebe</b> um mundo pronto: abra o arquivo .json que a Oficina salvou ou escolha um da biblioteca de mundos (se a pasta estiver no computador). O Xodó anda e desvia das peças; subir em plataformas altas ainda depende de uma física que não existe aqui.</div>
     <div class="linha"><input type="text" id="stBusca" placeholder="buscar mundo (ex.: labirinto, ilha, serpente)"></div><div class="linha"><select id="stLista" size="8" style="height:160px"><option>carregando…</option></select></div>
     <div class="linha"><label><input type="checkbox" id="stGratis" checked> modo ateliê (entrada grátis, sem gastar moedas)</label></div>
     <div class="linha"><button class="btn" id="stVisitar">🚪 Ir pela porta até este mundo</button><button class="btn s" id="stSair">🏠 Voltar pela porta</button></div>
     <div class="linha"><label class="btn s">📂 Abrir mundo da Oficina (.json)<input class="oculto" type="file" id="stArq" accept=".json,application/json"></label></div><div class="dica" id="stMsg">${visita ? 'Visitando: ' + esc(visita.mundo.nome) : ''}</div>`;
+  painelSensorV6(p);
   let todos = []; const desenhar = () => { const t = $('#stBusca').value.toLowerCase(); const l = todos.filter(m => !t || (m.nome + ' ' + m.id).toLowerCase().includes(t)).slice(0, 250); $('#stLista').innerHTML = l.map(m => `<option value="${esc(m.id)}">${esc(m.nome)} · ${m.pecas ?? '?'} peças</option>`).join('') || '<option disabled>nenhum</option>'; };
   listarStudio().then(l => { todos = l; desenhar(); if (!visita) $('#stMsg').textContent = `${l.length} mundos encontrados.`; }).catch(e => { $('#stLista').innerHTML = '<option disabled>biblioteca de mundos indisponível</option>'; $('#stMsg').textContent = 'Não achei a biblioteca de mundos (' + e.message + '). Use "Abrir mundo da Oficina".'; });
   $('#stBusca').oninput = desenhar;

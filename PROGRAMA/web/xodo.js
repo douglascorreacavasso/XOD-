@@ -51,6 +51,7 @@ import { estadoAprendizado } from './aprendizado_v6.js';
 import { estadoSensores } from './sensores_v6.js';
 import { estadoFluxos } from './fluxo_visita_v6.js';
 import { estadoCriaturas } from './criaturas_v6.js';
+import { estadoProximidade } from './proximidade_v6.js';
 export function novoXodo(nome = 'Xodó', agora = Date.now()) {
   return {
     versao: 1, nome: String(nome).slice(0, 24) || 'Xodó', forma: 'capsula', estagio: 'ovo', nascimento: agora, ultimoTick: agora,
@@ -256,7 +257,7 @@ export function morrerEVoltarAoOvo(x, motivo = 'dano físico', agora = Date.now(
 export function validar(x) {
   const base = novoXodo(x && x.nome);
   if (!x || typeof x !== 'object') return base;
-  const r = { ...base, ...x }; r.ambienteV6=normalizarAmbiente(x.ambienteV6);r.museuV6=estadoMuseu(x.museuV6);r.mundosV6=estadoMundos(x.mundosV6);r.oficinaV6=estadoOficina(x.oficinaV6,{restaurando:true});r.aprendizadoV6=estadoAprendizado(x.aprendizadoV6);r.sensoresV6=estadoSensores(x.sensoresV6);r.fluxosV6=estadoFluxos(x.fluxosV6);r.criaturasV6=estadoCriaturas(x.criaturasV6);
+  const r = { ...base, ...x }; r.ambienteV6=normalizarAmbiente(x.ambienteV6);r.museuV6=estadoMuseu(x.museuV6);r.mundosV6=estadoMundos(x.mundosV6);r.oficinaV6=estadoOficina(x.oficinaV6,{restaurando:true});r.aprendizadoV6=estadoAprendizado(x.aprendizadoV6);r.sensoresV6=estadoSensores(x.sensoresV6);r.fluxosV6=estadoFluxos(x.fluxosV6);r.criaturasV6=estadoCriaturas(x.criaturasV6);r.proximidadeV6=estadoProximidade(x.proximidadeV6);
   r.n = { ...base.n }; for (const k of Object.keys(base.n)) r.n[k] = lim(Number(x.n?.[k] ?? base.n[k]), k === 'peso' ? 1 : 0, k === 'peso' ? 99 : 100);
   r.c = { ...base.c }; for (const k of Object.keys(base.c)) r.c[k] = Math.max(0, Math.floor(Number(x.c?.[k]) || 0));
   r.vida = { ...base.vida }; for (const k of Object.keys(base.vida)) r.vida[k] = Math.max(0, Math.floor(Number(x.vida?.[k]) || 0));

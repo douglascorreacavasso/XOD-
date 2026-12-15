@@ -1,6 +1,6 @@
 // Adaptador de fluxo para eventos efetivamente executados; não homologa objetivos do cenário.
 import { iniciar, transicao } from './fluxo_v6.js';
-const ACOES=['explorar','collect','livro','experimento','hipotese','criatura'];
+const ACOES=['explorar','collect','livro','experimento','hipotese','criatura','sensor_proximidade'];
 const idOk=id=>typeof id==='string'&&id.length>0&&id.length<=60&&!['__proto__','constructor','prototype'].includes(id);
 const n=v=>Number.isSafeInteger(v)&&v>=0?Math.min(v,1000000):0;
 export function estadoFluxos(s){
@@ -12,9 +12,9 @@ export function estadoFluxos(s){
  }
  return {mundos};
 }
-export function iniciarVisita(m,{posicaoValidada=false,museu=false,criaturas=false}={}){
+export function iniciarVisita(m,{posicaoValidada=false,museu=false,criaturas=false,sensor=false}={}){
  if(!idOk(m?.id)||!posicaoValidada)return null;
- const ids=['explorar'];if(m.coletas?.length)ids.push('collect');if(m.livros?.length)ids.push('livro');if(museu)ids.push('experimento','hipotese');if(criaturas)ids.push('criatura');
+ const ids=['explorar'];if(m.coletas?.length)ids.push('collect');if(m.livros?.length)ids.push('livro');if(museu)ids.push('experimento','hipotese');if(criaturas)ids.push('criatura');if(sensor)ids.push('sensor_proximidade');
  const contrato={id:m.id,tipo:'world',acoes:ids.map(id=>({id,quantidade:1}))};
  const s={contrato,estado:iniciar(contrato),distancia:0,explorou:false,finalizado:false,totais:Object.create(null)};
  avancar(s,{tipo:'ENTRAR',posicaoValidada:true});return s;
