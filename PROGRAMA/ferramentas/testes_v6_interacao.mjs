@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict';import { permiteManipular } from '../web/interacao_regras_v6.js';for(const fora of [false,true])for(const servico of [false,true])for(const transicao of [false,true])assert.equal(permiteManipular({fora,servico,transicao}),!fora&&!servico&&!transicao);console.log('V6 isolamento de interação: OK');

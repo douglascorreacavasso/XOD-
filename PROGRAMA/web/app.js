@@ -130,7 +130,7 @@ function irAte(id, depois) {
 }
 function usarObjeto(id, quem = 'doug', semAndar = false) {
   if (String(id).startsWith('achado_')) { pegarAchado(id, 'doug'); return; }
-  if (!X || evoluindo) return; const info = quarto.objs.get(id); if (!info) return;
+  if (!X || evoluindo || visita || MV6.emServico(X)) return; const info = quarto.objs.get(id); if (!info || !info.grupo.visible || info.quebrado) return;
   if (id === 'portal') { cliqueNaPorta(); return; }        // 07/12: abre; 2º toque ele anda até ela e puxa a alavanca (Livro Mestre 18.1)
   if(id==='estante'&&livrosEstado().inventario.length){const livro=livrosEstado().inventario[0];lerLivro(livro);renderPainel();return;}
   if (id === 'abajur') { pulsar(info); cuidar('luz'); return; }
@@ -483,7 +483,7 @@ function irManutencao() {
   atravessar({id:MV6.MUNDO_MANUTENCAO,nome:'Oficina de manutenção gratuita',obj:MV6.mundoManutencao(),preco:0});
 }
 function painelOficinaAvancada(){
- const s=MV6.estadoOficina(X.oficinaV6),q=s.servico,perto=MV6.emEstacao(contextoManutencao()),btn=(acao,tipo,txt)=>'<button class="btn s" data-oficina="'+acao+'" data-tipo="'+tipo+'" '+(perto?'':'disabled')+'>'+txt+'</button>';
+ const s=MV6.estadoOficina(X.oficinaV6),q=s.servico,perto=MV6.emEstacao(contextoManutencao()),btn=(acao,tipo,txt)=>'<button class="btn s" data-oficina="'+acao+'" data-tipo="'+tipo+'" '+(perto||acao==='cancelar'?'':'disabled')+'>'+txt+'</button>';
  if(q)return '<h3>Serviço avançado</h3><p>'+esc(q.tipo)+' · '+esc(q.fase)+' · integridade original '+q.antes.toFixed(1)+'%</p>'+ (q.fase==='diagnostico'?btn('desmontar',q.tipo,'Desmontar'):q.fase==='desmontado'?btn('reparo',q.tipo,'Preparar reparo')+btn('troca',q.tipo,'Preparar substituição'):btn('testar',q.tipo,'Confirmar teste de montagem'))+btn('cancelar',q.tipo,'Cancelar e remontar original')+'<div class="dica">Locomoção bloqueada durante o serviço. O teste é paramétrico; desmontagem visual ainda não implementada.</div>';
  return '<h3>Oficina avançada · estoque de sobressalentes</h3><div class="dica">Compre uma peça compatível ou repare a existente; o serviço usa etapas de diagnóstico, desmontagem, montagem e teste.</div>'+RJ.resumoDesgaste(X).filter(o=>o.ativa&&Object.hasOwn(PRECO_PECA,o.peca)).map(o=>'<div class="linha">'+esc(o.peca)+' · estoque '+(s.estoque[o.peca]||0)+' '+btn('comprar',o.peca,'Comprar 🪙 '+PRECO_PECA[o.peca])+(o.vida<100?btn('diagnosticar',o.peca,'Diagnosticar'):'')+'</div>').join('')+'<div class="dica">Serviços registrados: '+s.historico.length+'</div>';
 }
@@ -516,7 +516,7 @@ function painelRoupas(p) {
     registrar(X, `Trocou o corpo: ${nomeDoEstilo(X.corpoEstilo)}.`); aprendiz.episodio('corpo_estilo', `corpo_${X.corpoEstilo}`, `corpo ${nomeDoEstilo(X.corpoEstilo)}`, 'douglas_feedback'); falar(`Agora sou ${nomeDoEstilo(X.corpoEstilo)}!`, 'surpreso'); salvarEstado(); renderPainel();
   });
   { const bm=p.querySelector('#bManutencao'); if(bm)bm.onclick=irManutencao; }
-  p.querySelectorAll('[data-oficina]').forEach(b=>b.onclick=()=>{if(porta.indo||porta.transitando)return;RJ.garantirPecas(X,locoDoCorpo());const r=MV6.operarOficina(X,b.dataset.oficina,b.dataset.tipo,contextoManutencao(),nivelDesenvolvimento());if(r.ok){alvo=null;chegada=null;registrar(X,r.texto);aprendiz.episodio('oficina_v6','peca_'+b.dataset.tipo,r.texto,'uso_programa');}falar(r.texto,r.ok?'feliz':'neutro');salvarEstado();renderPainel();});
+  p.querySelectorAll('[data-oficina]').forEach(b=>b.onclick=()=>{if(porta.indo||porta.transitando)return;RJ.garantirPecas(X,locoDoCorpo());const r=MV6.operarOficina(X,b.dataset.oficina,b.dataset.tipo,contextoManutencao(),nivelDesenvolvimento());if(r.ok){alvo=null;chegada=null;if(MV6.emServico(X))inter?.cancelarManipulacao();registrar(X,r.texto);aprendiz.episodio('oficina_v6','peca_'+b.dataset.tipo,r.texto,'uso_programa');}falar(r.texto,r.ok?'feliz':'neutro');salvarEstado();renderPainel();});
   p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { RJ.garantirPecas(X,locoDoCorpo()); const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60, contextoManutencao()); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
   p.querySelectorAll('[data-pracarrinho]').forEach(b => b.onclick = () => { const r = RJ.jogarNoCarrinho(X, ondeEstou(), b.dataset.pracarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   p.querySelectorAll('[data-dacarrinho]').forEach(b => b.onclick = () => { const r = RJ.pegarDoCarrinho(X, ondeEstou(), b.dataset.dacarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
@@ -633,7 +633,7 @@ async function visitarMundoStudio(w, { gratis = true } = {}) {
   const mecanismos=m.id===ME.LAB?ME.iniciarMecanismos({...w,objects:m.pecas.map(p=>p.origem)},FV.perfil(locoDoCorpo())):null;
   if(mecanismos&&!mecanismos.spawnFound)return {ok:false,erro:'Sem apoio no laboratório.'};
   const grupo = montarMundo3D(m); sairMundoStudio(true);
-  quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
+  inter?.cancelarManipulacao(); quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
   pos.set(mecanismos?mecanismos.actor.x*ESC_STUDIO:px, mecanismos?mecanismos.actor.z*ESC_STUDIO:pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, chaoY:mecanismos?mecanismos.actor.y*ESC_STUDIO:chaoY,mecanismos };
   const A = m.area * ESC_STUDIO; usouCamera = true; controles.target.set(px, chaoY + 40, pz); camera.position.set(px + 380, chaoY + 520, pz + 820); controles.maxDistance = A * 2.5; controles.update();      // a câmera segue o Xodó no mundo
   registrar(X, `Visitou o mundo ${m.nome} (${m.pecas.length} peças).`); falar(`Cheguei em ${m.nome}!`, 'surpreso'); aprendiz.episodio('studio_visita', `mundo_${m.id}`, m.nome, 'douglas_feedback');
@@ -1133,7 +1133,7 @@ window.addEventListener('beforeunload', salvarEstado);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
   await carregarObjetos(); X.ambienteV6=normalizarAmbiente(X.ambienteV6); quarto.restaurarAmbiente(X.ambienteV6);
   presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); requestAnimationFrame(laco);
-  inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
+  inter = criarInteracao({ renderer, camera, controles, quarto, restricoes:()=>({servico:MV6.emServico(X),transicao:!!porta.transitando}), pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
   $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto&&X.estagio!=='ovo')setTimeout(fazerTour,350);}),500); }
   document.querySelectorAll('#ferramentas [data-modo]').forEach(b => b.onclick = () => { inter.modo(b.dataset.modo);$('#moveGizmo').classList.toggle('oculto',b.dataset.modo!=='mao');clearTimeout(window.__dicaT); window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 7000); $('#dicaFerr').style.opacity = 1; document.querySelectorAll('#ferramentas [data-modo]').forEach(c => c.classList.toggle('on', c === b)); $('#dicaFerr').textContent = MODOS[b.dataset.modo].dica; });

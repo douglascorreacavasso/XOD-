@@ -45,3 +45,6 @@ Museu com opção de autonomia: aproximação por rota, amostragem repetida, mé
 
 ## Décima quarta rodada: catálogos corporais e memória gráfica
 Verificada igualdade de dados dos 197 corpos entre jogo e Studio, 5482 peças e 725 juntas auditadas por dimensões, referências e ausência de ciclos hierárquicos. 12828 verificações de dados/cache em bancada. Cache de prévias com limites de 40 entradas/16 MiB aproximados, descarte de geometrias/materiais/texturas de tela próprios dos modelos N5 ao substituir modelo e após prévia, mantendo mapas de material compartilhados. Não mede memória de GPU real, nem revalida colisão dinâmica, encaixes, texturas ou aparência dos corpos. Sem homologação do navegador. A limpeza de recursos legados e acessórios permanece pendente.
+
+## Décima quinta rodada: isolamento da interação do quarto
+A mão e o deslocamento manual do quarto não se aplicam durante visitas, transições e manutenção ativa; cancelar manipulação na mudança de mundo, prevenir uso de móveis invisíveis, botão de cancelamento da oficina disponível mesmo fora de alcance para recuperar estado. 8 combinações da regra de bloqueio verificadas em bancada; integração DOM e gestos ainda precisam de teste real. Restrição provisória até existir interação física própria dos mundos.
