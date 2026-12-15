@@ -4,6 +4,7 @@ import * as M001 from './m001_v5.js';
 import * as MV6 from './manutencao_v6.js';
 import { normalizarAmbiente } from './ambiente_v6.js';
 import * as MU from './museu_v6.js';
+import * as WM from './mundo_regras_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -555,9 +556,10 @@ function oclusaoAnel(dt, agora) {
 async function visitarMundoStudio(w, { gratis = true } = {}) {
   if(!X||X.estagio==='ovo')return {ok:false,erro:'A cápsula ainda não abriu.'};
   const v = validarMundo(w); if (!v.ok) { falar('Esse mundo não abriu: ' + v.erro, 'triste'); return { ok: false, erro: v.erro }; }
-  const m = v.mundo; const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
+  const m = WM.prepararMundo(v.mundo,nivelDesenvolvimento(),X.mundosV6); const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
   let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO;
-  if (bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY); if (!livre) return {ok:false,erro:'Entrada bloqueada.'}; px = livre.x; pz = livre.z; }
+  const limite=Math.max(0,m.area*ESC_STUDIO/2-40),dentro=(x,z)=>Math.abs(x)<=limite&&Math.abs(z)<=limite;
+  if (!dentro(px,pz)||bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY, Math.random, {aceita:dentro}); if (!livre) return {ok:false,erro:'Entrada bloqueada.'}; px = livre.x; pz = livre.z; }
   if (!gratis && m.entradaMoedas) { X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; if (X.economia.moedas < m.entradaMoedas) { falar(`Faltam ${m.entradaMoedas - X.economia.moedas} moedas para entrar.`, 'triste'); return { ok: false, erro: 'sem moedas' }; } X.economia.moedas -= m.entradaMoedas; }
   const grupo = montarMundo3D(m); sairMundoStudio(true);
   quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
@@ -669,7 +671,7 @@ function colocarPortaDeVolta() {
 }
 function voltarPelaPorta() {
   estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo || porta.transitando) return; const mundoAtual = visita, pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
-  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
+  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');}else if(mundoAtual.mundo.pendentes?.length)registrar(X,'Recuperação: moedas não consolidadas retornam ao mundo.'); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
   if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
@@ -1000,7 +1002,9 @@ function laco(agora) {
     if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
   if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
-  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) segundosMovimentoV6 += dt;
+  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { segundosMovimentoV6 += dt;
+    if(visita&&!porta.transitando){const m=visita.mundo;for(const p of m.coletas||[]){if(WM.recolher(m,p,pos.x,pos.y,visita.chaoY)){const mesh=visita.grupo.userData.pecasPorId?.get(p.id);if(mesh)mesh.visible=false;registrar(X,'Coletou '+WM.recompensaMoedas(p)+' moedas; consolidação ao retornar pela porta.');falar('Encontrei moedas!','feliz');}}}
+  }
   const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
   modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)

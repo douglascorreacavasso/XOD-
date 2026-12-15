@@ -25,7 +25,7 @@ export function validarMundo(w) {
 }
 // caixas (AABB) em unidades da cena; peças que giram 90° trocam largura e profundidade
 export function caixasDoMundo(mundo, escala = ESCALA) {
-  return mundo.pecas.map(p => { const g = Math.abs(p.rot % 180) === 90, w = (g ? p.d : p.w) * escala, d = (g ? p.w : p.d) * escala;
+  return mundo.pecas.filter(p=>p.origem?.rule?.solid!==false).map(p => { const g = Math.abs(p.rot % 180) === 90, w = (g ? p.d : p.w) * escala, d = (g ? p.w : p.d) * escala;
     return { x0: p.x * escala - w / 2, x1: p.x * escala + w / 2, z0: p.z * escala - d / 2, z1: p.z * escala + d / 2, y0: p.y * escala, y1: (p.y + p.h) * escala, tipo: p.tipo, cx: p.x * escala, cz: p.z * escala, r: Math.min(w, d) / 2 }; });
 }
 // o bichinho (círculo de raio `raio`, corpo de `corpo` de altura, pés em `chaoY`) bate em alguma peça? Degraus baixos (até `degrau`) e tetos altos não bloqueiam.
@@ -40,7 +40,7 @@ export function bloqueia(caixas, x, z, chaoY, { raio = 26, corpo = 85, degrau = 
 }
 // um ponto livre perto de (x,z) (procura em espiral); null se não achar
 export function pontoLivre(caixas, x, z, chaoY, aleatorio = Math.random, opc = {}) {
-  for (let r = 0; r <= 600; r += 30) for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + aleatorio() * 0.3, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r; if (!bloqueia(caixas, px, pz, chaoY, opc)) return { x: px, z: pz }; }
+  for (let r = 0; r <= 600; r += 30) for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + aleatorio() * 0.3, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r; if ((!opc.aceita||opc.aceita(px,pz))&&!bloqueia(caixas, px, pz, chaoY, opc)) return { x: px, z: pz }; }
   return null;
 }
 export function alvoNoMundo(mundo, caixas, chaoY, aleatorio = Math.random, opc = {}) {

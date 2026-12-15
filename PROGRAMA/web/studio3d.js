@@ -16,10 +16,10 @@ function geometria(p, E) {
   }
 }
 export function montarMundo3D(mundo, E = ESCALA) {
-  const grupo = new THREE.Group(), mats = new Map();
+  const grupo = new THREE.Group(), mats = new Map(); grupo.userData.pecasPorId=new Map();
   for (const p of mundo.pecas) {
     let m = mats.get(p.cor); if (!m) { m = new THREE.MeshStandardMaterial({ color: new THREE.Color(p.cor), roughness: 0.72, metalness: 0.02 }); mats.set(p.cor, m); }
-    const mesh = new THREE.Mesh(geometria(p, E), m); mesh.position.set(p.x * E, (p.y + p.h / 2) * E, p.z * E); mesh.rotation.y = -(p.rot || 0) * Math.PI / 180; mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.peca = p.nome || p.tipo; grupo.add(mesh);
+    const mesh = new THREE.Mesh(geometria(p, E), m); mesh.position.set(p.x * E, (p.y + p.h / 2) * E, p.z * E); mesh.rotation.y = -(p.rot || 0) * Math.PI / 180; mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.peca = p.nome || p.tipo; grupo.add(mesh); grupo.userData.pecasPorId.set(p.id,mesh);
   }
   grupo.userData.liberar = () => { grupo.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); for (const m of mats.values()) m.dispose(); };
   return grupo;
