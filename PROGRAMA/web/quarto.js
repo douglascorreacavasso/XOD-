@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mat, caixa, cilindro, esfera, torno } from '/nucleo/pecas.js';
 import { CATALOGO, POR_ID } from './objetos.js';
-import { atualizarCamada, ativarMovel } from './ambiente_v6.js';
+import { atualizarCamada, ativarMovel, transitorio, visibilidadeMovel, limparTransitorios, posicaoSalvaValida } from './ambiente_v6.js';
 
 export const SALA = { xmin: -330, xmax: 330, zmin: -230, zmax: 210 };     // onde ele pode andar
 // position e rotation do three.js são só de leitura: copia em vez de atribuir
@@ -23,7 +23,7 @@ export function criarQuarto(cena) {
     // explicitamente com movel:false (janela, parede) ficam fixos.
     grupo.userData.reqNivel = Number.isFinite(extra.reqNivel) ? extra.reqNivel : (REQ[id] ?? 3);
     const box=new THREE.Box3().setFromObject(grupo), tam=new THREE.Vector3();box.getSize(tam);const baseLocal=box.min.y-grupo.position.y;
-    const r = { id, grupo, x, z, raio, nome: d.nome || extra.nome || id, desc: d.desc || extra.desc || '', movel: extra.movel !== false, y0: grupo.position.y, baseLocal, altura:Math.max(8,tam.y), reqNivel: grupo.userData.reqNivel, durabilidade: 100, quebrado: false }; objs.set(id, r); return r;
+    const r = { id, grupo, x, z, raio, nome: d.nome || extra.nome || id, desc: d.desc || extra.desc || '', movel: extra.movel !== false, y0: grupo.position.y, baseLocal, altura:Math.max(8,tam.y), reqNivel: grupo.userData.reqNivel, durabilidade: 100, quebrado: false, original:{x,y:grupo.position.y,z} }; objs.set(id, r); return r;
   };
 
   // No nível zero existe somente esta pequena plataforma e o ovo.
@@ -229,10 +229,11 @@ export function criarQuarto(cena) {
     for(const o of raiz.children){if(o===baseOvo||o.userData?.objId)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;else if(o.userData?.sujeira)o.visible=nivel>=1;}
     if(estado&&pos&&nivel>=1&&agora-ultimoPlanejamento>=500){
       ultimoPlanejamento=agora;
+      limparTransitorios(estado,[...objs.keys()]);
       const existentes=[...objs.values()].filter(o=>estado.ativos.includes(o.id)&&solido(o)).map(disco);
       const portal=objs.get('portal'),saida={x:portal.x,z:SALA.zmin};
       for(const o of objs.values()){
-        if(o.quebrado||nivel<o.reqNivel||estado.ativos.includes(o.id))continue;
+        if(transitorio(o.id)||o.quebrado||nivel<o.reqNivel||estado.ativos.includes(o.id))continue;
         // A porta original é a âncora de saída, não um móvel novo.
         if(o.id==='portal'){estado.ativos.push(o.id);existentes.push(disco(o));continue;}
         const r=ativarMovel(estado,disco(o),existentes,{pos:{x:pos.x,z:pos.y},saida,limites:SALA,raio:34});
@@ -240,17 +241,24 @@ export function criarQuarto(cena) {
       }
     }
     for(const o of objs.values()){
-      o.grupo.visible=!o.quebrado&&nivel>=1&&(estado?estado.ativos.includes(o.id):nivel>=o.reqNivel);
+      o.grupo.visible=visibilidadeMovel(o,nivel,estado);
       for(const d of o.camadas||[])d.mesh.visible=camada>=d.n;
     }
     for(const d of pisoDetalhes)d.mesh.visible=camada>=d.n;
   }
   function capturarAmbiente(estado){
-    for(const o of objs.values())if(o.movel&&estado.ativos.includes(o.id)){estado.objetos[o.id]={x:o.x,y:o.grupo.position.y,z:o.z,vida:o.durabilidade??100,quebrado:!!o.quebrado};}
+    limparTransitorios(estado,[...objs.keys()]);
+    for(const o of objs.values())if(!transitorio(o.id)&&estado.ativos.includes(o.id)){const original=o.original||{x:o.x,y:o.y0,z:o.z},s={x:o.x,y:o.grupo.position.y,z:o.z,vida:o.durabilidade??100,quebrado:!!o.quebrado};if(posicaoSalvaValida(s,original,SALA))estado.objetos[o.id]=s;}
   }
   function restaurarAmbiente(estado){
     ultimoPlanejamento=-Infinity;
-    for(const o of objs.values()){const s=estado.objetos[o.id];if(!s||!o.movel)continue;o.x=s.x;o.z=s.z;o.grupo.position.set(s.x,s.y,s.z);o.durabilidade=s.vida;o.quebrado=s.quebrado;}
+    limparTransitorios(estado,[...objs.keys()]);
+    for(const o of objs.values()){const s=estado.objetos[o.id];if(!s)continue;const original=o.original||{x:o.x,y:o.y0,z:o.z};if(o.movel&&posicaoSalvaValida(s,original,SALA)){o.x=s.x;o.z=s.z;o.grupo.position.set(s.x,s.y,s.z);}o.durabilidade=s.vida;o.quebrado=s.quebrado||s.vida===0;}
+  }
+  function reiniciarAmbiente(){
+    ultimoPlanejamento=-Infinity;
+    for(const [id,o] of objs){if(transitorio(id)){raiz.remove(o.grupo);objs.delete(id);continue;}const p=o.original;if(p){o.x=p.x;o.z=p.z;o.grupo.position.set(p.x,p.y,p.z);}o.durabilidade=100;o.quebrado=false;o.pendenciaV6=null;}
+    aplicarProgressao(0);
   }
   function abrirPortal(){return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y,ate=-Math.PI*.72;const q=t=>{const k=Math.min(1,(t-ini)/720),s=k*k*(3-2*k);portalFolha.rotation.y=de+(ate-de)*s;if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
   function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y;const q=t=>{const k=Math.min(1,(t-ini)/650),s=k*k*(3-2*k);portalFolha.rotation.y=de*(1-s);if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
@@ -258,5 +266,5 @@ export function criarQuarto(cena) {
   function mostrarAlavanca(on){if(alavanca)alavanca.visible=!!on;}
   function puxarAlavanca(){return new Promise(resolve=>{if(!alavanca)return resolve();alavanca.visible=true;const h=alavanca.userData.haste,ini=performance.now();const q=t=>{const k=Math.min(1,(t-ini)/900),ida=k<.45?k/.45:1-(k-.45)/.55;h.rotation.z=.55-1.1*Math.sin(Math.min(1,ida)*Math.PI/2);if(k<1)requestAnimationFrame(q);else{h.rotation.z=.55;resolve();}};requestAnimationFrame(q);});}
   aplicarProgressao(0);
-  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, capturarAmbiente, restaurarAmbiente, abrirPortal, fecharPortal, mostrarVortice, mostrarAlavanca, puxarAlavanca };
+  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, capturarAmbiente, restaurarAmbiente, reiniciarAmbiente, abrirPortal, fecharPortal, mostrarVortice, mostrarAlavanca, puxarAlavanca };
 }

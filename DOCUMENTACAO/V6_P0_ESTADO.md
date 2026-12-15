@@ -57,3 +57,6 @@ Amostragem por contato geométrico aproximado e metadados de pisos locais. Desga
 
 ## Décima oitava rodada: geometria e poses reais em bancada
 Construídas malhas N5 LOD1 dos corpos usando Player/Studio Games já incorporados ao jogo, e aplicado rig original do Studio com perfil fixo de envelope. Resultado: 197/197 corpos passaram quatro poses (total 788); 3152 critérios de finitude, apoio ao plano e envelope aprovados; 13/13 amostras LOD2 passaram construção. Relatório individual registra falhas se houver. Não se trata de homologação visual, de colisão entre peças, nem prova de encaixe dinâmico no renderizador atual. Rig importado para testes, não substitui animação do jogo. Perfil fixo de teste, não medidas anatômicas reais.
+
+## Décima nona rodada: regressões de progressão e persistência do quarto
+Comida de incubação visível no nível zero e achados temporários independentes do registro de móveis; descarte de IDs transitórios e removidos, limites de restauração com âncoras originais, persistência da integridade dos fixos e reinício explícito do quarto/objetos criados. 2008 verificações de regras em bancada. Restauração ainda não valida interpenetração e empilhamento 3D. Sem homologação de interface ou do reset completo.

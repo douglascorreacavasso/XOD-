@@ -41,3 +41,22 @@ export function ativarMovel(s,candidato,existentes,contexto){
  }
  s.ativos.push(candidato.id);return {ok:true};
 }
+
+// Itens temporários têm ciclo de vida próprio, nunca entram no registro permanente.
+export function transitorio(id){return typeof id==='string'&&/^(achado_|comida_colocada_)/.test(id);}
+export function visibilidadeMovel(o,nivel,estado){
+ if(o.quebrado)return false;
+ if(transitorio(o.id))return nivel>=o.reqNivel;
+ return nivel>=1&&(estado?estado.ativos.includes(o.id):nivel>=o.reqNivel);
+}
+export function limparTransitorios(s,idsValidos){
+ const ids=new Set(idsValidos.filter(id=>!transitorio(id)));
+ s.ativos=s.ativos.filter(id=>ids.has(id));
+ for(const id of Object.keys(s.objetos))if(!ids.has(id))delete s.objetos[id];
+ return s;
+}
+export function posicaoSalvaValida(s,original,limites){
+ if(!s||![s.x,s.y,s.z].every(Number.isFinite))return false;
+ // Aceitar âncora original de móveis junto à parede, mas não posições fora do quarto.
+ return s.x>=Math.min(limites.xmin,original.x)&&s.x<=Math.max(limites.xmax,original.x)&&s.z>=Math.min(limites.zmin,original.z)&&s.z<=Math.max(limites.zmax,original.z)&&s.y>=Math.min(-30,original.y)&&s.y<=300;
+}
