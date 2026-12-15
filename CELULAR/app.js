@@ -5,7 +5,7 @@ import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
-  podeEvoluir, evoluir, proximaForma, registrar, marcarDiaCuidado, renascer, validar, fichaRobo, registrarUso, limparUma, registrarComida, TREINOS, DIA_DE, treinarAtributo, morrerEVoltarAoOvo } from './xodo.js';
+  podeEvoluir, estadoEvolucao, evoluir, proximaForma, registrar, marcarDiaCuidado, renascer, validar, fichaRobo, registrarUso, limparUma, registrarComida, TREINOS, DIA_DE, treinarAtributo, morrerEVoltarAoOvo } from './xodo.js';
 import { receitaEvolucao, regraBatalha, regraTreino, regraCuidado } from './minerador.js';
 import { MotorEmocional } from './nucleo/emocao.js';
 import { Voz } from './nucleo/voz.js';
@@ -764,7 +764,7 @@ function renderPainel() {
     const prox = proximaForma(X);
     const indice=ESTAGIOS.indexOf(X.estagio),proximoEstagio=indice>=0&&indice<ESTAGIOS.length-1?ESTAGIOS[indice+1]:null;
     p.innerHTML = `<h3>Evolução</h3><div class="evol-resumo"><div class="evol-cartao"><small>ESTÁGIO ATUAL</small><b>${esc(NOME_ESTAGIO[X.estagio])}</b><span>${esc(FORMAS[X.forma].nome)}</span></div><div class="evol-seta">→</div><div class="evol-cartao"><small>PRÓXIMO ESTÁGIO</small><b>${proximoEstagio?esc(NOME_ESTAGIO[proximoEstagio]):'Completo'}</b><span>${proximoEstagio?'A forma será descoberta quando evoluir.':'Chegou ao último estágio.'}</span></div></div><div class="texto">
-      <p>${podeEvoluir(X) ? `Pronto para evoluir${X.estagio === 'crianca' || X.estagio === 'adulto' ? '' : ''}!` : X.estagio === 'lenda' ? 'Chegou ao topo: Lenda.' : `Ainda não pode evoluir (tempo no estágio: ${idadeTexto(X.minutosEstagio)} de ${idadeTexto(DURACAO_MIN[X.estagio])}).`}</p>
+      <p>${estadoEvolucao(X).texto}</p>
       <p class="dica">A forma exata do próximo estágio não é mostrada antes da evolução. Ela depende de como você cuidou, ensinou e brincou com o XODÓ.</p></div>
       ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}`;
     $('#bEvoluir')?.addEventListener('click', fazerEvolucao);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
