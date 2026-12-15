@@ -13,17 +13,7 @@ export function montarForma(chave, forma) {
   const J = {}, luzes = [], rodas = [], esteiras = [];
   let rosto = null, tela = null, y = 0;
   const brilho = (cor) => mat(cor, { emissivo: cor, brilho: 1.2 });
-  if (p.tipo === 'ovo') {
-    const ovo = esfera(T / 2, mat(c1, { rugosidade: 0.3 }), 0.85, 1.15, 0.85); ovo.position.y = T * 0.58; corpo.add(ovo);
-    for (let i = 0; i < 3; i++) { const faixa = new THREE.Mesh(new THREE.TorusGeometry(T * 0.43 - i * 2, 1.4, 8, 48), brilho(c2)); faixa.rotation.x = Math.PI / 2; faixa.position.y = T * (0.35 + i * 0.22); faixa.scale.set(1, 1, 1); corpo.add(faixa); luzes.push(faixa); }
-    const janela = esfera(T * 0.16, mat(0x101018, { rugosidade: 0.1 }), 1, 0.8, 0.4); janela.position.set(0, T * 0.7, T * 0.36); corpo.add(janela);
-    rosto = new Rosto('xodo', 256, 192); rosto.definir('sono');
-    const texJ = new THREE.CanvasTexture(rosto.canvas); texJ.colorSpace = THREE.SRGBColorSpace;
-    tela = new THREE.Mesh(new THREE.CircleGeometry(T * 0.14, 32), new THREE.MeshBasicMaterial({ map: texJ, toneMapped: false })); tela.position.set(0, T * 0.7, T * 0.425); corpo.add(tela);
-    tela.userData.textura = texJ;
-    J.cabeca = corpo;
-    return finalizar();
-  }
+  if (p.tipo === 'ovo') return montarCorpoModelo(chave, forma, {...p, modelo:'c_ovo_0'}); // branco, olhos pequenos e sorriso
   // corpo HUMANOIDE (forma do Nerael): cabeça com rosto na tela, tronco, braços e pernas, auréola e luz no peito
   if (p.tipo === 'humanoide') {
     const pele = mat(c1, { rugosidade: 0.4 }), junta = mat(c2, { rugosidade: 0.5 }), tronco = new THREE.Group(); corpo.add(tronco); J.tronco = tronco;
