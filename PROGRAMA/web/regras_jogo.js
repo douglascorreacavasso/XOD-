@@ -160,20 +160,20 @@ export const nivelMinimoDoCorpo = (fase) => NIVEL_FASE[clamp(Math.floor(num(fase
 export const corpoLiberado = (corpo, nivel) => num(nivel) >= nivelMinimoDoCorpo(corpo?.fase);
 
 // ------------------------------------------------------------ desgaste das peças do corpo
-const PECAS_POR_LOCO = { rodas: ['roda', 'motor'], esteira: ['esteira', 'motor'], pernas: ['perna', 'motor'], voo: ['motor'], flutuar: ['motor'], salto: ['perna'], rolar: ['motor'], trilho: ['roda', 'motor'], fixo: [], nenhuma: [], 'balanço': ['braco', 'motor'], serpentear: ['motor'], 'água': ['motor'] };
-export function pecasDoCorpo(loco, temBraco = false) { const l = PECAS_POR_LOCO[String(loco || '').toLowerCase()] || ['perna']; return temBraco ? [...l, 'braco'] : l; }
+const PECAS_POR_LOCO = { rodas: ['roda', 'motor'], esteira: ['esteira', 'motor'], pernas: ['perna', 'motor'], voo: ['motor'], flutuar: ['motor'], salto: ['perna'], rolar: ['motor'], trilho: ['roda', 'motor'], fixo: [], nenhuma: [], abstrata: [], 'balanço': ['braco', 'motor'], serpentear: ['motor'], 'água': ['motor'] };
+export function pecasDoCorpo(loco, temBraco = false) { const l = PECAS_POR_LOCO[String(loco || '').toLowerCase()] || ['perna']; return [...new Set([...l,...(Array.isArray(temBraco)?temBraco.filter(p=>['roda','perna','braco','garra'].includes(p)):temBraco?['braco']:[])])]; }
 export function garantirPecas(X, loco, temBraco = false) {
   X.desgaste = X.desgaste || { pecas: {} }; X.desgaste.pecas = X.desgaste.pecas || {};
   X.desgaste.ativas = [...new Set(pecasDoCorpo(loco, temBraco))];
   for (const p of X.desgaste.ativas) if (!(p in X.desgaste.pecas)) X.desgaste.pecas[p] = 100;
   return X.desgaste.pecas;
 }
-export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga = 0, incl = 0, choque = 0, bateria = 100, manut = 0, nivel = 0 } = {}) {
-  const pecas = X.desgaste?.pecas || {}; for (const p of new Set(X.desgaste?.ativas || [])) if (Object.hasOwn(pecas,p)) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
+export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga = 0, incl = 0, choque = 0, bateria = 100, manut = 0, nivel = 0, pecasEmUso = null } = {}) {
+  const pecas = X.desgaste?.pecas || {}; for (const p of new Set(X.desgaste?.ativas || [])) if (Object.hasOwn(pecas,p)&&(!Array.isArray(pecasEmUso)||pecasEmUso.includes(p))) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
 }
 // quanto a locomoção rende: a pior peça manda; peça quebrada = não anda (0)
 export function eficienciaDaLocomocao(X, loco) {
-  if (emServico(X)) return 0;
+  if (emServico(X)||['fixo','nenhuma'].includes(loco)) return 0;
   const pecas = X.desgaste?.pecas || {}, mov = pecasDoCorpo(loco).filter(p => p in pecas); if (!mov.length) return 1; return Math.min(...mov.map(p => eficiencia(pecas[p])));
 }
 export function consertarPeca(X, tipo, precoPeca = 60, contexto = {}) {
