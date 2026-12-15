@@ -58,10 +58,12 @@ export function montarCorpoModelo(chave, forma, p) {
     if (gd.anim === 'roda') rodas.push(gr);
     else if (gd.anim === 'perna' || gd.anim === 'braco' || gd.anim === 'garra') { J[`${gd.anim}_${nome}_${(gd.lado || 1) < 0 ? '-1' : '1'}`] = gr; }
   }
+  // Garras descendem do braço: o pivô permanece ligado durante toda a animação.
+  for(const [nome,gd] of Object.entries(spec.grupos||{})){if(gd.parent&&grupos[gd.parent]){const gr=grupos[nome],pa=grupos[gd.parent],pv=spec.grupos[gd.parent].pv;gr.position.set(...gd.pv.map((v,i)=>(v-pv[i])*K));pa.add(gr);}}
   let rosto = null, tela = null, topo = 0; const olhos=[];
   for (const pc of spec.pecas) {
     const pai = pc.j && grupos[pc.j] ? grupos[pc.j] : corpo;
-    const off = pai === corpo ? null : grupos[pc.j].position;
+    const off = pai === corpo ? null : new THREE.Vector3(...spec.grupos[pc.j].pv).multiplyScalar(K);
     topo = Math.max(topo, (pc.p?.[1] || 0) + (pc.s?.[1] || 0));
     if (pc.k === 'tela') {
       const w = pc.s[0] * 2 * K, h = pc.s[1] * 2 * K;
