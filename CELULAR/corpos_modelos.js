@@ -36,7 +36,7 @@ function corDe(c, c1, c2) { return c === '$1' ? c1 : (c === '$2' ? c2 : new THRE
 // O mesmo pack neutro é compartilhado por toda a família (cor base por peça); não alocar por robô.
 let mapasN5=null;
 function mapas(){if(mapasN5)return mapasN5;const size=512,pack=globalThis.XodoN5Surface.pack(size),out={};
-  for(const [id,buf] of Object.entries(pack.channels)){const t=new THREE.DataTexture(buf,size,size,THREE.RGBAFormat);if(id==='albedo')t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;out[id]=t;}mapasN5=out;return out}
+  for(const [id,buf] of Object.entries(pack.channels)){const t=new THREE.DataTexture(new Uint8Array(buf.buffer,buf.byteOffset,buf.byteLength),size,size,THREE.RGBAFormat);if(id==='albedo')t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;out[id]=t;}mapasN5=out;return out}
 function materialN5(p,cor){const css='#'+new THREE.Color(cor).getHexString(),s=globalThis.XodoBodyN4.surface(p,css),t=mapas(),g=p.g||0;
   return new THREE.MeshPhysicalMaterial({color:cor,map:t.albedo,normalMap:t.normal,normalScale:new THREE.Vector2(s.strength*.45,s.strength*.45),roughnessMap:t.roughness,roughness:Math.min(1,s.roughness*2),metalnessMap:t.metallic,metalness:s.metalness,aoMap:t.ao,aoMapIntensity:.30,clearcoat:s.clearcoat,clearcoatRoughness:.075,ior:1.46,envMapIntensity:1.15,emissive:g?cor:0,emissiveIntensity:g*.9});
 }
@@ -58,7 +58,7 @@ export function montarCorpoModelo(chave, forma, p) {
     if (gd.anim === 'roda') rodas.push(gr);
     else if (gd.anim === 'perna' || gd.anim === 'braco' || gd.anim === 'garra') { J[`${gd.anim}_${nome}_${(gd.lado || 1) < 0 ? '-1' : '1'}`] = gr; }
   }
-  let rosto = null, tela = null, topo = 0;
+  let rosto = null, tela = null, topo = 0; const olhos=[];
   for (const pc of spec.pecas) {
     const pai = pc.j && grupos[pc.j] ? grupos[pc.j] : corpo;
     const off = pai === corpo ? null : grupos[pc.j].position;
@@ -76,9 +76,10 @@ export function montarCorpoModelo(chave, forma, p) {
     }
     const mesh = malha(pc, K, c1, c2); if (!mesh) continue;
     if (off) mesh.position.sub(off);
-    pai.add(mesh);
+    pai.add(mesh); if(pc.n==='olho'&&spec.id==='c_ovo_0')olhos.push(mesh);
     if ((pc.g || 0) > 0 && mesh.material) luzes.push(mesh);
   }
+  if(spec.id==='c_ovo_0'){J.cabeca=corpo;let target=1;rosto={definir(nome){target=/sono|dormindo/.test(nome)?.20:1;return true},passo(dt){for(const eye of olhos)eye.scale.y+=(target-eye.scale.y)*Math.min(1,dt*10)}};}
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15 };
   return g;
