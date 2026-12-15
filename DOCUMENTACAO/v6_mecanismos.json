@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "path": "js/v32-geometry.js",
+      "sha": "f6ee7a0741386f913c4b5de464f60ac897bb1057"
+    },
+    {
+      "path": "js/20-runtime.js",
+      "sha": "3404f11b3a5cea2c457a2ff5dbdea5d0cb492fab"
+    },
+    {
+      "path": "js/v33-motion.js",
+      "sha": "5327f1d11439db7f7a278134f7156fab178ec1e5"
+    }
+  ],
+  "checks": 702,
+  "real": [
+    {
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "motions": 24,
+      "modes": [
+        "clock"
+      ]
+    },
+    {
+      "path": "mundos/v23world3.json",
+      "sha": "e687d6f83a3093c9304a411c3f4fc900d73974f1",
+      "motions": 1,
+      "modes": [
+        "rider"
+      ]
+    },
+    {
+      "path": "mundos/m18_0.json",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "motions": 1,
+      "modes": [
+        "rider"
+      ]
+    }
+  ],
+  "scope": "Bancada JS: plataforma piloto e validação das especificações de movimento em três mundos reais; não são percursos completos."
+}
