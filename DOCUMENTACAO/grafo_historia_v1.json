@@ -1,0 +1,2014 @@
+{
+  "formas": 63,
+  "estagios": 7,
+  "formasAlcancaveis": 63,
+  "arestas": [
+    {
+      "de": "capsula",
+      "para": "faisca",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "capsula",
+      "para": "pluma",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "capsula",
+      "para": "brasa",
+      "testemunha": "tarde"
+    },
+    {
+      "de": "capsula",
+      "para": "luar",
+      "testemunha": "noite"
+    },
+    {
+      "de": "faisca",
+      "para": "pipoquinha",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "faisca",
+      "para": "rabisco",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "pipoquinha",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "rabisco",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "rabisco",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "rabisco",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "rabisco",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "rabisco",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "rabisco",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "rabisco",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "rabisco",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "rabisco",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "rabisco",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "rabisco",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "rabisco",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "bolota",
+      "para": "xodozao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "bolota",
+      "para": "ranzinza",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "parafuso",
+      "para": "trator",
+      "testemunha": "treino"
+    },
+    {
+      "de": "parafuso",
+      "para": "corisco",
+      "testemunha": "derrotas"
+    },
+    {
+      "de": "pirilampo",
+      "para": "vagalume",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pirilampo",
+      "para": "professor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "xodozao",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "xodozao",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "xodozao",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "xodozao",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "xodozao",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "xodozao",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "xodozao",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "xodozao",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "xodozao",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "ranzinza",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "ranzinza",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "ranzinza",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "ranzinza",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "ranzinza",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "ranzinza",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "ranzinza",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "ranzinza",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "ranzinza",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "trator",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "trator",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "trator",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "trator",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "trator",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "trator",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "trator",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "trator",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "trator",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "corisco",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "corisco",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "corisco",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "corisco",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "corisco",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "corisco",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "corisco",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "corisco",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "corisco",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "professor",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "professor",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "professor",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "professor",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "professor",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "professor",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "professor",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "professor",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "professor",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "vagalume",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "vagalume",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "vagalume",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "vagalume",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "vagalume",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "vagalume",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "vagalume",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "vagalume",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "vagalume",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "guardiao",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "inventor",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "maestro",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "brasa",
+      "para": "fagulha",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "brasa",
+      "para": "carvaozinho",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "luar",
+      "para": "estrelinha",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "luar",
+      "para": "nevoeiro",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "pluma",
+      "para": "algodao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pluma",
+      "para": "penugem",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "fagulha",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "fagulha",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "fagulha",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "fagulha",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "fagulha",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "fagulha",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "fagulha",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "fagulha",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "fagulha",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "fagulha",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "fagulha",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "fagulha",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "carvaozinho",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "estrelinha",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "estrelinha",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "estrelinha",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "estrelinha",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "estrelinha",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "estrelinha",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "estrelinha",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "estrelinha",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "estrelinha",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "estrelinha",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "estrelinha",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "estrelinha",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "nevoeiro",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "algodao",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "algodao",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "algodao",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "algodao",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "algodao",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "algodao",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "algodao",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "algodao",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "algodao",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "algodao",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "algodao",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "algodao",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "penugem",
+      "para": "bolota",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "penugem",
+      "para": "parafuso",
+      "testemunha": "treino"
+    },
+    {
+      "de": "penugem",
+      "para": "pirilampo",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "penugem",
+      "para": "violinha",
+      "testemunha": "musica"
+    },
+    {
+      "de": "penugem",
+      "para": "ledor",
+      "testemunha": "livro"
+    },
+    {
+      "de": "penugem",
+      "para": "brotinho",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "penugem",
+      "para": "pincel",
+      "testemunha": "arte"
+    },
+    {
+      "de": "penugem",
+      "para": "pixel",
+      "testemunha": "tecno"
+    },
+    {
+      "de": "penugem",
+      "para": "saltitao",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "penugem",
+      "para": "corujinha",
+      "testemunha": "sono"
+    },
+    {
+      "de": "penugem",
+      "para": "gulosinho",
+      "testemunha": "comida"
+    },
+    {
+      "de": "penugem",
+      "para": "faxineiro",
+      "testemunha": "limpeza"
+    },
+    {
+      "de": "violinha",
+      "para": "cantarolo",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "violinha",
+      "para": "zumbidor",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "ledor",
+      "para": "sabichao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "ledor",
+      "para": "distraido",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "brotinho",
+      "para": "girassolzao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "brotinho",
+      "para": "trepadeira",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "pincel",
+      "para": "pintor",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pincel",
+      "para": "rabiscador",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "pixel",
+      "para": "androide",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pixel",
+      "para": "glitch",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "saltitao",
+      "para": "velocista",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "saltitao",
+      "para": "pulador",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "corujinha",
+      "para": "corujamor",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "corujinha",
+      "para": "morcegao",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "gulosinho",
+      "para": "barrigudo",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "gulosinho",
+      "para": "chef",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "faxineiro",
+      "para": "brilhante",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "faxineiro",
+      "para": "espanador",
+      "testemunha": "sem-cuidado"
+    },
+    {
+      "de": "cantarolo",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "cantarolo",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "cantarolo",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "cantarolo",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "cantarolo",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "cantarolo",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "cantarolo",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "cantarolo",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "cantarolo",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "zumbidor",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "zumbidor",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "zumbidor",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "zumbidor",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "zumbidor",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "zumbidor",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "zumbidor",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "zumbidor",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "zumbidor",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "sabichao",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "sabichao",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "sabichao",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "sabichao",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "sabichao",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "sabichao",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "sabichao",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "sabichao",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "sabichao",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "distraido",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "distraido",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "distraido",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "distraido",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "distraido",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "distraido",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "distraido",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "distraido",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "distraido",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "girassolzao",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "girassolzao",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "girassolzao",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "girassolzao",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "girassolzao",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "girassolzao",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "girassolzao",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "girassolzao",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "girassolzao",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "trepadeira",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "trepadeira",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "trepadeira",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "trepadeira",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "trepadeira",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "trepadeira",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "trepadeira",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "trepadeira",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "trepadeira",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "pintor",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pintor",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "pintor",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "pintor",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "pintor",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "pintor",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "pintor",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "pintor",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "pintor",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "rabiscador",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "rabiscador",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "rabiscador",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "rabiscador",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "rabiscador",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "rabiscador",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "rabiscador",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "rabiscador",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "rabiscador",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "androide",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "androide",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "androide",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "androide",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "androide",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "androide",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "androide",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "androide",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "androide",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "glitch",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "glitch",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "glitch",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "glitch",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "glitch",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "glitch",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "glitch",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "glitch",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "glitch",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "velocista",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "velocista",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "velocista",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "velocista",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "velocista",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "velocista",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "velocista",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "velocista",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "velocista",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "pulador",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "pulador",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "pulador",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "pulador",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "pulador",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "pulador",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "pulador",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "pulador",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "pulador",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "corujamor",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "corujamor",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "corujamor",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "corujamor",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "corujamor",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "corujamor",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "corujamor",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "corujamor",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "corujamor",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "morcegao",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "morcegao",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "morcegao",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "morcegao",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "morcegao",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "morcegao",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "morcegao",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "morcegao",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "morcegao",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "barrigudo",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "barrigudo",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "barrigudo",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "barrigudo",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "barrigudo",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "barrigudo",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "barrigudo",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "barrigudo",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "barrigudo",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "chef",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "chef",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "chef",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "chef",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "chef",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "chef",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "chef",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "chef",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "chef",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "brilhante",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "brilhante",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "brilhante",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "brilhante",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "brilhante",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "brilhante",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "brilhante",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "brilhante",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "brilhante",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "espanador",
+      "para": "guardiao",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "espanador",
+      "para": "maestro",
+      "testemunha": "carinho"
+    },
+    {
+      "de": "espanador",
+      "para": "inventor",
+      "testemunha": "conversa"
+    },
+    {
+      "de": "espanador",
+      "para": "artista",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "espanador",
+      "para": "cientista",
+      "testemunha": "variado"
+    },
+    {
+      "de": "espanador",
+      "para": "sonhador",
+      "testemunha": "musica"
+    },
+    {
+      "de": "espanador",
+      "para": "jardineiro",
+      "testemunha": "jardim"
+    },
+    {
+      "de": "espanador",
+      "para": "atleta",
+      "testemunha": "esporte"
+    },
+    {
+      "de": "espanador",
+      "para": "cozinheiro",
+      "testemunha": "comida"
+    },
+    {
+      "de": "cientista",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "jardineiro",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "artista",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "artista",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "artista",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "artista",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "artista",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "atleta",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    },
+    {
+      "de": "sonhador",
+      "para": "lendario",
+      "testemunha": "neutro"
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_criador",
+      "testemunha": "criacao"
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_arcoiris",
+      "testemunha": "variado"
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_noturna",
+      "testemunha": "sono"
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_maestra",
+      "testemunha": "maestra"
+    }
+  ],
+  "casosDirigidos": 1268,
+  "casosAleatorios": 10000,
+  "transicoesAleatorias": 5665,
+  "bloqueiosAleatorios": 4335,
+  "guardas": [
+    {
+      "forma": "capsula",
+      "codigo": "incubacao"
+    },
+    {
+      "forma": "capsula",
+      "codigo": "incubacao"
+    },
+    {
+      "forma": "capsula",
+      "codigo": "tempo"
+    },
+    {
+      "forma": "faisca",
+      "codigo": "hibernacao"
+    },
+    {
+      "forma": "parafuso",
+      "codigo": "batalhas"
+    },
+    {
+      "forma": "guardiao",
+      "codigo": "dias-cuidado"
+    },
+    {
+      "forma": "guardiao",
+      "codigo": "limite-erros"
+    },
+    {
+      "forma": "lendario",
+      "codigo": "lenda"
+    }
+  ],
+  "blocked": {
+    "batalhas": 18,
+    "lenda": 100
+  }
+}
