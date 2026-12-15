@@ -95,7 +95,7 @@ function reciclarParaOvo(manterConhecimento) {
 }
 
 function trocarModelo() {
-  if (modelo) cena.remove(modelo);
+  if (modelo) { cena.remove(modelo); modelo.userData.liberarN5?.(); }
   const corpoE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); modelo = montarForma(X.forma, { ...FORMAS[X.forma], corpo: corpoE }); cena.add(modelo); aplicarRoupas(modelo, corpoE, X.vestido);
   voz = new Voz(FORMAS[X.forma].corpo.rosto || 'xodo'); voz.perfil = { ...voz.perfil, tom: { ovo: 2, bebe: 2, crianca: 1.9, jovem: 1.7, adulto: 1.45, mestre: 1.25, lenda: 1.1 }[X.estagio] || 1.6 };
   voz.ligada = vozLigada; voz.sons = vozLigada;

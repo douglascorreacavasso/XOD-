@@ -1,0 +1,3163 @@
+{
+  "checks": 12828,
+  "gameBlob": "ca83707dfcc3c89e45f027bc517f7aa5b679983f",
+  "studioBlob": "20dcbf669d9fae1081160d231addf84ac8920db1",
+  "count": 197,
+  "pieces": 5482,
+  "joints": 725,
+  "scope": "Identidade de dados entre catálogos, dimensões positivas e referências de juntas; não revalida malhas ou poses.",
+  "rows": [
+    {
+      "id": "c_ovo_0",
+      "fase": 0,
+      "loco": "nenhuma",
+      "pecas": 7,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_ovo_1",
+      "fase": 0,
+      "loco": "nenhuma",
+      "pecas": 9,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_ovo_2",
+      "fase": 0,
+      "loco": "nenhuma",
+      "pecas": 9,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_ovo_3",
+      "fase": 0,
+      "loco": "nenhuma",
+      "pecas": 11,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_oscilante_0",
+      "fase": 0,
+      "loco": "balanço",
+      "pecas": 7,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_oscilante_1",
+      "fase": 0,
+      "loco": "balanço",
+      "pecas": 11,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_duas_rodas_0",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 16,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.14363331896380363
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_duas_rodas_1",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 20,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.06923437211531415
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_duas_rodas_2",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 16,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.14363331896380363
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_duas_rodas_3",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.14363331896380363
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_rodas_0",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 24,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.16170513849793203
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_rodas_1",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.16170513849793203
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_rodas_2",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 22,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.16170513849793203
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_seis_rodas_0",
+      "fase": 2,
+      "loco": "rodas",
+      "pecas": 37,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.15121509782406248
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_seis_rodas_1",
+      "fase": 2,
+      "loco": "rodas",
+      "pecas": 42,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.15121509782406248
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_esteiras_0",
+      "fase": 2,
+      "loco": "esteira",
+      "pecas": 18,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_esteiras_1",
+      "fase": 2,
+      "loco": "esteira",
+      "pecas": 20,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_esteira_garra_0",
+      "fase": 3,
+      "loco": "esteira",
+      "pecas": 25,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 1,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.06
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bracos_rodas_0",
+      "fase": 3,
+      "loco": "rodas",
+      "pecas": 34,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11255477184163883
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bracos_rodas_1",
+      "fase": 3,
+      "loco": "rodas",
+      "pecas": 34,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11255477184163883
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bracos_garras_0",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 38,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.07108436574058427
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bracos_articulados_0",
+      "fase": 4,
+      "loco": "fixo",
+      "pecas": 25,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09219544457292887
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_pernas_simples_0",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_pernas_simples_1",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 17,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_pernas_simples_2",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 16,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_pernas_0",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 27,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.06984909950767076
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_pernas_1",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 27,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.06984909950767076
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_quatro_pernas_2",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 28,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.06984909950767076
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_seis_pernas_0",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 30,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.11598704503610521
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_oito_pernas_0",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 33,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.08485730843241006
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_tripe_0",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 17,
+      "juntas": 3,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 3,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_inicial_0",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 20,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.09055370812100678
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_inicial_1",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 22,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.09055370812100678
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_completo_0",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 38,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_completo_1",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 40,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_completo_2",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 39,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_humanoide_completo_3",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 38,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_multi_manipulador_0",
+      "fase": 7,
+      "loco": "fixo",
+      "pecas": 43,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1155646166291825
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_multi_manipulador_1",
+      "fase": 7,
+      "loco": "fixo",
+      "pecas": 30,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1155646166291825
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_multi_manipulador_2",
+      "fase": 7,
+      "loco": "fixo",
+      "pecas": 56,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.11568923891183656
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_hibrido_0",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 39,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 6,
+        "maxLink": 0.0949511914224256
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_hibrido_1",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 39,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 6,
+        "maxLink": 0.0949511914224256
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_mecha_0",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.17691806012954134
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_mecha_1",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 35,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.17691806012954134
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_mecha_2",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 27,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.17691806012954134
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_garras_caranguejo_0",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 38,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.1061473908137987
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bola_rolante_0",
+      "fase": 1,
+      "loco": "rolar",
+      "pecas": 7,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_cubo_saltador_0",
+      "fase": 2,
+      "loco": "salto",
+      "pecas": 37,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 17,
+        "after": 1,
+        "links": 16,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.09848352429277944
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_drone_0",
+      "fase": 7,
+      "loco": "voo",
+      "pecas": 25,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.0050000000000000044
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_drone_1",
+      "fase": 7,
+      "loco": "voo",
+      "pecas": 35,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.0050000000000000044
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_drone_2",
+      "fase": 7,
+      "loco": "voo",
+      "pecas": 20,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.0050000000000000044
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_disco_0",
+      "fase": 6,
+      "loco": "flutuar",
+      "pecas": 14,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08522853695121743
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_lagarta_0",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 31,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 8,
+        "groups": 10,
+        "maxLink": 0.06497243900789461
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_lagarta_1",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 41,
+      "juntas": 14,
+      "assemblyReport": {
+        "before": 11,
+        "after": 1,
+        "links": 12,
+        "jointAnchors": 12,
+        "groups": 14,
+        "maxLink": 0.09348727290811162
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_cobra_0",
+      "fase": 4,
+      "loco": "serpentear",
+      "pecas": 16,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.052052068579346904
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_cobra_1",
+      "fase": 4,
+      "loco": "serpentear",
+      "pecas": 22,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.10412760059259865
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_polvo_0",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 26,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 8,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_polvo_1",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 20,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 6,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_polvo_2",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 32,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 10,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_tartaruga_0",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 17,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1909821973772718
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_passaro_0",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 18,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.05542947726253127
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_guindaste_0",
+      "fase": 5,
+      "loco": "esteira",
+      "pecas": 27,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.012204116644422405
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_escavadeira_0",
+      "fase": 5,
+      "loco": "esteira",
+      "pecas": 19,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_empilhadeira_0",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 28,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.16590597151980993
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_pogo_0",
+      "fase": 2,
+      "loco": "salto",
+      "pecas": 21,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.04838388161361176
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_lancha_0",
+      "fase": 5,
+      "loco": "água",
+      "pecas": 11,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 1,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.060876313772950906
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_peixe_0",
+      "fase": 5,
+      "loco": "água",
+      "pecas": 7,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_libelula_0",
+      "fase": 7,
+      "loco": "voo",
+      "pecas": 18,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 8,
+        "groups": 4,
+        "maxLink": 0.116619037896906
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_cabeca_flutuante_0",
+      "fase": 6,
+      "loco": "flutuar",
+      "pecas": 20,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.2366978367329424
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_totem_0",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 12,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_totem_1",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 14,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_totem_2",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 10,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_aranha_esfera_0",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 19,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 4,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_escorpiao_0",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 28,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 2,
+        "groups": 6,
+        "maxLink": 0.09244279889450178
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_blocos_0",
+      "fase": 2,
+      "loco": "rodas",
+      "pecas": 14,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.06173957321369457
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_guincho_0",
+      "fase": 3,
+      "loco": "rodas",
+      "pecas": 16,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.06990923850101578
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_gato_0",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.09957864121782219
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_tatu_0",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 18,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.09699764301266724
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_escudo_0",
+      "fase": 5,
+      "loco": "rodas",
+      "pecas": 15,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.06451998415200265
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "c_bancada_0",
+      "fase": 3,
+      "loco": "fixo",
+      "pecas": 11,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_cabeca",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_garra",
+      "fase": 3,
+      "loco": "rodas",
+      "pecas": 23,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 3,
+        "groups": 4,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_bracos",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_garras2",
+      "fase": 5,
+      "loco": "rodas",
+      "pecas": 35,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_torso",
+      "fase": 7,
+      "loco": "rodas",
+      "pecas": 33,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_canhao",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 22,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_asas",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 21,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 6,
+        "groups": 4,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas2_sensor",
+      "fase": 0,
+      "loco": "rodas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.10630145812734648
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_cabeca",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 22,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_garra",
+      "fase": 3,
+      "loco": "rodas",
+      "pecas": 31,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 5,
+        "groups": 6,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_bracos",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 37,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_garras2",
+      "fase": 5,
+      "loco": "rodas",
+      "pecas": 43,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_torso",
+      "fase": 7,
+      "loco": "rodas",
+      "pecas": 41,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_multi",
+      "fase": 7,
+      "loco": "rodas",
+      "pecas": 43,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_canhao",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 30,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_guindaste",
+      "fase": 5,
+      "loco": "rodas",
+      "pecas": 30,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_asas",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 29,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 8,
+        "groups": 6,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas4_sensor",
+      "fase": 0,
+      "loco": "rodas",
+      "pecas": 22,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.1447361455084229
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_cabeca",
+      "fase": 2,
+      "loco": "rodas",
+      "pecas": 30,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_garra",
+      "fase": 4,
+      "loco": "rodas",
+      "pecas": 39,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 7,
+        "groups": 8,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_bracos",
+      "fase": 5,
+      "loco": "rodas",
+      "pecas": 45,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_garras2",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 51,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 12,
+        "after": 1,
+        "links": 13,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_torso",
+      "fase": 8,
+      "loco": "rodas",
+      "pecas": 49,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 5,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_multi",
+      "fase": 8,
+      "loco": "rodas",
+      "pecas": 51,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 10,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_canhao",
+      "fase": 7,
+      "loco": "rodas",
+      "pecas": 38,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_guindaste",
+      "fase": 6,
+      "loco": "rodas",
+      "pecas": 38,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 9,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_asas",
+      "fase": 7,
+      "loco": "rodas",
+      "pecas": 37,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 10,
+        "groups": 8,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_rodas6_sensor",
+      "fase": 1,
+      "loco": "rodas",
+      "pecas": 30,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.1767803402362257
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_cabeca",
+      "fase": 2,
+      "loco": "esteira",
+      "pecas": 18,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_garra",
+      "fase": 4,
+      "loco": "esteira",
+      "pecas": 27,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.0898336843703559
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_bracos",
+      "fase": 5,
+      "loco": "esteira",
+      "pecas": 33,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_garras2",
+      "fase": 6,
+      "loco": "esteira",
+      "pecas": 39,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.1
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_torso",
+      "fase": 8,
+      "loco": "esteira",
+      "pecas": 37,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.11028387232814983
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_multi",
+      "fase": 8,
+      "loco": "esteira",
+      "pecas": 39,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 4,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_canhao",
+      "fase": 7,
+      "loco": "esteira",
+      "pecas": 26,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08156674698361985
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_guindaste",
+      "fase": 6,
+      "loco": "esteira",
+      "pecas": 26,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.009855412682082811
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_asas",
+      "fase": 7,
+      "loco": "esteira",
+      "pecas": 25,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 2,
+        "maxLink": 0.05072063684567141
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_esteiras_sensor",
+      "fase": 1,
+      "loco": "esteira",
+      "pecas": 18,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_cabeca",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_garra",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 23,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 1,
+        "groups": 4,
+        "maxLink": 0.0898336843703559
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_bracos",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_garras2",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 35,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.09999999999999996
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_torso",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 33,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 4,
+        "maxLink": 0.11028387232814983
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_multi",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 35,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 6,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_canhao",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 22,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0.08156674698361985
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_guindaste",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 22,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0.009855412682082775
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_asas",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 21,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.05072063684567141
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas2_sensor",
+      "fase": 2,
+      "loco": "pernas",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 2,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_cabeca",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 26,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_garra",
+      "fase": 5,
+      "loco": "pernas",
+      "pecas": 35,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 5,
+        "groups": 6,
+        "maxLink": 0.08983368437035584
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_bracos",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 41,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_garras2",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 47,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.10000000000000005
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_torso",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 45,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.11028387232814983
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_multi",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 47,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_canhao",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 34,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_guindaste",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 34,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_asas",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 33,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 8,
+        "groups": 6,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas4_sensor",
+      "fase": 2,
+      "loco": "pernas",
+      "pecas": 26,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 4,
+        "maxLink": 0.08583976159126613
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_cabeca",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 30,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_garra",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 39,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 7,
+        "groups": 8,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_bracos",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 45,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_garras2",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 51,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 13,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_torso",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 49,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 8,
+        "groups": 8,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_multi",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 51,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 10,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_canhao",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 38,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_guindaste",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 38,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_asas",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 37,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 10,
+        "groups": 8,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas6_sensor",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 30,
+      "juntas": 6,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 6,
+        "maxLink": 0.12819390385301552
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_cabeca",
+      "fase": 4,
+      "loco": "pernas",
+      "pecas": 34,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.04611767716485146
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_garra",
+      "fase": 6,
+      "loco": "pernas",
+      "pecas": 43,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 5,
+        "groups": 10,
+        "maxLink": 0.0898336843703559
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_bracos",
+      "fase": 7,
+      "loco": "pernas",
+      "pecas": 49,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 6,
+        "groups": 10,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_garras2",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 55,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 6,
+        "groups": 10,
+        "maxLink": 0.09999999999999996
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_torso",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 53,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 6,
+        "groups": 10,
+        "maxLink": 0.11028387232814983
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_multi",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 55,
+      "juntas": 12,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 12,
+        "maxLink": 0.04611767716485146
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_canhao",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 42,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.08156674698361986
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_guindaste",
+      "fase": 8,
+      "loco": "pernas",
+      "pecas": 42,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.04611767716485146
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_asas",
+      "fase": 9,
+      "loco": "pernas",
+      "pecas": 41,
+      "juntas": 10,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 8,
+        "groups": 10,
+        "maxLink": 0.05072063684567141
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_pernas8_sensor",
+      "fase": 3,
+      "loco": "pernas",
+      "pecas": 34,
+      "juntas": 8,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 4,
+        "jointAnchors": 4,
+        "groups": 8,
+        "maxLink": 0.04611767716485146
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_cabeca",
+      "fase": 1,
+      "loco": "rolar",
+      "pecas": 8,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_garra",
+      "fase": 3,
+      "loco": "rolar",
+      "pecas": 17,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.0898336843703559
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_bracos",
+      "fase": 4,
+      "loco": "rolar",
+      "pecas": 23,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_garras2",
+      "fase": 5,
+      "loco": "rolar",
+      "pecas": 29,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09999999999999996
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_torso",
+      "fase": 7,
+      "loco": "rolar",
+      "pecas": 27,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.11028387232814983
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_asas",
+      "fase": 6,
+      "loco": "rolar",
+      "pecas": 15,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 2,
+        "maxLink": 0.05072063684567141
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_bola_sensor",
+      "fase": 0,
+      "loco": "rolar",
+      "pecas": 8,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_cabeca",
+      "fase": 3,
+      "loco": "flutuar",
+      "pecas": 7,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_garra",
+      "fase": 5,
+      "loco": "flutuar",
+      "pecas": 16,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.08983368437035587
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_bracos",
+      "fase": 6,
+      "loco": "flutuar",
+      "pecas": 22,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09833946005370814
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_garras2",
+      "fase": 7,
+      "loco": "flutuar",
+      "pecas": 28,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.1
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_torso",
+      "fase": 9,
+      "loco": "flutuar",
+      "pecas": 26,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.11028387232814976
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_multi",
+      "fase": 9,
+      "loco": "flutuar",
+      "pecas": 28,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 4,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_canhao",
+      "fase": 8,
+      "loco": "flutuar",
+      "pecas": 15,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08156674698361985
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_asas",
+      "fase": 8,
+      "loco": "flutuar",
+      "pecas": 14,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 4,
+        "groups": 2,
+        "maxLink": 0.0507206368456714
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_disco_sensor",
+      "fase": 2,
+      "loco": "flutuar",
+      "pecas": 7,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_cabeca",
+      "fase": 2,
+      "loco": "salto",
+      "pecas": 18,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08715005058220547
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_garra",
+      "fase": 4,
+      "loco": "salto",
+      "pecas": 27,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 8,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.08983368437035584
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_bracos",
+      "fase": 5,
+      "loco": "salto",
+      "pecas": 33,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_garras2",
+      "fase": 6,
+      "loco": "salto",
+      "pecas": 39,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 12,
+        "after": 1,
+        "links": 13,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.10000000000000005
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_canhao",
+      "fase": 7,
+      "loco": "salto",
+      "pecas": 26,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 9,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08715005058220547
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_asas",
+      "fase": 7,
+      "loco": "salto",
+      "pecas": 25,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 10,
+        "after": 1,
+        "links": 11,
+        "jointAnchors": 4,
+        "groups": 2,
+        "maxLink": 0.08715005058220547
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_mola_sensor",
+      "fase": 1,
+      "loco": "salto",
+      "pecas": 18,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 6,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08715005058220547
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_cabeca",
+      "fase": 4,
+      "loco": "voo",
+      "pecas": 23,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.14
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_garra",
+      "fase": 6,
+      "loco": "voo",
+      "pecas": 32,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 7,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.1339890480174138
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_bracos",
+      "fase": 7,
+      "loco": "voo",
+      "pecas": 38,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 9,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.13838339938061897
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_garras2",
+      "fase": 8,
+      "loco": "voo",
+      "pecas": 44,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 11,
+        "after": 1,
+        "links": 12,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.13600422242110127
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_multi",
+      "fase": 9,
+      "loco": "voo",
+      "pecas": 44,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 0,
+        "groups": 4,
+        "maxLink": 0.22187712449913485
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_canhao",
+      "fase": 9,
+      "loco": "voo",
+      "pecas": 31,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 9,
+        "after": 1,
+        "links": 8,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.12737781106806084
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_asas",
+      "fase": 9,
+      "loco": "voo",
+      "pecas": 30,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 9,
+        "after": 1,
+        "links": 10,
+        "jointAnchors": 4,
+        "groups": 2,
+        "maxLink": 0.14532650349071136
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_helices_sensor",
+      "fase": 3,
+      "loco": "voo",
+      "pecas": 23,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 5,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.14
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_cabeca",
+      "fase": 1,
+      "loco": "trilho",
+      "pecas": 8,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_garra",
+      "fase": 3,
+      "loco": "trilho",
+      "pecas": 17,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 2,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 1,
+        "groups": 2,
+        "maxLink": 0.08983368437035584
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_bracos",
+      "fase": 4,
+      "loco": "trilho",
+      "pecas": 23,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.09833946005370817
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_garras2",
+      "fase": 5,
+      "loco": "trilho",
+      "pecas": 29,
+      "juntas": 2,
+      "assemblyReport": {
+        "before": 6,
+        "after": 1,
+        "links": 7,
+        "jointAnchors": 2,
+        "groups": 2,
+        "maxLink": 0.10000000000000005
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_multi",
+      "fase": 7,
+      "loco": "trilho",
+      "pecas": 29,
+      "juntas": 4,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 4,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_canhao",
+      "fase": 6,
+      "loco": "trilho",
+      "pecas": 16,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 4,
+        "after": 1,
+        "links": 3,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.08156674698361985
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_guindaste",
+      "fase": 5,
+      "loco": "trilho",
+      "pecas": 16,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 3,
+        "after": 1,
+        "links": 2,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0.009855412682082775
+      },
+      "igualStudio": true
+    },
+    {
+      "id": "m_trilho_sensor",
+      "fase": 0,
+      "loco": "trilho",
+      "pecas": 8,
+      "juntas": 0,
+      "assemblyReport": {
+        "before": 1,
+        "after": 1,
+        "links": 0,
+        "jointAnchors": 0,
+        "groups": 0,
+        "maxLink": 0
+      },
+      "igualStudio": true
+    }
+  ]
+}

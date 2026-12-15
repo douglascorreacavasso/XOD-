@@ -83,6 +83,6 @@ export function montarCorpoModelo(chave, forma, p) {
   }
   if(spec.id==='c_ovo_0'){J.cabeca=corpo;let target=1;rosto={definir(nome){target=/sono|dormindo/.test(nome)?.20:1;return true},passo(dt){for(const eye of olhos)eye.scale.y+=(target-eye.scale.y)*Math.min(1,dt*10)}};}
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15 };
+  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15, liberarN5(){const geometries=new Set(),materials=new Set(),textures=new Set();corpo.traverse(o=>{if(!o.isMesh)return;if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m)materials.add(m);if(o.userData?.textura)textures.add(o.userData.textura);});for(const geo of geometries)geo.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();} };
   return g;
 }
