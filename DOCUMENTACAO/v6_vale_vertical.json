@@ -1,0 +1,117 @@
+{
+  "source": "5bf929c1489a704649193397fa1523c6560307f4",
+  "checks": 514,
+  "records": [
+    {
+      "loco": "pernas",
+      "start": -12,
+      "end": -6.9,
+      "z": -7,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "pernas",
+      "start": 26,
+      "end": 20.9,
+      "z": -21,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "pernas",
+      "start": -1.5,
+      "end": -8.6,
+      "z": -21,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "rodas",
+      "start": -12,
+      "end": -6.9,
+      "z": -7,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "rodas",
+      "start": 26,
+      "end": 20.9,
+      "z": -21,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "rodas",
+      "start": -1.5,
+      "end": -8.6,
+      "z": -21,
+      "approved": false,
+      "expected": false
+    },
+    {
+      "loco": "esteira",
+      "start": -12,
+      "end": -6.9,
+      "z": -7,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "esteira",
+      "start": 26,
+      "end": 20.9,
+      "z": -21,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "loco": "esteira",
+      "start": -1.5,
+      "end": -8.6,
+      "z": -21,
+      "approved": true,
+      "expected": true
+    }
+  ],
+  "authorized": [
+    1,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    33,
+    34,
+    35,
+    44,
+    45,
+    46,
+    68,
+    69,
+    70,
+    71,
+    83,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185
+  ],
+  "scope": "Apoio estático parcial; rampas do jogo +X, runtime Studio -Z; não homologação visual."
+}
