@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import * as R from '../web/regras_jogo.js';
+const st={economia:{moedas:150}}, id=R.novaEntrada(st);
+assert.equal(R.pagarEntrada(st,{entradaId:id,preco:20}).ok,true);
+assert.equal(R.pagarEntrada(st,{entradaId:id,preco:20}).ok,false);assert.equal(st.economia.moedas,130);
+assert.equal(R.finalizarEntrada(st,id,false),true);assert.equal(R.finalizarEntrada(st,id,false),false);assert.equal(st.economia.moedas,150);
+assert.equal(R.pagarEntrada(st,{entradaId:id,preco:20}).ok,false);
+const id2=R.novaEntrada(st);assert.equal(R.pagarEntrada(st,{entradaId:id2,preco:20}).ok,true);assert.equal(R.finalizarEntrada(st,id2,true),true);assert.equal(st.economia.moedas,130);assert.equal(R.finalizarEntrada(st,id2,false),false);
+assert.equal(R.pagarEntrada(st,{preco:20}).ok,false);
+console.log('V6 portal: teste concluído');

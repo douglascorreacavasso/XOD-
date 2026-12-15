@@ -75,14 +75,30 @@ export function mundoDoNumero(n, mundos, semente = 1) {
 }
 export const PORTAL_ESPERA_MIN = 3;                                   // girar de novo exige esperar (não vira máquina de caça-níquel)
 export function podeGirar(X, agora = Date.now()) { const t = num(X.portal?.ultimoGiro, 0); return agora - t >= PORTAL_ESPERA_MIN * 60000 ? { ok: true } : { ok: false, faltaMin: Math.ceil((PORTAL_ESPERA_MIN * 60000 - (agora - t)) / 60000) }; }
-export function registrarGiro(X, resultado, agora = Date.now()) { X.portal = X.portal || {}; X.portal.ultimoGiro = agora; X.portal.ultimo = resultado ? { numero: resultado.numero, id: resultado.mundo.id, preco: resultado.preco } : null; }
+export function novaEntrada(X) {
+  X.portal = X.portal || {};
+  const n = Math.max(0, X.portal.entradaSeq || 0, X.portal.ultimaEntradaPaga || 0);
+  if (!Number.isSafeInteger(n) || n >= Number.MAX_SAFE_INTEGER) throw Error('Contador de entradas inválido.');
+  return X.portal.entradaSeq = n + 1;
+}
+export function registrarGiro(X, resultado, agora = Date.now()) { X.portal = X.portal || {}; X.portal.ultimoGiro = agora; if (resultado) resultado.entradaId = novaEntrada(X); X.portal.ultimo = resultado ? { numero: resultado.numero, id: resultado.mundo.id, preco: resultado.preco, entradaId: resultado.entradaId } : null; }
 export function pagarEntrada(X, resultado) {
   X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 };
   if (!resultado) return { ok: false, texto: 'Nenhum mundo sorteado.' };
+  if (X.portal?.estornoPendente) return { ok: false, texto: 'Já existe uma entrada em processamento.' };
+  const id = resultado.entradaId;
+  if (!Number.isSafeInteger(id) || id < 1 || id !== X.portal?.entradaSeq || id <= (X.portal?.ultimaEntradaPaga || 0)) return { ok: false, texto: 'Entrada inválida, expirada ou já processada.' };
   const preco = Math.floor(num(resultado.preco, NaN)); if (!Number.isFinite(preco) || preco < 1 || preco > 100000) return { ok: false, texto: 'Preço inválido.' };
   resultado = { ...resultado, preco };
   if (X.economia.moedas < resultado.preco) return { ok: false, texto: `Faltam ${resultado.preco - X.economia.moedas} moedas.` };
-  X.economia.moedas -= resultado.preco; X.portal = X.portal || {}; X.portal.pagos = (X.portal.pagos || 0) + 1; return { ok: true, texto: `Pagou ${resultado.preco} moedas pela ida.` };
+  X.economia.moedas -= resultado.preco; X.portal = X.portal || {}; X.portal.pagos = (X.portal.pagos || 0) + 1; X.portal.ultimaEntradaPaga = id; X.portal.estornoPendente = { id, preco }; return { ok: true, texto: `Pagou ${resultado.preco} moedas pela ida.` };
+}
+// A reserva de uma entrada só pode ser confirmada ou devolvida uma vez.
+export function finalizarEntrada(X, id, sucesso) {
+  const p = X.portal?.estornoPendente;
+  if (!p || p.id !== id) return false;
+  if (!sucesso) { X.economia.moedas += p.preco; X.portal.pagos = Math.max(0, (X.portal.pagos || 0) - 1); }
+  X.portal.estornoPendente = null; return true;
 }
 // o mundo se adapta ao nível: nível alto libera o mundo inteiro; nível baixo ele só vê a parte fácil e pode voltar de graça
 export const nivelRecomendado = (dif) => ({ 1: 0, 2: 4, 3: 9, 4: 16, 5: 31, 6: 47 })[clamp(Math.round(num(dif, 1)), 1, 6)];

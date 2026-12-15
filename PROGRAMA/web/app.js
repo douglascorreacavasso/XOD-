@@ -114,7 +114,7 @@ const FALAS_USO = { cama: 'Hmm, que caminha gostosa…', carregador: 'Carregando
 const nomeNec = { alegria: 'alegria', energia: 'energia', higiene: 'higiene', sono: 'sono', saude: 'saúde', disciplina: 'disciplina' };
 function objetoDe(id) { const b = POR_ID[id]; if (b) return { id, nome: b.nome, cat: b.cat, interesse: b.interesse }; const m = meus.find(q => q.id === id); if (!m) return null; const o = comoObjeto(m); o.interesse = interesseDoCriado(o); return o; }
 function pulsar(info) { if (info && info.grupo) pulsos.push({ g: info.grupo, t0: performance.now(), s0: info.grupo.scale.x }); }
-function posicaoSolida(x,z,ignorar=null,raio=34){if(visita?.mundo.id==='M001'){const m=visita.mundo.area*ESC_STUDIO/2-40;return new THREE.Vector2(Math.max(-m,Math.min(m,x)),Math.max(-m,Math.min(m,z)));}let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
+function posicaoSolida(x,z,ignorar=null,raio=34){if(visita){const m=Math.max(0,visita.mundo.area*ESC_STUDIO/2-40);return new THREE.Vector2(Math.max(-m,Math.min(m,x)),Math.max(-m,Math.min(m,z)));}let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
 function irAte(id, depois) {
   const o = quarto.objs.get(id); if (!o) return; const dx = pos.x - o.x, dz = pos.y - o.z, d = Math.hypot(dx, dz) || 1, k = Math.min(o.raio * .72 + 34, d);
   alvo = new THREE.Vector2(Math.max(SALA.xmin, Math.min(SALA.xmax, o.x + dx / d * k)), Math.max(SALA.zmin, Math.min(SALA.zmax, o.z + dz / d * k))); chegada = depois;
@@ -503,10 +503,12 @@ function oclusaoAnel(dt, agora) {
 async function visitarMundoStudio(w, { gratis = true } = {}) {
   if(!X||X.estagio==='ovo')return {ok:false,erro:'A cápsula ainda não abriu.'};
   const v = validarMundo(w); if (!v.ok) { falar('Esse mundo não abriu: ' + v.erro, 'triste'); return { ok: false, erro: v.erro }; }
-  const m = v.mundo; if (!gratis && m.entradaMoedas) { X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; if (X.economia.moedas < m.entradaMoedas) { falar(`Faltam ${m.entradaMoedas - X.economia.moedas} moedas para entrar.`, 'triste'); return { ok: false, erro: 'sem moedas' }; } X.economia.moedas -= m.entradaMoedas; }
-  sairMundoStudio(true); const caixas = caixasDoMundo(m), grupo = montarMundo3D(m), chaoY = m.spawn.y * ESC_STUDIO;
+  const m = v.mundo; const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
+  let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO;
+  if (bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY); if (!livre) return {ok:false,erro:'Entrada bloqueada.'}; px = livre.x; pz = livre.z; }
+  if (!gratis && m.entradaMoedas) { X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; if (X.economia.moedas < m.entradaMoedas) { falar(`Faltam ${m.entradaMoedas - X.economia.moedas} moedas para entrar.`, 'triste'); return { ok: false, erro: 'sem moedas' }; } X.economia.moedas -= m.entradaMoedas; }
+  const grupo = montarMundo3D(m); sairMundoStudio(true);
   quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
-  let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO; if (bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY); if (livre) { px = livre.x; pz = livre.z; } }
   pos.set(px, pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, chaoY };
   const A = m.area * ESC_STUDIO; usouCamera = true; controles.target.set(px, chaoY + 40, pz); camera.position.set(px + 380, chaoY + 520, pz + 820); controles.maxDistance = A * 2.5; controles.update();      // a câmera segue o Xodó no mundo
   registrar(X, `Visitou o mundo ${m.nome} (${m.pecas.length} peças).`); falar(`Cheguei em ${m.nome}!`, 'surpreso'); aprendiz.episodio('studio_visita', `mundo_${m.id}`, m.nome, 'douglas_feedback');
@@ -532,7 +534,7 @@ function painelPorta(html) {
 }
 function listaDestinosBase() { return [['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
 async function cliqueNaPorta() {
-  if (!X || X.estagio==='ovo' || visita || evoluindo) return;
+  if (!X || X.estagio==='ovo' || visita || evoluindo || porta.transitando) return;
   if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
   if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
   if (pertoDaPorta()) { painelAlavanca(); return; }
@@ -574,25 +576,30 @@ async function puxarAlavancaNaPorta() {
   const niv = nivelDesenvolvimento(), rec = RJ.nivelRecomendado(sort.dificuldade);
   $('#ppRes').innerHTML = `<div class="pp-sorteio"><b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b><br>dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv < rec ? '<br><i>Ele ainda é fraco para esse mundo; se não der conta, volta de graça.</i>' : ''}</div><div class="pp-linha"><button class="btn" id="ppPagar">${RJ.primeiraViagemGratis(X) ? 'Atravessar (1ª viagem grátis' + ')' : 'Pagar 🪙 ' + sort.preco + ' e atravessar'}</button><button class="btn s" id="ppNao">Agora não</button></div>`;
   $('#ppNao').onclick = () => { falar('Fica para outra vez.', 'neutro'); painelAlavanca(); };
-  $('#ppPagar').onclick = () => { const gr = RJ.primeiraViagemGratis(X); const r = gr ? (RJ.usarPrimeiraViagem(X), { ok: true }) : RJ.pagarEntrada(X, sort); if (gr) sort.preco = 0; if (!r.ok) { falar(r.texto, 'triste'); $('#ppRes').insertAdjacentHTML('beforeend', `<div class="dica">${esc(r.texto)}</div>`); return; } registrar(X, `Pagou ${sort.preco} moedas na porta e vai para ${sort.mundo.nome} (dado ${sort.numero}).`); salvarEstado(); atravessar({ ...sort.mundo, preco: sort.preco }); };
+  $('#ppPagar').onclick = () => { if (porta.transitando) return; atravessar({ ...sort.mundo, preco: sort.preco, entradaId: sort.entradaId, sorteada: true }); };
 }
 // leva o Xodó pela porta até o destino (mundo do Studio ou mundo da porta). destino.preco já foi pago antes de chamar.
 async function atravessar(destino) {
-  if (!destino || visita || X.estagio==='ovo') return; painelPorta(''); porta.destino = destino;
+  if (!destino || visita || X.estagio==='ovo' || porta.transitando) return; porta.transitando = true; painelPorta(''); porta.destino = destino;
+  const dono = X; let iniciada = false; const entradaId = destino.entradaId || RJ.novaEntrada(X);
   if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); }
   const entrar = async () => {
+    if (iniciada || !porta.transitando || X !== dono) return; iniciada = true;
+    const gr = destino.sorteada && RJ.primeiraViagemGratis(X); const preco = gr ? 0 : destino.preco || 0;
+    if (preco) { const r = RJ.pagarEntrada(X,{entradaId,preco}); if (!r.ok) { porta.transitando = false; falar(r.texto,'triste'); painelAlavanca(); return; } salvarEstado(); }
     quarto.mostrarVortice(true); falar(`Lá vou eu para ${destino.nome}!`, 'surpreso'); await new Promise(r => setTimeout(r, 500));
     await entrarNaAbertura(PORTA_XZ.x, PORTA_XZ.z); await fade(true);
     X.sessaoMundo = { itens: {} }; const h = habitat();
     let ok = true;
     try { if (destino.obj) { const r = await visitarMundoStudio(destino.obj, { gratis: true }); ok = !!(r && r.ok); } else if (destino.studio) { const r = await abrirStudioPorId(destino.id, true); ok = !!(r && r.ok); } else { const m = MUNDOS.find(q => q.id === destino.id); h.mundoAtual = m.id; if (!h.mundosVisitados.includes(m.id)) h.mundosVisitados.push(m.id); X.habitat = h; registrar(X, `Atravessou a porta para ${m.nome}.`); await studioParaMundoDaPorta(m); ok = !!visita; } } catch (e) { ok = false; }
     if (ok) { const lm = RJ.lembrarMundo(X, destino.id || (destino.obj && destino.obj.id) || destino.nome, destino.nome); if (lm && lm.visitas > 1) setTimeout(() => falar(`Já estive aqui ${lm.visitas - 1} ${lm.visitas === 2 ? 'vez' : 'vezes'}!`, 'feliz'), 1800); }
-    if (!ok && destino.preco) { X.economia.moedas += destino.preco; registrar(X, `O mundo ${destino.nome} não abriu; as ${destino.preco} moedas voltaram.`); falar('Esse mundo não abriu. Devolvi as moedas.', 'triste'); }   // Livro Mestre: nunca cobrar duas vezes por falha
+    if (preco) RJ.finalizarEntrada(X, entradaId, ok); if (ok && gr) RJ.usarPrimeiraViagem(X);
+    if (!ok) { h.mundoAtual = null; registrar(X, `O mundo ${destino.nome} não abriu.${preco?' As moedas voltaram.':''}`); falar('Esse mundo não abriu.', 'triste'); }
     if (modelo) modelo.scale.setScalar(1);
     quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
-    if (visita) colocarPortaDeVolta(); await fade(false); salvarEstado(); renderPainel();
+    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); renderPainel();
   };
-  if (pertoDaPorta()) entrar(); else irAtePorta(entrar);
+  if (pertoDaPorta()) entrar(); else { irAtePorta(entrar); const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 20000); }
 }
 function fade(escurecer) { let f = $('#fadeMundo'); if (!f) { f = document.createElement('div'); f.id = 'fadeMundo'; $('#cena').appendChild(f); } f.classList.toggle('on', !!escurecer); return new Promise(r => setTimeout(r, 450)); }
 // caminha para dentro da abertura (sem colisão: é a travessia) e encolhe um pouco, como quem entra
@@ -606,13 +613,15 @@ function colocarPortaDeVolta() {
   const px = pos.x, pz = pos.y - 70; for (const [w, h, x, y] of [[12, 200, -55, 100], [12, 200, 55, 100], [122, 12, 0, 206]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), m); b.position.set(x, y, 0); g.add(b); }
   const d = new THREE.Mesh(new THREE.CircleGeometry(46, 40), v); d.scale.set(1, 1.9, 1); d.position.set(0, 98, 1); g.add(d); g.position.set(px, visita.chaoY, pz); visita.grupo.add(g); visita.portaVolta = { x: px, z: pz + 30, g, disco: d };
   const b = $('#bVoltarPorta') || (() => { const e = document.createElement('button'); e.id = 'bVoltarPorta'; e.className = 'btn porta-voltar'; e.textContent = '🚪 Voltar pela porta (grátis)'; $('#cena').appendChild(e); return e; })();
-  b.style.display = 'block'; b.onclick = voltarPelaPorta;
+  b.style.display = 'block'; b.textContent='🚪 Voltar pela porta (grátis)'; b.onclick = voltarPelaPorta;
 }
 function voltarPelaPorta() {
-  estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
-  let feito = false; const ir = async () => { if (feito) return; feito = true; chegada = null; alvo = null; porta.indo = false; await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
-    if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); salvarEstado(); renderPainel(); };
-  if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],ir))porta.indo=false;return;}alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) {if(visita.mundo.id==='M001'){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else {porta.indo=false;falar('O caminho está bloqueado; tente contornar até a porta.','curioso');}}else ir();} }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
+  estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo || porta.transitando) return; const mundoAtual = visita, pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
+  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
+    if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
+  const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
+  if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
+  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},20000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
@@ -646,7 +655,7 @@ function painelStudio(p) {
   let todos = []; const desenhar = () => { const t = $('#stBusca').value.toLowerCase(); const l = todos.filter(m => !t || (m.nome + ' ' + m.id).toLowerCase().includes(t)).slice(0, 250); $('#stLista').innerHTML = l.map(m => `<option value="${esc(m.id)}">${esc(m.nome)} · ${m.pecas ?? '?'} peças</option>`).join('') || '<option disabled>nenhum</option>'; };
   listarStudio().then(l => { todos = l; desenhar(); if (!visita) $('#stMsg').textContent = `${l.length} mundos encontrados.`; }).catch(e => { $('#stLista').innerHTML = '<option disabled>biblioteca de mundos indisponível</option>'; $('#stMsg').textContent = 'Não achei a biblioteca de mundos (' + e.message + '). Use "Abrir mundo da Oficina".'; });
   $('#stBusca').oninput = desenhar;
-  $('#stVisitar').onclick = async () => { const id = $('#stLista').value; if (!id) return; if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const w = todos.find(m => m.id === id) || { id, nome: id, dificuldade: 3, pecas: 0 }; let preco = 0; if (!$('#stGratis').checked) { preco = RJ.precoMundo(w.dificuldade || 3, w.pecas || 0); const r = RJ.pagarEntrada(X, { mundo: w, preco }); if (!r.ok) { $('#stMsg').textContent = r.texto; return; } } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ id, nome: w.nome, studio: true, preco }); };
+  $('#stVisitar').onclick = () => { const id = $('#stLista').value; if (!id || porta.transitando) return; if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const w = todos.find(m => m.id === id) || { id, nome: id, dificuldade: 3, pecas: 0 }; const preco = $('#stGratis').checked ? 0 : RJ.precoMundo(w.dificuldade || 3, w.pecas || 0); $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ id, nome: w.nome, studio: true, preco }); };
   $('#stSair').onclick = () => { if (!visita) { $('#stMsg').textContent = 'Ele já está em casa.'; return; } voltarPelaPorta(); $('#stMsg').textContent = 'Ele está indo até a porta do mundo para voltar.'; };
   $('#stArq').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { $('#stMsg').textContent = 'Arquivo grande demais (6 MB).'; return; } try { if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const obj = JSON.parse(await f.text()), v = validarMundo(obj); if (!v.ok) { $('#stMsg').textContent = v.erro; return; } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ obj, nome: v.mundo.nome, preco: 0 }); } catch (err) { $('#stMsg').textContent = 'Não consegui ler o arquivo: ' + err.message; } };
 }

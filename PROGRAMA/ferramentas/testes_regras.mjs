@@ -39,8 +39,8 @@ T('preço ≤ 50% do ganho esperado', [1, 2, 3, 4, 5, 6].every(d => R.precoMundo
   const X = novoXodo('t'); X.economia.moedas = 20; const r = R.mundoDoNumero(57, mundos, 3);
   T('número leva a mundo com preço', r && r.mundo && r.preco > 0 && r.numero === 57);
   T('mesmo número+semente = mesmo mundo', R.mundoDoNumero(57, mundos, 3).mundo.id === r.mundo.id);
-  const p = R.pagarEntrada(X, { ...r, preco: 50 }); T('sem moedas não entra', !p.ok && X.economia.moedas === 20);
-  X.economia.moedas = 60; T('paga e desconta', R.pagarEntrada(X, { ...r, preco: 50 }).ok && X.economia.moedas === 10);
+  r.entradaId=R.novaEntrada(X); const p = R.pagarEntrada(X, { ...r, preco: 50 }); T('sem moedas não entra', !p.ok && X.economia.moedas === 20);
+  X.economia.moedas = 60; T('paga e desconta', R.pagarEntrada(X, { ...r, preco: 50 }).ok && X.economia.moedas === 10); R.finalizarEntrada(X,r.entradaId,true);
   X.portal = {}; R.registrarGiro(X, r, 1000); T('espera para girar de novo', !R.podeGirar(X, 1000 + 60000).ok && R.podeGirar(X, 1000 + 4 * 60000).ok); }
 T('sem lista de mundos = nulo', R.mundoDoNumero(5, [], 1) === null);
 
@@ -136,7 +136,7 @@ for (let i = 0; i < ciclos; i++) {
       case 1: X.economia.moedas = Math.max(0, X.economia.moedas + Math.floor(rnd() * 300) - 40); R.construirCarrinho(X); break;
       case 2: R.jogarNoCarrinho(X, pick(['casa', 'm1_0', undefined]), pick(['maca', 'bateria', 'nada']), pick([lixo(), 3, 1000])); break;
       case 3: R.pegarDoCarrinho(X, pick(['casa', 'm1_0']), pick(['maca', 'bateria']), pick([lixo(), 2, 50])); break;
-      case 4: { const r = R.mundoDoNumero(pick([lixo(), Math.floor(rnd() * 140) - 20, 57]), pick([mundos, [], null, [null, {}]]), pick([lixo(), 3, 99])); if (r) { R.registrarGiro(X, r, i * 1000); const p = R.pagarEntrada(X, { ...r, preco: pick([r.preco, lixo()]) }); if (p.ok && !(X.economia.moedas >= 0)) throw new Error('moedas negativas'); } break; }
+      case 4: { const r = R.mundoDoNumero(pick([lixo(), Math.floor(rnd() * 140) - 20, 57]), pick([mundos, [], null, [null, {}]]), pick([lixo(), 3, 99])); if (r) { R.registrarGiro(X, r, i * 1000); const p = R.pagarEntrada(X, { ...r, preco: pick([r.preco, lixo()]) }); if (p.ok) { if (!(X.economia.moedas >= 0)) throw new Error('moedas negativas'); R.finalizarEntrada(X,r.entradaId,true); } } break; }
       case 5: R.itemColetadoNoMundo(X, pick(['maca', 'bateria']), pick([1, 5, 30])); break;
       case 6: R.morrerEReiniciar(X, pick(['queda', lixo(), 'x'.repeat(500)]), i * 1000, { minutos: pick([lixo(), 5, 20, 1e6]) }); X.competencias.integridade = Math.max(0, num0(X.competencias.integridade)); break;
       case 7: anel = R.tirarCheckpoint(anel, { v: i }, i * 60000 * rnd() * 20, pick(['a', lixo()])); if (rnd() < .3) anel = R.desfazerUltimo(anel).anel; if (anel.length > R.CHECKPOINTS_MAX) throw new Error('anel estourou'); break;
