@@ -8,6 +8,7 @@ import * as WM from './mundo_regras_v6.js';
 import * as FV from './fisica_vertical_v6.js';
 import * as ME from './mecanismos_v6.js';
 import * as AV from './aprendizado_v6.js';
+import * as SV from './sensores_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -31,7 +32,7 @@ import { ESTILOS, corpoEfetivo, estiloValido, MODELOS, MODELO_POR_ID, nomeDoEsti
 import { gerarMundo, explorarCelula, percentualDoMundo, explorado as exploradoDe, zonaDaPesca, resultadoPesca, rodarMasmorra, LADO } from './mundo.js';
 import { MOVEIS, MUNDOS, validarHabitat, adicionarComodo, removerComodo, ligarComodos, sortearPortal, comprarMovel, colocarMovel, consertar } from './habitat.js';
 import { criarQuarto, SALA } from './quarto.js';
-import { validarMundo, caixasDoMundo, bloqueia, pontoLivre, alvoNoMundo, ESCALA as ESC_STUDIO } from './studio_dados.js';
+import { validarMundo, caixasDoMundo, bloqueia, pontoLivre, alvoNoMundo, candidatosColisao, ESCALA as ESC_STUDIO } from './studio_dados.js';
 import { montarMundo3D } from './studio3d.js';
 import * as RJ from './regras_jogo.js';          // 07/12: slots, carrinho, dado de 100, morte-reinício, reset, roupas que rasgam, desgaste
 import { iniciarTour } from './tour.js';
@@ -215,14 +216,22 @@ function terrenoAqui() {      // sem dados de zona nos mundos do Studio ainda: o
 const PRECO_PECA = MV6.PRECOS;
 function ondeEstou() { return visita ? visita.mundo.id : 'casa'; }
 function tirarPonto(rotulo) { anelPontos = RJ.tirarCheckpoint(anelPontos, { cerebro: cerebro.exportar(), atencao: atencao.exportar(), emocao: emocao.exportar(), conversa: conversa.exportar() }, Date.now(), rotulo); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); }
-let segundosMovimentoV6 = 0;
+let trechosMovimentoV6 = new Map();
+function apoioAtualV6(){
+ if(!visita)return {terreno:'liso',friction:null,inclinacao:0};
+ if(visita.mecanismos){const o=visita.mecanismos.objects.find(o=>o.id===visita.mecanismos.actor.ground);return o?{terreno:o.id==='plataforma'?'esteira_rolante':'liso',friction:Number.isFinite(o.friction)?o.friction:null,inclinacao:0}:null;}
+ const m=visita.mundo,ids=new Set(candidatosColisao(visita.caixas,pos.x,pos.y,0).map(c=>c.id));
+ // A lista é reduzida por identidade; a verificação de contato ainda usa geometria original.
+ const pecas=[...ids].map(id=>visita.pecasPorId.get(id)).filter(Boolean);
+ return SV.detectarApoio(pecas,pos.x,pos.y,visita.chaoY,m.metadados?.terrain?.base,ESC_STUDIO);
+}
 function tickRegras(min, agora) {
-  const minutosMovidos = segundosMovimentoV6 / 60 * fatorTempo; segundosMovimentoV6 = 0;
+  const trechos=trechosMovimentoV6;trechosMovimentoV6=new Map();
   if (!X || PARAM.get('forma')) return;
   if (X.descanso && RJ.encerrarDescanso(X)) { falar('Já descansei. Tô melhor!', 'feliz'); registrar(X, 'Terminou o descanso depois da morte.'); }
-  if (minutosMovidos > 0 && !MV6.emServico(X) && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
+  if (trechos.size > 0 && !MV6.emServico(X) && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
     RJ.garantirPecas(X, locoDoCorpo()); const antes = { ...X.desgaste.pecas };
-    RJ.desgastarTrecho(X, { terreno: terrenoAqui(), minutos: minutosMovidos, v: 1, carga: RJ.slotsUsados(X.inventarioComida) / Math.max(1, RJ.slotsDe(X.estagio)), nivel: nivelDesenvolvimento(), bateria: X.n.energia });
+    for(const q of trechos.values()){RJ.desgastarTrecho(X,{terreno:q.terreno,minutos:q.dt/60*fatorTempo,v:1,incl:q.incl/q.dt,carga:RJ.slotsUsados(X.inventarioComida)/Math.max(1,RJ.slotsDe(X.estagio)),nivel:nivelDesenvolvimento(),bateria:X.n.energia});SV.guardarObservacao(X,q);}
     for (const [pc, v] of Object.entries(X.desgaste.pecas)) { const e0 = RJ.estadoDaVida(antes[pc]), e1 = RJ.estadoDaVida(v); if (e0 !== e1 && ultimoAvisoPeca[pc] !== e1) { ultimoAvisoPeca[pc] = e1; registrar(X, `Peça ${pc}: ${e1}.`); falar(e1 === 'quebrada' ? `Minha peça "${pc}" quebrou! Preciso de conserto.` : `Minha peça "${pc}" está ${e1}.`, e1 === 'quebrada' ? 'triste' : 'neutro'); if (e1 === 'quebrada') alvo = null; } }
   }
   if (X.estagio !== 'ovo' && agora - ultimoPonto > RJ.CHECKPOINT_INTERVALO_MIN * 60000) { ultimoPonto = agora; tirarPonto('automático'); }
@@ -458,6 +467,7 @@ function painelMundo(p) {
     tocar('fisgada'); const passo = () => { posP += dir * 1.8; if (posP > 100 || posP < 0) dir *= -1; const c = $('#cursorPesca'); if (c) c.style.left = `calc(${Math.max(0, Math.min(100, posP))}% - 3px)`; pescaAnima = requestAnimationFrame(passo); }; passo();
   };
   $('#bMasmorra').onclick = () => entrarMasmorra();
+  const obs=Object.entries(X.sensoresV6?.apoio||{});if(obs.length)p.insertAdjacentHTML('beforeend','<h3>Memória de superfícies</h3><div class="dica">'+obs.map(([k,v])=>esc(k)+' · '+v.distancia.toFixed(1)+' u percorridas'+(v.friccaoSegundos?' · atrito declarado médio '+(v.friccaoSoma/v.friccaoSegundos).toFixed(2):'')).join('<br>')+'</div>');
   p.insertAdjacentHTML('beforeend','<h3>Museu Vivo</h3><button class="btn s" id="bMuseuV6">Visitar museu evolutivo (grátis)</button>');$('#bMuseuV6').onclick=abrirMuseu;
   if(nivelDesenvolvimento()>=9){p.insertAdjacentHTML('beforeend','<h3>Laboratório V6</h3><button class="btn s" id="bLabFisica">Testar física vertical (piloto grátis)</button>');$('#bLabFisica').onclick=abrirLabFisica;p.insertAdjacentHTML('beforeend','<button class="btn s" id="bLabMecanismos">Testar plataforma móvel (piloto grátis)</button>');$('#bLabMecanismos').onclick=abrirLabMecanismos;}
 }
@@ -634,7 +644,7 @@ async function visitarMundoStudio(w, { gratis = true } = {}) {
   if(mecanismos&&!mecanismos.spawnFound)return {ok:false,erro:'Sem apoio no laboratório.'};
   const grupo = montarMundo3D(m); sairMundoStudio(true);
   inter?.cancelarManipulacao(); quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
-  pos.set(mecanismos?mecanismos.actor.x*ESC_STUDIO:px, mecanismos?mecanismos.actor.z*ESC_STUDIO:pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, chaoY:mecanismos?mecanismos.actor.y*ESC_STUDIO:chaoY,mecanismos };
+  pos.set(mecanismos?mecanismos.actor.x*ESC_STUDIO:px, mecanismos?mecanismos.actor.z*ESC_STUDIO:pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, pecasPorId:new Map(m.pecas.map(p=>[p.id,p])), chaoY:mecanismos?mecanismos.actor.y*ESC_STUDIO:chaoY,mecanismos };
   const A = m.area * ESC_STUDIO; usouCamera = true; controles.target.set(px, chaoY + 40, pz); camera.position.set(px + 380, chaoY + 520, pz + 820); controles.maxDistance = A * 2.5; controles.update();      // a câmera segue o Xodó no mundo
   registrar(X, `Visitou o mundo ${m.nome} (${m.pecas.length} peças).`); falar(`Cheguei em ${m.nome}!`, 'surpreso'); aprendiz.episodio('studio_visita', `mundo_${m.id}`, m.nome, 'douglas_feedback');
   return { ok: true, mundo: m };
@@ -1083,7 +1093,7 @@ function laco(agora) {
     if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB){const r=FV.passoSolo(visita.mundo.pecas,{x:pos.x,z:pos.y,y:visita.chaoY},{x:prox.x,z:prox.y},FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
   if (visita && !porta.transitando && ![FV.LAB,ME.LAB].includes(visita.mundo.id) && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
-  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { segundosMovimentoV6 += dt;
+  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { const sensor=apoioAtualV6();SV.registrarTrecho(trechosMovimentoV6,sensor?.terreno||terrenoAqui(),dt,Math.hypot(pos.x-px0,pos.y-pz0)/ESC_STUDIO,sensor);
     if(visita&&!porta.transitando){const m=visita.mundo;for(const p of m.coletas||[]){if(WM.recolher(m,p,pos.x,pos.y,visita.chaoY)){const mesh=visita.grupo.userData.pecasPorId?.get(p.id);if(mesh)mesh.visible=false;registrar(X,'Coletou '+WM.recompensaMoedas(p)+' moedas; consolidação ao retornar pela porta.');falar('Encontrei moedas!','feliz');}}}
   }
   const pulo = [FV.LAB,ME.LAB].includes(visita?.mundo.id)?0:dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);

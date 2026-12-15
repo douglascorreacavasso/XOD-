@@ -1,0 +1,42 @@
+{
+  "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+  "source": "Studio-XODO/mundos/t00.json",
+  "checks": 13,
+  "observations": [
+    {
+      "id": "t00_68",
+      "topo": 14.399999999999999,
+      "terreno": "gelo",
+      "friction": 0.08,
+      "inclinacao": 0
+    },
+    {
+      "id": "t00_69",
+      "topo": 14.399999999999999,
+      "terreno": "areia",
+      "friction": 0.85,
+      "inclinacao": 0
+    },
+    {
+      "id": "t00_70",
+      "topo": 14.399999999999999,
+      "terreno": "lama",
+      "friction": 0.97,
+      "inclinacao": 0
+    },
+    {
+      "id": "t00_71",
+      "topo": 14.399999999999999,
+      "terreno": "pedra",
+      "friction": 0.2,
+      "inclinacao": 0
+    },
+    {
+      "id": "t00_83",
+      "topo": 14,
+      "terreno": "agua_rasa",
+      "friction": 0.1,
+      "inclinacao": 0
+    }
+  ]
+}
