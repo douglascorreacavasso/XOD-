@@ -5,6 +5,12 @@ import * as THREE from 'three';
 import { Rosto } from '/nucleo/rosto.js';
 import { mat, caixa } from '/nucleo/pecas.js';
 import { CORPOS_V2 } from './corpos_v2.js';
+import './player-malhas-core.js';
+import './studio-games-mesh.js';
+import './studio-games-quality.js';
+import './player-texturas-core.js';
+import './xodo-body-n4.js';
+import './xodo-n5-surface.js';
 
 export const POR_ID = Object.fromEntries(CORPOS_V2.map(c => [c.id, c]));
 export const ehModelo = (id) => typeof id === 'string' && Object.hasOwn(POR_ID, id);
@@ -26,29 +32,19 @@ function cilArredondado(r1, r2, h, raio) {
 
 function corDe(c, c1, c2) { return c === '$1' ? c1 : (c === '$2' ? c2 : new THREE.Color(c).getHex()); }
 
-function malha(p, K, c1, c2) {
-  const g = p.g || 0, cor = corDe(p.c, c1, c2);
-  const mt = g > 0 ? mat(cor, { emissivo: cor, brilho: 0.8 + g * 0.8, rugosidade: 0.3 }) : mat(cor, { rugosidade: 0.42 });
-  let o;
-  const S = p.s;
-  if (p.k === 'rbox') o = caixa(S[0] * 2 * K, S[1] * 2 * K, S[2] * 2 * K, mt, (p.r || 0) * K, 3);
-  else if (p.k === 'cyl') o = new THREE.Mesh(geo(`cyl${S[0]}_${S[1]}_${p.r}`, () => cilArredondado(S[0] * K, S[0] * K, S[1] * 2 * K, (p.r || 0) * K)), mt);
-  else if (p.k === 'tcyl') o = new THREE.Mesh(geo(`tcy${S[0]}_${S[1]}_${S[2]}_${p.r}`, () => cilArredondado(S[1] * K, S[0] * K, S[2] * 2 * K, (p.r || 0) * K)), mt);
-  else if (p.k === 'sph') { o = new THREE.Mesh(geo('esf', () => new THREE.SphereGeometry(1, 36, 26)), mt); o.scale.set(S[0] * K, S[1] * K, S[2] * K); }
-  else if (p.k === 'tor') { o = new THREE.Mesh(new THREE.TorusGeometry(S[0] * K, S[1] * K, 10, 44), mt); o.rotation.x = Math.PI / 2; const w = new THREE.Group(); w.add(o); o = w; }
-  else if (p.k === 'cap') {
-    const a = new THREE.Vector3(...p.a).multiplyScalar(K), b = new THREE.Vector3(...p.b).multiplyScalar(K), d = b.clone().sub(a), L = d.length(), r = S[0] * K;
-    const cm = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.001, L - 2 * r), 6, 16), mt);
-    cm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
-    cm.position.copy(a.clone().add(b).multiplyScalar(0.5)); cm.userData.absoluto = true; return cm;
-  } else return null;
-  if (p.rot && (p.rot[0] || p.rot[1] || p.rot[2])) {
-    const e = new THREE.Euler(p.rot[0] * GRAUS, p.rot[1] * GRAUS, p.rot[2] * GRAUS, 'YXZ');
-    if (p.k === 'tor') { const w2 = new THREE.Group(); w2.rotation.copy(e); w2.add(o); o = w2; } else o.setRotationFromEuler(e);
-  }
-  o.position.set(p.p[0] * K, p.p[1] * K, p.p[2] * K); return o;
+// Os mapas N5 são realmente amostrados pelo MeshPhysicalMaterial, com reflexo do ambiente PMREM.
+// O mesmo pack neutro é compartilhado por toda a família (cor base por peça); não alocar por robô.
+let mapasN5=null;
+function mapas(){if(mapasN5)return mapasN5;const size=1024,pack=globalThis.XodoN5Surface.pack(size),out={};
+  for(const [id,buf] of Object.entries(pack.channels)){const t=new THREE.DataTexture(buf,size,size,THREE.RGBAFormat);if(id==='albedo')t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;out[id]=t;}mapasN5=out;return out}
+function materialN5(p,cor){const css='#'+new THREE.Color(cor).getHexString(),s=globalThis.XodoBodyN4.surface(p,css),t=mapas(),g=p.g||0;
+  return new THREE.MeshPhysicalMaterial({color:cor,map:t.albedo,normalMap:t.normal,normalScale:new THREE.Vector2(s.strength*.45,s.strength*.45),roughnessMap:t.roughness,roughness:Math.min(1,s.roughness*2),metalnessMap:t.metallic,metalness:s.metalness,aoMap:t.ao,aoMapIntensity:.30,clearcoat:s.clearcoat,clearcoatRoughness:.075,ior:1.46,envMapIntensity:1.15,emissive:g?cor:0,emissiveIntensity:g*.9});
 }
-
+function malha(p,K,c1,c2){const P=globalThis.PlayerMesh,M=globalThis.XodoBodyN4,cor=corDe(p.c,c1,c2);const m=M.piece(p,2),normal=P.normals(m),uv=P.uv(m),pos=[],norm=[],tex=[];
+ for(let i=0;i<m.f.length;i++)for(let j=0;j<3;j++){const k=m.f[i][j];pos.push(...m.v[k].map((v,a)=>(v-p.p[a])*K));norm.push(...normal[k]);tex.push(...uv[i][j]);}
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(tex,2));geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(tex,2));geometry.setAttribute('uv2',new THREE.Float32BufferAttribute(tex,2));geometry.computeBoundingSphere();
+ const mesh=new THREE.Mesh(geometry,materialN5(p,cor));mesh.position.set(...p.p.map(v=>v*K));return mesh;
+}
 // monta o corpo. forma = {corpo:{cor, cor2, tam, rosto, modelo}} (corpo.modelo = id da fábrica)
 export function montarCorpoModelo(chave, forma, p) {
   const spec = POR_ID[p.modelo]; const T = p.tam || 70, K = T * 1.0;
@@ -72,7 +68,7 @@ export function montarCorpoModelo(chave, forma, p) {
       rosto = new Rosto(p.rosto || 'xodo', 512, Math.round(512 * h / w));
       try { rosto.definir('feliz'); } catch (e) { /* rosto padrão */ }
       const tex = new THREE.CanvasTexture(rosto.canvas); tex.colorSpace = THREE.SRGBColorSpace;
-      const mold = caixa(w + 3, h + 3, 2, mat(0x0a0a12, { rugosidade: 0.15, metal: 0.3 }), Math.min(w, h) * 0.18);
+      const mold = caixa(w + 3, h + 3, 2, new THREE.MeshPhysicalMaterial({color:0x0a0a12,roughness:.09,metalness:.1,clearcoat:1,clearcoatRoughness:.045,ior:1.46}), Math.min(w, h) * 0.18, 6);
       tela = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); tela.userData.textura = tex;
       const pos = new THREE.Vector3(pc.p[0] * K, pc.p[1] * K, pc.p[2] * K); if (off) pos.sub(off);
       mold.position.copy(pos); tela.position.copy(pos).add(new THREE.Vector3(0, 0, 1.05)); pai.add(mold); pai.add(tela);
