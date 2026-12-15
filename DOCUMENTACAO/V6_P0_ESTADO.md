@@ -9,3 +9,6 @@ Pendentes P0: idempotência/estorno integral do portal, retorno físico e recupe
 
 ## Segunda rodada na branch
 Reserva identificada e estorno único; pagamento após chegada à porta, primeira viagem consumida apenas na abertura bem-sucedida; correção de limites de movimento nos mundos; falha explícita de entrada bloqueada; retorno físico com verificação de distância e recuperação emergencial gratuita diferenciada. 10 asserções de funções puras de reserva/estorno executadas em JS. Não foi executado o navegador nem a migração do save em runtime. O fluxo de portal e recuperação exige revisão de interrupções assíncronas, testes reais e validação de todos os mundos. A reserva direta por API de depuração e oficina de manutenção ainda devem ser revisadas. Não mesclar ainda.
+
+## Terceira rodada: oficina piloto
+Acesso gratuito, bancada física com área de serviço, reparo apenas no mundo correto e ao alcance da estação, peças guardadas identificadas e protegidas, transporte emergencial explicitamente escolhido para corpo imobilizado. 213 verificações de lógica e amostragem do caminho/entrada/área de retorno com o colisor atual (não é teste de navegador nem comprovação física 3D). O reparo ainda é restauração paramétrica, não desmontagem, troca individual ou estoque físico. A oficina é piloto, não homologação integral da manutenção.

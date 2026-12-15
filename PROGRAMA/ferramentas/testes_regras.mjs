@@ -79,7 +79,7 @@ T('NIVEL_FASE crescente', R.NIVEL_FASE.every((n, i, a) => !i || n >= a[i - 1]));
   R.desgastarTrecho(X, { terreno: 'cascalho', minutos: 600, v: 1, nivel: 5 }); T('nível baixo: sem desgaste', X.desgaste.pecas.roda === 100);
   R.desgastarTrecho(X, { terreno: 'cascalho', minutos: 600, v: 1.5, carga: 1, nivel: 31 }); T('nível alto desgasta', X.desgaste.pecas.roda < 100);
   X.desgaste.pecas.roda = 0; T('roda quebrada = não anda', R.eficienciaDaLocomocao(X, 'rodas') === 0);
-  X.economia.moedas = 500; const c = R.consertarPeca(X, 'roda', 60); T('conserto custa e restaura', c.ok && c.custo === 36 && X.desgaste.pecas.roda === 100 && X.economia.moedas === 464);
+  X.economia.moedas = 500; const c = R.consertarPeca(X, 'roda', 60, {mundoId:'M-MANUTENCAO',estacaoId:'bancada-v6',x:0,z:.7}); T('conserto custa e restaura', c.ok && c.custo === 36 && X.desgaste.pecas.roda === 100 && X.economia.moedas === 464);
   T('peça inteira não conserta', !R.consertarPeca(X, 'roda', 60).ok);
   X.desgaste.pecas.motor = 100; X.desgaste.pecas.roda = 20; T('desgastada anda a 85%', R.eficienciaDaLocomocao(X, 'rodas') === 0.85); }
 T('carregador rende pouco', R.CARREGADOR_ENERGIA_POR_USO < 30);

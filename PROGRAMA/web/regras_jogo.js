@@ -3,6 +3,7 @@
 // reset total com dupla confirmação, roupas que rasgam ao crescer, trava de corpos por nível e desgaste das peças.
 // Todos os números são PROPOSTAS de equilíbrio (o doug ajusta). Nada aqui chama professor externo.
 import { aplicarTrecho, estadoDaVida, eficiencia, custoConserto, intensidade } from './desgaste.js';
+import { emEstacao } from './manutencao_v6.js';
 
 const num = (v, d = 0) => (Number.isFinite(+v) ? +v : d);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -174,14 +175,16 @@ export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga
 export function eficienciaDaLocomocao(X, loco) {
   const pecas = X.desgaste?.pecas || {}, mov = pecasDoCorpo(loco).filter(p => p in pecas); if (!mov.length) return 1; return Math.min(...mov.map(p => eficiencia(pecas[p])));
 }
-export function consertarPeca(X, tipo, precoPeca = 60) {
+export function consertarPeca(X, tipo, precoPeca = 60, contexto = {}) {
+  if (!emEstacao(contexto)) return {ok:false,texto:'O conserto exige presença na bancada de manutenção.'};
+  if (!X.desgaste?.ativas?.includes(tipo)) return {ok:false,texto:'Esta peça não está instalada no corpo atual.'};
   precoPeca = clamp(num(precoPeca, 60), 0, 100000);
   const v = X.desgaste?.pecas?.[tipo]; if (v === undefined) return { ok: false, texto: 'Essa peça não existe neste corpo.' };
   const c = custoConserto(precoPeca, v); if (!c) return { ok: false, texto: 'Essa peça está inteira.' };
   if ((X.economia?.moedas || 0) < c) return { ok: false, texto: `Faltam ${c - (X.economia?.moedas || 0)} moedas (conserto custa ${c}).` };
   X.economia.moedas -= c; X.desgaste.pecas[tipo] = 100; return { ok: true, custo: c, texto: `Peça consertada por ${c} moedas.` };
 }
-export const resumoDesgaste = (X) => Object.entries(X.desgaste?.pecas || {}).map(([p, v]) => ({ peca: p, vida: Math.round(v), estado: estadoDaVida(v) }));
+export const resumoDesgaste = (X) => Object.entries(X.desgaste?.pecas || {}).map(([p, v]) => ({ peca: p, vida: Math.round(v), estado: estadoDaVida(v), ativa: !!X.desgaste?.ativas?.includes(p) }));
 export { intensidade, estadoDaVida };
 
 // ------------------------------------------------------------ carregador e comida

@@ -1,6 +1,7 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
 import * as M001 from './m001_v5.js';
+import * as MV6 from './manutencao_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -370,13 +371,32 @@ function painelMundo(p) {
   $('#bMasmorra').onclick = () => entrarMasmorra();
 }
 let filtroCorpos = { q: '', g: 'Todos', f: 'todas' };
+function contextoManutencao() {
+  return {mundoId:visita?.mundo.id,estacaoId:visita?.mundo.metadados?.stations?.find(e=>e.id===MV6.ESTACAO_MANUTENCAO.id)?.id,x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO};
+}
+function irManutencao() {
+  if (!X || nivelDesenvolvimento()<9 || porta.transitando) return;
+  if (visita?.mundo.id===MV6.MUNDO_MANUTENCAO) {
+    const e=MV6.ESTACAO_MANUTENCAO;
+    if (MV6.emEstacao(contextoManutencao())) { falar('Estou na bancada.', 'feliz'); return; }
+    alvo=new THREE.Vector2(e.x*ESC_STUDIO,e.z*ESC_STUDIO); chegada=()=>{falar('Cheguei à bancada. Abra as peças do corpo para reparar.','feliz');renderPainel();}; return;
+  }
+  if (visita) { falar('Volte gratuitamente ao quarto antes de ir à oficina.','neutro'); return; }
+  if (RJ.eficienciaDaLocomocao(X,locoDoCorpo())===0) {
+    if (!confirm('Peça quebrada: usar transporte gratuito de recuperação até a bancada, sem travessia física?')) return;
+    porta.transitando=true;
+    visitarMundoStudio(MV6.mundoManutencao({socorro:true}),{gratis:true}).then(r=>{if(r.ok){colocarPortaDeVolta();registrar(X,'Transporte de recuperação até a oficina de manutenção.');salvarEstado();renderPainel();}else falar(r.erro,'triste');}).catch(e=>falar(String(e),'triste')).finally(()=>{porta.transitando=false;});
+    return;
+  }
+  atravessar({id:MV6.MUNDO_MANUTENCAO,nome:'Oficina de manutenção gratuita',obj:MV6.mundoManutencao(),preco:0});
+}
 function secaoPecasBolsa() {
   const nv = nivelDesenvolvimento(), loco = locoDoCorpo(); RJ.garantirPecas(X, loco); const ond = ondeEstou();
-  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)</span>${q.vida < 100 ? `<button class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
+  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)${q.ativa?'':' · guardada'}</span>${q.ativa && q.vida < 100 ? `<button ${MV6.emEstacao(contextoManutencao())?'':'disabled'} class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
   const inv = Object.entries(X.inventarioComida || {}).filter(([, n]) => n > 0), car = X.carrinho || { construido: false, itens: {} };
   const bolsa = inv.map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span>${car.construido ? `<button class="btn s" data-pracarrinho="${esc(i)}">→ carrinho</button>` : ''}</div>`).join('') || '<div class="dica">Bolsa vazia.</div>';
   const doCar = Object.entries(car.itens || {}).map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span><button class="btn s" data-dacarrinho="${esc(i)}">← bolsa</button></div>`).join('') || '<div class="dica">Carrinho vazio.</div>';
-  return `<h3>Peças do corpo (desgaste)</h3><div class="dica">${nv < 9 ? 'Por enquanto não gasta: o desgaste começa no nível 9 e fica completo no 31. ' : ''}Quanto mais ele anda em terreno difícil, mais rápido, e quanto mais carga leva, mais as peças gastam. Desgastada (≤25%) anda a 85%; quase quebrando (≤10%) a 60%; quebrada ele não anda.</div>${pecas}
+  return `<h3>Peças do corpo (desgaste)</h3><div class="dica">${nv < 9 ? 'Por enquanto não gasta: o desgaste começa no nível 9 e fica completo no 31. ' : ''}Quanto mais ele anda em terreno difícil, mais rápido, e quanto mais carga leva, mais as peças gastam. Desgastada (≤25%) anda a 85%; quase quebrando (≤10%) a 60%; quebrada ele não anda.</div>${pecas}${nv>=9?`<div class="linha"><button class="btn s" id="bManutencao">${visita?.mundo.id===MV6.MUNDO_MANUTENCAO?'Ir até a bancada':'Oficina de manutenção (entrada grátis)'}</button></div><div class="dica">${MV6.emEstacao(contextoManutencao())?'Bancada ao alcance: reparo disponível.':'Reparo só na bancada; peças guardadas não se desgastam.'}</div>`:''}
     <h3>Bolsa e carrinho</h3><div class="dica">Bolsa: ${RJ.slotsUsados(X.inventarioComida)}/${RJ.slotsDe(X.estagio)} espaços (cresce com a evolução: 2 → 6 → 12). O carrinho é um objeto do mundo, não a bolsa: fica onde foi deixado e segue as regras do mundo.</div>${bolsa}
     ${car.construido ? `<div class="dica">Carrinho está em: <b>${esc(car.onde)}</b>${car.onde === ond ? ' (ao alcance)' : ' (longe daqui)'}</div>${doCar}` : `<div class="linha"><button class="btn s" id="bCarrinho">Montar um carrinho · 🪙 ${RJ.CARRINHO.custoMoedas} (nível ${RJ.CARRINHO.nivelMin})</button></div>`}`;
 }
@@ -398,7 +418,8 @@ function painelRoupas(p) {
     if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
     registrar(X, `Trocou o corpo: ${nomeDoEstilo(X.corpoEstilo)}.`); aprendiz.episodio('corpo_estilo', `corpo_${X.corpoEstilo}`, `corpo ${nomeDoEstilo(X.corpoEstilo)}`, 'douglas_feedback'); falar(`Agora sou ${nomeDoEstilo(X.corpoEstilo)}!`, 'surpreso'); salvarEstado(); renderPainel();
   });
-  p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
+  { const bm=p.querySelector('#bManutencao'); if(bm)bm.onclick=irManutencao; }
+  p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { RJ.garantirPecas(X,locoDoCorpo()); const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60, contextoManutencao()); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
   p.querySelectorAll('[data-pracarrinho]').forEach(b => b.onclick = () => { const r = RJ.jogarNoCarrinho(X, ondeEstou(), b.dataset.pracarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   p.querySelectorAll('[data-dacarrinho]').forEach(b => b.onclick = () => { const r = RJ.pegarDoCarrinho(X, ondeEstou(), b.dataset.dacarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   { const bc = p.querySelector('#bCarrinho'); if (bc) bc.onclick = () => { if (nivelDesenvolvimento() < RJ.CARRINHO.nivelMin) { falar(`Carrinho só a partir do nível ${RJ.CARRINHO.nivelMin}.`, 'neutro'); return; } const r = RJ.construirCarrinho(X); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); }; }
