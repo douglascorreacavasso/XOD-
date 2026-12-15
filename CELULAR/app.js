@@ -14,6 +14,7 @@ import { Aprendiz, api } from './nucleo/aprendizado.js';
 import { NOMES_PT } from './nucleo/rosto.js';
 import { mat, caixa, cilindro, esfera, torno } from './nucleo/pecas.js';
 import { montarForma } from './formas.js';
+import { preencherPrevias } from './previas_n5.js';
 import { CATEGORIAS } from './comidas.js';
 import { Atencao, AREAS, sortearAchado, nosDoAchado, sortearPasseio, utilidade } from './achados.js';
 import { tocar, somDaComida, estado as estadoSom } from './sons.js';
@@ -382,7 +383,7 @@ function painelRoupas(p) {
     return tem ? `<button class="cap ${uso ? 'on' : ''}" data-vestir="${r.id}">${r.emoji} ${esc(r.nome)}<small>${uso ? 'vestido: clique para tirar' : 'clique para vestir'}</small></button>` : `<button class="cap" disabled style="opacity:.45">❔ ???<small>achado em: ${esc(r.onde.join(', '))}</small></button>`; }).join('')}</div>`).join('');
   const corpos = Object.entries(ESTILOS).map(([k, e]) => `<button class="cap ${estiloValido(X.corpoEstilo) === k ? 'on' : ''}" data-corpo="${k}">${e.emoji} ${esc(e.nome)}<small>${esc(e.desc)}</small></button>`).join('');
   const fc = filtroCorpos, listaM = MODELOS.filter(m => (fc.g === 'Todos' || m.grupo === fc.g) && (fc.f === 'todas' || String(m.fase) === fc.f) && (!fc.q || `${m.nome} ${m.desc} ${m.loco}`.toLowerCase().includes(fc.q)));
-  const nvC = nivelDesenvolvimento(), cartoes = listaM.slice(0, 80).map(m => { const lib = RJ.corpoLiberado(m, nvC); return `<button class="cap corpoV2 ${X.corpoEstilo === m.id ? 'on' : ''}" ${lib ? '' : 'style="opacity:.5"'} data-corpo="${m.id}" title="${esc(m.desc)}"><img loading="lazy" src="./assets/corpos/${m.id}.png" alt="">${esc(m.nome)}<small>fase ${m.fase} · ${esc(m.loco)}${lib ? '' : ' · 🔒 nível ' + RJ.nivelMinimoDoCorpo(m.fase)}</small></button>`; }).join('');
+  const nvC = nivelDesenvolvimento(), cartoes = listaM.slice(0, 80).map(m => { const lib = RJ.corpoLiberado(m, nvC); return `<button class="cap corpoV2 ${X.corpoEstilo === m.id ? 'on' : ''}" ${lib ? '' : 'style="opacity:.5"'} data-corpo="${m.id}" title="${esc(m.desc)}"><img data-preview="${m.id}" width="192" height="192" alt="Prévia N5">${esc(m.nome)}<small>fase ${m.fase} · ${esc(m.loco)}${lib ? '' : ' · 🔒 nível ' + RJ.nivelMinimoDoCorpo(m.fase)}</small></button>`; }).join('');
   const sel = (v, ops) => ops.map(o => `<option ${String(v) === String(o) ? 'selected' : ''}>${o}</option>`).join('');
   const novos = `<h3>Corpos novos (${MODELOS.length})</h3><div class="dica">Formatos de verdade, não só mais membros: ovo, rodas, esteiras, pernas, drones, polvo, humanoide, mecha… e corpos modulares (embaixo como anda × em cima o que faz). A evolução continua mandando nas cores. As roupas ainda não se encaixam nestes corpos.</div><div class="filtroCorpos"><input id="fcQ" type="search" placeholder="buscar corpo" value="${esc(fc.q)}"><select id="fcG">${sel(fc.g, ['Todos', 'Formatos', 'Modulares'])}</select><select id="fcF">${sel(fc.f, ['todas', ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]])}</select></div><div class="dica">${listaM.length} corpos${listaM.length > 80 ? ' (mostrando 80: use a busca)' : ''}</div><div class="grade gradeCorpos">${cartoes}</div>`;
   p.innerHTML = `<h3>Corpos</h3><div class="dica">Troque o jeito do corpo sem mudar a evolução: bichinho, meio bicho e meio robô, robô ou humanoide (forma do Nerael). As roupas continuam valendo.</div><div class="grade">${corpos}</div>${novos}<h3>Guarda-roupa (${X.guardaRoupa.length}/${ROUPAS.length})</h3><div class="dica">Não tem loja: as peças são achadas nos passeios, na pesca e na masmorra. Vista as que quiser; elas aparecem no corpo dele.</div>${porSlot}${secaoPecasBolsa()}`;
@@ -390,6 +391,7 @@ function painelRoupas(p) {
     if (q) q.onchange = () => { filtroCorpos.q = q.value.trim().toLowerCase(); renderPainel(); };
     if (g) g.onchange = () => { filtroCorpos.g = g.value; renderPainel(); };
     if (f) f.onchange = () => { filtroCorpos.f = f.value; renderPainel(); }; }
+  preencherPrevias(p);
   p.querySelectorAll('[data-corpo]').forEach(b => b.onclick = () => {
     if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
     registrar(X, `Trocou o corpo: ${nomeDoEstilo(X.corpoEstilo)}.`); aprendiz.episodio('corpo_estilo', `corpo_${X.corpoEstilo}`, `corpo ${nomeDoEstilo(X.corpoEstilo)}`, 'douglas_feedback'); falar(`Agora sou ${nomeDoEstilo(X.corpoEstilo)}!`, 'surpreso'); salvarEstado(); renderPainel();
