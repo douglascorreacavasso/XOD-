@@ -60,3 +60,6 @@ Construídas malhas N5 LOD1 dos corpos usando Player/Studio Games já incorporad
 
 ## Décima nona rodada: regressões de progressão e persistência do quarto
 Comida de incubação visível no nível zero e achados temporários independentes do registro de móveis; descarte de IDs transitórios e removidos, limites de restauração com âncoras originais, persistência da integridade dos fixos e reinício explícito do quarto/objetos criados. 2008 verificações de regras em bancada. Restauração ainda não valida interpenetração e empilhamento 3D. Sem homologação de interface ou do reset completo.
+
+## Vigésima rodada: aquisição de livros do Studio
+Coleta por contato e nível, identidade global original (LIVRO-NNN), deduplicação entre peças/mundos, acervo consolidado apenas no retorno físico; recuperação descarta pendências. 1206 verificações incluindo JSON real m0_0 (baf5aab905a3994a126aa93abaf6ec393b278473). Sem atribuir temas/pontos arbitrários: os seis livros internos do jogo não têm correspondência confirmada com esses IDs do Studio; leitura e transferência de conhecimento continuam pendentes. Sem teste de UI.
