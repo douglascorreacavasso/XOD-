@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as M001 from './m001_v5.js';
 import * as MV6 from './manutencao_v6.js';
 import { normalizarAmbiente } from './ambiente_v6.js';
+import * as MU from './museu_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -157,9 +158,10 @@ function executarUso(id, quem) {
   $('#ultima').textContent = o.nome; renderLateral(); if (['objetos', 'cuidar', 'diario'].includes(abaAtual)) renderPainel();
 }
 function autonomo(dt) {
+  if (visita) return; // não usar os móveis invisíveis do quarto durante exploração
   if (!X || !modelo || evoluindo || alimentando || X.dormindo || X.hibernando || X.estagio === 'ovo' || X.estagio === 'bebe' || passeando || alvo || chegada || (inter && inter.est.segurando)) return;
   tempoAuto -= dt * (fatorTempo >= 60 ? 6 : 1); if (tempoAuto > 0) return; tempoAuto = 9 + Math.random() * 9;
-  const opcoes = [...quarto.objs.keys()].filter(id => !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
+  const opcoes = [...quarto.objs.keys()].filter(id => quarto.objs.get(id)?.grupo.visible && !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
   const esc = cerebro.escolher(opcoes, X.n); if (!esc) return;
   motivoAtual = esc.motivo === 'curiosidade' ? 'curiosidade' : 'o que mais ajuda agora';
   usarObjeto(esc.obj.id, 'xodo');
@@ -349,7 +351,34 @@ async function entrarMasmorra() {
   ultimoEp = aprendiz.episodio(`${X.estagio}_masmorra`, r.venceu ? 'masmorra_vitoria' : 'masmorra_volta', r.texto, 'uso_programa', [{ nome: `regra_masmorra_${r.venceu ? 'vitoria' : 'volta'}`, tipo: 'regra', camada: 'regras', texto: `Regra medida: ${r.texto} Poder usado: força+agilidade+vida+disciplina+saúde. ${r.log.join(' ')}` }]);
   falar(r.texto, r.venceu ? 'orgulhoso' : 'triste'); const lg = $('#logMasmorra'); if (lg) lg.textContent = r.log.join('\n'); passeando = false; renderLateral();
 }
+let estacaoMuseuSelecionada=null;
+function contextoMuseu(){return {mundoId:visita?.mundo.id,presentes:(visita?.mundo.metadados?.stations||[]).map(e=>e.id),nivel:nivelDesenvolvimento(),x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO};}
+function abrirMuseu(){
+ if(!X||X.estagio==='ovo'||visita||porta.transitando)return;
+ atravessar({id:MU.MUSEU,nome:'Museu Vivo V6',obj:MU.mundoMuseu(X.museuV6,nivelDesenvolvimento()),preco:0});
+}
+function rotaMuseu(x,z,final){
+ const v=visita;if(v?.mundo.id!==MU.MUSEU)return false;
+ const pts=[[0,pos.y],[0,z],[x,z]],livre=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/10));for(let i=0;i<=n;i++){const t=i/n;if(bloqueia(v.caixas,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,v.chaoY))return false;}return true;};
+ let anterior=[pos.x,pos.y];for(const p of pts){if(!livre(anterior,p))return false;anterior=p;}
+ const proximo=()=>{if(visita!==v)return;const p=pts.shift();if(!p){final();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();return true;
+}
+function painelMuseu(p){
+ const c=contextoMuseu(),estado=MU.estadoMuseu(X.museuV6),abertas=MU.liberadas(estado,c.nivel),presentes=abertas.filter(e=>c.presentes.includes(e.id));
+ if(!presentes.some(e=>e.id===estacaoMuseuSelecionada))estacaoMuseuSelecionada=presentes[0]?.id;
+ const e=presentes.find(e=>e.id===estacaoMuseuSelecionada),q=e&&estado.registros[e.id],perto=MU.emEstacaoMuseu(e,c),ensaios=q?.ensaios||[0,0];
+ p.innerHTML='<h3>Museu Vivo V6</h3><div class="dica">Experimentos didáticos: observe os dois resultados, formule uma hipótese e teste. As novas estações são construídas na próxima visita. Volta gratuita.</div><div class="grade">'+MU.ESTACOES.map(i=>'<button class="cap" data-museu="'+i.id+'" '+(c.presentes.includes(i.id)?'':'disabled')+'>'+esc(i.nome)+'<small>'+(estado.registros[i.id]?.concluido?'Explorada':c.presentes.includes(i.id)?'Disponível':'Nível '+i.n+' e experiência anterior')+'</small></button>').join('')+'</div>';
+ if(e)p.insertAdjacentHTML('beforeend','<h3>'+esc(e.nome)+'</h3><p>'+esc(e.pergunta)+'</p><button class="btn" id="museuIr">Ir até a estação</button><div class="dica">'+(perto?'Ao alcance':'Aproxime-se para experimentar')+'</div><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-experiencia="'+i+'" '+(perto?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">'+e.acoes.map((t,i)=>esc(t)+': '+(ensaios[i]?e.medidas[i]+' '+esc(e.unidade)+' ('+ensaios[i]+' ensaios)':'não observado')).join('<br>')+'</div><h3>Qual condição produz a maior medida?</h3><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-hipotese="'+i+'" '+(perto&&ensaios.every(n=>n>0)?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">Acertos: '+(q?.acertos||0)+' · erros: '+(q?.erros||0)+'</div>');
+ p.insertAdjacentHTML('beforeend','<button class="btn s" id="museuVoltar">Voltar pela porta</button>');
+ p.querySelectorAll('[data-museu]').forEach(b=>b.onclick=()=>{estacaoMuseuSelecionada=b.dataset.museu;painelMuseu(p)});
+ const ir=p.querySelector('#museuIr');if(ir&&e)ir.onclick=()=>{if(porta.indo||porta.transitando)return;if(!rotaMuseu(e.x*ESC_STUDIO,e.z*ESC_STUDIO,()=>{if(abaAtual==='mundo')renderPainel();}))falar('Rota não confirmada.','curioso');};
+ const pronto=()=>!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!porta.indo&&!porta.transitando;
+ p.querySelectorAll('[data-experiencia]').forEach(b=>b.onclick=()=>{if(!pronto())return;const r=MU.experiencia(X,e.id,+b.dataset.experiencia,contextoMuseu());if(!r.ok)return falar('Não consigo experimentar agora.','neutro');const msg=e.nome+': '+e.acoes[+b.dataset.experiencia]+' → '+r.medida+' '+r.unidade;registrar(X,msg);aprendiz.episodio('museu_experiencia','museu_'+e.id,msg,'uso_programa');salvarEstado();renderPainel();});
+ p.querySelectorAll('[data-hipotese]').forEach(b=>b.onclick=()=>{if(!pronto())return;const r=MU.inferir(X,e.id,+b.dataset.hipotese,contextoMuseu());if(!r.ok)return falar('Experimente as duas condições primeiro.','curioso');const msg=e.nome+': hipótese '+(r.acerto?'confirmada':'rejeitada');registrar(X,msg);aprendiz.episodio('museu_hipotese','museu_'+e.id,msg,'uso_programa');if(r.novo)X.competencias.inteligencia=Math.min(100,(X.competencias.inteligencia||0)+1);falar(msg,r.acerto?'feliz':'curioso');salvarEstado();renderPainel();});
+ p.querySelector('#museuVoltar').onclick=voltarPelaPorta;
+}
 function painelMundo(p) {
+  if(visita?.mundo.id===MU.MUSEU){painelMuseu(p);return;}
   if (pescaAnima) { cancelAnimationFrame(pescaAnima); pescaAnima = null; }
   const mundo = gerarMundo(), dia = mundo.dia, pct = percentualDoMundo(X, mundo), aqui = X.mundo && X.mundo.dia === dia ? X.mundo.pos : 12, z = zonaDaPesca(X.atrib.agil);
   const cel = mundo.celulas.map(c => { const A = AREAS[c.tipo], ex = exploradoDe(X, dia, c.i); return `<button class="cel ${c.i === aqui ? 'aqui' : ''}" data-cel="${c.i}" title="${esc(A.nome)} · ameaça ${c.ameaca} · ${esc(c.clima)}"><b>${A.emoji}</b><small>${ex}%</small><i>${'⚠'.repeat(c.ameaca)}</i></button>`; }).join('');
@@ -370,6 +399,7 @@ function painelMundo(p) {
     tocar('fisgada'); const passo = () => { posP += dir * 1.8; if (posP > 100 || posP < 0) dir *= -1; const c = $('#cursorPesca'); if (c) c.style.left = `calc(${Math.max(0, Math.min(100, posP))}% - 3px)`; pescaAnima = requestAnimationFrame(passo); }; passo();
   };
   $('#bMasmorra').onclick = () => entrarMasmorra();
+  p.insertAdjacentHTML('beforeend','<h3>Museu Vivo</h3><button class="btn s" id="bMuseuV6">Visitar museu evolutivo (grátis)</button>');$('#bMuseuV6').onclick=abrirMuseu;
 }
 let filtroCorpos = { q: '', g: 'Todos', f: 'todas' };
 function contextoManutencao() {
@@ -554,7 +584,7 @@ function painelPorta(html) {
   let el = $('#portaPainel'); if (!el) { el = document.createElement('div'); el.id = 'portaPainel'; el.className = 'porta-painel'; $('#cena').appendChild(el); }
   el.innerHTML = html || ''; el.style.display = html ? 'block' : 'none'; return el;
 }
-function listaDestinosBase() { return [['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
+function listaDestinosBase() { return [[MU.MUSEU,'Museu Vivo · experiências'],['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
 async function cliqueNaPorta() {
   if (!X || X.estagio==='ovo' || visita || evoluindo || porta.transitando) return;
   if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
@@ -575,7 +605,7 @@ function painelAlavanca(extra = '') {
     <div id="ppRes">${extra}</div><div class="dica">Mundo base (sempre grátis):</div><div class="pp-base">${base}</div>`);
   $('#ppFechar').onclick = fecharPorta;
   const b = $('#ppPuxar'); if (b) b.onclick = puxarAlavancaNaPorta;
-  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
+  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase===MU.MUSEU)return abrirMuseu();if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
 }
 async function fecharPorta() { painelPorta(''); porta.perto = false; porta.aberta = false; porta.destino = null; await quarto.fecharPortal(); }
 async function listaMundosSorteio() {
@@ -619,7 +649,7 @@ async function atravessar(destino) {
     if (!ok) { h.mundoAtual = null; registrar(X, `O mundo ${destino.nome} não abriu.${preco?' As moedas voltaram.':''}`); falar('Esse mundo não abriu.', 'triste'); }
     if (modelo) modelo.scale.setScalar(1);
     quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
-    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); renderPainel();
+    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); if(visita?.mundo.id===MU.MUSEU)irPara('mundo');else renderPainel();
   };
   if (pertoDaPorta()) entrar(); else { irAtePorta(entrar); const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 20000); }
 }
@@ -642,8 +672,8 @@ function voltarPelaPorta() {
   let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
-  if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
-  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},20000);
+  if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
+  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},visita.mundo.id===MU.MUSEU?60000:20000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
