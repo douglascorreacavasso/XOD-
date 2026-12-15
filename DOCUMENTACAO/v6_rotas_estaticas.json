@@ -1,0 +1,29 @@
+{
+  "checks": 67,
+  "records": [
+    {
+      "path": "mundos/m0_0.json",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "passed": 7,
+      "unconfirmed": 5,
+      "segments": 9,
+      "spawn": true
+    },
+    {
+      "path": "mundos/t00.json",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "passed": 10,
+      "unconfirmed": 2,
+      "segments": 31,
+      "spawn": true
+    },
+    {
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "passed": 1,
+      "unconfirmed": 11,
+      "segments": 1,
+      "spawn": true
+    }
+  ]
+}

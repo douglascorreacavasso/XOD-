@@ -9,6 +9,7 @@ import * as FV from './fisica_vertical_v6.js';
 import * as ME from './mecanismos_v6.js';
 import * as AV from './aprendizado_v6.js';
 import * as SV from './sensores_v6.js';
+import { rotaEstatica, segmentoLivre } from './rota_estatica_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -757,8 +758,12 @@ function voltarPelaPorta() {
   let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');if(r.ok&&r.livros?.length)registrar(X,'Livros do Studio trazidos: '+r.livros.join(', ')+'. Conteúdo ainda sem correspondência confirmada.');if(!r.ok)registrar(X,'Recompensas não consolidadas: estado inválido ou limite de armazenamento.');}else if(mundoAtual.mundo.pendentes?.length||mundoAtual.mundo.livrosPendentes?.length)registrar(X,'Recuperação: recompensas não consolidadas retornam ao mundo.'); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
-  if(visita.mecanismos){visita.querEmbarcar=false;const pts=[[pos.x,-3*ESC_STUDIO],[pv.x,-3*ESC_STUDIO],[pv.x,pv.z]];const proximo=()=>{if(visita!==mundoAtual||feito)return;const p=pts.shift();if(!p){ir();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();}else if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
-  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},[MU.MUSEU,FV.LAB,ME.LAB].includes(visita.mundo.id)?60000:20000);
+  if(visita.mecanismos){visita.querEmbarcar=false;const pts=[[pos.x,-3*ESC_STUDIO],[pv.x,-3*ESC_STUDIO],[pv.x,pv.z]];const proximo=()=>{if(visita!==mundoAtual||feito)return;const p=pts.shift();if(!p){ir();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();}else if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else {
+    const limite=Math.max(0,visita.mundo.area*ESC_STUDIO/2-40),rota=rotaEstatica(visita.caixas,{x:pos.x,z:pos.y},{x:pv.x,z:pv.z},visita.chaoY,limite);
+    if(!rota){falha();return;}
+    const proximo=()=>{if(visita!==mundoAtual||feito||!porta.indo)return;const p=rota.shift();if(!p){ir();return;}alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};proximo();
+  }
+  setTimeout(()=>{if(!feito&&visita===mundoAtual&&porta.indo){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},60000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
@@ -769,7 +774,7 @@ function marcarPonto(x, z, cor) {
   const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
 }
 function aoApontar(x, z, duplo) {
-  if(MV6.emServico(X))return;
+  if(MV6.emServico(X)||porta.indo||porta.transitando)return;
   if([FV.LAB,ME.LAB].includes(visita?.mundo.id))return; // percurso controlado pelos pilotos
   if (!X || !modelo || estacaoM001?.ativa || evoluindo || passeando || (inter && inter.est.segurando)) return;
   if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }
