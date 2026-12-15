@@ -147,11 +147,12 @@ const PECAS_POR_LOCO = { rodas: ['roda', 'motor'], esteira: ['esteira', 'motor']
 export function pecasDoCorpo(loco, temBraco = false) { const l = PECAS_POR_LOCO[String(loco || '').toLowerCase()] || ['perna']; return temBraco ? [...l, 'braco'] : l; }
 export function garantirPecas(X, loco, temBraco = false) {
   X.desgaste = X.desgaste || { pecas: {} }; X.desgaste.pecas = X.desgaste.pecas || {};
-  for (const p of pecasDoCorpo(loco, temBraco)) if (!(p in X.desgaste.pecas)) X.desgaste.pecas[p] = 100;
+  X.desgaste.ativas = [...new Set(pecasDoCorpo(loco, temBraco))];
+  for (const p of X.desgaste.ativas) if (!(p in X.desgaste.pecas)) X.desgaste.pecas[p] = 100;
   return X.desgaste.pecas;
 }
 export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga = 0, incl = 0, choque = 0, bateria = 100, manut = 0, nivel = 0 } = {}) {
-  const pecas = X.desgaste?.pecas || {}; for (const p of Object.keys(pecas)) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
+  const pecas = X.desgaste?.pecas || {}; for (const p of new Set(X.desgaste?.ativas || [])) if (Object.hasOwn(pecas,p)) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
 }
 // quanto a locomoção rende: a pior peça manda; peça quebrada = não anda (0)
 export function eficienciaDaLocomocao(X, loco) {
@@ -215,10 +216,12 @@ export function concluirTrabalho(X, { chave, N, total }) {
   if (!X) return { ok: false, texto: 'sem xodó' }; X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; X.n = X.n || {};
   if (num(X.n.energia, 0) < 15) return { ok: false, texto: 'Ele está cansado demais para trabalhar.' };
   const t = Math.max(1, Math.floor(num(total, 1))), n = Math.max(0, Math.min(t, Math.floor(num(N, 0))));
-  const pagos = Array.isArray(X.economia.pagos) ? X.economia.pagos : []; const k = String(chave || '').slice(0, 60), repetido = !!k && pagos.includes(k);
+  const pagos = Array.isArray(X.economia.pagos) ? X.economia.pagos : []; const k = typeof chave === 'string' ? chave.trim() : '';
+  if (!k || k.length > 60) return { ok: false, texto: 'Pedido sem identificador válido.' };
+  const repetido = pagos.includes(k);
   const ganho = repetido ? 0 : pagamentoTrabalho({ N: n, Q: n / t, V: 1, U: 1, E: num(X.n.energia, 0) / 100 });
   X.n.energia = Math.max(0, num(X.n.energia, 0) - TRABALHO_ENERGIA); X.economia.moedas += ganho; X.economia.trabalhos = (X.economia.trabalhos || 0) + 1;
   X.economia.qualidade = Math.round(((X.economia.qualidade || 0) * (X.economia.trabalhos - 1) + (n / t) * 100) / X.economia.trabalhos);
-  if (k && !repetido && ganho > 0) { pagos.push(k); X.economia.pagos = pagos.slice(-300); }
+  if (!repetido && ganho > 0) { pagos.push(k); X.economia.pagos = pagos; }
   return { ok: true, ganho, repetido, acertos: n, total: t };
 }

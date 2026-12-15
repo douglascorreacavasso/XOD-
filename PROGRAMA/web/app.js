@@ -204,12 +204,14 @@ function terrenoAqui() {      // sem dados de zona nos mundos do Studio ainda: o
 const PRECO_PECA = { roda: 50, esteira: 80, perna: 60, braco: 70, garra: 40, motor: 120 };
 function ondeEstou() { return visita ? visita.mundo.id : 'casa'; }
 function tirarPonto(rotulo) { anelPontos = RJ.tirarCheckpoint(anelPontos, { cerebro: cerebro.exportar(), atencao: atencao.exportar(), emocao: emocao.exportar(), conversa: conversa.exportar() }, Date.now(), rotulo); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); }
+let segundosMovimentoV6 = 0;
 function tickRegras(min, agora) {
+  const minutosMovidos = segundosMovimentoV6 / 60 * fatorTempo; segundosMovimentoV6 = 0;
   if (!X || PARAM.get('forma')) return;
   if (X.descanso && RJ.encerrarDescanso(X)) { falar('Já descansei. Tô melhor!', 'feliz'); registrar(X, 'Terminou o descanso depois da morte.'); }
-  if (alvo && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
+  if (minutosMovidos > 0 && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
     RJ.garantirPecas(X, locoDoCorpo()); const antes = { ...X.desgaste.pecas };
-    RJ.desgastarTrecho(X, { terreno: terrenoAqui(), minutos: min, v: 1, carga: RJ.slotsUsados(X.inventarioComida) / Math.max(1, RJ.slotsDe(X.estagio)), nivel: nivelDesenvolvimento(), bateria: X.n.energia });
+    RJ.desgastarTrecho(X, { terreno: terrenoAqui(), minutos: minutosMovidos, v: 1, carga: RJ.slotsUsados(X.inventarioComida) / Math.max(1, RJ.slotsDe(X.estagio)), nivel: nivelDesenvolvimento(), bateria: X.n.energia });
     for (const [pc, v] of Object.entries(X.desgaste.pecas)) { const e0 = RJ.estadoDaVida(antes[pc]), e1 = RJ.estadoDaVida(v); if (e0 !== e1 && ultimoAvisoPeca[pc] !== e1) { ultimoAvisoPeca[pc] = e1; registrar(X, `Peça ${pc}: ${e1}.`); falar(e1 === 'quebrada' ? `Minha peça "${pc}" quebrou! Preciso de conserto.` : `Minha peça "${pc}" está ${e1}.`, e1 === 'quebrada' ? 'triste' : 'neutro'); if (e1 === 'quebrada') alvo = null; } }
   }
   if (X.estagio !== 'ovo' && agora - ultimoPonto > RJ.CHECKPOINT_INTERVALO_MIN * 60000) { ultimoPonto = agora; tirarPonto('automático'); }
@@ -931,12 +933,13 @@ function laco(agora) {
   }
   ro?.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
   // movimento: anda pelo tapete quando acordado
-  const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y;
+  const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y; let locomocaoV6 = false;
   if (!estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
     if (!alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
-    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
   if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
+  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) segundosMovimentoV6 += dt;
   const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
   modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)
