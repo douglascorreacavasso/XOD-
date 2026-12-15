@@ -7,6 +7,7 @@ import * as MU from './museu_v6.js';
 import * as WM from './mundo_regras_v6.js';
 import * as FV from './fisica_vertical_v6.js';
 import * as ME from './mecanismos_v6.js';
+import * as AV from './aprendizado_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -219,7 +220,7 @@ function tickRegras(min, agora) {
   const minutosMovidos = segundosMovimentoV6 / 60 * fatorTempo; segundosMovimentoV6 = 0;
   if (!X || PARAM.get('forma')) return;
   if (X.descanso && RJ.encerrarDescanso(X)) { falar('Já descansei. Tô melhor!', 'feliz'); registrar(X, 'Terminou o descanso depois da morte.'); }
-  if (minutosMovidos > 0 && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
+  if (minutosMovidos > 0 && !MV6.emServico(X) && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
     RJ.garantirPecas(X, locoDoCorpo()); const antes = { ...X.desgaste.pecas };
     RJ.desgastarTrecho(X, { terreno: terrenoAqui(), minutos: minutosMovidos, v: 1, carga: RJ.slotsUsados(X.inventarioComida) / Math.max(1, RJ.slotsDe(X.estagio)), nivel: nivelDesenvolvimento(), bateria: X.n.energia });
     for (const [pc, v] of Object.entries(X.desgaste.pecas)) { const e0 = RJ.estadoDaVida(antes[pc]), e1 = RJ.estadoDaVida(v); if (e0 !== e1 && ultimoAvisoPeca[pc] !== e1) { ultimoAvisoPeca[pc] = e1; registrar(X, `Peça ${pc}: ${e1}.`); falar(e1 === 'quebrada' ? `Minha peça "${pc}" quebrou! Preciso de conserto.` : `Minha peça "${pc}" está ${e1}.`, e1 === 'quebrada' ? 'triste' : 'neutro'); if (e1 === 'quebrada') alvo = null; } }
@@ -369,18 +370,40 @@ function rotaMuseu(x,z,final){
  let anterior=[pos.x,pos.y];for(const p of pts){if(!livre(anterior,p))return false;anterior=p;}
  const proximo=()=>{if(visita!==v)return;const p=pts.shift();if(!p){final();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();return true;
 }
+let autoMuseuEm=0;
+function executarExperienciaMuseu(e,acao,auto=false){
+ const r=MU.experiencia(X,e.id,acao,contextoMuseu());if(!r.ok)return false;
+ AV.observar(X,e.id,acao,r.medida);
+ const msg=e.nome+': '+e.acoes[acao]+' → '+r.medida+' '+r.unidade;registrar(X,msg);aprendiz.episodio('museu_experiencia','museu_'+e.id,msg,auto?'uso_programa':'douglas_feedback');salvarEstado();return true;
+}
+function executarHipoteseMuseu(e,acao,auto=false){
+ const r=MU.inferir(X,e.id,acao,contextoMuseu());if(!r.ok)return false;
+ AV.feedback(X,e.id,acao,r.acerto);const msg=e.nome+': hipótese '+(r.acerto?'confirmada':'rejeitada');registrar(X,msg);aprendiz.episodio('museu_hipotese','museu_'+e.id,msg,auto?'uso_programa':'douglas_feedback');
+ if(r.novo)X.competencias.inteligencia=Math.min(100,(X.competencias.inteligencia||0)+1);falar(msg,r.acerto?'feliz':'curioso');salvarEstado();return true;
+}
+function autoMuseu(agora){
+ if(visita?.mundo.id!==MU.MUSEU||!X.aprendizadoV6?.auto||X.dormindo||X.hibernando||X.n.energia<20||RJ.descansando(X)||evoluindo||passeando||porta.indo||porta.transitando||alvo||chegada||inter?.est.segurando||agora<autoMuseuEm)return;
+ autoMuseuEm=agora+3500;const c=contextoMuseu(),e=MU.liberadas(X.museuV6,c.nivel).find(e=>c.presentes.includes(e.id)&&!X.museuV6?.registros?.[e.id]?.concluido);if(!e)return;
+ if(!MU.emEstacaoMuseu(e,c)){if(!rotaMuseu(e.x*ESC_STUDIO,e.z*ESC_STUDIO,()=>{if(abaAtual==='mundo')renderPainel();})){X.aprendizadoV6.auto=false;falar('Não confirmei a rota; pausei a pesquisa.','curioso');salvarEstado();}return;}
+ const d=AV.proximaAcao(X.aprendizadoV6,e.id);
+ if(d.tipo==='incerto'){X.aprendizadoV6.auto=false;falar('Resultados inconclusivos; preciso de orientação.','curioso');salvarEstado();}
+ else if(d.tipo==='experimento')executarExperienciaMuseu(e,d.acao,true);else executarHipoteseMuseu(e,d.acao,true);
+ if(abaAtual==='mundo')renderPainel();
+}
 function painelMuseu(p){
  const c=contextoMuseu(),estado=MU.estadoMuseu(X.museuV6),abertas=MU.liberadas(estado,c.nivel),presentes=abertas.filter(e=>c.presentes.includes(e.id));
  if(!presentes.some(e=>e.id===estacaoMuseuSelecionada))estacaoMuseuSelecionada=presentes[0]?.id;
  const e=presentes.find(e=>e.id===estacaoMuseuSelecionada),q=e&&estado.registros[e.id],perto=MU.emEstacaoMuseu(e,c),ensaios=q?.ensaios||[0,0];
  p.innerHTML='<h3>Museu Vivo V6</h3><div class="dica">Experimentos didáticos: observe os dois resultados, formule uma hipótese e teste. As novas estações são construídas na próxima visita. Volta gratuita.</div><div class="grade">'+MU.ESTACOES.map(i=>'<button class="cap" data-museu="'+i.id+'" '+(c.presentes.includes(i.id)?'':'disabled')+'>'+esc(i.nome)+'<small>'+(estado.registros[i.id]?.concluido?'Explorada':c.presentes.includes(i.id)?'Disponível':'Nível '+i.n+' e experiência anterior')+'</small></button>').join('')+'</div>';
  if(e)p.insertAdjacentHTML('beforeend','<h3>'+esc(e.nome)+'</h3><p>'+esc(e.pergunta)+'</p><button class="btn" id="museuIr">Ir até a estação</button><div class="dica">'+(perto?'Ao alcance':'Aproxime-se para experimentar')+'</div><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-experiencia="'+i+'" '+(perto?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">'+e.acoes.map((t,i)=>esc(t)+': '+(ensaios[i]?e.medidas[i]+' '+esc(e.unidade)+' ('+ensaios[i]+' ensaios)':'não observado')).join('<br>')+'</div><h3>Qual condição produz a maior medida?</h3><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-hipotese="'+i+'" '+(perto&&ensaios.every(n=>n>0)?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">Acertos: '+(q?.acertos||0)+' · erros: '+(q?.erros||0)+'</div>');
- p.insertAdjacentHTML('beforeend','<button class="btn s" id="museuVoltar">Voltar pela porta</button>');
+ p.insertAdjacentHTML('beforeend','<div class="linha"><button class="btn s" id="museuAuto">'+(X.aprendizadoV6?.auto?'Pausar pesquisa autônoma':'Ativar pesquisa autônoma')+'</button><button class="btn s" id="museuVoltar">Voltar pela porta</button></div><div class="dica">A autonomia observa amostras, compara médias e pausa por energia baixa ou resultado inconclusivo. Estações novas na próxima visita.</div>');
+ const mem=e&&X.aprendizadoV6?.observacoes?.[e.id];if(mem)p.insertAdjacentHTML('beforeend','<div class="dica">Memória observacional: '+mem.amostras.map((a,i)=>esc(e.acoes[i])+': '+a.n+' amostras'+(a.n?' · média '+a.media.toFixed(3):'')).join(' | ')+'</div>');
+ p.querySelector('#museuAuto').onclick=()=>{X.aprendizadoV6=AV.estadoAprendizado(X.aprendizadoV6);X.aprendizadoV6.auto=!X.aprendizadoV6.auto;salvarEstado();renderPainel();};
  p.querySelectorAll('[data-museu]').forEach(b=>b.onclick=()=>{estacaoMuseuSelecionada=b.dataset.museu;painelMuseu(p)});
  const ir=p.querySelector('#museuIr');if(ir&&e)ir.onclick=()=>{if(porta.indo||porta.transitando)return;if(!rotaMuseu(e.x*ESC_STUDIO,e.z*ESC_STUDIO,()=>{if(abaAtual==='mundo')renderPainel();}))falar('Rota não confirmada.','curioso');};
  const pronto=()=>!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!porta.indo&&!porta.transitando;
- p.querySelectorAll('[data-experiencia]').forEach(b=>b.onclick=()=>{if(!pronto())return;const r=MU.experiencia(X,e.id,+b.dataset.experiencia,contextoMuseu());if(!r.ok)return falar('Não consigo experimentar agora.','neutro');const msg=e.nome+': '+e.acoes[+b.dataset.experiencia]+' → '+r.medida+' '+r.unidade;registrar(X,msg);aprendiz.episodio('museu_experiencia','museu_'+e.id,msg,'uso_programa');salvarEstado();renderPainel();});
- p.querySelectorAll('[data-hipotese]').forEach(b=>b.onclick=()=>{if(!pronto())return;const r=MU.inferir(X,e.id,+b.dataset.hipotese,contextoMuseu());if(!r.ok)return falar('Experimente as duas condições primeiro.','curioso');const msg=e.nome+': hipótese '+(r.acerto?'confirmada':'rejeitada');registrar(X,msg);aprendiz.episodio('museu_hipotese','museu_'+e.id,msg,'uso_programa');if(r.novo)X.competencias.inteligencia=Math.min(100,(X.competencias.inteligencia||0)+1);falar(msg,r.acerto?'feliz':'curioso');salvarEstado();renderPainel();});
+ p.querySelectorAll('[data-experiencia]').forEach(b=>b.onclick=()=>{if(pronto()){executarExperienciaMuseu(e,+b.dataset.experiencia);renderPainel();}});
+ p.querySelectorAll('[data-hipotese]').forEach(b=>b.onclick=()=>{if(pronto()){executarHipoteseMuseu(e,+b.dataset.hipotese);renderPainel();}});
  p.querySelector('#museuVoltar').onclick=voltarPelaPorta;
 }
 function abrirLabFisica(){
@@ -443,6 +466,7 @@ function contextoManutencao() {
   return {mundoId:visita?.mundo.id,estacaoId:visita?.mundo.metadados?.stations?.find(e=>e.id===MV6.ESTACAO_MANUTENCAO.id)?.id,x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO};
 }
 function irManutencao() {
+  if(MV6.emServico(X))return;
   if (!X || nivelDesenvolvimento()<9 || porta.transitando) return;
   if (visita?.mundo.id===MV6.MUNDO_MANUTENCAO) {
     const e=MV6.ESTACAO_MANUTENCAO;
@@ -1082,7 +1106,7 @@ function laco(agora) {
   // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
   quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
   quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
-  if(!estacaoM001?.ativa){if (inter&&![FV.LAB,ME.LAB].includes(visita?.mundo.id)) inter.passo(dt); autonomo(dt); if(!visita)atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
+  if(!estacaoM001?.ativa){if (inter&&![FV.LAB,ME.LAB].includes(visita?.mundo.id)) inter.passo(dt); autonomo(dt); autoMuseu(agora); if(!visita)atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
   // Comida nunca aparece espalhada na sala: só entra no inventário por desafios dos mundos.
   for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
   if(!estacaoM001?.passo(agora,dt) && visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }

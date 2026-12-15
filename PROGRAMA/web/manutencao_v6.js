@@ -36,6 +36,7 @@ export function estadoOficina(s,{restaurando=false}={}){
 export function emServico(X){return !!X?.oficinaV6?.servico;}
 const falha=texto=>({ok:false,texto});
 export function operarOficina(X,acao,tipo,c={},nivel=0){
+ if(acao==='cancelar'&&X.oficinaV6?.servico?.tipo===tipo){cancelarInterrupcao(X);return {ok:true,texto:'Serviço cancelado. Peça original e estoque preservados.'};}
  if(nivel<NIVEL_OFICINA||!emEstacao(c)||X.dormindo||X.hibernando)return falha('Serviço avançado exige nível 31 e presença acordada na bancada.');
  if(!tipos.includes(tipo)||!X.desgaste?.ativas?.includes(tipo))return falha('Componente incompatível com o corpo atual.');
  const v=X.desgaste.pecas[tipo],s=estadoOficina(X.oficinaV6),q=s.servico;
