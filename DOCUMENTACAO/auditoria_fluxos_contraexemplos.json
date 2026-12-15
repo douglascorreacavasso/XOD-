@@ -1,0 +1,66 @@
+{
+  "source": {
+    "rules": "edbd8944770200c04cc90abd8d093e7e8f391d6a",
+    "wear": "09956e0425b6a3ba009955d3dbfdfe5ad371606a",
+    "app": "cdea2cf11826f902edb7b94c64b5a37cce1f299e",
+    "docCatalog": "c450d10b7dcbf9d77ca653d15950efcfc030aac9"
+  },
+  "examples": [
+    {
+      "id": "PORTAL_DUPLICATE_DEBIT",
+      "reproduced": true,
+      "evidence": {
+        "initial": 150,
+        "final": 110,
+        "pagos": 2
+      }
+    },
+    {
+      "id": "EMPTY_WORK_KEY",
+      "reproduced": true,
+      "evidence": {
+        "first": 10,
+        "second": 10,
+        "balance": 20
+      }
+    },
+    {
+      "id": "INACTIVE_COMPONENT_WEAR",
+      "reproduced": true,
+      "evidence": {
+        "before": {
+          "roda": 100,
+          "motor": 100,
+          "perna": 100
+        },
+        "after": {
+          "roda": 99.83333333333333,
+          "motor": 99.875,
+          "perna": 99.8
+        }
+      }
+    },
+    {
+      "id": "REPAIR_WITHOUT_STATION",
+      "reproduced": true,
+      "evidence": {
+        "location": "home",
+        "cost": 15,
+        "condition": 100
+      }
+    },
+    {
+      "id": "WORK_LEDGER_EVICTION",
+      "reproduced": true,
+      "evidence": {
+        "paidAgain": 10,
+        "ledger": 300
+      }
+    }
+  ],
+  "documented": {
+    "milestones": 121,
+    "worlds": 413
+  },
+  "scope": "pure actual functions, not browser; static app inspection separate"
+}
