@@ -79,12 +79,14 @@ let estacaoM001=null;
 function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();irRotaM001([x,z],abrir);},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
 function irRotaM001(dest,final){const v=visita;if(!v||v.mundo.id!=='M001')return false;const r=M001.rotaM001([pos.x,pos.y],dest,ESC_STUDIO,(x,z)=>bloqueia(v.caixas,x,z,v.chaoY));if(!r){falar('Não encontrei uma rota livre. Ajude-me a contornar.','curioso');return false}const proximo=()=>{if(visita!==v)return;const p=r.shift();if(!p){final();return}alvo=new THREE.Vector2(...p);chegada=proximo};proximo();return true}
 function voltarUltimaEvolucao() {
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const hist = Array.isArray(X.evolucoesAnteriores) ? X.evolucoesAnteriores : [], e = hist.pop();
   if (!e || !FORMAS[e.forma]) return falar('Não há uma evolução anterior para restaurar.', 'triste');
   X.forma = e.forma; X.estagio = FORMAS[e.forma].estagio; X.minutosEstagio = Math.max(0, e.minutosEstagio || 0); X.evolucoesAnteriores = hist;
   registrar(X, `Restaurou a evolução anterior: ${FORMAS[e.forma].nome}.`); trocarModelo(); renderPainel(); abrirZoom(); salvarEstado();
 }
 function reciclarParaOvo(manterConhecimento) {
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const nome = X.nome, geracao = X.geracao + 1, vocab = manterConhecimento ? [...X.vocabulario] : ['bip', 'mã'];
   const descobertas = manterConhecimento ? [...X.descobertas] : ['capsula']; const antigoHabitat = X.habitat;
   const n = novoXodo(nome); n.geracao = geracao; n.vocabulario = vocab; n.descobertas = descobertas; n.habitat = antigoHabitat; n.conhecimentoMantido = manterConhecimento;
@@ -193,6 +195,7 @@ function quebrarObjeto(info) {
 }
 function aoImpactoObjeto(id, intensidade, origem) { const o=quarto.objs.get(id); if(!o||o.quebrado||intensidade<90)return; const dano=Math.max(1,Math.round((intensidade-70)/10));o.durabilidade=Math.max(0,(o.durabilidade??100)-dano);registrar(X,`${o.nome} bateu na ${origem}: integridade ${o.durabilidade}%.`);aprendiz.episodio('fisica_objeto',`impacto_${id}`,`${origem}, força ${Math.round(intensidade)}, dano ${dano}`,'uso_programa');if(!o.durabilidade)quebrarObjeto(o); }
 function morteFisica(motivo) {
+  MV6.cancelarInterrupcao(X);
   // 07/12 (regra do doug): morrer = reinício. Volta ao quarto, perde o que pegou no mundo (os itens voltam aos lugares), fica zonzo e precisa descansar. O aprendizado (grafo) CONTINUA e a morte vira erro para ele não repetir.
   if (visita) sairMundoStudio(true); else if (X.habitat) X.habitat.mundoAtual = null;
   const r = RJ.morrerEReiniciar(X, motivo, Date.now(), { minutos: RJ.duracaoDescanso(0, /ataque|monstro|criatura/i.test(motivo)) });
@@ -208,7 +211,7 @@ function terrenoAqui() {      // sem dados de zona nos mundos do Studio ainda: o
   const mapa = [[/lava|vulc/, 'lava'], [/gelo|gelad/, 'gelo'], [/neve/, 'neve'], [/lama|vala|pântano|brejo/, 'lama'], [/areia|deserto|duna/, 'areia'], [/escada|degrau|zigurate|templo/, 'degraus'], [/rampa|espiral|torre/, 'rampa'], [/ponte|suspens/, 'ponte'], [/canal|válvula|água|rio|lago/, 'agua_rasa'], [/pedra|caverna|túnel|cascalho|ruína|salto/, 'pedra'], [/jardim|bosque|floresta|vila|horta/, 'grama']];
   for (const [re, ter] of mapa) if (re.test(t)) return ter; return 'terra';
 }
-const PRECO_PECA = { roda: 50, esteira: 80, perna: 60, braco: 70, garra: 40, motor: 120 };
+const PRECO_PECA = MV6.PRECOS;
 function ondeEstou() { return visita ? visita.mundo.id : 'casa'; }
 function tirarPonto(rotulo) { anelPontos = RJ.tirarCheckpoint(anelPontos, { cerebro: cerebro.exportar(), atencao: atencao.exportar(), emocao: emocao.exportar(), conversa: conversa.exportar() }, Date.now(), rotulo); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); }
 let segundosMovimentoV6 = 0;
@@ -455,14 +458,19 @@ function irManutencao() {
   }
   atravessar({id:MV6.MUNDO_MANUTENCAO,nome:'Oficina de manutenção gratuita',obj:MV6.mundoManutencao(),preco:0});
 }
+function painelOficinaAvancada(){
+ const s=MV6.estadoOficina(X.oficinaV6),q=s.servico,perto=MV6.emEstacao(contextoManutencao()),btn=(acao,tipo,txt)=>'<button class="btn s" data-oficina="'+acao+'" data-tipo="'+tipo+'" '+(perto?'':'disabled')+'>'+txt+'</button>';
+ if(q)return '<h3>Serviço avançado</h3><p>'+esc(q.tipo)+' · '+esc(q.fase)+' · integridade original '+q.antes.toFixed(1)+'%</p>'+ (q.fase==='diagnostico'?btn('desmontar',q.tipo,'Desmontar'):q.fase==='desmontado'?btn('reparo',q.tipo,'Preparar reparo')+btn('troca',q.tipo,'Preparar substituição'):btn('testar',q.tipo,'Confirmar teste de montagem'))+btn('cancelar',q.tipo,'Cancelar e remontar original')+'<div class="dica">Locomoção bloqueada durante o serviço. O teste é paramétrico; desmontagem visual ainda não implementada.</div>';
+ return '<h3>Oficina avançada · estoque de sobressalentes</h3><div class="dica">Compre uma peça compatível ou repare a existente; o serviço usa etapas de diagnóstico, desmontagem, montagem e teste.</div>'+RJ.resumoDesgaste(X).filter(o=>o.ativa&&Object.hasOwn(PRECO_PECA,o.peca)).map(o=>'<div class="linha">'+esc(o.peca)+' · estoque '+(s.estoque[o.peca]||0)+' '+btn('comprar',o.peca,'Comprar 🪙 '+PRECO_PECA[o.peca])+(o.vida<100?btn('diagnosticar',o.peca,'Diagnosticar'):'')+'</div>').join('')+'<div class="dica">Serviços registrados: '+s.historico.length+'</div>';
+}
 function secaoPecasBolsa() {
   const nv = nivelDesenvolvimento(), loco = locoDoCorpo(); RJ.garantirPecas(X, loco); const ond = ondeEstou();
-  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)${q.ativa?'':' · guardada'}</span>${q.ativa && q.vida < 100 ? `<button ${MV6.emEstacao(contextoManutencao())?'':'disabled'} class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
+  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)${q.ativa?'':' · guardada'}</span>${q.ativa && q.vida < 100 && nv<MV6.NIVEL_OFICINA && !MV6.emServico(X) ? `<button ${MV6.emEstacao(contextoManutencao())?'':'disabled'} class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
   const inv = Object.entries(X.inventarioComida || {}).filter(([, n]) => n > 0), car = X.carrinho || { construido: false, itens: {} };
   const bolsa = inv.map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span>${car.construido ? `<button class="btn s" data-pracarrinho="${esc(i)}">→ carrinho</button>` : ''}</div>`).join('') || '<div class="dica">Bolsa vazia.</div>';
   const doCar = Object.entries(car.itens || {}).map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span><button class="btn s" data-dacarrinho="${esc(i)}">← bolsa</button></div>`).join('') || '<div class="dica">Carrinho vazio.</div>';
   return `<h3>Peças do corpo (desgaste)</h3><div class="dica">${nv < 9 ? 'Por enquanto não gasta: o desgaste começa no nível 9 e fica completo no 31. ' : ''}Quanto mais ele anda em terreno difícil, mais rápido, e quanto mais carga leva, mais as peças gastam. Desgastada (≤25%) anda a 85%; quase quebrando (≤10%) a 60%; quebrada ele não anda.</div>${pecas}${nv>=9?`<div class="linha"><button class="btn s" id="bManutencao">${visita?.mundo.id===MV6.MUNDO_MANUTENCAO?'Ir até a bancada':'Oficina de manutenção (entrada grátis)'}</button></div><div class="dica">${MV6.emEstacao(contextoManutencao())?'Bancada ao alcance: reparo disponível.':'Reparo só na bancada; peças guardadas não se desgastam.'}</div>`:''}
-    <h3>Bolsa e carrinho</h3><div class="dica">Bolsa: ${RJ.slotsUsados(X.inventarioComida)}/${RJ.slotsDe(X.estagio)} espaços (cresce com a evolução: 2 → 6 → 12). O carrinho é um objeto do mundo, não a bolsa: fica onde foi deixado e segue as regras do mundo.</div>${bolsa}
+    ${nv>=MV6.NIVEL_OFICINA?painelOficinaAvancada():''}<h3>Bolsa e carrinho</h3><div class="dica">Bolsa: ${RJ.slotsUsados(X.inventarioComida)}/${RJ.slotsDe(X.estagio)} espaços (cresce com a evolução: 2 → 6 → 12). O carrinho é um objeto do mundo, não a bolsa: fica onde foi deixado e segue as regras do mundo.</div>${bolsa}
     ${car.construido ? `<div class="dica">Carrinho está em: <b>${esc(car.onde)}</b>${car.onde === ond ? ' (ao alcance)' : ' (longe daqui)'}</div>${doCar}` : `<div class="linha"><button class="btn s" id="bCarrinho">Montar um carrinho · 🪙 ${RJ.CARRINHO.custoMoedas} (nível ${RJ.CARRINHO.nivelMin})</button></div>`}`;
 }
 function painelRoupas(p) {
@@ -480,10 +488,11 @@ function painelRoupas(p) {
     if (f) f.onchange = () => { filtroCorpos.f = f.value; renderPainel(); }; }
   preencherPrevias(p);
   p.querySelectorAll('[data-corpo]').forEach(b => b.onclick = () => {
-    if ([FV.LAB,ME.LAB].includes(visita?.mundo.id)) { falar('Troque o corpo depois de retornar ao quarto.','neutro'); return; } if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
+    if (MV6.emServico(X)) { falar('Finalize ou cancele o serviço primeiro.','neutro');return; } if ([FV.LAB,ME.LAB].includes(visita?.mundo.id)) { falar('Troque o corpo depois de retornar ao quarto.','neutro'); return; } if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
     registrar(X, `Trocou o corpo: ${nomeDoEstilo(X.corpoEstilo)}.`); aprendiz.episodio('corpo_estilo', `corpo_${X.corpoEstilo}`, `corpo ${nomeDoEstilo(X.corpoEstilo)}`, 'douglas_feedback'); falar(`Agora sou ${nomeDoEstilo(X.corpoEstilo)}!`, 'surpreso'); salvarEstado(); renderPainel();
   });
   { const bm=p.querySelector('#bManutencao'); if(bm)bm.onclick=irManutencao; }
+  p.querySelectorAll('[data-oficina]').forEach(b=>b.onclick=()=>{if(porta.indo||porta.transitando)return;RJ.garantirPecas(X,locoDoCorpo());const r=MV6.operarOficina(X,b.dataset.oficina,b.dataset.tipo,contextoManutencao(),nivelDesenvolvimento());if(r.ok){alvo=null;chegada=null;registrar(X,r.texto);aprendiz.episodio('oficina_v6','peca_'+b.dataset.tipo,r.texto,'uso_programa');}falar(r.texto,r.ok?'feliz':'neutro');salvarEstado();renderPainel();});
   p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { RJ.garantirPecas(X,locoDoCorpo()); const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60, contextoManutencao()); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
   p.querySelectorAll('[data-pracarrinho]').forEach(b => b.onclick = () => { const r = RJ.jogarNoCarrinho(X, ondeEstou(), b.dataset.pracarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   p.querySelectorAll('[data-dacarrinho]').forEach(b => b.onclick = () => { const r = RJ.pegarDoCarrinho(X, ondeEstou(), b.dataset.dacarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
@@ -533,6 +542,7 @@ function animarComer() { const J = modelo.userData.J; let i = 0; const t = setIn
 
 // ------------------------------------------------------------ evolução (animação)
 async function fazerEvolucao() {
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo) return;
   evoluindo = 1; voz.bipes('surpreso');
   const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
@@ -587,6 +597,7 @@ function oclusaoAnel(dt, agora) {
 }
 // ------------------------------------------------------------ XODÓ Studio: visitar mundos construídos no Studio (06/12)
 async function visitarMundoStudio(w, { gratis = true } = {}) {
+  if(MV6.emServico(X))return {ok:false,erro:'Serviço de manutenção ativo.'};
   if(!X||X.estagio==='ovo')return {ok:false,erro:'A cápsula ainda não abriu.'};
   const v = validarMundo(w); if (!v.ok) { falar('Esse mundo não abriu: ' + v.erro, 'triste'); return { ok: false, erro: v.erro }; }
   const m = WM.prepararMundo(v.mundo,nivelDesenvolvimento(),X.mundosV6);
@@ -706,6 +717,7 @@ function colocarPortaDeVolta() {
   b.style.display = 'block'; b.textContent='🚪 Voltar pela porta (grátis)'; b.onclick = voltarPelaPorta;
 }
 function voltarPelaPorta() {
+  if(MV6.emServico(X)){falar('Finalize ou cancele o serviço na bancada antes de sair.','neutro');return;}
   estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo || porta.transitando) return; const mundoAtual = visita, pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
   let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');}else if(mundoAtual.mundo.pendentes?.length)registrar(X,'Recuperação: moedas não consolidadas retornam ao mundo.'); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
@@ -722,6 +734,7 @@ function marcarPonto(x, z, cor) {
   const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
 }
 function aoApontar(x, z, duplo) {
+  if(MV6.emServico(X))return;
   if([FV.LAB,ME.LAB].includes(visita?.mundo.id))return; // percurso controlado pelos pilotos
   if (!X || !modelo || estacaoM001?.ativa || evoluindo || passeando || (inter && inter.est.segurando)) return;
   if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }

@@ -36,3 +36,6 @@ Reutilizado o código de geometria, runtime e ciclos do Studio (SHAs registrados
 
 ## Décima primeira rodada: embarque e rota de retorno
 Primeira tentativa de interromper a caminhada no contato inicial falhou no critério de embarque: ator viajava com o centro fora da plataforma. Corrigido exigindo a base inteira sobre a plataforma piloto antes de liberar o alvo; o alvo acompanha a plataforma em movimento. Desembarque lateral e rota por corredor fora do trilho até o portal. 21 verificações de bancada em três limites de degrau, sem perda de saúde na rota piloto. Não é teste de UI nem de todos os corpos; durante a aproximação o runtime de origem ainda admite contato parcial de borda.
+
+## Décima segunda rodada: oficina avançada
+Nível provisório 31: estoque por categoria, compra, diagnóstico, desmontagem, preparação de reparo ou troca, confirmação final com consumo único de recurso. Bloqueio de locomoção/troca de corpo/saída enquanto há serviço; recarga cancela serviço não concluído preservando estoque comprado e peça original. 933 verificações em bancada, seis categorias, cinco condições e dois modos. A desmontagem e o teste são estados paramétricos, não malhas individualmente removíveis; isso continua pendente. Testes de UI e interrupções concorrentes não executados. Mantido reparo simplificado nos níveis anteriores.
