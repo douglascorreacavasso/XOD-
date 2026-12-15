@@ -5,6 +5,7 @@ import * as MV6 from './manutencao_v6.js';
 import { normalizarAmbiente } from './ambiente_v6.js';
 import * as MU from './museu_v6.js';
 import * as WM from './mundo_regras_v6.js';
+import * as FV from './fisica_vertical_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -378,7 +379,23 @@ function painelMuseu(p){
  p.querySelectorAll('[data-hipotese]').forEach(b=>b.onclick=()=>{if(!pronto())return;const r=MU.inferir(X,e.id,+b.dataset.hipotese,contextoMuseu());if(!r.ok)return falar('Experimente as duas condições primeiro.','curioso');const msg=e.nome+': hipótese '+(r.acerto?'confirmada':'rejeitada');registrar(X,msg);aprendiz.episodio('museu_hipotese','museu_'+e.id,msg,'uso_programa');if(r.novo)X.competencias.inteligencia=Math.min(100,(X.competencias.inteligencia||0)+1);falar(msg,r.acerto?'feliz':'curioso');salvarEstado();renderPainel();});
  p.querySelector('#museuVoltar').onclick=voltarPelaPorta;
 }
+function abrirLabFisica(){
+ if(!X||visita||porta.transitando||nivelDesenvolvimento()<9)return;
+ if(!FV.perfil(locoDoCorpo())){falar('O laboratório piloto aceita pernas, rodas e esteiras.','neutro');return;}
+ atravessar({id:FV.LAB,nome:'Laboratório de física vertical',obj:FV.mundoLaboratorio(),preco:0});
+}
+function rotaLab(x,z,final){
+ const v=visita;if(v?.mundo.id!==FV.LAB)return false;
+ const pts=[[pos.x,0],[x,0],[x,z]];
+ const proximo=()=>{if(visita!==v)return;const p=pts.shift();if(!p){final?.();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();return true;
+}
+function painelLab(p){
+ const pf=FV.perfil(locoDoCorpo());
+ p.innerHTML='<h3>Laboratório de física vertical V6</h3><div class="dica">Piloto de apoio, rampa e degrau: sem queda livre ou voo. Cada locomoção tem limites provisórios. Rodas não devem subir o degrau que pernas e esteiras conseguem vencer.</div><p>Altura atual: '+(visita.chaoY/ESC_STUDIO).toFixed(2)+' u · corpo '+esc(locoDoCorpo())+'</p><div class="linha"><button class="btn" data-lab="4">Subir ao patamar</button><button class="btn" data-lab="7">Testar degrau</button><button class="btn s" data-lab="-5">Descer ao piso</button><button class="btn s" id="labVoltar">Voltar pela porta</button></div><div class="dica">Limite de degrau: '+(pf?pf.subida/ESC_STUDIO:'incompatível')+' u.</div>';
+ p.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{if(!porta.indo&&!porta.transitando)rotaLab(+b.dataset.lab*ESC_STUDIO,0,()=>{if(abaAtual==='mundo')renderPainel();});});p.querySelector('#labVoltar').onclick=voltarPelaPorta;
+}
 function painelMundo(p) {
+  if(visita?.mundo.id===FV.LAB){painelLab(p);return;}
   if(visita?.mundo.id===MU.MUSEU){painelMuseu(p);return;}
   if (pescaAnima) { cancelAnimationFrame(pescaAnima); pescaAnima = null; }
   const mundo = gerarMundo(), dia = mundo.dia, pct = percentualDoMundo(X, mundo), aqui = X.mundo && X.mundo.dia === dia ? X.mundo.pos : 12, z = zonaDaPesca(X.atrib.agil);
@@ -401,6 +418,7 @@ function painelMundo(p) {
   };
   $('#bMasmorra').onclick = () => entrarMasmorra();
   p.insertAdjacentHTML('beforeend','<h3>Museu Vivo</h3><button class="btn s" id="bMuseuV6">Visitar museu evolutivo (grátis)</button>');$('#bMuseuV6').onclick=abrirMuseu;
+  if(nivelDesenvolvimento()>=9){p.insertAdjacentHTML('beforeend','<h3>Laboratório V6</h3><button class="btn s" id="bLabFisica">Testar física vertical (piloto grátis)</button>');$('#bLabFisica').onclick=abrirLabFisica;}
 }
 let filtroCorpos = { q: '', g: 'Todos', f: 'todas' };
 function contextoManutencao() {
@@ -556,7 +574,8 @@ function oclusaoAnel(dt, agora) {
 async function visitarMundoStudio(w, { gratis = true } = {}) {
   if(!X||X.estagio==='ovo')return {ok:false,erro:'A cápsula ainda não abriu.'};
   const v = validarMundo(w); if (!v.ok) { falar('Esse mundo não abriu: ' + v.erro, 'triste'); return { ok: false, erro: v.erro }; }
-  const m = WM.prepararMundo(v.mundo,nivelDesenvolvimento(),X.mundosV6); const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
+  const m = WM.prepararMundo(v.mundo,nivelDesenvolvimento(),X.mundosV6);
+  if(m.id===FV.LAB&&!FV.perfil(locoDoCorpo()))return {ok:false,erro:'Locomoção incompatível com o laboratório piloto.'}; const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
   let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO;
   const limite=Math.max(0,m.area*ESC_STUDIO/2-40),dentro=(x,z)=>Math.abs(x)<=limite&&Math.abs(z)<=limite;
   if (!dentro(px,pz)||bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY, Math.random, {aceita:dentro}); if (!livre) return {ok:false,erro:'Entrada bloqueada.'}; px = livre.x; pz = livre.z; }
@@ -651,7 +670,7 @@ async function atravessar(destino) {
     if (!ok) { h.mundoAtual = null; registrar(X, `O mundo ${destino.nome} não abriu.${preco?' As moedas voltaram.':''}`); falar('Esse mundo não abriu.', 'triste'); }
     if (modelo) modelo.scale.setScalar(1);
     quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
-    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); if(visita?.mundo.id===MU.MUSEU)irPara('mundo');else renderPainel();
+    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); if([MU.MUSEU,FV.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
   };
   if (pertoDaPorta()) entrar(); else { irAtePorta(entrar); const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 20000); }
 }
@@ -674,8 +693,8 @@ function voltarPelaPorta() {
   let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual) return; if (!emergencia && Math.hypot(pos.x-pv.x,pos.y-pv.z)>10) { porta.indo=false; return; } feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');}else if(mundoAtual.mundo.pendentes?.length)registrar(X,'Recuperação: moedas não consolidadas retornam ao mundo.'); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; salvarEstado(); renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
-  if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
-  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},visita.mundo.id===MU.MUSEU?60000:20000);
+  if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else { alvo = new THREE.Vector2(pv.x, pv.z); chegada = ()=>ir(); }
+  setTimeout(()=>{if(!feito&&visita===mundoAtual){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else falha();}},[MU.MUSEU,FV.LAB].includes(visita.mundo.id)?60000:20000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
@@ -686,6 +705,7 @@ function marcarPonto(x, z, cor) {
   const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
 }
 function aoApontar(x, z, duplo) {
+  if(visita?.mundo.id===FV.LAB)return; // percurso controlado pelas estações do piloto
   if (!X || !modelo || estacaoM001?.ativa || evoluindo || passeando || (inter && inter.est.segurando)) return;
   if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }
   else if (bloqueia(visita.caixas, x, z, visita.chaoY)) { const l = pontoLivre(visita.caixas, x, z, visita.chaoY); if (!l) return; x = l.x; z = l.z; }
@@ -998,15 +1018,15 @@ function laco(agora) {
   // movimento: anda pelo tapete quando acordado
   const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y; let locomocaoV6 = false;
   if (!estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
-    if (!alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
-    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
+    if (visita?.mundo.id!==FV.LAB && !alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB){const r=FV.passoSolo(visita.mundo.pecas,{x:pos.x,z:pos.y,y:visita.chaoY},{x:prox.x,z:prox.y},FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
-  if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
+  if (visita && !porta.transitando && visita.mundo.id!==FV.LAB && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
   if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { segundosMovimentoV6 += dt;
     if(visita&&!porta.transitando){const m=visita.mundo;for(const p of m.coletas||[]){if(WM.recolher(m,p,pos.x,pos.y,visita.chaoY)){const mesh=visita.grupo.userData.pecasPorId?.get(p.id);if(mesh)mesh.visible=false;registrar(X,'Coletou '+WM.recompensaMoedas(p)+' moedas; consolidação ao retornar pela porta.');falar('Encontrei moedas!','feliz');}}}
   }
-  const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
-  modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
+  const pulo = visita?.mundo.id===FV.LAB?0:dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
+  modelo.position.set(pos.x, Math.max(0, pulo) + (visita?.mundo.id===FV.LAB?0:inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)
   if (visita) { oclusaoAnel(dt, agora); } else if (anelOclusao) anelOclusao.visible = false;
   if (!evoluindo) modelo.rotation.y += ((dancando > agora ? agora / 300 : (alvo ? ang : Math.atan2(camera.position.x - pos.x, camera.position.z - pos.y))) - modelo.rotation.y) * Math.min(1, dt * 3);
@@ -1025,7 +1045,7 @@ function laco(agora) {
   // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
   quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
   quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
-  if(!estacaoM001?.ativa){if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
+  if(!estacaoM001?.ativa){if (inter&&visita?.mundo.id!==FV.LAB) inter.passo(dt); autonomo(dt); if(!visita)atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
   // Comida nunca aparece espalhada na sala: só entra no inventário por desafios dos mundos.
   for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
   if(!estacaoM001?.passo(agora,dt) && visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }
