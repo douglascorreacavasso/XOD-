@@ -194,15 +194,23 @@ export function proximaForma(x) {
     default: return null;
   }
 }
-export function podeEvoluir(x) {
-  if (x.estagio === 'lenda' || x.hibernando) return false;
-  if(x.estagio==='ovo'&&(!x.inicio?.alimentou||!x.inicio?.acariciou))return false;
-  if (x.minutosEstagio < DURACAO_MIN[x.estagio]) return false;
-  if (x.estagio === 'jovem' && x.forma === 'parafuso' && x.c.batalhas < 3) return false;   // precisa batalhar (Digimon)
-  return proximaForma(x) !== null;
+// A mesma decisão atende a interface e a transição; nunca evoluir por fora da regra.
+export function estadoEvolucao(x) {
+  if (!x || !ESTAGIOS.includes(x.estagio)) return { ok:false, codigo:'invalido', texto:'Estado inválido.' };
+  if (x.estagio === 'lenda') return {ok:false,codigo:'lenda',texto:'Lenda: a vida e a exploração continuam.'};
+  if (x.hibernando) return {ok:false,codigo:'hibernacao',texto:'Acorde o Xodó antes de continuar.'};
+  if (x.estagio==='ovo' && (!x.inicio?.alimentou||!x.inicio?.acariciou)) return {ok:false,codigo:'incubacao',texto:'Para nascer, falta '+[!x.inicio?.alimentou?'alimento':null,!x.inicio?.acariciou?'carinho':null].filter(Boolean).join(' e ')+'.'};
+  if (!Number.isFinite(x.minutosEstagio)||x.minutosEstagio < DURACAO_MIN[x.estagio]) return {ok:false,codigo:'tempo',texto:'Ainda falta tempo de experiência neste estágio.',restamMin:Math.max(0,DURACAO_MIN[x.estagio]-(Number.isFinite(x.minutosEstagio)?x.minutosEstagio:0))};
+  if (x.estagio==='jovem' && x.forma==='parafuso' && x.c.batalhas<3) return {ok:false,codigo:'batalhas',texto:'Parafuso precisa participar de mais '+(3-x.c.batalhas)+' batalha(s).'};
+  if (x.estagio==='mestre' && x.vida.erros>10) return {ok:false,codigo:'limite-erros',texto:'A regra atual da Lenda exige até 10 erros acumulados. Ainda não existe uma rota de recuperação para este limite.'};
+  if (x.estagio==='mestre' && x.vida.diasCuidados<45) return {ok:false,codigo:'dias-cuidado',texto:'Faltam '+(45-x.vida.diasCuidados)+' dia(s) de cuidado para disputar a forma Lenda.'};
+  const nova=proximaForma(x);
+  if (!nova||!FORMAS[nova]||ESTAGIOS.indexOf(FORMAS[nova].estagio)!==ESTAGIOS.indexOf(x.estagio)+1) return {ok:false,codigo:'sem-rota',texto:'Não há próxima forma válida para esta trajetória.'};
+  return {ok:true,codigo:'pronto',texto:'Pronto para evoluir para '+FORMAS[nova].nome+'.',forma:nova};
 }
+export function podeEvoluir(x) { return estadoEvolucao(x).ok; }
 export function evoluir(x, agora = Date.now()) {
-  const nova = proximaForma(x); if (!nova) return null;
+  const decisao = estadoEvolucao(x); if (!decisao.ok) return null; const nova = decisao.forma;
   const antiga = x.forma;
   x.evolucoesAnteriores = Array.isArray(x.evolucoesAnteriores) ? x.evolucoesAnteriores.slice(-19) : [];
   x.evolucoesAnteriores.push({ forma: antiga, estagio: x.estagio, minutosEstagio: x.minutosEstagio, em: agora });
