@@ -925,9 +925,9 @@ function laco(agora) {
   const ro = modelo.userData.rosto;
   if (agora > exprAte) {
     const alvoExpr = X.hibernando || X.dormindo ? 'dormindo' : X.doente ? 'doente' : X.n.energia < 15 ? 'faminto' : X.manha ? 'desconfiado' : emocao.rotulo().nome;
-    if (alvoExpr !== exprAtual && ro.definir(alvoExpr)) exprAtual = alvoExpr;
+    if (alvoExpr !== exprAtual && ro?.definir(alvoExpr)) exprAtual = alvoExpr;
   }
-  ro.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
+  ro?.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
   // movimento: anda pelo tapete quando acordado
   const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y;
   if (!estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
