@@ -1,0 +1,44 @@
+{
+  "checks": 10008,
+  "queries": 10000,
+  "fullCandidates": 1230000,
+  "indexCandidates": 64206,
+  "reduction": 0.9478,
+  "results": [
+    {
+      "path": "mundos/t00.json",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "pieces": 250,
+      "queries": 2000,
+      "averageCandidates": 5.0865
+    },
+    {
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "pieces": 61,
+      "queries": 2000,
+      "averageCandidates": 4.8005
+    },
+    {
+      "path": "mundos/m18_0.json",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "pieces": 129,
+      "queries": 2000,
+      "averageCandidates": 8.068
+    },
+    {
+      "path": "mundos/m0_0.json",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "pieces": 82,
+      "queries": 2000,
+      "averageCandidates": 5.16
+    },
+    {
+      "path": "mundos/v31island.json",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e",
+      "pieces": 93,
+      "queries": 2000,
+      "averageCandidates": 8.988
+    }
+  ]
+}

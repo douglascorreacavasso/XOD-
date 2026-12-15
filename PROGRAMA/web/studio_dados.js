@@ -25,18 +25,56 @@ export function validarMundo(w) {
 }
 // caixas (AABB) em unidades da cena; peças que giram 90° trocam largura e profundidade
 export function caixasDoMundo(mundo, escala = ESCALA) {
-  return mundo.pecas.filter(p=>p.origem?.rule?.solid!==false).map(p => { const g = Math.abs(p.rot % 180) === 90, w = (g ? p.d : p.w) * escala, d = (g ? p.w : p.d) * escala;
-    return { x0: p.x * escala - w / 2, x1: p.x * escala + w / 2, z0: p.z * escala - d / 2, z1: p.z * escala + d / 2, y0: p.y * escala, y1: (p.y + p.h) * escala, tipo: p.tipo, cx: p.x * escala, cz: p.z * escala, r: Math.min(w, d) / 2 }; });
+  return mundo.pecas.filter(p=>p.origem?.rule?.solid!==false).map(p => {
+    const w=p.w*escala,d=p.d*escala,ang=(p.rot||0)*Math.PI/180,cos=Math.cos(ang),sin=Math.sin(ang);
+    const radial=['cylinder','hexprism','sphere','cone'].includes(p.tipo);
+    // Cilindro/cone/prisma são renderizados com diâmetro w; esfera elipsoidal usa envelope conservador.
+    const r=p.tipo==='sphere'?Math.max(w,d)/2:w/2;
+    const hx=radial?r:(Math.abs(cos)*w+Math.abs(sin)*d)/2,hz=radial?r:(Math.abs(sin)*w+Math.abs(cos)*d)/2;
+    return {id:p.id,x0:p.x*escala-hx,x1:p.x*escala+hx,z0:p.z*escala-hz,z1:p.z*escala+hz,y0:p.y*escala,y1:(p.y+p.h)*escala,tipo:p.tipo,cx:p.x*escala,cz:p.z*escala,r,hw:w/2,hd:d/2,cos,sin};
+  });
 }
 // o bichinho (círculo de raio `raio`, corpo de `corpo` de altura, pés em `chaoY`) bate em alguma peça? Degraus baixos (até `degrau`) e tetos altos não bloqueiam.
-export function bloqueia(caixas, x, z, chaoY, { raio = 26, corpo = 85, degrau = 24 } = {}) {
-  const base = chaoY + degrau, topo = chaoY + corpo;
-  for (const c of caixas) {
-    if (c.y1 <= base || c.y0 >= topo) continue;
-    if (c.tipo === 'cylinder' || c.tipo === 'hexprism' || c.tipo === 'sphere' || c.tipo === 'cone') { const dx = x - c.cx, dz = z - c.cz, rr = c.r + raio; if (dx * dx + dz * dz < rr * rr) return true; continue; }
-    const nx = Math.max(c.x0, Math.min(x, c.x1)), nz = Math.max(c.z0, Math.min(z, c.z1)); if ((x - nx) ** 2 + (z - nz) ** 2 < raio * raio) return true;
+// Índice estático: recriar o array (ou invalidar) quando geometria mudar.
+const indices=new WeakMap(), CELULA=160, MAX_CELULAS=256;
+export function invalidarIndice(caixas){indices.delete(caixas);}
+function indice(caixas){
+ let v=indices.get(caixas);if(v)return v;
+ const celulas=new Map(),globais=[];
+ for(const c of caixas){
+  const a=Math.floor(c.x0/CELULA),b=Math.floor(c.x1/CELULA),d=Math.floor(c.z0/CELULA),e=Math.floor(c.z1/CELULA);
+  if(![a,b,d,e].every(Number.isSafeInteger)||(b-a+1)*(e-d+1)>MAX_CELULAS){globais.push(c);continue;}
+  for(let i=a;i<=b;i++)for(let j=d;j<=e;j++){const k=i+','+j;let l=celulas.get(k);if(!l)celulas.set(k,l=[]);l.push(c);}
+ }
+ v={celulas,globais};indices.set(caixas,v);return v;
+}
+export function candidatosColisao(caixas,x,z,raio=26){
+ if(![x,z,raio].every(Number.isFinite)||raio<0)return caixas;
+ const a=Math.floor((x-raio)/CELULA),b=Math.floor((x+raio)/CELULA),d=Math.floor((z-raio)/CELULA),e=Math.floor((z+raio)/CELULA);
+ if(![a,b,d,e].every(Number.isSafeInteger)||(b-a+1)*(e-d+1)>MAX_CELULAS)return caixas;
+ const v=indice(caixas),s=new Set(v.globais);
+ for(let i=a;i<=b;i++)for(let j=d;j<=e;j++)for(const c of v.celulas.get(i+','+j)||[])s.add(c);
+ return [...s];
+}
+export function bloqueiaBruto(caixas,x,z,chaoY,{raio=26,corpo=85,degrau=24}={}){
+ if(![x,z,chaoY,raio,corpo,degrau].every(Number.isFinite)||raio<0||corpo<=0||degrau<0||degrau>=corpo)return true;
+ const base=chaoY+degrau,topo=chaoY+corpo;
+ for(const c of caixas){
+  if(c.y1<=base||c.y0>=topo)continue;
+  const dx=x-c.cx,dz=z-c.cz;
+  if(['cylinder','hexprism','sphere','cone'].includes(c.tipo)){if(dx*dx+dz*dz<(c.r+raio)**2)return true;continue;}
+  if(Number.isFinite(c.hw)&&Number.isFinite(c.hd)){
+   const u=dx*c.cos-dz*c.sin,v=dx*c.sin+dz*c.cos;
+   if(Math.max(0,Math.abs(u)-c.hw)**2+Math.max(0,Math.abs(v)-c.hd)**2<raio**2)return true;
+  }else{
+   const nx=Math.max(c.x0,Math.min(x,c.x1)),nz=Math.max(c.z0,Math.min(z,c.z1));
+   if((x-nx)**2+(z-nz)**2<raio**2)return true;
   }
-  return false;
+ }
+ return false;
+}
+export function bloqueia(caixas,x,z,chaoY,op={}){
+ return bloqueiaBruto(candidatosColisao(caixas,x,z,op.raio??26),x,z,chaoY,op);
 }
 // um ponto livre perto de (x,z) (procura em espiral); null se não achar
 export function pontoLivre(caixas, x, z, chaoY, aleatorio = Math.random, opc = {}) {
