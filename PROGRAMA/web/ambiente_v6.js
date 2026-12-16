@@ -15,22 +15,30 @@ export function atualizarCamada(s,n){if(n>0)s.camada=Math.max(s.camada,camadaNiv
 const valido=o=>o&&idOk(o.id)&&[o.x,o.z,o.r].every(fin)&&o.r>=0;
 const colide=(p,o,r=0)=>Math.hypot(p.x-o.x,p.z-o.z)<o.r+r-1e-6;
 // Grade conservadora 2D: segmentos também são amostrados. Não é prova de física 3D.
-export function rotaLivre(inicio,fim,obstaculos,limites,{raio=34,passo=20}={}){
- if(![inicio?.x,inicio?.z,fim?.x,fim?.z,raio,passo].every(fin)||passo<5||raio<0||!obstaculos.every(valido))return false;
- const {xmin,xmax,zmin,zmax}=limites;
- if(![xmin,xmax,zmin,zmax].every(fin)||xmax<xmin||zmax<zmin)return false;
- const dentro=p=>p.x>=xmin&&p.x<=xmax&&p.z>=zmin&&p.z<=zmax;
- const livre=p=>dentro(p)&&!obstaculos.some(o=>colide(p,o,raio));
- if(!livre(inicio)||!livre(fim))return false;
- const segmento=(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/5));for(let i=0;i<=n;i++){const t=i/n;if(!livre({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}))return false}return true};
- if(segmento(inicio,fim))return true;
- const nx=Math.floor((xmax-xmin)/passo)+1,nz=Math.floor((zmax-zmin)/passo)+1;if(nx*nz>10000)return false;
- const pt=(i,j)=>({x:xmin+i*passo,z:zmin+j*passo}), fila=[], vistos=new Set();
- const add=(i,j)=>{const k=i+nx*j;if(i<0||j<0||i>=nx||j>=nz||vistos.has(k)||!livre(pt(i,j)))return;vistos.add(k);fila.push([i,j])};
- for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const p=pt(i,j);if(Math.hypot(p.x-inicio.x,p.z-inicio.z)<=passo*1.5&&segmento(inicio,p))add(i,j)}
- for(let k=0;k<fila.length;k++){const [i,j]=fila[k],p=pt(i,j);if(Math.hypot(p.x-fim.x,p.z-fim.z)<=passo*1.5&&segmento(p,fim))return true;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<nx&&b<nz&&segmento(p,pt(a,b)))add(a,b)}}
- return false;
+// Segmento analítico contra discos: evita lacunas entre amostras.
+export function segmentoQuarto(a,b,obstaculos,limites,raio=34){
+ if(![a?.x,a?.z,b?.x,b?.z,raio,limites?.xmin,limites?.xmax,limites?.zmin,limites?.zmax].every(fin)||raio<0||!Array.isArray(obstaculos)||!obstaculos.every(valido))return false;
+ const dentro=p=>p.x>=limites.xmin&&p.x<=limites.xmax&&p.z>=limites.zmin&&p.z<=limites.zmax;
+ if(!dentro(a)||!dentro(b))return false;
+ const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz;
+ return !obstaculos.some(o=>{const t=l?lim(((o.x-a.x)*dx+(o.z-a.z)*dz)/l,0,1):0;return colide({x:a.x+dx*t,z:a.z+dz*t},o,raio);});
 }
+export function rotaQuarto(inicio,fim,obstaculos,limites,{raio=34,passo=20}={}){
+ if(!fin(passo)||passo<5)return null;
+ const segmento=(a,b)=>segmentoQuarto(a,b,obstaculos,limites,raio);
+ if(!segmento(inicio,inicio)||!segmento(fim,fim))return null;
+ if(segmento(inicio,fim))return [fim];
+ const {xmin,xmax,zmin,zmax}=limites,nx=Math.floor((xmax-xmin)/passo)+1,nz=Math.floor((zmax-zmin)/passo)+1;if(nx*nz>10000)return null;
+ const pt=(i,j)=>({x:xmin+i*passo,z:zmin+j*passo}),fila=[],vistos=new Set();
+ const add=(i,j,ant)=>{const k=i+nx*j;if(i<0||j<0||i>=nx||j>=nz||vistos.has(k)||!segmento(pt(i,j),pt(i,j)))return;vistos.add(k);fila.push({i,j,ant});};
+ for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const p=pt(i,j);if(Math.hypot(p.x-inicio.x,p.z-inicio.z)<=passo*1.5&&segmento(inicio,p))add(i,j,-1);}
+ for(let k=0;k<fila.length;k++){const {i,j}=fila[k],p=pt(i,j);if(Math.hypot(p.x-fim.x,p.z-fim.z)<=passo*1.5&&segmento(p,fim)){
+  const caminho=[fim];for(let h=k;h>=0;h=fila[h].ant)caminho.push(pt(fila[h].i,fila[h].j));caminho.push(inicio);caminho.reverse();
+  const rota=[];let h=0;while(h<caminho.length-1){let next=caminho.length-1;while(next>h+1&&!segmento(caminho[h],caminho[next]))next--;rota.push(caminho[next]);h=next;}return rota;
+ }for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<nx&&b<nz&&segmento(p,pt(a,b)))add(a,b,k);}}
+ return null;
+}
+export function rotaLivre(inicio,fim,obstaculos,limites,op){return !!rotaQuarto(inicio,fim,obstaculos,limites,op);}
 export function ativarMovel(s,candidato,existentes,contexto){
  if(!valido(candidato)||!Array.isArray(existentes)||!existentes.every(valido))return {ok:false,motivo:'INVALIDO'};
  if(s.ativos.includes(candidato.id))return {ok:true,existente:true};

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import * as M001 from './m001_v5.js';
 import * as MV6 from './manutencao_v6.js';
-import { normalizarAmbiente } from './ambiente_v6.js';
+import { normalizarAmbiente, rotaQuarto, segmentoQuarto } from './ambiente_v6.js';
 import * as MU from './museu_v6.js';
 import * as WM from './mundo_regras_v6.js';
 import * as FV from './fisica_vertical_v6.js';
@@ -172,7 +172,7 @@ function executarUso(id, quem) {
   $('#ultima').textContent = o.nome; renderLateral(); if (['objetos', 'cuidar', 'diario'].includes(abaAtual)) renderPainel();
 }
 function autonomo(dt) {
-  if (visita) return; // não usar os móveis invisíveis do quarto durante exploração
+  if (visita||porta.indo||porta.transitando) return; // não usar móveis durante exploração ou travessia
   if (!X || !modelo || evoluindo || alimentando || X.dormindo || X.hibernando || X.estagio === 'ovo' || X.estagio === 'bebe' || passeando || alvo || chegada || (inter && inter.est.segurando)) return;
   tempoAuto -= dt * (fatorTempo >= 60 ? 6 : 1); if (tempoAuto > 0) return; tempoAuto = 9 + Math.random() * 9;
   const opcoes = [...quarto.objs.keys()].filter(id => quarto.objs.get(id)?.grupo.visible && !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
@@ -692,11 +692,16 @@ async function cliqueNaPorta() {
   if (pertoDaPorta()) { painelAlavanca(); return; }
   irAtePorta(() => { painelAlavanca(); });
 }
-function pertoDaPorta() { const o = quarto.objs.get('portal'); return !visita && porta.perto && !!o && Math.hypot(pos.x - o.x, pos.y - o.z) < (o.raio || 60) + 90; }
+function obstaculosQuartoV6(){return [...quarto.objs.values()].filter(o=>o.grupo.visible&&!o.quebrado&&!['janela','espelho'].includes(o.id)).map(o=>({id:o.id,x:o.x,z:o.z,r:Math.max(12,o.raio*.72)}));}
+function pertoDaPorta() { const o=quarto.objs.get('portal');return !visita&&porta.perto&&!!o&&Math.hypot(pos.x-o.x,pos.y-SALA.zmin)<5&&segmentoQuarto({x:pos.x,z:pos.y},{x:o.x,z:SALA.zmin},obstaculosQuartoV6(),SALA); }
 function irAtePorta(depois) {
-  if (porta.indo && performance.now() - (porta.indoT || 0) < 15000 && chegada === porta.chegada) return;     // já está indo (sem travar para sempre se outra coisa tomou o caminho)
-  porta.indo = true; porta.indoT = performance.now(); falar('Indo até a porta…', 'animado');
-  irAte('portal', () => { porta.indo = false; porta.perto = true; ang = Math.atan2(PORTA_XZ.x - pos.x, PORTA_XZ.z - pos.y); depois && depois(); }); porta.chegada = chegada;
+  if(porta.indo&&chegada===porta.chegada)return true;
+  const o=quarto.objs.get('portal'),dono=X,ini={x:pos.x,z:pos.y},fim={x:o.x,z:SALA.zmin},rota=rotaQuarto(ini,fim,obstaculosQuartoV6(),SALA);
+  if(!rota){porta.indo=false;porta.perto=false;alvo=null;chegada=null;falar('Não encontrei um caminho livre até a porta.','curioso');return false;}
+  porta.indo=true;porta.perto=false;porta.indoT=performance.now();falar('Indo até a porta…','animado');
+  const falha=()=>{porta.indo=false;porta.perto=false;alvo=null;chegada=null;porta.chegada=null;porta.transitando=false;falar('O caminho até a porta foi bloqueado. Nenhuma moeda cobrada.','curioso');};
+  const proximo=()=>{if(X!==dono||visita||!porta.indo)return;const p=rota.shift();if(!p){if(Math.hypot(pos.x-fim.x,pos.y-fim.z)>=5)return falha();porta.indo=false;porta.perto=true;ang=Math.atan2(PORTA_XZ.x-pos.x,PORTA_XZ.z-pos.y);depois?.();return;}if(!segmentoQuarto({x:pos.x,z:pos.y},p,obstaculosQuartoV6(),SALA))return falha();alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};
+  porta.chegada=proximo;porta.falhaIda=falha;proximo();return porta.indo||porta.perto;
 }
 function painelAlavanca(extra = '') {
   const pg = RJ.podeGirar(X), base = listaDestinosBase().map(([id, n]) => `<button class="btn s" data-pbase="${id}">${n}</button>`).join(' ');
@@ -751,7 +756,7 @@ async function atravessar(destino) {
     quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
     if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
   };
-  if (pertoDaPorta()) entrar(); else { irAtePorta(entrar); const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 20000); }
+  if (pertoDaPorta()) entrar(); else { if(!irAtePorta(entrar)){porta.transitando=false;return;} const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 45000); }
 }
 function fade(escurecer) { let f = $('#fadeMundo'); if (!f) { f = document.createElement('div'); f.id = 'fadeMundo'; $('#cena').appendChild(f); } f.classList.toggle('on', !!escurecer); return new Promise(r => setTimeout(r, 450)); }
 // caminha para dentro da abertura (sem colisão: é a travessia) e encolhe um pouco, como quem entra
@@ -1125,7 +1130,8 @@ function laco(agora) {
     if(visita.querEmbarcar?ME.embarcou(s):r.chegou){visita.querEmbarcar=false;alvo=null;if(chegada){const f=chegada;chegada=null;f();}}if(r.andou)fase+=dt*9;
   } else if (!visita?.mecanismos && !estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
     if (visita?.mundo.id!==FV.LAB && !visita?.vertical && !porta.indo && !porta.transitando && !alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
-    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < (visita?.vertical?0.5:5)) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB||visita?.vertical){const s={x:pos.x,z:pos.y,y:visita.chaoY},d={x:prox.x,z:prox.y};const r=visita.vertical?VV.mover(visita.vertical,s,d):FV.passoSolo(visita.mundo.pecas,s,d,FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;if(porta.indo&&visita.falhaRetorno)visita.falhaRetorno();else {porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');}if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
+    if(alvo&&!visita&&porta.indo&&chegada===porta.chegada&&!segmentoQuarto({x:pos.x,z:pos.y},{x:alvo.x,z:alvo.y},obstaculosQuartoV6(),SALA))porta.falhaIda?.();
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < (visita?.vertical||!visita&&porta.indo?0.5:5)) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB||visita?.vertical){const s={x:pos.x,z:pos.y,y:visita.chaoY},d={x:prox.x,z:prox.y};const r=visita.vertical?VV.mover(visita.vertical,s,d):FV.passoSolo(visita.mundo.pecas,s,d,FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;if(porta.indo&&visita.falhaRetorno)visita.falhaRetorno();else {porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');}if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
   if (visita && !porta.transitando && !visita.vertical && ![FV.LAB,ME.LAB].includes(visita.mundo.id) && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;chegada=null;if(porta.indo&&visita.falhaRetorno)visita.falhaRetorno();else if(visita.mundo.id==='M001')porta.indo=false; }
   if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { if(visita&&!porta.transitando)FL.deslocamento(visita.fluxo,Math.hypot(pos.x-px0,pos.y-pz0)/ESC_STUDIO);if(visita?.vertical&&!porta.indo)VV.registrarTrilha(visita.vertical,{x:pos.x,z:pos.y,y:visita.chaoY}); const sensor=apoioAtualV6();SV.registrarTrecho(trechosMovimentoV6,sensor?.terreno||terrenoAqui(),dt,Math.hypot(pos.x-px0,pos.y-pz0)/ESC_STUDIO,sensor);

@@ -87,3 +87,6 @@ Oito raios horizontais, alcance 3 u, primeira interseção com envelope orientad
 
 ## Vigésima oitava rodada: instalação segura de móveis na evolução
 Alternativa de posição para móveis ainda não instalados quando âncora está ocupada ou bloqueia a saída. Preserva móveis ativos, identidade, integridade e posição original para reinício. Busca determinística limitada, rota confirmada antes de ativar; se não houver posição segura mantém pendência. 364 verificações em bancada usando posições e raios extraídos do quarto real. Telinha antes sobre a saída recebe alternativa. Não valida empilhamento 3D, movimentação manual nem migração de posições antigas já ativas.
+
+## Vigésima nona rodada: rota física até a porta do quarto
+Roteador retorna pontos intermediários e verifica segmentos analiticamente contra discos (sem lacunas de amostragem); caminho revalidado durante aproximação, sem cobrança em caso de bloqueio. Autonomia de móveis suspensa durante a ida. 427 verificações, 200 origens simuladas na disposição da rodada anterior: 101 rotas confirmadas, 99 recusas conservadoras, 323 segmentos. Não prova travessia animada, dinâmica/empilhamento nem execução DOM. Origens bloqueadas não são teleportadas.
