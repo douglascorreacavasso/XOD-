@@ -1,0 +1,29 @@
+name: Evidência visual XODÓ V6
+on:
+  push:
+    branches: [v6-capturas-reais]
+    paths: ['.github/workflows/capturas-v6.yml','PROGRAMA/ferramentas/capturas_v6.mjs']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar dependências reais já versionadas
+        run: |
+          ln -s "$(pwd)/CELULAR/nucleo" PROGRAMA/web/nucleo
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Executar aplicação original e capturar
+        run: node PROGRAMA/ferramentas/capturas_v6.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: XODO-V6-capturas-reais
+          path: capturas-v6/
+          if-no-files-found: error
