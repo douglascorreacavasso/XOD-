@@ -1,0 +1,138 @@
+{
+  "checks": 364,
+  "source": "fa0cb5337247fa510c726aa1a65e4fc5b8199a6d",
+  "scope": "Envelopes circulares e posições extraídas de quarto.js; sem render ou dinâmica de móveis.",
+  "resultado": [
+    {
+      "id": "cama",
+      "ok": true,
+      "x": -290,
+      "z": -250,
+      "realocado": false
+    },
+    {
+      "id": "saco",
+      "ok": true,
+      "x": 200,
+      "z": 170,
+      "realocado": false
+    },
+    {
+      "id": "abajur",
+      "ok": true,
+      "x": -145,
+      "z": -265,
+      "realocado": false
+    },
+    {
+      "id": "banheira",
+      "ok": true,
+      "x": -330,
+      "z": -70,
+      "realocado": false
+    },
+    {
+      "id": "almofada",
+      "ok": true,
+      "x": -170,
+      "z": 120,
+      "realocado": false
+    },
+    {
+      "id": "caixa",
+      "ok": true,
+      "x": 280,
+      "z": 120,
+      "realocado": false
+    },
+    {
+      "id": "espelho",
+      "ok": true,
+      "x": -447,
+      "z": 60,
+      "realocado": false
+    },
+    {
+      "id": "lixeira",
+      "ok": true,
+      "x": 360,
+      "z": 200,
+      "realocado": false
+    },
+    {
+      "id": "carregador",
+      "ok": true,
+      "x": 130,
+      "z": -170,
+      "realocado": false
+    },
+    {
+      "id": "bola",
+      "ok": true,
+      "x": 80,
+      "z": 120,
+      "realocado": false
+    },
+    {
+      "id": "estante",
+      "ok": true,
+      "x": 150,
+      "z": -305,
+      "realocado": false
+    },
+    {
+      "id": "telinha",
+      "ok": true,
+      "x": 245,
+      "z": -155,
+      "realocado": true
+    },
+    {
+      "id": "planta",
+      "ok": true,
+      "x": -410,
+      "z": 120,
+      "realocado": false
+    },
+    {
+      "id": "cavalete",
+      "ok": true,
+      "x": 20,
+      "z": -200,
+      "realocado": false
+    },
+    {
+      "id": "teclado",
+      "ok": true,
+      "x": 320,
+      "z": 20,
+      "realocado": true
+    },
+    {
+      "id": "esteira",
+      "ok": true,
+      "x": -40,
+      "z": 210,
+      "realocado": false
+    }
+  ],
+  "ativos": [
+    "portal",
+    "cama",
+    "saco",
+    "abajur",
+    "banheira",
+    "almofada",
+    "caixa",
+    "espelho",
+    "lixeira",
+    "carregador",
+    "bola",
+    "estante",
+    "telinha",
+    "planta",
+    "cavalete",
+    "teclado",
+    "esteira"
+  ]
+}

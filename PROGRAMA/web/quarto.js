@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mat, caixa, cilindro, esfera, torno } from '/nucleo/pecas.js';
 import { CATALOGO, POR_ID } from './objetos.js';
-import { atualizarCamada, ativarMovel, transitorio, visibilidadeMovel, limparTransitorios, posicaoSalvaValida } from './ambiente_v6.js';
+import { atualizarCamada, ativarMovel, transitorio, visibilidadeMovel, limparTransitorios, posicaoSalvaValida, planejarInstalacao } from './ambiente_v6.js';
 
 export const SALA = { xmin: -330, xmax: 330, zmin: -230, zmax: 210 };     // onde ele pode andar
 // position e rotation do three.js são só de leitura: copia em vez de atribuir
@@ -236,8 +236,8 @@ export function criarQuarto(cena) {
         if(transitorio(o.id)||o.quebrado||nivel<o.reqNivel||estado.ativos.includes(o.id))continue;
         // A porta original é a âncora de saída, não um móvel novo.
         if(o.id==='portal'){estado.ativos.push(o.id);existentes.push(disco(o));continue;}
-        const r=ativarMovel(estado,disco(o),existentes,{pos:{x:pos.x,z:pos.y},saida,limites:SALA,raio:34});
-        o.pendenciaV6=r.ok?null:r.motivo;if(r.ok&&solido(o))existentes.push(disco(o));
+        const r=planejarInstalacao(estado,disco(o),existentes,{pos:{x:pos.x,z:pos.y},saida,limites:SALA,raio:34},{movel:o.movel});
+        o.pendenciaV6=r.ok?null:r.motivo;if(r.ok){if(r.realocado){o.x=r.x;o.z=r.z;o.grupo.position.x=r.x;o.grupo.position.z=r.z;}if(solido(o))existentes.push(disco(o));}
       }
     }
     for(const o of objs.values()){

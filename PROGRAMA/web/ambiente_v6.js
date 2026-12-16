@@ -60,3 +60,21 @@ export function posicaoSalvaValida(s,original,limites){
  // Aceitar âncora original de móveis junto à parede, mas não posições fora do quarto.
  return s.x>=Math.min(limites.xmin,original.x)&&s.x<=Math.max(limites.xmax,original.x)&&s.z>=Math.min(limites.zmin,original.z)&&s.z<=Math.max(limites.zmax,original.z)&&s.y>=Math.min(-30,original.y)&&s.y<=300;
 }
+
+// Buscar alternativa apenas para um móvel que ainda não foi instalado.
+// Não desloca móveis já ativos; mantém o ID, a integridade e a âncora original.
+export function planejarInstalacao(s,candidato,existentes,contexto,{movel=true,passo=25,raioBusca=350}={}){
+ if(!valido(candidato)||!Array.isArray(existentes)||!existentes.every(valido)||!contexto?.pos||!contexto?.saida||!contexto?.limites||!fin(passo)||passo<10||!fin(raioBusca)||raioBusca<0||raioBusca>500)return {ok:false,motivo:'INVALIDO'};
+ if(s.ativos.includes(candidato.id))return {ok:true,existente:true,x:candidato.x,z:candidato.z};
+ const {xmin,xmax,zmin,zmax}=contexto.limites;
+ const solidos=existentes.filter(o=>o.solido!==false);
+ const rapido=p=>p.solido===false||(!colide(contexto.pos,p,contexto.raio??34)&&!colide(contexto.saida,p,contexto.raio??34)&&!solidos.some(o=>colide(p,o,p.r)));
+ const tentar=p=>rapido(p)?ativarMovel(s,p,existentes,contexto):{ok:false,motivo:'OCUPADO_OU_SAIDA'};
+ const r=tentar(candidato);if(r.ok)return {...r,x:candidato.x,z:candidato.z,realocado:false};
+ if(!movel||candidato.solido===false)return r;
+ const pts=[];for(let x=xmin;x<=xmax;x+=passo)for(let z=zmin;z<=zmax;z+=passo){const d=Math.hypot(x-candidato.x,z-candidato.z);if(d<=raioBusca)pts.push({x,z,d});}
+ pts.sort((a,b)=>a.d-b.d||a.x-b.x||a.z-b.z);
+ // Limita as buscas de rota mais custosas; tentativa futura pode usar a posição nova do Xodó.
+ let rotas=0;for(const p of pts){const q={...candidato,x:p.x,z:p.z};if(!rapido(q))continue;if(++rotas>24)break;const t=tentar(q);if(t.ok)return {...t,x:p.x,z:p.z,realocado:true};}
+ return {ok:false,motivo:'SEM_POSICAO_SEGURA'};
+}
