@@ -1,0 +1,3194 @@
+{
+  "checks": 1028,
+  "nodes": [
+    {
+      "id": "capsula",
+      "nome": "Ovo-cápsula",
+      "estagio": "ovo"
+    },
+    {
+      "id": "faisca",
+      "nome": "Faísca",
+      "estagio": "bebe"
+    },
+    {
+      "id": "pipoquinha",
+      "nome": "Pipoquinha",
+      "estagio": "crianca"
+    },
+    {
+      "id": "rabisco",
+      "nome": "Rabisco",
+      "estagio": "crianca"
+    },
+    {
+      "id": "bolota",
+      "nome": "Bolota",
+      "estagio": "jovem"
+    },
+    {
+      "id": "parafuso",
+      "nome": "Parafuso",
+      "estagio": "jovem"
+    },
+    {
+      "id": "pirilampo",
+      "nome": "Pirilampo",
+      "estagio": "jovem"
+    },
+    {
+      "id": "xodozao",
+      "nome": "Xodózão",
+      "estagio": "adulto"
+    },
+    {
+      "id": "ranzinza",
+      "nome": "Ranzinza",
+      "estagio": "adulto"
+    },
+    {
+      "id": "trator",
+      "nome": "Trator",
+      "estagio": "adulto"
+    },
+    {
+      "id": "corisco",
+      "nome": "Corisco",
+      "estagio": "adulto"
+    },
+    {
+      "id": "professor",
+      "nome": "Professor Tela",
+      "estagio": "adulto"
+    },
+    {
+      "id": "vagalume",
+      "nome": "Vagalume",
+      "estagio": "adulto"
+    },
+    {
+      "id": "guardiao",
+      "nome": "Guardião",
+      "estagio": "mestre"
+    },
+    {
+      "id": "inventor",
+      "nome": "Inventor",
+      "estagio": "mestre"
+    },
+    {
+      "id": "maestro",
+      "nome": "Maestro",
+      "estagio": "mestre"
+    },
+    {
+      "id": "lendario",
+      "nome": "Xodó Lendário",
+      "estagio": "lenda"
+    },
+    {
+      "id": "brasa",
+      "nome": "Brasa",
+      "estagio": "bebe"
+    },
+    {
+      "id": "luar",
+      "nome": "Luar",
+      "estagio": "bebe"
+    },
+    {
+      "id": "pluma",
+      "nome": "Pluma",
+      "estagio": "bebe"
+    },
+    {
+      "id": "fagulha",
+      "nome": "Fagulha",
+      "estagio": "crianca"
+    },
+    {
+      "id": "carvaozinho",
+      "nome": "Carvãozinho",
+      "estagio": "crianca"
+    },
+    {
+      "id": "estrelinha",
+      "nome": "Estrelinha",
+      "estagio": "crianca"
+    },
+    {
+      "id": "nevoeiro",
+      "nome": "Nevoeiro",
+      "estagio": "crianca"
+    },
+    {
+      "id": "algodao",
+      "nome": "Algodão",
+      "estagio": "crianca"
+    },
+    {
+      "id": "penugem",
+      "nome": "Penugem",
+      "estagio": "crianca"
+    },
+    {
+      "id": "violinha",
+      "nome": "Violinha",
+      "estagio": "jovem"
+    },
+    {
+      "id": "ledor",
+      "nome": "Ledor",
+      "estagio": "jovem"
+    },
+    {
+      "id": "brotinho",
+      "nome": "Brotinho",
+      "estagio": "jovem"
+    },
+    {
+      "id": "pincel",
+      "nome": "Pincel",
+      "estagio": "jovem"
+    },
+    {
+      "id": "pixel",
+      "nome": "Pixel",
+      "estagio": "jovem"
+    },
+    {
+      "id": "saltitao",
+      "nome": "Saltitão",
+      "estagio": "jovem"
+    },
+    {
+      "id": "corujinha",
+      "nome": "Corujinha",
+      "estagio": "jovem"
+    },
+    {
+      "id": "gulosinho",
+      "nome": "Gulosinho",
+      "estagio": "jovem"
+    },
+    {
+      "id": "faxineiro",
+      "nome": "Faxineirinho",
+      "estagio": "jovem"
+    },
+    {
+      "id": "cantarolo",
+      "nome": "Cantarolo",
+      "estagio": "adulto"
+    },
+    {
+      "id": "zumbidor",
+      "nome": "Zumbidor",
+      "estagio": "adulto"
+    },
+    {
+      "id": "sabichao",
+      "nome": "Sabichão",
+      "estagio": "adulto"
+    },
+    {
+      "id": "distraido",
+      "nome": "Distraído",
+      "estagio": "adulto"
+    },
+    {
+      "id": "girassolzao",
+      "nome": "Girassolzão",
+      "estagio": "adulto"
+    },
+    {
+      "id": "trepadeira",
+      "nome": "Trepadeira",
+      "estagio": "adulto"
+    },
+    {
+      "id": "pintor",
+      "nome": "Pintor",
+      "estagio": "adulto"
+    },
+    {
+      "id": "rabiscador",
+      "nome": "Rabiscador",
+      "estagio": "adulto"
+    },
+    {
+      "id": "androide",
+      "nome": "Androide",
+      "estagio": "adulto"
+    },
+    {
+      "id": "glitch",
+      "nome": "Glitch",
+      "estagio": "adulto"
+    },
+    {
+      "id": "velocista",
+      "nome": "Velocista",
+      "estagio": "adulto"
+    },
+    {
+      "id": "pulador",
+      "nome": "Pulador",
+      "estagio": "adulto"
+    },
+    {
+      "id": "corujamor",
+      "nome": "Coruja-Mor",
+      "estagio": "adulto"
+    },
+    {
+      "id": "morcegao",
+      "nome": "Morcegão",
+      "estagio": "adulto"
+    },
+    {
+      "id": "barrigudo",
+      "nome": "Barrigudo Feliz",
+      "estagio": "adulto"
+    },
+    {
+      "id": "chef",
+      "nome": "Chef Robô",
+      "estagio": "adulto"
+    },
+    {
+      "id": "brilhante",
+      "nome": "Brilhante",
+      "estagio": "adulto"
+    },
+    {
+      "id": "espanador",
+      "nome": "Espanador",
+      "estagio": "adulto"
+    },
+    {
+      "id": "cientista",
+      "nome": "Cientista",
+      "estagio": "mestre"
+    },
+    {
+      "id": "jardineiro",
+      "nome": "Jardineiro",
+      "estagio": "mestre"
+    },
+    {
+      "id": "artista",
+      "nome": "Artista",
+      "estagio": "mestre"
+    },
+    {
+      "id": "atleta",
+      "nome": "Atleta",
+      "estagio": "mestre"
+    },
+    {
+      "id": "cozinheiro",
+      "nome": "Cozinheiro-Mestre",
+      "estagio": "mestre"
+    },
+    {
+      "id": "sonhador",
+      "nome": "Sonhador",
+      "estagio": "mestre"
+    },
+    {
+      "id": "lenda_arcoiris",
+      "nome": "Lenda Arco-íris",
+      "estagio": "lenda"
+    },
+    {
+      "id": "lenda_criador",
+      "nome": "Lenda Criador",
+      "estagio": "lenda"
+    },
+    {
+      "id": "lenda_noturna",
+      "nome": "Lenda da Noite",
+      "estagio": "lenda"
+    },
+    {
+      "id": "lenda_maestra",
+      "nome": "Lenda Maestra",
+      "estagio": "lenda"
+    }
+  ],
+  "edges": [
+    {
+      "de": "capsula",
+      "para": "faisca",
+      "exemplos": [
+        "Manhã"
+      ]
+    },
+    {
+      "de": "capsula",
+      "para": "brasa",
+      "exemplos": [
+        "Tarde"
+      ]
+    },
+    {
+      "de": "capsula",
+      "para": "luar",
+      "exemplos": [
+        "Noite"
+      ]
+    },
+    {
+      "de": "capsula",
+      "para": "pluma",
+      "exemplos": [
+        "6 carinhos na cápsula"
+      ]
+    },
+    {
+      "de": "faisca",
+      "para": "pipoquinha",
+      "exemplos": [
+        "Até 2 erros"
+      ]
+    },
+    {
+      "de": "faisca",
+      "para": "rabisco",
+      "exemplos": [
+        "Mais de 2 erros"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "pipoquinha",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "rabisco",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "bolota",
+      "para": "xodozao",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "bolota",
+      "para": "ranzinza",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "parafuso",
+      "para": "corisco",
+      "exemplos": [
+        "Poucos erros",
+        "Mais de 3 erros",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "parafuso",
+      "para": "trator",
+      "exemplos": [
+        "Vitórias em batalha"
+      ]
+    },
+    {
+      "de": "pirilampo",
+      "para": "vagalume",
+      "exemplos": [
+        "Poucos erros",
+        "Mais de 3 erros",
+        "Vitórias em batalha"
+      ]
+    },
+    {
+      "de": "pirilampo",
+      "para": "professor",
+      "exemplos": [
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "xodozao",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "ranzinza",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "trator",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "corisco",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "professor",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "vagalume",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "guardiao",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "guardiao",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "inventor",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "inventor",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "maestro",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "maestro",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "brasa",
+      "para": "fagulha",
+      "exemplos": [
+        "Até 2 erros"
+      ]
+    },
+    {
+      "de": "brasa",
+      "para": "carvaozinho",
+      "exemplos": [
+        "Mais de 2 erros"
+      ]
+    },
+    {
+      "de": "luar",
+      "para": "estrelinha",
+      "exemplos": [
+        "Até 2 erros"
+      ]
+    },
+    {
+      "de": "luar",
+      "para": "nevoeiro",
+      "exemplos": [
+        "Mais de 2 erros"
+      ]
+    },
+    {
+      "de": "pluma",
+      "para": "algodao",
+      "exemplos": [
+        "Até 2 erros"
+      ]
+    },
+    {
+      "de": "pluma",
+      "para": "penugem",
+      "exemplos": [
+        "Mais de 2 erros"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "fagulha",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "carvaozinho",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "estrelinha",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "nevoeiro",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "algodao",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "bolota",
+      "exemplos": [
+        "Predomínio de carinho"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "parafuso",
+      "exemplos": [
+        "Predomínio de treino"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "pirilampo",
+      "exemplos": [
+        "Predomínio de conversa"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "violinha",
+      "exemplos": [
+        "Predomínio: musica"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "ledor",
+      "exemplos": [
+        "Predomínio: livro"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "brotinho",
+      "exemplos": [
+        "Predomínio: jardim"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "pincel",
+      "exemplos": [
+        "Predomínio: arte"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "pixel",
+      "exemplos": [
+        "Predomínio: tecno"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "saltitao",
+      "exemplos": [
+        "Predomínio: esporte"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "corujinha",
+      "exemplos": [
+        "Predomínio: sono"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "gulosinho",
+      "exemplos": [
+        "Predomínio: comida"
+      ]
+    },
+    {
+      "de": "penugem",
+      "para": "faxineiro",
+      "exemplos": [
+        "Predomínio: limpeza"
+      ]
+    },
+    {
+      "de": "violinha",
+      "para": "cantarolo",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "violinha",
+      "para": "zumbidor",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "ledor",
+      "para": "sabichao",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "ledor",
+      "para": "distraido",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "brotinho",
+      "para": "girassolzao",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "brotinho",
+      "para": "trepadeira",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "pincel",
+      "para": "pintor",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "pincel",
+      "para": "rabiscador",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "pixel",
+      "para": "androide",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "pixel",
+      "para": "glitch",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "saltitao",
+      "para": "velocista",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "saltitao",
+      "para": "pulador",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "corujinha",
+      "para": "corujamor",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "corujinha",
+      "para": "morcegao",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "gulosinho",
+      "para": "barrigudo",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "gulosinho",
+      "para": "chef",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "faxineiro",
+      "para": "brilhante",
+      "exemplos": [
+        "Poucos erros",
+        "Vitórias em batalha",
+        "40 palavras"
+      ]
+    },
+    {
+      "de": "faxineiro",
+      "para": "espanador",
+      "exemplos": [
+        "Mais de 3 erros"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "cantarolo",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "zumbidor",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "sabichao",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "distraido",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "girassolzao",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "trepadeira",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "pintor",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "rabiscador",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "androide",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "glitch",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "velocista",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "pulador",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "corujamor",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "morcegao",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "barrigudo",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "chef",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "brilhante",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "guardiao",
+      "exemplos": [
+        "Treinos e vitórias",
+        "Experiência: limpeza"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "inventor",
+      "exemplos": [
+        "Conversas"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "maestro",
+      "exemplos": [
+        "Carinhos"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "sonhador",
+      "exemplos": [
+        "Experiência: musica",
+        "Experiência: sono"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "cientista",
+      "exemplos": [
+        "Experiência: livro",
+        "Experiência: tecno"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "jardineiro",
+      "exemplos": [
+        "Experiência: jardim"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "artista",
+      "exemplos": [
+        "Experiência: arte",
+        "Criações"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "atleta",
+      "exemplos": [
+        "Experiência: esporte"
+      ]
+    },
+    {
+      "de": "espanador",
+      "para": "cozinheiro",
+      "exemplos": [
+        "Experiência: comida"
+      ]
+    },
+    {
+      "de": "cientista",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "cientista",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "jardineiro",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "jardineiro",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "artista",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "artista",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "artista",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "artista",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "artista",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "atleta",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "atleta",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "cozinheiro",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    },
+    {
+      "de": "sonhador",
+      "para": "lendario",
+      "exemplos": [
+        "45 dias de cuidado, até 10 erros"
+      ]
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_arcoiris",
+      "exemplos": [
+        "8 interesses com experiência ≥ 20"
+      ]
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_criador",
+      "exemplos": [
+        "5 criações"
+      ]
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_noturna",
+      "exemplos": [
+        "Sono ≥ 60"
+      ]
+    },
+    {
+      "de": "sonhador",
+      "para": "lenda_maestra",
+      "exemplos": [
+        "Música ≥ 60 e 200 carinhos"
+      ]
+    }
+  ],
+  "scope": "Rotas observadas na regra real com cenários de teste; não é o catálogo dos 197 estilos."
+}

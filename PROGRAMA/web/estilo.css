@@ -171,3 +171,6 @@ body.m001-em-trabalho #fita,body.m001-em-trabalho #lateral,body.m001-em-trabalho
 .ed63-catalogo details{padding:7px 0;border-bottom:1px solid var(--borda);font-size:12px}
 .ed63-catalogo p{font-size:12px;line-height:1.5;padding:5px 0}
 .ed63-catalogo>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px;font-size:11px}
+
+/* Fluxograma V6: possibilidades a partir da forma escolhida, sem alterar a vida. */
+.mapa-evol-v6{margin:10px 0;border:1px solid var(--borda);border-radius:12px;padding:10px;font-size:12px}.mapa-evol-v6 summary{cursor:pointer;font-weight:700}.mapa-evol-v6 select{width:100%;max-width:100%;margin:7px 0;padding:6px}.mapa-evol-rotas{display:grid;gap:6px}.mapa-evol-origem,.mapa-evol-ramo{border:1px solid var(--borda);padding:8px;border-radius:8px;text-align:center;overflow-wrap:anywhere}.mapa-evol-origem{background:#7c5cff25;font-weight:bold}.mapa-evol-ramo{display:grid;gap:3px;background:#9fd4b41c}.mapa-evol-ramo span{color:var(--sub);font-size:16px}.mapa-evol-ramo small{line-height:1.4}

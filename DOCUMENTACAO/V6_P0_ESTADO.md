@@ -93,3 +93,6 @@ Roteador retorna pontos intermediários e verifica segmentos analiticamente cont
 
 ## Rodada 30 — Correções após captura real
 A execução Chromium do run 49927271812 mostrou visores apagados no zoom. O visor criava outro Rosto mas não chamava passo() nem atualizava a textura. Corrigido o ciclo, sincronização de expressão, título que estava inadvertidamente em comentário, enquadramento pela esfera da malha e pausa do render quando fechado. Teste isolado de 1000 quadros, atualização de textura e casos sem rosto. A confirmação visual após alteração exige novas capturas; não equivale a reparo de malha ou homologação N5.
+
+## Rodada 31 — Fluxograma de formas
+Painel opcional por origem, renderizado no jogo, com 63 formas e 393 transições verificadas por 513 estados-testemunha aceitos pela regra estadoEvolucao. 1028 verificações; nenhuma forma sem entrada exceto ovo, nenhuma sem saída exceto lendas. Não altera requisitos nem save; exemplos não são condições suficientes. Catálogo de 197 corpos permanece distinto. Ainda requer comprovação visual do painel.

@@ -16,6 +16,7 @@ import * as RT from './retorno_v6.js';
 import * as CR from './criaturas_v6.js';
 import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
+import { montarMapaEvolucao } from './mapa_evolucao_v6.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
@@ -972,7 +973,7 @@ function renderPainel() {
       <p>${estadoEvolucao(X).texto}</p>
       <p class="dica">A forma exata do próximo estágio não é mostrada antes da evolução. Ela depende de como você cuidou, ensinou e brincou com o XODÓ.</p></div>
       ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}`;
-    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);montarMapaEvolucao(p,X);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
   } else if (abaAtual === 'diario') {
     p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
   } else if (abaAtual === 'objetos') {
