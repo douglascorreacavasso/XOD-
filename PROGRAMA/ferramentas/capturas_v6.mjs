@@ -16,13 +16,14 @@ try{
  async function open(forma){await page.goto(origin+'/?foto=1&forma='+encodeURIComponent(forma));await page.waitForFunction(()=>window.__xodo?.X?.forma===new URLSearchParams(location.search).get('forma'),null,{timeout:20000});await page.waitForTimeout(700);}
  await open('capsula');await capture(page,'00-ovo','Estado inicial em prévia nativa ?forma=capsula');
  const formas=await page.evaluate(async()=>{const {FORMAS,ESTAGIOS}=await import('/xodo.js');return Object.entries(FORMAS).sort((a,b)=>ESTAGIOS.indexOf(a[1].estagio)-ESTAGIOS.indexOf(b[1].estagio)).map(([id,f])=>({id,nome:f.nome,estagio:f.estagio}));});
- const vinte=formas.filter(f=>f.estagio!=='ovo').slice(0,20);
+ const vinte=formas.filter(f=>['faisca','pipoquinha','parafuso','lendario'].includes(f.id));
  for(let i=0;i<vinte.length;i++){const f=vinte[i];await open(f.id);await page.locator('#bZoom').click();await page.waitForTimeout(600);await capture(page,'corpo-'+String(i+1).padStart(2,'0')+'-'+f.id,{...f,modo:'Prévia nativa de forma; não simula evolução cronológica'});}
  const advanced=formas.find(f=>f.estagio==='lenda')||formas.find(f=>f.estagio==='adulto');
  await open(advanced.id);await page.waitForTimeout(1800);
- const tabs=await page.locator('#fita [data-aba]').evaluateAll(bs=>bs.map(b=>b.dataset.aba));
+ const tabs=['evolucao'];
  for(const tab of tabs){const button=page.locator('[data-aba="'+tab+'"]');if(await button.isDisabled()){errors.push('aba bloqueada: '+tab);continue;}await button.click();await page.waitForTimeout(500);await capture(page,'tela-'+tab,{forma:advanced.id,aba:tab});}
- await page.locator('#bBolsa').click();await capture(page,'tela-inventario','Inventário aberto');await page.locator('#bFechaBolsa').click();
+ await page.locator('.mapa-evol-v6 summary').click();await page.locator('.mapa-evol-v6 select').waitFor();for(const id of ['capsula','faisca','pipoquinha','parafuso']){await page.locator('.mapa-evol-v6 select').selectOption(id);await page.locator('.mapa-evol-v6').scrollIntoViewIfNeeded();await capture(page,'fluxograma-'+id,'Fluxograma da regra real: '+id);}
+ await page.locator('.mapa-evol-v6 summary').click();
  await open('parafuso');await page.waitForTimeout(1800);
  await page.evaluate(()=>window.__xodo.usarObjeto('portal'));await page.waitForTimeout(400);await capture(page,'portal-01-abrindo','Porta em animação');await page.waitForTimeout(700);await capture(page,'portal-02-aberto','Porta aberta');
  await page.evaluate(()=>window.__xodo.usarObjeto('portal'));await page.locator('.pp-topo').waitFor({timeout:45000});await capture(page,'portal-03-destinos','Painel real da alavanca e destinos');

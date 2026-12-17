@@ -16,6 +16,7 @@ import * as RT from './retorno_v6.js';
 import * as CR from './criaturas_v6.js';
 import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
+import { montarMapaEvolucao } from './mapa_evolucao_v6.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
@@ -608,6 +609,20 @@ async function fazerEvolucao() {
 
 // ------------------------------------------------------------ visão ampliada: giro 360°, ficha e reciclagem
 let zoom3d = null;
+function enquadrarZoom(z){
+  if(!z.boneco||z.el.clientWidth<2||z.el.clientHeight<2)return;
+  z.r.setSize(z.el.clientWidth,z.el.clientHeight,false);z.c.aspect=z.el.clientWidth/z.el.clientHeight;
+  const b=new THREE.Box3().setFromObject(z.boneco),e=b.getBoundingSphere(new THREE.Sphere());
+  if(!Number.isFinite(e.radius)||e.radius<=0)return;
+  // Esfera contém a malha em qualquer rotação; enquadra também formas altas e largas.
+  const v=THREE.MathUtils.degToRad(z.c.fov*.5),h=Math.atan(Math.tan(v)*z.c.aspect),dist=e.radius*1.16/Math.sin(Math.min(v,h));
+  z.c.position.set(0,e.center.y,dist+Math.hypot(e.center.x,e.center.z));z.c.lookAt(0,e.center.y,0);z.c.near=Math.max(.1,dist-e.radius*2);z.c.far=dist+e.radius*4+100;z.c.updateProjectionMatrix();
+}
+function atualizarRostoZoom(z,dt){
+  const ud=z.boneco?.userData;if(!ud)return;
+  if(ud.rosto){if(z.expr!==exprAtual){ud.rosto.definir(exprAtual);z.expr=exprAtual;}ud.rosto.passo(dt);}
+  const tex=ud.tela?.userData?.textura;if(tex)tex.needsUpdate=true;
+}
 function prepararZoom3d() {
   if (zoom3d) return zoom3d;
   const el = $('#zoomVisor'), r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(el.clientWidth, el.clientHeight, false); r.outputColorSpace = THREE.SRGBColorSpace; el.prepend(r.domElement);
@@ -617,11 +632,11 @@ function prepararZoom3d() {
   el.addEventListener('pointerdown', e => { zoom3d.arrastando = true; zoom3d.x = e.clientX; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => { if (!zoom3d.arrastando) return; zoom3d.ry += (e.clientX - zoom3d.x) * .012; zoom3d.x = e.clientX; });
   el.addEventListener('pointerup', () => zoom3d.arrastando = false); el.addEventListener('pointercancel', () => zoom3d.arrastando = false);
-  const loop = () => { if (!zoom3d) return; if (zoom3d.boneco) zoom3d.boneco.rotation.y += (zoom3d.ry - zoom3d.boneco.rotation.y) * .18; zoom3d.r.render(zoom3d.s, zoom3d.c); requestAnimationFrame(loop); }; loop(); return zoom3d;
+  let anterior=performance.now();const loop = (agora=performance.now()) => { if (!zoom3d) return;const dt=Math.max(0,Math.min(.1,(agora-anterior)/1000));anterior=agora;if(!$('#zoomXodo').classList.contains('oculto')&&zoom3d.boneco){zoom3d.boneco.rotation.y += (zoom3d.ry - zoom3d.boneco.rotation.y) * .18;atualizarRostoZoom(zoom3d,dt);zoom3d.r.render(zoom3d.s,zoom3d.c);}requestAnimationFrame(loop); };new ResizeObserver(()=>enquadrarZoom(zoom3d)).observe(el);loop();return zoom3d;
 }
 function abrirZoom() {
-  const z = prepararZoom3d(); $('#zoomXodo').classList.remove('oculto'); z.r.setSize(Math.max(1, z.el.clientWidth), Math.max(1, z.el.clientHeight), false); z.c.aspect = Math.max(1, z.el.clientWidth) / Math.max(1, z.el.clientHeight); z.c.updateProjectionMatrix();      // 06/12: o visor era medido escondido (0×0) e abria vazio $('#zoomNome').textContent = X.nome; $('#zoomForma').textContent = `${FORMAS[X.forma].nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
-  if (z.boneco) z.s.remove(z.boneco); { const cE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); z.boneco = montarForma(X.forma, { ...FORMAS[X.forma], corpo: cE }); aplicarRoupas(z.boneco, cE, X.vestido); } z.s.add(z.boneco); z.ry = 0;
+  const z = prepararZoom3d(); $('#zoomXodo').classList.remove('oculto'); $('#zoomNome').textContent = X.nome; $('#zoomForma').textContent = `${FORMAS[X.forma].nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
+  if (z.boneco) {z.s.remove(z.boneco);z.boneco.userData.liberarN5?.();} { const cE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); z.boneco = montarForma(X.forma, { ...FORMAS[X.forma], corpo: cE }); aplicarRoupas(z.boneco, cE, X.vestido); } z.s.add(z.boneco); z.ry = 0;z.expr=null;atualizarRostoZoom(z,0);enquadrarZoom(z);
   const le=livrosEstado(),aprendidos=X.vocabulario.length+Object.keys(X.objetosUsados||{}).length+Object.keys(X.comidas||{}).length+Object.values(le.conhecimento).reduce((a,b)=>a+b,0),corpo=FORMAS[X.forma].corpo;
   $('#zoomDados').innerHTML = `<h3>Estado completo do ${esc(X.nome)}</h3>${barra('Maturidade',Math.min(100,ESTAGIOS.indexOf(X.estagio)*20+10),'#e7a9c3')}${barra('Inteligência',X.competencias.inteligencia||0,'#9fc6d4')}${barra('Conhecimento',Math.min(100,aprendidos/4),'#9fc6d4')}${barra('Integridade',X.competencias.integridade||0,'#9fd4b4')}${barra('Alegria',X.n.alegria,'#e8cf96')}${barra('Energia',X.n.energia,'#9fd4b4')}<h3>Corpo</h3><p class="dica">Tipo ${esc(corpo.tipo)} · tamanho ${corpo.tam} · ${[corpo.bracos?'braços':'',corpo.pes||corpo.pernas?'pernas/pés':'',corpo.rodas?'rodas':'',corpo.esteira?'esteiras':'',corpo.antena?'antena':''].filter(Boolean).join(' · ')||'corpo básico'}</p><h3>Alimentação</h3><p class="dica">Experimentou ${Object.keys(X.comidas||{}).length} tipos · peso ${Math.round(X.n.peso)} · inventário ${Object.values(X.inventarioComida||{}).reduce((a,b)=>a+b,0)} itens</p><h3>Conhecimento e memória</h3><div class="zoom-grade"><span><b>${X.vocabulario.length}</b> palavras</span><span><b>${le.lidos.length}</b> livros</span><span><b>${Object.keys(le.conhecimento).length}</b> assuntos</span><span><b>${X.diario.length}</b> memórias</span></div><p class="dica">${Object.entries(le.conhecimento).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')||'Ainda não incorporou livros de conhecimento.'}</p><p class="dica">Arraste o corpo para girar em 3D. O diário é o livro pessoal desta vida: registra experiências, descobertas e conhecimentos incorporados.</p>`;
   $('#bVoltarEvolucao').disabled = !(X.evolucoesAnteriores || []).length;
@@ -958,7 +973,7 @@ function renderPainel() {
       <p>${estadoEvolucao(X).texto}</p>
       <p class="dica">A forma exata do próximo estágio não é mostrada antes da evolução. Ela depende de como você cuidou, ensinou e brincou com o XODÓ.</p></div>
       ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}`;
-    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);montarMapaEvolucao(p,X);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
   } else if (abaAtual === 'diario') {
     p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
   } else if (abaAtual === 'objetos') {
