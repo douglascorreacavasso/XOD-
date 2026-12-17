@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { mat, caixa, cilindro, esfera, torno } from '/nucleo/pecas.js';
 import { CATALOGO, POR_ID } from './objetos.js';
 import { atualizarCamada, ativarMovel, transitorio, visibilidadeMovel, limparTransitorios, posicaoSalvaValida, planejarInstalacao } from './ambiente_v6.js';
+import { criarAnimadorPortal } from './animacao_porta_v6.js';
 
 export const SALA = { xmin: -330, xmax: 330, zmin: -230, zmax: 210 };     // onde ele pode andar
 // position e rotation do three.js são só de leitura: copia em vez de atribuir
@@ -260,8 +261,9 @@ export function criarQuarto(cena) {
     for(const [id,o] of objs){if(transitorio(id)){raiz.remove(o.grupo);objs.delete(id);continue;}const p=o.original;if(p){o.x=p.x;o.z=p.z;o.grupo.position.set(p.x,p.y,p.z);}o.durabilidade=100;o.quebrado=false;o.pendenciaV6=null;}
     aplicarProgressao(0);
   }
-  function abrirPortal(){return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y,ate=-Math.PI*.72;const q=t=>{const k=Math.min(1,(t-ini)/720),s=k*k*(3-2*k);portalFolha.rotation.y=de+(ate-de)*s;if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
-  function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y;const q=t=>{const k=Math.min(1,(t-ini)/650),s=k*k*(3-2*k);portalFolha.rotation.y=de*(1-s);if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
+  const animarFolha=criarAnimadorPortal({agora:()=>performance.now(),quadro:f=>requestAnimationFrame(f),ler:()=>portalFolha?.rotation.y||0,escrever:y=>{if(portalFolha)portalFolha.rotation.y=y;}});
+  function abrirPortal(){return portalFolha?animarFolha(-Math.PI*.72,720):Promise.resolve(false);}
+  function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return portalFolha?animarFolha(0,650):Promise.resolve(false);}
   let girando=false;function mostrarVortice(on){if(!vortice)return;vortice.visible=!!on;if(on&&!girando){girando=true;const q=()=>{if(!vortice.visible){girando=false;return;}vortice.rotation.z-=.035;requestAnimationFrame(q);};q();}}
   function mostrarAlavanca(on){if(alavanca)alavanca.visible=!!on;}
   function puxarAlavanca(){return new Promise(resolve=>{if(!alavanca)return resolve();alavanca.visible=true;const h=alavanca.userData.haste,ini=performance.now();const q=t=>{const k=Math.min(1,(t-ini)/900),ida=k<.45?k/.45:1-(k-.45)/.55;h.rotation.z=.55-1.1*Math.sin(Math.min(1,ida)*Math.PI/2);if(k<1)requestAnimationFrame(q);else{h.rotation.z=.55;resolve();}};requestAnimationFrame(q);});}

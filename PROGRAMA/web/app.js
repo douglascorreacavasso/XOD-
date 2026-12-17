@@ -761,9 +761,9 @@ async function atravessar(destino) {
   const dono=X,entradaId=destino.entradaId||RJ.novaEntrada(dono),t=PI.iniciar(porta,dono,entradaId);if(!t)return;
   porta.uiId++;porta.transitando=true;painelPorta('');porta.destino=destino;
   const valido=()=>PI.atual(porta,t,X)&&porta.transitando;
-  const falhar=(texto)=>{if(!valido())return;if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;dono.sessaoMundo={itens:{}};pos.set(PORTA_XZ.x-20,PORTA_XZ.z+95);falar(texto,'triste');salvarEstado();renderPainel();};
+  const falhar=(texto)=>{if(!valido())return;const atravessou=t.fase==='TRAVESSIA';if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;dono.sessaoMundo={itens:{}};if(atravessou&&t.aproximacao)pos.set(t.aproximacao.x,t.aproximacao.z);falar(texto,'triste');salvarEstado();renderPainel();};
   const entrar=async()=>{
-    if(!valido()||!PI.comecar(porta,t,X))return;
+    if(!valido()||!PI.comecar(porta,t,X))return;t.aproximacao={x:pos.x,z:pos.y};
     try{
       const gr=destino.sorteada&&RJ.primeiraViagemGratis(dono),preco=gr?0:destino.preco||0;
       if(preco){const r=RJ.pagarEntrada(dono,{entradaId,preco});if(!r.ok){falhar(r.texto);return;}t.reservada=true;salvarEstado();}
@@ -775,9 +775,8 @@ async function atravessar(destino) {
       else{const m=MUNDOS.find(q=>q.id===destino.id);if(m){await studioParaMundoDaPorta(m,valido);if(!valido())return;ok=!!visita;if(ok){h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);dono.habitat=h;registrar(dono,'Atravessou a porta para '+m.nome+'.');}}}
       if(!valido())return;if(!ok||!visita){falhar('Esse mundo não abriu. Entrada devolvida quando cobrada.');return;}
       RJ.lembrarMundo(dono,destino.id||destino.obj?.id||destino.nome,destino.nome);
-      if(gr)RJ.usarPrimeiraViagem(dono);if(t.reservada){RJ.finalizarEntrada(dono,entradaId,true);t.reservada=false;}
       if(modelo)modelo.scale.setScalar(1);quarto.mostrarVortice(false);porta.aberta=false;porta.perto=false;quarto.fecharPortal();colocarPortaDeVolta();
-      await fade(false);if(!valido())return;PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;salvarEstado();
+      await fade(false);if(!valido())return;if(gr)RJ.usarPrimeiraViagem(dono);PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;salvarEstado();
       if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
     }catch(e){falhar('Não consegui concluir a viagem: '+String(e?.message||e));}
   };
@@ -883,7 +882,7 @@ function painelHabitat(p) {
   p.querySelectorAll('[data-colocar]').forEach(b=>b.onclick=()=>{const id=h.inventario[+b.dataset.colocar],r=colocarMovel(h,id,'principal');if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   const entrarMundo=m=>{if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);X.sessaoMundo={itens:{}};h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);X.habitat=h;registrar(X,`Entrou no mundo ${m.nome}.`);falar(`A porta abriu para ${m.nome}!`,'surpreso');renderPainel();salvarEstado();studioParaMundoDaPorta(m);};
   p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min.`); if(b.dataset.mundoGratis==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m=MUNDOS.find(q=>q.id===b.dataset.mundoGratis); if(m)atravessar({id:m.id,nome:m.nome,studio:false,preco:0}); });
-  $('#habPortal').onclick=async()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`); if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
+  $('#habPortal').onclick=async()=>{if(visita)return msg('Ele está num mundo: primeiro volte pela porta.');if(porta.transitando||evoluindo||MV6.emServico(X)||X.estagio==='ovo')return; if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);const dono=X,id=++porta.uiId;if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();if(X!==dono||id!==porta.uiId||!porta.aberta||porta.transitando)return;quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
   $('#habPiso').onchange=e=>{const f=e.target.files?.[0];if(!f||f.size>1_400_000)return msg('Use uma imagem de até 1,4 MB.');const rd=new FileReader();rd.onload=()=>{h.decoracaoChao=String(rd.result);X.habitat=h;msg('Desenho do piso guardado.');};rd.readAsDataURL(f);};
 }
 

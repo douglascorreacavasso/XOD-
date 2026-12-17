@@ -108,3 +108,6 @@ Studio nativo -Z, t00 e laboratório já validados +X. Importador registra eixo,
 
 ## Rodada 35 — Travessia de ida com identidade
 Bloqueio de callbacks obsoletos, rota substituível, cancelamento em morte/reset, validação após awaits e carregamento remoto, estorno único, proteção de evolução durante viagem. 15000 verificações isoladas com regras reais de pagamento. Sintaxe do app verificada, sem execução DOM/servidor nesta rodada. A animação de ida e o fluxo de retorno precisam de novo teste integrado; não é homologação final.
+
+## Rodada 36 — Concorrência de animação e recuperação de ida
+Animação de dobradiça com token: abrir/fechar interrompe comando anterior. 1800 verificações em relógio controlado (300 sequências). Falha de rota mantém posição corrente, falha após travessia restaura último ponto de aproximação; confirmação de pagamento/primeira viagem só após fade e destino válido. Botão do habitat recebe proteção contra callbacks atrasados. Sintaxe conferida; teste integrado em navegador permanece pendente.
