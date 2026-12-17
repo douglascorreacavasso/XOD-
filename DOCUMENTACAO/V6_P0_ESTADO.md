@@ -114,3 +114,6 @@ Animação de dobradiça com token: abrir/fechar interrompe comando anterior. 18
 
 ## Rodada 37 — Auditoria corporal
 Validador executado nos 197 corpos reais. Corrigida divergência de montagem dos rotores entre N4 e jogo. Juntas do jogo limitadas e amortecidas. Relatório por corpo em v6_auditoria_corpos_37.json; contatos suspeitos não são automaticamente defeitos nem homologação.
+
+## Rodada 38 — Progressão persistente de mundos e lote
+Nível efetivo é o maior entre nível atual e nível confirmado naquele mundo no retorno físico. Sem alterar mundo durante a visita. 5 arquivos reais, 770 registros de índice conferidos contra árvore Studio; 2420 verificações de persistência. Auditoria completa por arquivo disponível no script; não declarar aprovação integral jogável.

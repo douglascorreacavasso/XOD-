@@ -1,0 +1,5450 @@
+{
+  "studioCommit": "a183770fa9eaa242886ed5da1d8c1837edbf078b",
+  "total": 770,
+  "indexApproved": 770,
+  "indexFailed": 0,
+  "filesActuallyRead": 5,
+  "roomRoundTrips": 400,
+  "worldRoundTrips": 400,
+  "checks": 2420,
+  "scope": "Índice e árvore integral; amostra de arquivos reais; lote completo JSON exige execução do script com checkout Studio.",
+  "actual": [
+    {
+      "id": "t00",
+      "kind": "world",
+      "pieces": 282,
+      "original": 282,
+      "low": 264,
+      "high": 282,
+      "reload": 282
+    },
+    {
+      "id": "v31island",
+      "kind": "world",
+      "pieces": 121,
+      "original": 121,
+      "low": 102,
+      "high": 121,
+      "reload": 121
+    },
+    {
+      "id": "m0_0",
+      "kind": "world",
+      "pieces": 112,
+      "original": 112,
+      "low": 96,
+      "high": 112,
+      "reload": 112
+    },
+    {
+      "id": "sala_0_0",
+      "kind": "room",
+      "pieces": 21,
+      "original": 21,
+      "low": 21,
+      "high": 21,
+      "reload": 21
+    },
+    {
+      "id": "sala_10_0",
+      "kind": "room",
+      "pieces": 40,
+      "original": 40,
+      "low": 40,
+      "high": 40,
+      "reload": 40
+    }
+  ],
+  "registry": [
+    {
+      "id": "t00",
+      "kind": "world",
+      "path": "mundos/t00.json",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "indexOK": true
+    },
+    {
+      "id": "t01",
+      "kind": "world",
+      "path": "mundos/t01.json",
+      "sha": "88c74e9261ac56c0cacabb04c8d91f335bdea2e0",
+      "indexOK": true
+    },
+    {
+      "id": "t02",
+      "kind": "world",
+      "path": "mundos/t02.json",
+      "sha": "85dba26b9e01697e85b2614343ee76daf7d1bd31",
+      "indexOK": true
+    },
+    {
+      "id": "t03",
+      "kind": "world",
+      "path": "mundos/t03.json",
+      "sha": "a30a03ef65fb83f191fb5fb84db25ea4a8e69e8b",
+      "indexOK": true
+    },
+    {
+      "id": "t04",
+      "kind": "world",
+      "path": "mundos/t04.json",
+      "sha": "a8b73a92bb883d4f81f9e261a43bd168dd29a6ac",
+      "indexOK": true
+    },
+    {
+      "id": "t05",
+      "kind": "world",
+      "path": "mundos/t05.json",
+      "sha": "bb19a349d18968e02dad5710e35fe5636c6c587f",
+      "indexOK": true
+    },
+    {
+      "id": "t06",
+      "kind": "world",
+      "path": "mundos/t06.json",
+      "sha": "bc91d21659f69dabb41e035bd8c3886df7f58125",
+      "indexOK": true
+    },
+    {
+      "id": "t07",
+      "kind": "world",
+      "path": "mundos/t07.json",
+      "sha": "d887fad2940cd7c4b1e862a1b81b1f9e641938a2",
+      "indexOK": true
+    },
+    {
+      "id": "t08",
+      "kind": "world",
+      "path": "mundos/t08.json",
+      "sha": "1f7c98813b45b78817b8c666176edc97af3af006",
+      "indexOK": true
+    },
+    {
+      "id": "t09",
+      "kind": "world",
+      "path": "mundos/t09.json",
+      "sha": "6b891b716ef9b558647236790b47bdbec002f4b8",
+      "indexOK": true
+    },
+    {
+      "id": "t10",
+      "kind": "world",
+      "path": "mundos/t10.json",
+      "sha": "9079b2cf3d62e2d7fb65a8a636eecf2f3fee246a",
+      "indexOK": true
+    },
+    {
+      "id": "t11",
+      "kind": "world",
+      "path": "mundos/t11.json",
+      "sha": "9c96912c5822354b9e3b2700b412be789380195d",
+      "indexOK": true
+    },
+    {
+      "id": "t12",
+      "kind": "world",
+      "path": "mundos/t12.json",
+      "sha": "4144fc5f1b3bf7904b7cd001f2e4c9c96f9eb9bb",
+      "indexOK": true
+    },
+    {
+      "id": "t13",
+      "kind": "world",
+      "path": "mundos/t13.json",
+      "sha": "6ff8802592ae9cb7a8af501e5d93ff2d9fadcf79",
+      "indexOK": true
+    },
+    {
+      "id": "t14",
+      "kind": "world",
+      "path": "mundos/t14.json",
+      "sha": "797ff339f10802adb8d5fe6df7c7b1db43605566",
+      "indexOK": true
+    },
+    {
+      "id": "t15",
+      "kind": "world",
+      "path": "mundos/t15.json",
+      "sha": "088edc3891eeba542be3dacc12fb7bb4e324a5f6",
+      "indexOK": true
+    },
+    {
+      "id": "t16",
+      "kind": "world",
+      "path": "mundos/t16.json",
+      "sha": "d0fc6c625ad39859aab092ec207aec047e3292e1",
+      "indexOK": true
+    },
+    {
+      "id": "t17",
+      "kind": "world",
+      "path": "mundos/t17.json",
+      "sha": "2a8b519561d617ab57c1a970bf84c66e83410847",
+      "indexOK": true
+    },
+    {
+      "id": "t18",
+      "kind": "world",
+      "path": "mundos/t18.json",
+      "sha": "61aba132498ea07739a72c0333dd818a49709b87",
+      "indexOK": true
+    },
+    {
+      "id": "t19",
+      "kind": "world",
+      "path": "mundos/t19.json",
+      "sha": "7da198f26b5046a96814d20ddf35c56907f164a5",
+      "indexOK": true
+    },
+    {
+      "id": "t20",
+      "kind": "world",
+      "path": "mundos/t20.json",
+      "sha": "02fff8c92398d31c48a63e74a0fe8a2f37a772a5",
+      "indexOK": true
+    },
+    {
+      "id": "t21",
+      "kind": "world",
+      "path": "mundos/t21.json",
+      "sha": "f9caf7e66b3c964ddcda8dba1372a0112386da7b",
+      "indexOK": true
+    },
+    {
+      "id": "t22",
+      "kind": "world",
+      "path": "mundos/t22.json",
+      "sha": "b3a73d5e30f7dce38bf8030d8f92109f4a33116e",
+      "indexOK": true
+    },
+    {
+      "id": "t23",
+      "kind": "world",
+      "path": "mundos/t23.json",
+      "sha": "3da3d6588dbdeecc6adc7736038899257bd7989b",
+      "indexOK": true
+    },
+    {
+      "id": "t24",
+      "kind": "world",
+      "path": "mundos/t24.json",
+      "sha": "b50c0dbe59b61215def27f61192911a33e6c9d00",
+      "indexOK": true
+    },
+    {
+      "id": "t25",
+      "kind": "world",
+      "path": "mundos/t25.json",
+      "sha": "7dfc75bdb6039d857892152444a97c77e65c1ec8",
+      "indexOK": true
+    },
+    {
+      "id": "t26",
+      "kind": "world",
+      "path": "mundos/t26.json",
+      "sha": "2a3ade23c2ffb7d7db16e5ca510b73d65ba9b82f",
+      "indexOK": true
+    },
+    {
+      "id": "t27",
+      "kind": "world",
+      "path": "mundos/t27.json",
+      "sha": "037631fb490790eae6715b6bd908a41b8c5073ed",
+      "indexOK": true
+    },
+    {
+      "id": "t28",
+      "kind": "world",
+      "path": "mundos/t28.json",
+      "sha": "0d689a0dde1c071625f41fa52c0281cc55045b35",
+      "indexOK": true
+    },
+    {
+      "id": "t29",
+      "kind": "world",
+      "path": "mundos/t29.json",
+      "sha": "cb73506a0212c4ec2e7ace2be31236c6210cde62",
+      "indexOK": true
+    },
+    {
+      "id": "t30",
+      "kind": "world",
+      "path": "mundos/t30.json",
+      "sha": "94878e8e66d3d06b56ec36cbd780317b24c57c5a",
+      "indexOK": true
+    },
+    {
+      "id": "t31",
+      "kind": "world",
+      "path": "mundos/t31.json",
+      "sha": "ceb983aab65e24e8c09c36130244d68f75ba1ba8",
+      "indexOK": true
+    },
+    {
+      "id": "t32",
+      "kind": "world",
+      "path": "mundos/t32.json",
+      "sha": "1cb98465a22107fbe9285632e8e4a1c413f6f40f",
+      "indexOK": true
+    },
+    {
+      "id": "t33",
+      "kind": "world",
+      "path": "mundos/t33.json",
+      "sha": "038b5afcbee1ce0277989f2e297a3900ee5d2d37",
+      "indexOK": true
+    },
+    {
+      "id": "t34",
+      "kind": "world",
+      "path": "mundos/t34.json",
+      "sha": "b41cde2a5ab5dea593fff1007090d83d09856ed8",
+      "indexOK": true
+    },
+    {
+      "id": "t35",
+      "kind": "world",
+      "path": "mundos/t35.json",
+      "sha": "d76dc3bcdda3c2098bb1fa7551c59932e5da5d15",
+      "indexOK": true
+    },
+    {
+      "id": "t36",
+      "kind": "world",
+      "path": "mundos/t36.json",
+      "sha": "9ab2c550f41601c3a6b2673352c444210a119333",
+      "indexOK": true
+    },
+    {
+      "id": "t37",
+      "kind": "world",
+      "path": "mundos/t37.json",
+      "sha": "8411256c28733c7a37a991fa511e2a07eb000eb2",
+      "indexOK": true
+    },
+    {
+      "id": "t38",
+      "kind": "world",
+      "path": "mundos/t38.json",
+      "sha": "5f4a59d882341670a39c123a698a6368317a7478",
+      "indexOK": true
+    },
+    {
+      "id": "t39",
+      "kind": "world",
+      "path": "mundos/t39.json",
+      "sha": "91ff64e0ee9a071efe9b1d74eccb273e45cdd5dc",
+      "indexOK": true
+    },
+    {
+      "id": "t40",
+      "kind": "world",
+      "path": "mundos/t40.json",
+      "sha": "4180f8ee8e64b849ef135b48a6863ba5643d68b8",
+      "indexOK": true
+    },
+    {
+      "id": "t41",
+      "kind": "world",
+      "path": "mundos/t41.json",
+      "sha": "3e8ac1af80d48dadcc4e27199b4859b52e3e0731",
+      "indexOK": true
+    },
+    {
+      "id": "t42",
+      "kind": "world",
+      "path": "mundos/t42.json",
+      "sha": "85f6434dcb913461507d40b3908c1a4da199563c",
+      "indexOK": true
+    },
+    {
+      "id": "t43",
+      "kind": "world",
+      "path": "mundos/t43.json",
+      "sha": "49dd45c4b47a0e304bbf879908b9f7177bbb4312",
+      "indexOK": true
+    },
+    {
+      "id": "t44",
+      "kind": "world",
+      "path": "mundos/t44.json",
+      "sha": "c4befd3781c2682b44a4d5022ad8172e7c3f2741",
+      "indexOK": true
+    },
+    {
+      "id": "t45",
+      "kind": "world",
+      "path": "mundos/t45.json",
+      "sha": "f1b2f15f2596496cdf7745d7a2848f750af24fbf",
+      "indexOK": true
+    },
+    {
+      "id": "t46",
+      "kind": "world",
+      "path": "mundos/t46.json",
+      "sha": "c410202cf821fa8718469464eb69a08e884cd179",
+      "indexOK": true
+    },
+    {
+      "id": "t47",
+      "kind": "world",
+      "path": "mundos/t47.json",
+      "sha": "d3aa368061f0caca8976250de169f5ac7e72a8ea",
+      "indexOK": true
+    },
+    {
+      "id": "t48",
+      "kind": "world",
+      "path": "mundos/t48.json",
+      "sha": "c8015d644a5b2ac08fac8e4b5a208f5279b5f2c3",
+      "indexOK": true
+    },
+    {
+      "id": "t49",
+      "kind": "world",
+      "path": "mundos/t49.json",
+      "sha": "e7f835a27ca41761bb9a8eecc5f32abb2f770701",
+      "indexOK": true
+    },
+    {
+      "id": "t50",
+      "kind": "world",
+      "path": "mundos/t50.json",
+      "sha": "b7f9a660f536c9ec8b23a4db57f6f4d26d897209",
+      "indexOK": true
+    },
+    {
+      "id": "t51",
+      "kind": "world",
+      "path": "mundos/t51.json",
+      "sha": "884aede10976245e2d8c6032594506466dfdc9a7",
+      "indexOK": true
+    },
+    {
+      "id": "t52",
+      "kind": "world",
+      "path": "mundos/t52.json",
+      "sha": "2c85dbd08530f1ea6b9f9d49a5c5ce62b793153b",
+      "indexOK": true
+    },
+    {
+      "id": "t53",
+      "kind": "world",
+      "path": "mundos/t53.json",
+      "sha": "61b476e6a7106157a27a4a669825dbeb125e9f0c",
+      "indexOK": true
+    },
+    {
+      "id": "t54",
+      "kind": "world",
+      "path": "mundos/t54.json",
+      "sha": "7ca42acf262e6472c4933f2e0328812d1dfba7da",
+      "indexOK": true
+    },
+    {
+      "id": "t55",
+      "kind": "world",
+      "path": "mundos/t55.json",
+      "sha": "c891b9e8f547d00ccc4f47e07e004e223ceef6d6",
+      "indexOK": true
+    },
+    {
+      "id": "t56",
+      "kind": "world",
+      "path": "mundos/t56.json",
+      "sha": "8a1798d43d89c15dc888a3342857df95242c81a4",
+      "indexOK": true
+    },
+    {
+      "id": "t57",
+      "kind": "world",
+      "path": "mundos/t57.json",
+      "sha": "8f8fe9f531860a81a3f2b444969d5a7ae23bbf06",
+      "indexOK": true
+    },
+    {
+      "id": "t58",
+      "kind": "world",
+      "path": "mundos/t58.json",
+      "sha": "cafa527056962edcce8772ad5d7c9ff7ee02030f",
+      "indexOK": true
+    },
+    {
+      "id": "t59",
+      "kind": "world",
+      "path": "mundos/t59.json",
+      "sha": "f178f87c4c0d34d959c5b5b9c5d6e61386649022",
+      "indexOK": true
+    },
+    {
+      "id": "v31island",
+      "kind": "world",
+      "path": "mundos/v31island.json",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e",
+      "indexOK": true
+    },
+    {
+      "id": "v23world1",
+      "kind": "world",
+      "path": "mundos/v23world1.json",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "indexOK": true
+    },
+    {
+      "id": "v23world3",
+      "kind": "world",
+      "path": "mundos/v23world3.json",
+      "sha": "e687d6f83a3093c9304a411c3f4fc900d73974f1",
+      "indexOK": true
+    },
+    {
+      "id": "m0_0",
+      "kind": "world",
+      "path": "mundos/m0_0.json",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "indexOK": true
+    },
+    {
+      "id": "m0_1",
+      "kind": "world",
+      "path": "mundos/m0_1.json",
+      "sha": "a0a838f85635f409ce262b302e4d59a384082cd3",
+      "indexOK": true
+    },
+    {
+      "id": "m0_2",
+      "kind": "world",
+      "path": "mundos/m0_2.json",
+      "sha": "6cc35eccd41820f22e0cdc49ca0ba9be33d0db50",
+      "indexOK": true
+    },
+    {
+      "id": "m0_3",
+      "kind": "world",
+      "path": "mundos/m0_3.json",
+      "sha": "bcac24669c55da854cb3e2a78581f9189d2c15d6",
+      "indexOK": true
+    },
+    {
+      "id": "m0_4",
+      "kind": "world",
+      "path": "mundos/m0_4.json",
+      "sha": "6a996663acc8a16da9f21a969507658bf3fb0aa8",
+      "indexOK": true
+    },
+    {
+      "id": "m1_0",
+      "kind": "world",
+      "path": "mundos/m1_0.json",
+      "sha": "c2ee50565401da8ee8b3efc23ea548dd603ac05a",
+      "indexOK": true
+    },
+    {
+      "id": "m1_1",
+      "kind": "world",
+      "path": "mundos/m1_1.json",
+      "sha": "7c59e5fe9355519e701b55525ad2ce7825e72f9f",
+      "indexOK": true
+    },
+    {
+      "id": "m1_2",
+      "kind": "world",
+      "path": "mundos/m1_2.json",
+      "sha": "b4dcf3c9c64b10ecef3c848c06fb7f3261920bd9",
+      "indexOK": true
+    },
+    {
+      "id": "m1_3",
+      "kind": "world",
+      "path": "mundos/m1_3.json",
+      "sha": "db579e1ff5fb465fd1ae7c074222689285ec7b54",
+      "indexOK": true
+    },
+    {
+      "id": "m1_4",
+      "kind": "world",
+      "path": "mundos/m1_4.json",
+      "sha": "2439c359fa3a9492b3762d69f925435d89336f4f",
+      "indexOK": true
+    },
+    {
+      "id": "m2_0",
+      "kind": "world",
+      "path": "mundos/m2_0.json",
+      "sha": "6167a83baf3060e26759f813b6552aa9769ab174",
+      "indexOK": true
+    },
+    {
+      "id": "m2_1",
+      "kind": "world",
+      "path": "mundos/m2_1.json",
+      "sha": "d3b9803a7374e9b4bd17423a98eb7450e0cf0c4a",
+      "indexOK": true
+    },
+    {
+      "id": "m2_2",
+      "kind": "world",
+      "path": "mundos/m2_2.json",
+      "sha": "2cd255cafbad30c1f390a68e452282d7e8ff54f8",
+      "indexOK": true
+    },
+    {
+      "id": "m2_3",
+      "kind": "world",
+      "path": "mundos/m2_3.json",
+      "sha": "b9f30fdc99fff21d623bdf611a414a6433fcd7f5",
+      "indexOK": true
+    },
+    {
+      "id": "m2_4",
+      "kind": "world",
+      "path": "mundos/m2_4.json",
+      "sha": "391fad9ab5e33fcd9285ee83b8dd5c78bcb2d017",
+      "indexOK": true
+    },
+    {
+      "id": "m3_0",
+      "kind": "world",
+      "path": "mundos/m3_0.json",
+      "sha": "4e52efadff93de60a15690ab6ea7f7748ae93218",
+      "indexOK": true
+    },
+    {
+      "id": "m3_1",
+      "kind": "world",
+      "path": "mundos/m3_1.json",
+      "sha": "44d95a3c4ac6efb9609d78c860cb55a6ab3876bd",
+      "indexOK": true
+    },
+    {
+      "id": "m3_2",
+      "kind": "world",
+      "path": "mundos/m3_2.json",
+      "sha": "db12945e524250f96984235ed8f68c965ca1928c",
+      "indexOK": true
+    },
+    {
+      "id": "m3_3",
+      "kind": "world",
+      "path": "mundos/m3_3.json",
+      "sha": "aff08fe7cc64e7d992a2c9e796830291b4d61e38",
+      "indexOK": true
+    },
+    {
+      "id": "m3_4",
+      "kind": "world",
+      "path": "mundos/m3_4.json",
+      "sha": "60f70eba736f38230113efa425dcbccc8b8f4967",
+      "indexOK": true
+    },
+    {
+      "id": "m4_0",
+      "kind": "world",
+      "path": "mundos/m4_0.json",
+      "sha": "726f8e00202543ae7fec414ad492b2d8fcaf522c",
+      "indexOK": true
+    },
+    {
+      "id": "m4_1",
+      "kind": "world",
+      "path": "mundos/m4_1.json",
+      "sha": "3f3406994ae0929e2a014a3ac5a779724c44c739",
+      "indexOK": true
+    },
+    {
+      "id": "m4_2",
+      "kind": "world",
+      "path": "mundos/m4_2.json",
+      "sha": "4bf4753aba1e8fd74ed809f7b0526df35aa618fc",
+      "indexOK": true
+    },
+    {
+      "id": "m4_3",
+      "kind": "world",
+      "path": "mundos/m4_3.json",
+      "sha": "2e023cdd6d3a407ff8fafa02fa2fbea1aff17f39",
+      "indexOK": true
+    },
+    {
+      "id": "m4_4",
+      "kind": "world",
+      "path": "mundos/m4_4.json",
+      "sha": "454ef61716f1a80d8de24dda4caf4be75302595f",
+      "indexOK": true
+    },
+    {
+      "id": "m5_0",
+      "kind": "world",
+      "path": "mundos/m5_0.json",
+      "sha": "1f9777e8db5a85370f843cb6541d8f0b646be9e0",
+      "indexOK": true
+    },
+    {
+      "id": "m5_1",
+      "kind": "world",
+      "path": "mundos/m5_1.json",
+      "sha": "50c2602484626e33f23af43a25ca007357ce69d7",
+      "indexOK": true
+    },
+    {
+      "id": "m5_2",
+      "kind": "world",
+      "path": "mundos/m5_2.json",
+      "sha": "7cf5cc9afdd8ca17345e128dcffd1776e44061a4",
+      "indexOK": true
+    },
+    {
+      "id": "m5_3",
+      "kind": "world",
+      "path": "mundos/m5_3.json",
+      "sha": "7f69387800158428c759a7b1e4a01eeaa5f88589",
+      "indexOK": true
+    },
+    {
+      "id": "m5_4",
+      "kind": "world",
+      "path": "mundos/m5_4.json",
+      "sha": "9b93f9f90bf42a105ca828bc76417de64e21f8ad",
+      "indexOK": true
+    },
+    {
+      "id": "m6_0",
+      "kind": "world",
+      "path": "mundos/m6_0.json",
+      "sha": "37f09945d6f3ec3e32db8ffcad6dc265cb299678",
+      "indexOK": true
+    },
+    {
+      "id": "m6_1",
+      "kind": "world",
+      "path": "mundos/m6_1.json",
+      "sha": "cc23c2bad05bbee4a43bbbdfd218df825d82851d",
+      "indexOK": true
+    },
+    {
+      "id": "m6_2",
+      "kind": "world",
+      "path": "mundos/m6_2.json",
+      "sha": "71c91994629435df5a783f19019d81fbab7bd628",
+      "indexOK": true
+    },
+    {
+      "id": "m6_3",
+      "kind": "world",
+      "path": "mundos/m6_3.json",
+      "sha": "f1b2a15409235c2fa2960dc0d780e5fb9ebdb073",
+      "indexOK": true
+    },
+    {
+      "id": "m6_4",
+      "kind": "world",
+      "path": "mundos/m6_4.json",
+      "sha": "1cb7b1383d7a16b11af0759afe82563d1f59ea9d",
+      "indexOK": true
+    },
+    {
+      "id": "m7_0",
+      "kind": "world",
+      "path": "mundos/m7_0.json",
+      "sha": "044663d9eb39eaefe2187558087f07ecda6b5c4d",
+      "indexOK": true
+    },
+    {
+      "id": "m7_1",
+      "kind": "world",
+      "path": "mundos/m7_1.json",
+      "sha": "bd807c6030b6a68e3a5eeb34ee741b9e4c6f6056",
+      "indexOK": true
+    },
+    {
+      "id": "m7_2",
+      "kind": "world",
+      "path": "mundos/m7_2.json",
+      "sha": "68b16f8182d2ac6d54575008c89d56cef895f7dc",
+      "indexOK": true
+    },
+    {
+      "id": "m7_3",
+      "kind": "world",
+      "path": "mundos/m7_3.json",
+      "sha": "33ae7a80ac9b5e83b5bb4415c8803fc52a2fe7a3",
+      "indexOK": true
+    },
+    {
+      "id": "m7_4",
+      "kind": "world",
+      "path": "mundos/m7_4.json",
+      "sha": "b5fddbee6e3a75678dd2b4230530d7ab0ed8f608",
+      "indexOK": true
+    },
+    {
+      "id": "m8_0",
+      "kind": "world",
+      "path": "mundos/m8_0.json",
+      "sha": "51a56ea9cf84856197b998a8b9c69da3d359b7cc",
+      "indexOK": true
+    },
+    {
+      "id": "m8_1",
+      "kind": "world",
+      "path": "mundos/m8_1.json",
+      "sha": "dd374f1e15ec7cc915b595857f824a521211f320",
+      "indexOK": true
+    },
+    {
+      "id": "m8_2",
+      "kind": "world",
+      "path": "mundos/m8_2.json",
+      "sha": "58401073ee595ea68cbd40610ab0738cbeb77fe2",
+      "indexOK": true
+    },
+    {
+      "id": "m8_3",
+      "kind": "world",
+      "path": "mundos/m8_3.json",
+      "sha": "653fc1eca9fec449fd82e22349a24e2bf67487be",
+      "indexOK": true
+    },
+    {
+      "id": "m8_4",
+      "kind": "world",
+      "path": "mundos/m8_4.json",
+      "sha": "4035ac5f87bc8824cd0b034dc678686f7f80c77f",
+      "indexOK": true
+    },
+    {
+      "id": "m9_0",
+      "kind": "world",
+      "path": "mundos/m9_0.json",
+      "sha": "33f75c9a5646f1e507b9a57127a82e1cf874f61c",
+      "indexOK": true
+    },
+    {
+      "id": "m9_1",
+      "kind": "world",
+      "path": "mundos/m9_1.json",
+      "sha": "4ce9b541cfbb54bf210af6c4dcecfb1a8be0b637",
+      "indexOK": true
+    },
+    {
+      "id": "m9_2",
+      "kind": "world",
+      "path": "mundos/m9_2.json",
+      "sha": "a51530a8f8e96018e2e9567cc8af1f51bc94972e",
+      "indexOK": true
+    },
+    {
+      "id": "m9_3",
+      "kind": "world",
+      "path": "mundos/m9_3.json",
+      "sha": "fbbb10371671df4e8f7db992ef4c35e4552c3f12",
+      "indexOK": true
+    },
+    {
+      "id": "m9_4",
+      "kind": "world",
+      "path": "mundos/m9_4.json",
+      "sha": "02b0d8416330b73affcc0d8689f069c56017f820",
+      "indexOK": true
+    },
+    {
+      "id": "m10_0",
+      "kind": "world",
+      "path": "mundos/m10_0.json",
+      "sha": "3dc84e253c3b1fa227f7d1358a5aa4e42f7fb68d",
+      "indexOK": true
+    },
+    {
+      "id": "m10_1",
+      "kind": "world",
+      "path": "mundos/m10_1.json",
+      "sha": "04bcf39aecefc21ea0d1d1c241e8dc89d7e4f558",
+      "indexOK": true
+    },
+    {
+      "id": "m10_2",
+      "kind": "world",
+      "path": "mundos/m10_2.json",
+      "sha": "286de34d2959beaa03a0414d50483db091776e1c",
+      "indexOK": true
+    },
+    {
+      "id": "m10_3",
+      "kind": "world",
+      "path": "mundos/m10_3.json",
+      "sha": "733f0023f6ce23654fb6bc02bf79c1e8f82d0a41",
+      "indexOK": true
+    },
+    {
+      "id": "m10_4",
+      "kind": "world",
+      "path": "mundos/m10_4.json",
+      "sha": "5c66824450e7eaaf04528ad7aa01b3b7f7815057",
+      "indexOK": true
+    },
+    {
+      "id": "m11_0",
+      "kind": "world",
+      "path": "mundos/m11_0.json",
+      "sha": "adcffa5085300707de7bc495a521e198fbb56a2e",
+      "indexOK": true
+    },
+    {
+      "id": "m11_1",
+      "kind": "world",
+      "path": "mundos/m11_1.json",
+      "sha": "afe548029222f6ab6c1d9bd6eb3839fad71da987",
+      "indexOK": true
+    },
+    {
+      "id": "m11_2",
+      "kind": "world",
+      "path": "mundos/m11_2.json",
+      "sha": "fcb49c8bc3dc7e84aee022f7c6ab51943943edce",
+      "indexOK": true
+    },
+    {
+      "id": "m11_3",
+      "kind": "world",
+      "path": "mundos/m11_3.json",
+      "sha": "2a584f015caf5501a687929c69157cf01259778f",
+      "indexOK": true
+    },
+    {
+      "id": "m11_4",
+      "kind": "world",
+      "path": "mundos/m11_4.json",
+      "sha": "e0be99773dd7f9cdc3b82c2196fa50d3c1bc0e34",
+      "indexOK": true
+    },
+    {
+      "id": "m12_0",
+      "kind": "world",
+      "path": "mundos/m12_0.json",
+      "sha": "adee958e3a01cdf42600943cb91a61b4c19c69ce",
+      "indexOK": true
+    },
+    {
+      "id": "m12_1",
+      "kind": "world",
+      "path": "mundos/m12_1.json",
+      "sha": "143103d5a5b361c2830043edaeb1b75160ced207",
+      "indexOK": true
+    },
+    {
+      "id": "m12_2",
+      "kind": "world",
+      "path": "mundos/m12_2.json",
+      "sha": "90d1ca634bcbe2b2ce5ba3eb319745c3d7f120d0",
+      "indexOK": true
+    },
+    {
+      "id": "m12_3",
+      "kind": "world",
+      "path": "mundos/m12_3.json",
+      "sha": "ed79ac4b10ac89f3d2ad83d2708d8db170b8d316",
+      "indexOK": true
+    },
+    {
+      "id": "m12_4",
+      "kind": "world",
+      "path": "mundos/m12_4.json",
+      "sha": "7c51501fc605cd8ef690400d80dd9e15493eb570",
+      "indexOK": true
+    },
+    {
+      "id": "m13_0",
+      "kind": "world",
+      "path": "mundos/m13_0.json",
+      "sha": "c25796ea4e7de47a519164ba6010db4f81c87735",
+      "indexOK": true
+    },
+    {
+      "id": "m13_1",
+      "kind": "world",
+      "path": "mundos/m13_1.json",
+      "sha": "db6664a64c6c4aeb0135af6e92cf2cda30dda6ae",
+      "indexOK": true
+    },
+    {
+      "id": "m13_2",
+      "kind": "world",
+      "path": "mundos/m13_2.json",
+      "sha": "31c9b88f6a172a30e9950354fdb098bb600bfe38",
+      "indexOK": true
+    },
+    {
+      "id": "m13_3",
+      "kind": "world",
+      "path": "mundos/m13_3.json",
+      "sha": "a014ffc298902b285f873162d707ea39de5904f7",
+      "indexOK": true
+    },
+    {
+      "id": "m13_4",
+      "kind": "world",
+      "path": "mundos/m13_4.json",
+      "sha": "d468d4bdc66e9397170107ce44013eb8c06efb1f",
+      "indexOK": true
+    },
+    {
+      "id": "m14_0",
+      "kind": "world",
+      "path": "mundos/m14_0.json",
+      "sha": "3196fba2891a3c2f2daa3f55e12505b8f41e682a",
+      "indexOK": true
+    },
+    {
+      "id": "m14_1",
+      "kind": "world",
+      "path": "mundos/m14_1.json",
+      "sha": "1c0b3721ee711ef3650cc02b5e0d829641650d04",
+      "indexOK": true
+    },
+    {
+      "id": "m14_2",
+      "kind": "world",
+      "path": "mundos/m14_2.json",
+      "sha": "b2f3d28912509126f184cdbfcee9d0e80cafccaa",
+      "indexOK": true
+    },
+    {
+      "id": "m14_3",
+      "kind": "world",
+      "path": "mundos/m14_3.json",
+      "sha": "18834e2788954edfdb51ca689644ddbd8382c203",
+      "indexOK": true
+    },
+    {
+      "id": "m14_4",
+      "kind": "world",
+      "path": "mundos/m14_4.json",
+      "sha": "4033539d2c70049bf1c55163fa2990c8893e10e0",
+      "indexOK": true
+    },
+    {
+      "id": "m15_0",
+      "kind": "world",
+      "path": "mundos/m15_0.json",
+      "sha": "eda40f8a8b24f0432329e481ad335a903499fdcf",
+      "indexOK": true
+    },
+    {
+      "id": "m15_1",
+      "kind": "world",
+      "path": "mundos/m15_1.json",
+      "sha": "bc3d35935d7776021881c9462b5c0506bf73d8a6",
+      "indexOK": true
+    },
+    {
+      "id": "m15_2",
+      "kind": "world",
+      "path": "mundos/m15_2.json",
+      "sha": "6a7951c77783c2af6e858717c4ebc76a965ebc9b",
+      "indexOK": true
+    },
+    {
+      "id": "m15_3",
+      "kind": "world",
+      "path": "mundos/m15_3.json",
+      "sha": "1fc3c2d6fd9489a6539450032483318df639c6d5",
+      "indexOK": true
+    },
+    {
+      "id": "m15_4",
+      "kind": "world",
+      "path": "mundos/m15_4.json",
+      "sha": "6ee4c9d442e544aa3a53643f13786eb226271f19",
+      "indexOK": true
+    },
+    {
+      "id": "m16_0",
+      "kind": "world",
+      "path": "mundos/m16_0.json",
+      "sha": "07adf527846db2b9122925b867627da3c6574a53",
+      "indexOK": true
+    },
+    {
+      "id": "m16_1",
+      "kind": "world",
+      "path": "mundos/m16_1.json",
+      "sha": "20cbd01ffb688cf94c67a086d022ed24d52378f2",
+      "indexOK": true
+    },
+    {
+      "id": "m16_2",
+      "kind": "world",
+      "path": "mundos/m16_2.json",
+      "sha": "a2382f7bbeff57216cc373489c6a79baf5a8fd7c",
+      "indexOK": true
+    },
+    {
+      "id": "m16_3",
+      "kind": "world",
+      "path": "mundos/m16_3.json",
+      "sha": "f9d68aad454b270e1384c51df4dead8764470429",
+      "indexOK": true
+    },
+    {
+      "id": "m16_4",
+      "kind": "world",
+      "path": "mundos/m16_4.json",
+      "sha": "da724d8870d7993035db4374f4d35263d465d10a",
+      "indexOK": true
+    },
+    {
+      "id": "m17_0",
+      "kind": "world",
+      "path": "mundos/m17_0.json",
+      "sha": "5109d6b7b6db447cd3d9c0415a0526e9944a8644",
+      "indexOK": true
+    },
+    {
+      "id": "m17_1",
+      "kind": "world",
+      "path": "mundos/m17_1.json",
+      "sha": "65b2784ee71ab3f1bd8e3af9cb99819b8edc9928",
+      "indexOK": true
+    },
+    {
+      "id": "m17_2",
+      "kind": "world",
+      "path": "mundos/m17_2.json",
+      "sha": "1196a3ab9d01b44580b9d8dd306b276b5df50ce3",
+      "indexOK": true
+    },
+    {
+      "id": "m17_3",
+      "kind": "world",
+      "path": "mundos/m17_3.json",
+      "sha": "282b42eec485a3a1104d8afe0a7da632a46e9dde",
+      "indexOK": true
+    },
+    {
+      "id": "m17_4",
+      "kind": "world",
+      "path": "mundos/m17_4.json",
+      "sha": "3732698e09c1c36b416ccdce4b3d0080b90a4e54",
+      "indexOK": true
+    },
+    {
+      "id": "m18_0",
+      "kind": "world",
+      "path": "mundos/m18_0.json",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "indexOK": true
+    },
+    {
+      "id": "m18_1",
+      "kind": "world",
+      "path": "mundos/m18_1.json",
+      "sha": "b7b35492ea84c1429282f12e52f6080b1b63ee44",
+      "indexOK": true
+    },
+    {
+      "id": "m18_2",
+      "kind": "world",
+      "path": "mundos/m18_2.json",
+      "sha": "fc4e02ccbc4e1a8b6d607262d4502782aed41a2a",
+      "indexOK": true
+    },
+    {
+      "id": "m18_3",
+      "kind": "world",
+      "path": "mundos/m18_3.json",
+      "sha": "8603cca24a85b2d51802528a0cc20cd1f955fc0c",
+      "indexOK": true
+    },
+    {
+      "id": "m18_4",
+      "kind": "world",
+      "path": "mundos/m18_4.json",
+      "sha": "542b18dba3433838a2221513924f94cac2ad577b",
+      "indexOK": true
+    },
+    {
+      "id": "m19_0",
+      "kind": "world",
+      "path": "mundos/m19_0.json",
+      "sha": "b4c8fdaec48eda3ae8cdff6ee737b7ae5409aa91",
+      "indexOK": true
+    },
+    {
+      "id": "m19_1",
+      "kind": "world",
+      "path": "mundos/m19_1.json",
+      "sha": "6d1513531691b9bd216b34464a4fdb5bc102e4ca",
+      "indexOK": true
+    },
+    {
+      "id": "m19_2",
+      "kind": "world",
+      "path": "mundos/m19_2.json",
+      "sha": "9fccfe04aaf076727951575b4b2f0e15453a072f",
+      "indexOK": true
+    },
+    {
+      "id": "m19_3",
+      "kind": "world",
+      "path": "mundos/m19_3.json",
+      "sha": "fddb9f7af991d0ffbf093fbbf33cfe2052ce1ff8",
+      "indexOK": true
+    },
+    {
+      "id": "m19_4",
+      "kind": "world",
+      "path": "mundos/m19_4.json",
+      "sha": "8aab9e8d3bacd23491b5b6b38f7a92012abf1cfd",
+      "indexOK": true
+    },
+    {
+      "id": "m20_0",
+      "kind": "world",
+      "path": "mundos/m20_0.json",
+      "sha": "d75ad49d059eaa6b5a0dc269c9cef069cf48d754",
+      "indexOK": true
+    },
+    {
+      "id": "m20_1",
+      "kind": "world",
+      "path": "mundos/m20_1.json",
+      "sha": "2b8d6343d246c96fb145b92518bf945951c374a8",
+      "indexOK": true
+    },
+    {
+      "id": "m20_2",
+      "kind": "world",
+      "path": "mundos/m20_2.json",
+      "sha": "9125ee63fe0cbc4d306716f5efea87c398462912",
+      "indexOK": true
+    },
+    {
+      "id": "m20_3",
+      "kind": "world",
+      "path": "mundos/m20_3.json",
+      "sha": "b8235f21ab8dad6dcf153255a3a7e45e4cd9ce99",
+      "indexOK": true
+    },
+    {
+      "id": "m20_4",
+      "kind": "world",
+      "path": "mundos/m20_4.json",
+      "sha": "b5f195b8605bea2eda47e72f7a2628e268399423",
+      "indexOK": true
+    },
+    {
+      "id": "m21_0",
+      "kind": "world",
+      "path": "mundos/m21_0.json",
+      "sha": "74db1b83e498986d96d2e4bf546014ad5a20335f",
+      "indexOK": true
+    },
+    {
+      "id": "m21_1",
+      "kind": "world",
+      "path": "mundos/m21_1.json",
+      "sha": "df49351687e222a22c5b2b10409af8101d26fc81",
+      "indexOK": true
+    },
+    {
+      "id": "m21_2",
+      "kind": "world",
+      "path": "mundos/m21_2.json",
+      "sha": "2f19fe1aaec327e69f65bdf68ac235f93f203e57",
+      "indexOK": true
+    },
+    {
+      "id": "m21_3",
+      "kind": "world",
+      "path": "mundos/m21_3.json",
+      "sha": "800d8bf1438e62b9f64aed781f99c738a587836a",
+      "indexOK": true
+    },
+    {
+      "id": "m21_4",
+      "kind": "world",
+      "path": "mundos/m21_4.json",
+      "sha": "e3fc90535454aae48a80bbd12440b4d92461ead1",
+      "indexOK": true
+    },
+    {
+      "id": "m22_0",
+      "kind": "world",
+      "path": "mundos/m22_0.json",
+      "sha": "91631813fea623e0ac099e80f03ac2d9f960cc83",
+      "indexOK": true
+    },
+    {
+      "id": "m22_1",
+      "kind": "world",
+      "path": "mundos/m22_1.json",
+      "sha": "72c4f3122d2048bff20c80464131cb63d6396491",
+      "indexOK": true
+    },
+    {
+      "id": "m22_2",
+      "kind": "world",
+      "path": "mundos/m22_2.json",
+      "sha": "719dbb998dadd5fa690a910bc6ece2fcc37e338d",
+      "indexOK": true
+    },
+    {
+      "id": "m22_3",
+      "kind": "world",
+      "path": "mundos/m22_3.json",
+      "sha": "add2268f8f7179ddc7a0e252ce243211a8467f6b",
+      "indexOK": true
+    },
+    {
+      "id": "m22_4",
+      "kind": "world",
+      "path": "mundos/m22_4.json",
+      "sha": "f093fe36e557814ac0f1fbf93d997dac734bcbe9",
+      "indexOK": true
+    },
+    {
+      "id": "m23_0",
+      "kind": "world",
+      "path": "mundos/m23_0.json",
+      "sha": "7273e187bb6ff4191b6ba615d28ca349711d4a20",
+      "indexOK": true
+    },
+    {
+      "id": "m23_1",
+      "kind": "world",
+      "path": "mundos/m23_1.json",
+      "sha": "275cab7e1619084b3b2c90ead2f29b7c1229ab48",
+      "indexOK": true
+    },
+    {
+      "id": "m23_2",
+      "kind": "world",
+      "path": "mundos/m23_2.json",
+      "sha": "73644d3d8b44751bf3ebb9af0728aa31f0668494",
+      "indexOK": true
+    },
+    {
+      "id": "m23_3",
+      "kind": "world",
+      "path": "mundos/m23_3.json",
+      "sha": "215a73b4974b83b26a3ddd851911ba9d61794ac7",
+      "indexOK": true
+    },
+    {
+      "id": "m23_4",
+      "kind": "world",
+      "path": "mundos/m23_4.json",
+      "sha": "833af2d74063c1014357c2116a557e4e79cd1ed3",
+      "indexOK": true
+    },
+    {
+      "id": "m24_0",
+      "kind": "world",
+      "path": "mundos/m24_0.json",
+      "sha": "306a891f8277b8de23a7f9226ac4b0f62711eb0e",
+      "indexOK": true
+    },
+    {
+      "id": "m24_1",
+      "kind": "world",
+      "path": "mundos/m24_1.json",
+      "sha": "5cb1f8777568df8ac4a0aa37573bb8ffd46c9478",
+      "indexOK": true
+    },
+    {
+      "id": "m24_2",
+      "kind": "world",
+      "path": "mundos/m24_2.json",
+      "sha": "2af6eed9283361fcee6b4eb6e84b03302c49c226",
+      "indexOK": true
+    },
+    {
+      "id": "m24_3",
+      "kind": "world",
+      "path": "mundos/m24_3.json",
+      "sha": "23291e56d82931b31123abe366956d97383da69f",
+      "indexOK": true
+    },
+    {
+      "id": "m24_4",
+      "kind": "world",
+      "path": "mundos/m24_4.json",
+      "sha": "055621595208e4b8f0e115e7b29b1e53797bf222",
+      "indexOK": true
+    },
+    {
+      "id": "m25_0",
+      "kind": "world",
+      "path": "mundos/m25_0.json",
+      "sha": "2e496f8b70bee118420845e81c11b0e1f9768ee5",
+      "indexOK": true
+    },
+    {
+      "id": "m25_1",
+      "kind": "world",
+      "path": "mundos/m25_1.json",
+      "sha": "8e830f5fa70ededa698318194c1a4181cbf4082b",
+      "indexOK": true
+    },
+    {
+      "id": "m25_2",
+      "kind": "world",
+      "path": "mundos/m25_2.json",
+      "sha": "882ae3eefd9695f1dd55d75221979340a9833aeb",
+      "indexOK": true
+    },
+    {
+      "id": "m25_3",
+      "kind": "world",
+      "path": "mundos/m25_3.json",
+      "sha": "df499cbf6a23b422be1fb5e3008830fb27b55b75",
+      "indexOK": true
+    },
+    {
+      "id": "m25_4",
+      "kind": "world",
+      "path": "mundos/m25_4.json",
+      "sha": "4f23d20ac28dc31b6896f1a991e1ec259234e429",
+      "indexOK": true
+    },
+    {
+      "id": "m26_0",
+      "kind": "world",
+      "path": "mundos/m26_0.json",
+      "sha": "ad636cf856a86d4f8a6d9dcea672d1c5a7004d56",
+      "indexOK": true
+    },
+    {
+      "id": "m26_1",
+      "kind": "world",
+      "path": "mundos/m26_1.json",
+      "sha": "9342f082cc1f7c8ee64eefc1928932d671879ad5",
+      "indexOK": true
+    },
+    {
+      "id": "m26_2",
+      "kind": "world",
+      "path": "mundos/m26_2.json",
+      "sha": "4adab9f274aaa944076c5437988b955093b2059b",
+      "indexOK": true
+    },
+    {
+      "id": "m26_3",
+      "kind": "world",
+      "path": "mundos/m26_3.json",
+      "sha": "dc17015fc61f921b4a9e231201cdc52ee031e486",
+      "indexOK": true
+    },
+    {
+      "id": "m26_4",
+      "kind": "world",
+      "path": "mundos/m26_4.json",
+      "sha": "1485979e59b4dc6d0d6f6823eedf170e741ad998",
+      "indexOK": true
+    },
+    {
+      "id": "m27_0",
+      "kind": "world",
+      "path": "mundos/m27_0.json",
+      "sha": "2721126f4580e4fe41762ca764d8012f714cc3d7",
+      "indexOK": true
+    },
+    {
+      "id": "m27_1",
+      "kind": "world",
+      "path": "mundos/m27_1.json",
+      "sha": "f7b27542af6028fd6a68b9c01f20f0bbb2038eed",
+      "indexOK": true
+    },
+    {
+      "id": "m27_2",
+      "kind": "world",
+      "path": "mundos/m27_2.json",
+      "sha": "03a98bb8f89b24b1466ca623c3416fd42a40bbb6",
+      "indexOK": true
+    },
+    {
+      "id": "m27_3",
+      "kind": "world",
+      "path": "mundos/m27_3.json",
+      "sha": "0122e359577f0937d49690b33b70f75049c07e27",
+      "indexOK": true
+    },
+    {
+      "id": "m27_4",
+      "kind": "world",
+      "path": "mundos/m27_4.json",
+      "sha": "761529539f8bbe7e2229251d0c1857fd2df2596e",
+      "indexOK": true
+    },
+    {
+      "id": "m28_0",
+      "kind": "world",
+      "path": "mundos/m28_0.json",
+      "sha": "556660fd69c7f7b0ff5cacba759d74db7c26dc2d",
+      "indexOK": true
+    },
+    {
+      "id": "m28_1",
+      "kind": "world",
+      "path": "mundos/m28_1.json",
+      "sha": "1a63fae28ef70655205fa9e862fd71b30937c8d6",
+      "indexOK": true
+    },
+    {
+      "id": "m28_2",
+      "kind": "world",
+      "path": "mundos/m28_2.json",
+      "sha": "209ebb2f4e19fbcaee5bfdc7efb88090b412fff3",
+      "indexOK": true
+    },
+    {
+      "id": "m28_3",
+      "kind": "world",
+      "path": "mundos/m28_3.json",
+      "sha": "a2f8ac8c5b0a376ac00c5ea4c052fd195f09e605",
+      "indexOK": true
+    },
+    {
+      "id": "m28_4",
+      "kind": "world",
+      "path": "mundos/m28_4.json",
+      "sha": "0a8175b950451ad579276728e6b6f4cef807528b",
+      "indexOK": true
+    },
+    {
+      "id": "m29_0",
+      "kind": "world",
+      "path": "mundos/m29_0.json",
+      "sha": "866bad280cc6ccb058cf1dcfd211089c10dda252",
+      "indexOK": true
+    },
+    {
+      "id": "m29_1",
+      "kind": "world",
+      "path": "mundos/m29_1.json",
+      "sha": "c3916769e3bfc21f457ec3ed7555a23b5003bcac",
+      "indexOK": true
+    },
+    {
+      "id": "m29_2",
+      "kind": "world",
+      "path": "mundos/m29_2.json",
+      "sha": "f3a8b5ce109f6ba97ca422dfdd55a2868d782cec",
+      "indexOK": true
+    },
+    {
+      "id": "m29_3",
+      "kind": "world",
+      "path": "mundos/m29_3.json",
+      "sha": "683c1f18dadbccca5437e25a33cd73ce4f6e8303",
+      "indexOK": true
+    },
+    {
+      "id": "m29_4",
+      "kind": "world",
+      "path": "mundos/m29_4.json",
+      "sha": "8db3d592af417dfa6c6d1b3bbe770d1135237ca7",
+      "indexOK": true
+    },
+    {
+      "id": "m30_0",
+      "kind": "world",
+      "path": "mundos/m30_0.json",
+      "sha": "e8bc6dd78770c67fd3feca00ea4d1ee446b82a1b",
+      "indexOK": true
+    },
+    {
+      "id": "m30_1",
+      "kind": "world",
+      "path": "mundos/m30_1.json",
+      "sha": "25c44e34996751c65ce1aad6917c1d9a3ef2a963",
+      "indexOK": true
+    },
+    {
+      "id": "m30_2",
+      "kind": "world",
+      "path": "mundos/m30_2.json",
+      "sha": "f86f5c37ef20d24262bf521d167fae377109b657",
+      "indexOK": true
+    },
+    {
+      "id": "m30_3",
+      "kind": "world",
+      "path": "mundos/m30_3.json",
+      "sha": "0236d9ad1083027e7476b3dc93b9d69a6bfc4279",
+      "indexOK": true
+    },
+    {
+      "id": "m30_4",
+      "kind": "world",
+      "path": "mundos/m30_4.json",
+      "sha": "17c288b573883607b1d9394b75537f4f70673d58",
+      "indexOK": true
+    },
+    {
+      "id": "m31_0",
+      "kind": "world",
+      "path": "mundos/m31_0.json",
+      "sha": "b6d5171c1a654d63ef910f78d2fa2cf841f74054",
+      "indexOK": true
+    },
+    {
+      "id": "m31_1",
+      "kind": "world",
+      "path": "mundos/m31_1.json",
+      "sha": "7ca32c970072b49022cd438da3e0ec292fb78308",
+      "indexOK": true
+    },
+    {
+      "id": "m31_2",
+      "kind": "world",
+      "path": "mundos/m31_2.json",
+      "sha": "8bd1fe8185724b97381e827a988e992473e4f733",
+      "indexOK": true
+    },
+    {
+      "id": "m31_3",
+      "kind": "world",
+      "path": "mundos/m31_3.json",
+      "sha": "c6748eb25fd041ab4cd48aa062ba97681d278dfb",
+      "indexOK": true
+    },
+    {
+      "id": "m31_4",
+      "kind": "world",
+      "path": "mundos/m31_4.json",
+      "sha": "17bb856fe2cfd2e0c3c76c16eec0519d587d8987",
+      "indexOK": true
+    },
+    {
+      "id": "m32_0",
+      "kind": "world",
+      "path": "mundos/m32_0.json",
+      "sha": "9b43207ddf73c76b5661f5620ae1ec984c023ffd",
+      "indexOK": true
+    },
+    {
+      "id": "m32_1",
+      "kind": "world",
+      "path": "mundos/m32_1.json",
+      "sha": "26f42c0c37f9475e66d6ae3c9572da846f4ae190",
+      "indexOK": true
+    },
+    {
+      "id": "m32_2",
+      "kind": "world",
+      "path": "mundos/m32_2.json",
+      "sha": "66836aef054caa3e244acd93bfc00ea763082fa9",
+      "indexOK": true
+    },
+    {
+      "id": "m32_3",
+      "kind": "world",
+      "path": "mundos/m32_3.json",
+      "sha": "3e027a8594eebfd9b1313cfb0e57971e148ab0f0",
+      "indexOK": true
+    },
+    {
+      "id": "m32_4",
+      "kind": "world",
+      "path": "mundos/m32_4.json",
+      "sha": "4c29c3d056772cb473787de6dd0254324a0bd7c8",
+      "indexOK": true
+    },
+    {
+      "id": "m33_0",
+      "kind": "world",
+      "path": "mundos/m33_0.json",
+      "sha": "849db75246604032b1de63e0cdaf9891b1136845",
+      "indexOK": true
+    },
+    {
+      "id": "m33_1",
+      "kind": "world",
+      "path": "mundos/m33_1.json",
+      "sha": "3308047854fa06d8086b2eeda6f1cbee7fc0ac10",
+      "indexOK": true
+    },
+    {
+      "id": "m33_2",
+      "kind": "world",
+      "path": "mundos/m33_2.json",
+      "sha": "f910304871e99f0c1330e236cfcb395d6316233d",
+      "indexOK": true
+    },
+    {
+      "id": "m33_3",
+      "kind": "world",
+      "path": "mundos/m33_3.json",
+      "sha": "a7b37a108e163efbe2359c548aec9e7ffb0e5ef5",
+      "indexOK": true
+    },
+    {
+      "id": "m33_4",
+      "kind": "world",
+      "path": "mundos/m33_4.json",
+      "sha": "d3bcd1f416ddc9b0169b36344ffb6e166d41471c",
+      "indexOK": true
+    },
+    {
+      "id": "m34_0",
+      "kind": "world",
+      "path": "mundos/m34_0.json",
+      "sha": "5e6e6650f3fbc66db462bd89b4d71700ce611951",
+      "indexOK": true
+    },
+    {
+      "id": "m34_1",
+      "kind": "world",
+      "path": "mundos/m34_1.json",
+      "sha": "8ddabebfc21e58babd93bac6f38c7385b8b59506",
+      "indexOK": true
+    },
+    {
+      "id": "m34_2",
+      "kind": "world",
+      "path": "mundos/m34_2.json",
+      "sha": "9d7f6c22bf23c69cd4a83f7c3c883906faf6f9b3",
+      "indexOK": true
+    },
+    {
+      "id": "m34_3",
+      "kind": "world",
+      "path": "mundos/m34_3.json",
+      "sha": "f12b36cb410377a3782169f6e2e48379a8731cd4",
+      "indexOK": true
+    },
+    {
+      "id": "m34_4",
+      "kind": "world",
+      "path": "mundos/m34_4.json",
+      "sha": "4fbb24e025010ee16f6c0d905fc9b63123557436",
+      "indexOK": true
+    },
+    {
+      "id": "m35_0",
+      "kind": "world",
+      "path": "mundos/m35_0.json",
+      "sha": "8787a7ed60701f1c60a2713ba52bc39eda04d194",
+      "indexOK": true
+    },
+    {
+      "id": "m35_1",
+      "kind": "world",
+      "path": "mundos/m35_1.json",
+      "sha": "b9616a4ce2a59832ed385a8c313850f26c337abd",
+      "indexOK": true
+    },
+    {
+      "id": "m35_2",
+      "kind": "world",
+      "path": "mundos/m35_2.json",
+      "sha": "ef3d7b98fef7d537e834090a7bcda9ddb8c3df24",
+      "indexOK": true
+    },
+    {
+      "id": "m35_3",
+      "kind": "world",
+      "path": "mundos/m35_3.json",
+      "sha": "783d46da6435402f14ed2a9bb0c9fb9138910edb",
+      "indexOK": true
+    },
+    {
+      "id": "m35_4",
+      "kind": "world",
+      "path": "mundos/m35_4.json",
+      "sha": "3e28a2a0855145067b8df3eb73a4fe1f61a04310",
+      "indexOK": true
+    },
+    {
+      "id": "m36_0",
+      "kind": "world",
+      "path": "mundos/m36_0.json",
+      "sha": "5d113b213b1baf0289d95d58c436f8203cc8e284",
+      "indexOK": true
+    },
+    {
+      "id": "m36_1",
+      "kind": "world",
+      "path": "mundos/m36_1.json",
+      "sha": "0867603441ff0cf9fb3c915ecac15a6a4be669c2",
+      "indexOK": true
+    },
+    {
+      "id": "m36_2",
+      "kind": "world",
+      "path": "mundos/m36_2.json",
+      "sha": "eb80353fef2e73b2631595583944da50c663d630",
+      "indexOK": true
+    },
+    {
+      "id": "m36_3",
+      "kind": "world",
+      "path": "mundos/m36_3.json",
+      "sha": "70d370c9c2287f29438dd1af65631409d5f456e4",
+      "indexOK": true
+    },
+    {
+      "id": "m36_4",
+      "kind": "world",
+      "path": "mundos/m36_4.json",
+      "sha": "931c5fa74622a462c99dc73f5454766620bd5782",
+      "indexOK": true
+    },
+    {
+      "id": "m37_0",
+      "kind": "world",
+      "path": "mundos/m37_0.json",
+      "sha": "ef7914f0a631106e6615e709d15fe86b8cf55d2f",
+      "indexOK": true
+    },
+    {
+      "id": "m37_1",
+      "kind": "world",
+      "path": "mundos/m37_1.json",
+      "sha": "39c7f5e0bdc54013805fb2c0e6fd8f7c7a94f60c",
+      "indexOK": true
+    },
+    {
+      "id": "m37_2",
+      "kind": "world",
+      "path": "mundos/m37_2.json",
+      "sha": "6f0b64911c1d69e70bf0870c1011a1dcaebcdbbf",
+      "indexOK": true
+    },
+    {
+      "id": "m37_3",
+      "kind": "world",
+      "path": "mundos/m37_3.json",
+      "sha": "aea29a4a81ff06d68937555d7dfaeb4c410272a9",
+      "indexOK": true
+    },
+    {
+      "id": "m37_4",
+      "kind": "world",
+      "path": "mundos/m37_4.json",
+      "sha": "71dd4f11e1dfda98f3b49b41ad171f0785f2c594",
+      "indexOK": true
+    },
+    {
+      "id": "m38_0",
+      "kind": "world",
+      "path": "mundos/m38_0.json",
+      "sha": "c5b05a27d0451aff9df32b57cf701d5f728d11d4",
+      "indexOK": true
+    },
+    {
+      "id": "m38_1",
+      "kind": "world",
+      "path": "mundos/m38_1.json",
+      "sha": "347afbf9bde43cb82818dd11cf5c1d6be88612e2",
+      "indexOK": true
+    },
+    {
+      "id": "m38_2",
+      "kind": "world",
+      "path": "mundos/m38_2.json",
+      "sha": "e798034a65309115337ac6bc4a59cf264222c5c8",
+      "indexOK": true
+    },
+    {
+      "id": "m38_3",
+      "kind": "world",
+      "path": "mundos/m38_3.json",
+      "sha": "c46f557671d447911af28f42e8f30cab0ea66a5d",
+      "indexOK": true
+    },
+    {
+      "id": "m38_4",
+      "kind": "world",
+      "path": "mundos/m38_4.json",
+      "sha": "d9fd7db21a9970834d556b1f3243d8d7a153b769",
+      "indexOK": true
+    },
+    {
+      "id": "m39_0",
+      "kind": "world",
+      "path": "mundos/m39_0.json",
+      "sha": "179a1666b794f9c0718ae1be3b05952bd0004b42",
+      "indexOK": true
+    },
+    {
+      "id": "m39_1",
+      "kind": "world",
+      "path": "mundos/m39_1.json",
+      "sha": "d856bd3654287a3145e0bc3c2ce7020299f274bf",
+      "indexOK": true
+    },
+    {
+      "id": "m39_2",
+      "kind": "world",
+      "path": "mundos/m39_2.json",
+      "sha": "94361c5cad40c7e01cb5779906a3acd912b15c92",
+      "indexOK": true
+    },
+    {
+      "id": "m39_3",
+      "kind": "world",
+      "path": "mundos/m39_3.json",
+      "sha": "8b948f2d36ad8d36630774576183bf6b09e78f0f",
+      "indexOK": true
+    },
+    {
+      "id": "m39_4",
+      "kind": "world",
+      "path": "mundos/m39_4.json",
+      "sha": "59b53b8b855c891190cd7bf07597196ef27682ba",
+      "indexOK": true
+    },
+    {
+      "id": "m40_0",
+      "kind": "world",
+      "path": "mundos/m40_0.json",
+      "sha": "3aebb122894255eea7b0534be3e430f52de572be",
+      "indexOK": true
+    },
+    {
+      "id": "m40_1",
+      "kind": "world",
+      "path": "mundos/m40_1.json",
+      "sha": "44d03346e0e68784b1b83e07b1422de6483e9bb3",
+      "indexOK": true
+    },
+    {
+      "id": "m40_2",
+      "kind": "world",
+      "path": "mundos/m40_2.json",
+      "sha": "3a15bd7ac66f63752abbea4ddc3c5c67e3363f39",
+      "indexOK": true
+    },
+    {
+      "id": "m40_3",
+      "kind": "world",
+      "path": "mundos/m40_3.json",
+      "sha": "648b6073fdd181b1e72eb22ef4c1b81dccdeb8d0",
+      "indexOK": true
+    },
+    {
+      "id": "m40_4",
+      "kind": "world",
+      "path": "mundos/m40_4.json",
+      "sha": "0651c49f6f8ad4e14a574d15b3b7d3308040b98f",
+      "indexOK": true
+    },
+    {
+      "id": "m41_0",
+      "kind": "world",
+      "path": "mundos/m41_0.json",
+      "sha": "d5bda6560a3cbdb9e52970d696cf692d82e111ec",
+      "indexOK": true
+    },
+    {
+      "id": "m41_1",
+      "kind": "world",
+      "path": "mundos/m41_1.json",
+      "sha": "d296a9ca46839ed814a8e8ed74bbde854fcdfa63",
+      "indexOK": true
+    },
+    {
+      "id": "m41_2",
+      "kind": "world",
+      "path": "mundos/m41_2.json",
+      "sha": "f1c859a733b380fdbce36f9ad18d4478585a1788",
+      "indexOK": true
+    },
+    {
+      "id": "m41_3",
+      "kind": "world",
+      "path": "mundos/m41_3.json",
+      "sha": "a469eea45fd00eb8c0696bad52c7596c3cbf9963",
+      "indexOK": true
+    },
+    {
+      "id": "m41_4",
+      "kind": "world",
+      "path": "mundos/m41_4.json",
+      "sha": "364715356b6d8059b33c5d96247839da5e6fd586",
+      "indexOK": true
+    },
+    {
+      "id": "m42_0",
+      "kind": "world",
+      "path": "mundos/m42_0.json",
+      "sha": "8848d58673d967a26e3c5c9e4dac26f6c371e5b7",
+      "indexOK": true
+    },
+    {
+      "id": "m42_1",
+      "kind": "world",
+      "path": "mundos/m42_1.json",
+      "sha": "073a58e76c13e0b6d0780a22c1bb0f0b232628b5",
+      "indexOK": true
+    },
+    {
+      "id": "m42_2",
+      "kind": "world",
+      "path": "mundos/m42_2.json",
+      "sha": "e15691be0f1cc1de4897587620e08361471c0947",
+      "indexOK": true
+    },
+    {
+      "id": "m42_3",
+      "kind": "world",
+      "path": "mundos/m42_3.json",
+      "sha": "a2b5043b6c273bb2f8af7062fb8a5466717758b5",
+      "indexOK": true
+    },
+    {
+      "id": "m42_4",
+      "kind": "world",
+      "path": "mundos/m42_4.json",
+      "sha": "5d1befb1db67a592a2dc125e7544f3c1e26e5259",
+      "indexOK": true
+    },
+    {
+      "id": "m43_0",
+      "kind": "world",
+      "path": "mundos/m43_0.json",
+      "sha": "587faa392f5c19256055c88dd24bcafb2f47a3f0",
+      "indexOK": true
+    },
+    {
+      "id": "m43_1",
+      "kind": "world",
+      "path": "mundos/m43_1.json",
+      "sha": "caae9a0c1b252df5c0afca7a47241bb3600d8481",
+      "indexOK": true
+    },
+    {
+      "id": "m43_2",
+      "kind": "world",
+      "path": "mundos/m43_2.json",
+      "sha": "af463348a73c6a203be289d279298e3cac0d0001",
+      "indexOK": true
+    },
+    {
+      "id": "m43_3",
+      "kind": "world",
+      "path": "mundos/m43_3.json",
+      "sha": "92db36aaa67e7b508af3a6c1ed9d75fa793cec41",
+      "indexOK": true
+    },
+    {
+      "id": "m43_4",
+      "kind": "world",
+      "path": "mundos/m43_4.json",
+      "sha": "372952b52e359cb5c067c07d08b9eccea8b819c1",
+      "indexOK": true
+    },
+    {
+      "id": "m44_0",
+      "kind": "world",
+      "path": "mundos/m44_0.json",
+      "sha": "abad791e588754f6b10f39a4d0c46fa617edeba8",
+      "indexOK": true
+    },
+    {
+      "id": "m44_1",
+      "kind": "world",
+      "path": "mundos/m44_1.json",
+      "sha": "f6405679294063044a9f1b088b0a1e60d520165a",
+      "indexOK": true
+    },
+    {
+      "id": "m44_2",
+      "kind": "world",
+      "path": "mundos/m44_2.json",
+      "sha": "7db18d617e2964c350b22ca9901d7808f0729a11",
+      "indexOK": true
+    },
+    {
+      "id": "m44_3",
+      "kind": "world",
+      "path": "mundos/m44_3.json",
+      "sha": "486f4b1bfc0e0fe52cd892f36fddfe9c8bd33aae",
+      "indexOK": true
+    },
+    {
+      "id": "m44_4",
+      "kind": "world",
+      "path": "mundos/m44_4.json",
+      "sha": "9e1ac50a4a8b38c09e6198ed4904f0061dd51e5a",
+      "indexOK": true
+    },
+    {
+      "id": "m45_0",
+      "kind": "world",
+      "path": "mundos/m45_0.json",
+      "sha": "ae04dc5f444e8b75a084e7f06d925d518f0cb034",
+      "indexOK": true
+    },
+    {
+      "id": "m45_1",
+      "kind": "world",
+      "path": "mundos/m45_1.json",
+      "sha": "48171cfd5b081ddd5e539fc325cf65c68c57d9ca",
+      "indexOK": true
+    },
+    {
+      "id": "m45_2",
+      "kind": "world",
+      "path": "mundos/m45_2.json",
+      "sha": "97f45107c0a6c2b162b28c1eafa48d4a20de62bd",
+      "indexOK": true
+    },
+    {
+      "id": "m45_3",
+      "kind": "world",
+      "path": "mundos/m45_3.json",
+      "sha": "a87a22f31411b6f32c19f3ddb6bb34efec94b1b1",
+      "indexOK": true
+    },
+    {
+      "id": "m45_4",
+      "kind": "world",
+      "path": "mundos/m45_4.json",
+      "sha": "1c1255a05b7d0af0edf5b71c1dafda7f272b40bc",
+      "indexOK": true
+    },
+    {
+      "id": "m46_0",
+      "kind": "world",
+      "path": "mundos/m46_0.json",
+      "sha": "a2e69a68789dfe06e71f75c37e30bca4b24f887b",
+      "indexOK": true
+    },
+    {
+      "id": "m46_1",
+      "kind": "world",
+      "path": "mundos/m46_1.json",
+      "sha": "f5b8cf712f312522181ba3b9c3e4e9a4ff7d4c16",
+      "indexOK": true
+    },
+    {
+      "id": "m46_2",
+      "kind": "world",
+      "path": "mundos/m46_2.json",
+      "sha": "48f29c302ca430b2faab598b757c73f7b67d52e1",
+      "indexOK": true
+    },
+    {
+      "id": "m46_3",
+      "kind": "world",
+      "path": "mundos/m46_3.json",
+      "sha": "883e96a1ce772bf50a033319ebc0253188eadae1",
+      "indexOK": true
+    },
+    {
+      "id": "m46_4",
+      "kind": "world",
+      "path": "mundos/m46_4.json",
+      "sha": "672cf572e55f73f1e20ede7f36d174e713a19957",
+      "indexOK": true
+    },
+    {
+      "id": "m47_0",
+      "kind": "world",
+      "path": "mundos/m47_0.json",
+      "sha": "76446f9224701357a02b1c9db727736ec95660cf",
+      "indexOK": true
+    },
+    {
+      "id": "m47_1",
+      "kind": "world",
+      "path": "mundos/m47_1.json",
+      "sha": "f3a69a055662bc70ed57e8b9c5f4aa6acfc3ad4d",
+      "indexOK": true
+    },
+    {
+      "id": "m47_2",
+      "kind": "world",
+      "path": "mundos/m47_2.json",
+      "sha": "a15a99d7bea2e042df7e00f38cd03ce6786ce37d",
+      "indexOK": true
+    },
+    {
+      "id": "m47_3",
+      "kind": "world",
+      "path": "mundos/m47_3.json",
+      "sha": "769d6e4c423dec270f8a254438300e668a6a48d3",
+      "indexOK": true
+    },
+    {
+      "id": "m47_4",
+      "kind": "world",
+      "path": "mundos/m47_4.json",
+      "sha": "92a0814b500f5d1f1d8308da0f4011526ef3acd5",
+      "indexOK": true
+    },
+    {
+      "id": "m48_0",
+      "kind": "world",
+      "path": "mundos/m48_0.json",
+      "sha": "55e574fb71fc8d2b8d5fc3389682bd3d4aec9c04",
+      "indexOK": true
+    },
+    {
+      "id": "m48_1",
+      "kind": "world",
+      "path": "mundos/m48_1.json",
+      "sha": "cd05fc2a00360a7de570ef53cfade2123b19f91a",
+      "indexOK": true
+    },
+    {
+      "id": "m48_2",
+      "kind": "world",
+      "path": "mundos/m48_2.json",
+      "sha": "8e7d58f180cf07bb72f5629a6fe363b8ca154a2d",
+      "indexOK": true
+    },
+    {
+      "id": "m48_3",
+      "kind": "world",
+      "path": "mundos/m48_3.json",
+      "sha": "89cd4606872025bf6628a83e85eb313708a8a8c5",
+      "indexOK": true
+    },
+    {
+      "id": "m48_4",
+      "kind": "world",
+      "path": "mundos/m48_4.json",
+      "sha": "02abffe190d6f7ca049cedb02a8a75a9b030bed0",
+      "indexOK": true
+    },
+    {
+      "id": "m49_0",
+      "kind": "world",
+      "path": "mundos/m49_0.json",
+      "sha": "82e92f72f7b3473168f02bb3daec9df688814958",
+      "indexOK": true
+    },
+    {
+      "id": "m49_1",
+      "kind": "world",
+      "path": "mundos/m49_1.json",
+      "sha": "9a1b8ed8aebb59f2e0312c7a954a2952fea85324",
+      "indexOK": true
+    },
+    {
+      "id": "m49_2",
+      "kind": "world",
+      "path": "mundos/m49_2.json",
+      "sha": "177bfbc4920b9d75c0d62c70a990aa37cb4f366a",
+      "indexOK": true
+    },
+    {
+      "id": "m49_3",
+      "kind": "world",
+      "path": "mundos/m49_3.json",
+      "sha": "ad53ce10eff82078a6166a07841d17e0ad31db7e",
+      "indexOK": true
+    },
+    {
+      "id": "m49_4",
+      "kind": "world",
+      "path": "mundos/m49_4.json",
+      "sha": "007aa96c5e7eba7374371b1f27231f40bc86cc3f",
+      "indexOK": true
+    },
+    {
+      "id": "m50_0",
+      "kind": "world",
+      "path": "mundos/m50_0.json",
+      "sha": "2e5e89ea2e24fc615a2b83c5d3430c9712533226",
+      "indexOK": true
+    },
+    {
+      "id": "m50_1",
+      "kind": "world",
+      "path": "mundos/m50_1.json",
+      "sha": "d4c7ae3211998372ba222c4429afc0d4827dc21a",
+      "indexOK": true
+    },
+    {
+      "id": "m50_2",
+      "kind": "world",
+      "path": "mundos/m50_2.json",
+      "sha": "1041bbd4cff97980e852fe85f7cdf110e3a5910c",
+      "indexOK": true
+    },
+    {
+      "id": "m50_3",
+      "kind": "world",
+      "path": "mundos/m50_3.json",
+      "sha": "ee8243715c41d46de187dd3ba3d6c60e979c6ad0",
+      "indexOK": true
+    },
+    {
+      "id": "m50_4",
+      "kind": "world",
+      "path": "mundos/m50_4.json",
+      "sha": "b8958e358241f51b23b662e55c00951c1157effb",
+      "indexOK": true
+    },
+    {
+      "id": "m51_0",
+      "kind": "world",
+      "path": "mundos/m51_0.json",
+      "sha": "8441a107fa636fb34cf907c04529563e850d3e0e",
+      "indexOK": true
+    },
+    {
+      "id": "m51_1",
+      "kind": "world",
+      "path": "mundos/m51_1.json",
+      "sha": "7ed67d868c289fb67822af4cb9d1beb9cfce9170",
+      "indexOK": true
+    },
+    {
+      "id": "m51_2",
+      "kind": "world",
+      "path": "mundos/m51_2.json",
+      "sha": "4609f67e52697c10f8c70746a28ac318f73d783c",
+      "indexOK": true
+    },
+    {
+      "id": "m51_3",
+      "kind": "world",
+      "path": "mundos/m51_3.json",
+      "sha": "48977e758f33c6a13ce089ca83f24a8813bcc3c9",
+      "indexOK": true
+    },
+    {
+      "id": "m51_4",
+      "kind": "world",
+      "path": "mundos/m51_4.json",
+      "sha": "c25fa654da1f6eeb4abbee9392a582c0338684f5",
+      "indexOK": true
+    },
+    {
+      "id": "m52_0",
+      "kind": "world",
+      "path": "mundos/m52_0.json",
+      "sha": "56a6d42217dde6c6283f387531d466d182dffe36",
+      "indexOK": true
+    },
+    {
+      "id": "m52_1",
+      "kind": "world",
+      "path": "mundos/m52_1.json",
+      "sha": "8ab917b0e757c272367e187be451c131f229996b",
+      "indexOK": true
+    },
+    {
+      "id": "m52_2",
+      "kind": "world",
+      "path": "mundos/m52_2.json",
+      "sha": "ca5768f4a0822e01f70cc2810cc5378a0de95e0b",
+      "indexOK": true
+    },
+    {
+      "id": "m52_3",
+      "kind": "world",
+      "path": "mundos/m52_3.json",
+      "sha": "cac126d8591c04218249da907740d386684725cb",
+      "indexOK": true
+    },
+    {
+      "id": "m52_4",
+      "kind": "world",
+      "path": "mundos/m52_4.json",
+      "sha": "bd49f74ecdb4451edbe2f7c266e893fd7b34d678",
+      "indexOK": true
+    },
+    {
+      "id": "m53_0",
+      "kind": "world",
+      "path": "mundos/m53_0.json",
+      "sha": "fc4606f12e509878553cbb2612e162b509936cfe",
+      "indexOK": true
+    },
+    {
+      "id": "m53_1",
+      "kind": "world",
+      "path": "mundos/m53_1.json",
+      "sha": "fdb72347d2fade355975982608b5b9c20fad9f27",
+      "indexOK": true
+    },
+    {
+      "id": "m53_2",
+      "kind": "world",
+      "path": "mundos/m53_2.json",
+      "sha": "c525677bdfe5ae2c57673a32cc0ce77fbdbc5f3f",
+      "indexOK": true
+    },
+    {
+      "id": "m53_3",
+      "kind": "world",
+      "path": "mundos/m53_3.json",
+      "sha": "3f77f1517c2d8fa0bcb12efb877e528da2cabce8",
+      "indexOK": true
+    },
+    {
+      "id": "m53_4",
+      "kind": "world",
+      "path": "mundos/m53_4.json",
+      "sha": "74eb65d1469a8af89491451bd51feef396049e02",
+      "indexOK": true
+    },
+    {
+      "id": "m54_0",
+      "kind": "world",
+      "path": "mundos/m54_0.json",
+      "sha": "04ff0415cc3d5c4290938d4e820236b8bcb26572",
+      "indexOK": true
+    },
+    {
+      "id": "m54_1",
+      "kind": "world",
+      "path": "mundos/m54_1.json",
+      "sha": "17c71201c0f4c4eba6574ff1b1913eca385aa8dd",
+      "indexOK": true
+    },
+    {
+      "id": "m54_2",
+      "kind": "world",
+      "path": "mundos/m54_2.json",
+      "sha": "25300c3f746a13b811ebbd1e97a9964275487554",
+      "indexOK": true
+    },
+    {
+      "id": "m54_3",
+      "kind": "world",
+      "path": "mundos/m54_3.json",
+      "sha": "f7865df2432333449a760881b1ea7e0d3668b7d0",
+      "indexOK": true
+    },
+    {
+      "id": "m54_4",
+      "kind": "world",
+      "path": "mundos/m54_4.json",
+      "sha": "8c7d6f48291cf54bfc648fc76539e35d47091e18",
+      "indexOK": true
+    },
+    {
+      "id": "m55_0",
+      "kind": "world",
+      "path": "mundos/m55_0.json",
+      "sha": "559d32d6578e277159813df7b75fc9ce770cfacd",
+      "indexOK": true
+    },
+    {
+      "id": "m55_1",
+      "kind": "world",
+      "path": "mundos/m55_1.json",
+      "sha": "8102fad397c929dc780fa4c294576f9925988d28",
+      "indexOK": true
+    },
+    {
+      "id": "m55_2",
+      "kind": "world",
+      "path": "mundos/m55_2.json",
+      "sha": "15266091cc9285fe7c3305aaca270bf73efc338e",
+      "indexOK": true
+    },
+    {
+      "id": "m55_3",
+      "kind": "world",
+      "path": "mundos/m55_3.json",
+      "sha": "8884a0654723249320a10e785c0f798a9d9fb88c",
+      "indexOK": true
+    },
+    {
+      "id": "m55_4",
+      "kind": "world",
+      "path": "mundos/m55_4.json",
+      "sha": "f5da3c7eadd7863967c65df12a9e6cef3c71d4f0",
+      "indexOK": true
+    },
+    {
+      "id": "m56_0",
+      "kind": "world",
+      "path": "mundos/m56_0.json",
+      "sha": "a614fcef7fd0afb66fa27cd2ec4ece22e837efbd",
+      "indexOK": true
+    },
+    {
+      "id": "m56_1",
+      "kind": "world",
+      "path": "mundos/m56_1.json",
+      "sha": "91489d3c98793c0409553b80531b3faa845886f8",
+      "indexOK": true
+    },
+    {
+      "id": "m56_2",
+      "kind": "world",
+      "path": "mundos/m56_2.json",
+      "sha": "be07f00e79d11625cbdfa2a329c6869964c43335",
+      "indexOK": true
+    },
+    {
+      "id": "m56_3",
+      "kind": "world",
+      "path": "mundos/m56_3.json",
+      "sha": "f4f7c19ed95d15058d0d688902e1144ec8356709",
+      "indexOK": true
+    },
+    {
+      "id": "m56_4",
+      "kind": "world",
+      "path": "mundos/m56_4.json",
+      "sha": "f5c6569c30936c8f3bdac51db79d395fa00e2130",
+      "indexOK": true
+    },
+    {
+      "id": "m57_0",
+      "kind": "world",
+      "path": "mundos/m57_0.json",
+      "sha": "e581ec2a717ee9c18eefa8ea212089465368c325",
+      "indexOK": true
+    },
+    {
+      "id": "m57_1",
+      "kind": "world",
+      "path": "mundos/m57_1.json",
+      "sha": "88c03eaeb047b5f8e8017cb228260eb0515e7b0b",
+      "indexOK": true
+    },
+    {
+      "id": "m57_2",
+      "kind": "world",
+      "path": "mundos/m57_2.json",
+      "sha": "a8ab9f51c1222bcf2ad0a5467af2109c0703b1bc",
+      "indexOK": true
+    },
+    {
+      "id": "m57_3",
+      "kind": "world",
+      "path": "mundos/m57_3.json",
+      "sha": "32e662abaabf955f8d840ccf475ec4abeef756df",
+      "indexOK": true
+    },
+    {
+      "id": "m57_4",
+      "kind": "world",
+      "path": "mundos/m57_4.json",
+      "sha": "1b319081fcfde0e594a50a1a05ca7d8ed6d28694",
+      "indexOK": true
+    },
+    {
+      "id": "m58_0",
+      "kind": "world",
+      "path": "mundos/m58_0.json",
+      "sha": "3bf05d98b4db44f7daa7cb775578fdde64c3d52c",
+      "indexOK": true
+    },
+    {
+      "id": "m58_1",
+      "kind": "world",
+      "path": "mundos/m58_1.json",
+      "sha": "b1c91d8aaf307da4b716ff414903ea91fe67fd4e",
+      "indexOK": true
+    },
+    {
+      "id": "m58_2",
+      "kind": "world",
+      "path": "mundos/m58_2.json",
+      "sha": "53b448c373db848210e82455f4a1a79470465756",
+      "indexOK": true
+    },
+    {
+      "id": "m58_3",
+      "kind": "world",
+      "path": "mundos/m58_3.json",
+      "sha": "075dfdc4d351b8d9697ea6b69147f8c11b848123",
+      "indexOK": true
+    },
+    {
+      "id": "m58_4",
+      "kind": "world",
+      "path": "mundos/m58_4.json",
+      "sha": "373ac8262261520c2dd139ccf1c8fcf77ac65a58",
+      "indexOK": true
+    },
+    {
+      "id": "m59_0",
+      "kind": "world",
+      "path": "mundos/m59_0.json",
+      "sha": "d2822399e0f53ebeaa6fc41e7a28165df717e1e0",
+      "indexOK": true
+    },
+    {
+      "id": "m59_1",
+      "kind": "world",
+      "path": "mundos/m59_1.json",
+      "sha": "d7f3c7c2934c87a75727b9c913038316694bdcf1",
+      "indexOK": true
+    },
+    {
+      "id": "m59_2",
+      "kind": "world",
+      "path": "mundos/m59_2.json",
+      "sha": "dafb5614ff25f6da5918a1a7ab36e94a97889714",
+      "indexOK": true
+    },
+    {
+      "id": "m59_3",
+      "kind": "world",
+      "path": "mundos/m59_3.json",
+      "sha": "5e7785d1191a8bda19c0f993cb5078fc5d365fe0",
+      "indexOK": true
+    },
+    {
+      "id": "m59_4",
+      "kind": "world",
+      "path": "mundos/m59_4.json",
+      "sha": "22490ff80beb0d847bc4517bb23ff14ed7530102",
+      "indexOK": true
+    },
+    {
+      "id": "v24lab",
+      "kind": "world",
+      "path": "mundos/v24lab.json",
+      "sha": "446e9dc7c1fb088022f900093671628a086b3670",
+      "indexOK": true
+    },
+    {
+      "id": "v23world2",
+      "kind": "world",
+      "path": "mundos/v23world2.json",
+      "sha": "55c1011399142f8b6b8db74f57bfa3b543382263",
+      "indexOK": true
+    },
+    {
+      "id": "v23world4",
+      "kind": "world",
+      "path": "mundos/v23world4.json",
+      "sha": "5c59ecf1022b58a1bb5036f811d89ff9ce83df27",
+      "indexOK": true
+    },
+    {
+      "id": "v23world5",
+      "kind": "world",
+      "path": "mundos/v23world5.json",
+      "sha": "d47b3710d6e73b36ce49d191a3602612ee5fbfbb",
+      "indexOK": true
+    },
+    {
+      "id": "v23world6",
+      "kind": "world",
+      "path": "mundos/v23world6.json",
+      "sha": "9762b34a89cafd3aa71c0a87e708092618b2a29c",
+      "indexOK": true
+    },
+    {
+      "id": "v23world7",
+      "kind": "world",
+      "path": "mundos/v23world7.json",
+      "sha": "3cf18b77cfab100239d4697219fef6dabe35338f",
+      "indexOK": true
+    },
+    {
+      "id": "v23world8",
+      "kind": "world",
+      "path": "mundos/v23world8.json",
+      "sha": "17d79b1176eb8be6a294ce21a959928b72b6fe10",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_0",
+      "kind": "room",
+      "path": "comodos/sala_0_0.json",
+      "sha": "84af015d341981e3678490f11d197cb4f0ba3f22",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_1",
+      "kind": "room",
+      "path": "comodos/sala_0_1.json",
+      "sha": "dff0b902fd2b342fdd6516add13140264b1131ec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_2",
+      "kind": "room",
+      "path": "comodos/sala_0_2.json",
+      "sha": "83ec4b2edb9f3fa7871939a4b92508554ee6f6fd",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_3",
+      "kind": "room",
+      "path": "comodos/sala_0_3.json",
+      "sha": "5a2940c8c377db3d2c5f1ca83d41de500cad0f00",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_4",
+      "kind": "room",
+      "path": "comodos/sala_0_4.json",
+      "sha": "66e9a9874a4221f09242d080fb508453b428edea",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_5",
+      "kind": "room",
+      "path": "comodos/sala_0_5.json",
+      "sha": "a4429e485494a0d4dc3caebd88a08d9e9ec31e25",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_6",
+      "kind": "room",
+      "path": "comodos/sala_0_6.json",
+      "sha": "38b74db6c168429a6f3e23257730e6cdb1c44ff4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_7",
+      "kind": "room",
+      "path": "comodos/sala_0_7.json",
+      "sha": "50fd5f7d9cc7c6ec87e04c01339a79ee28e483de",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_8",
+      "kind": "room",
+      "path": "comodos/sala_0_8.json",
+      "sha": "39b405bbb284b16cce3782b0eeb8a1807acfb7c6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_9",
+      "kind": "room",
+      "path": "comodos/sala_0_9.json",
+      "sha": "b21f15716f0c7a408dd4a54917fca8862b0f5f89",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_10",
+      "kind": "room",
+      "path": "comodos/sala_0_10.json",
+      "sha": "7a030b2cc82cd5ad4b4c61ca8c20b7d6edce3286",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_11",
+      "kind": "room",
+      "path": "comodos/sala_0_11.json",
+      "sha": "dbdbbcdef1ede39acdfee9359f8bd0d917b7b00a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_12",
+      "kind": "room",
+      "path": "comodos/sala_0_12.json",
+      "sha": "177016482c10d75d1a040ec0cf6204a6d622e20e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_13",
+      "kind": "room",
+      "path": "comodos/sala_0_13.json",
+      "sha": "a4134b9572f2712e58a5ea1a8356200f1380abea",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_14",
+      "kind": "room",
+      "path": "comodos/sala_0_14.json",
+      "sha": "9f95d0985a1db4911122e871dcc0d3e18d7e626f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_15",
+      "kind": "room",
+      "path": "comodos/sala_0_15.json",
+      "sha": "2e3c5f1d71fbe211f7d7f4289574165b3b9f9c41",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_16",
+      "kind": "room",
+      "path": "comodos/sala_0_16.json",
+      "sha": "724d55c09bee44b38d2884e5e1a350dd0bc055cb",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_17",
+      "kind": "room",
+      "path": "comodos/sala_0_17.json",
+      "sha": "782806a14726a68924b5b9ed902ba9dcf7e8fa5d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_18",
+      "kind": "room",
+      "path": "comodos/sala_0_18.json",
+      "sha": "252c54055cdb085f5335bbaf8f6fb84b5071385e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_0_19",
+      "kind": "room",
+      "path": "comodos/sala_0_19.json",
+      "sha": "d2ce0cd6f8cb8daba378f15a3626e6102e11b2e0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_0",
+      "kind": "room",
+      "path": "comodos/sala_1_0.json",
+      "sha": "23d4827381657db6fee7b8eb65317a593cca199d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_1",
+      "kind": "room",
+      "path": "comodos/sala_1_1.json",
+      "sha": "65a241b6760fccfd461e1e161862c942ef18a28b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_2",
+      "kind": "room",
+      "path": "comodos/sala_1_2.json",
+      "sha": "ce2d24a551031a7ad12001e24fc716a1583177ef",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_3",
+      "kind": "room",
+      "path": "comodos/sala_1_3.json",
+      "sha": "095e6840fadfbc38629c3f1535bbf3b2f5abceec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_4",
+      "kind": "room",
+      "path": "comodos/sala_1_4.json",
+      "sha": "1609c6ece9f9fb107db8e17b069aeeb0a008e2c7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_5",
+      "kind": "room",
+      "path": "comodos/sala_1_5.json",
+      "sha": "d1adc7b6d42a1743c4801d1ff3a629d8f7c3c12e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_6",
+      "kind": "room",
+      "path": "comodos/sala_1_6.json",
+      "sha": "cb3669b03b05eaf01382e6fad5497cc189e5dd00",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_7",
+      "kind": "room",
+      "path": "comodos/sala_1_7.json",
+      "sha": "763ab334f3b18b9ef36db0c628f15409fb9587e6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_8",
+      "kind": "room",
+      "path": "comodos/sala_1_8.json",
+      "sha": "320a264a99054490ec8abccf306b35e449bde8d6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_9",
+      "kind": "room",
+      "path": "comodos/sala_1_9.json",
+      "sha": "edeefd345c1db46d87f90261b2f5ac1c42def86f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_10",
+      "kind": "room",
+      "path": "comodos/sala_1_10.json",
+      "sha": "1aa84140c62c2236d0fea1591ca096bc033bb80c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_11",
+      "kind": "room",
+      "path": "comodos/sala_1_11.json",
+      "sha": "0c7cca7e527495373354619b267c89468db24fef",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_12",
+      "kind": "room",
+      "path": "comodos/sala_1_12.json",
+      "sha": "474be39fcbe7b6746fdac9161a53bf6ae280feaf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_13",
+      "kind": "room",
+      "path": "comodos/sala_1_13.json",
+      "sha": "7c6b2fe159bf1db3930cdea084195376481f24e4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_14",
+      "kind": "room",
+      "path": "comodos/sala_1_14.json",
+      "sha": "adb16ab1fe497d90dabdd11038e03fb0c989a2c7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_15",
+      "kind": "room",
+      "path": "comodos/sala_1_15.json",
+      "sha": "ef43c6269537b8225bf4584c9036b11ced58c649",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_16",
+      "kind": "room",
+      "path": "comodos/sala_1_16.json",
+      "sha": "5a45b75be207b6d7e7c948e345385172b963bfc4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_17",
+      "kind": "room",
+      "path": "comodos/sala_1_17.json",
+      "sha": "d1353037ad2fd1560bc4512b6a9c2ce9085938a7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_18",
+      "kind": "room",
+      "path": "comodos/sala_1_18.json",
+      "sha": "fd8f62998920eef7825e66a67491954c8ca3c171",
+      "indexOK": true
+    },
+    {
+      "id": "sala_1_19",
+      "kind": "room",
+      "path": "comodos/sala_1_19.json",
+      "sha": "3d36e44aa3920471a82a72fed15fce19b39cba73",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_0",
+      "kind": "room",
+      "path": "comodos/sala_2_0.json",
+      "sha": "2897b2d5b1d667ca0b10be73cd98823cfc55344c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_1",
+      "kind": "room",
+      "path": "comodos/sala_2_1.json",
+      "sha": "59a7aa6fdbd4842cfe9918b4d96c2cd8d0aee019",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_2",
+      "kind": "room",
+      "path": "comodos/sala_2_2.json",
+      "sha": "aeb6a089bab50c228935231ad3633ec696978dc6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_3",
+      "kind": "room",
+      "path": "comodos/sala_2_3.json",
+      "sha": "bfe68fc9d8a0c945473eb543d3573b3fea5f7e37",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_4",
+      "kind": "room",
+      "path": "comodos/sala_2_4.json",
+      "sha": "96bd8b1979352ddf61d2ecc0ca78abd3a4dd451b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_5",
+      "kind": "room",
+      "path": "comodos/sala_2_5.json",
+      "sha": "0072d4d419444b86cf44bde43761924d60844790",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_6",
+      "kind": "room",
+      "path": "comodos/sala_2_6.json",
+      "sha": "e7d4c68e88af8716c59d2eec6d4b4ca88cf28db1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_7",
+      "kind": "room",
+      "path": "comodos/sala_2_7.json",
+      "sha": "dc9fad656d436577845071b941957b9b1963a4ca",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_8",
+      "kind": "room",
+      "path": "comodos/sala_2_8.json",
+      "sha": "3fe25772277c56258e9964478d3b1a0d7e35acd3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_9",
+      "kind": "room",
+      "path": "comodos/sala_2_9.json",
+      "sha": "476ee661bbc4a8cba252b23749c76dfc9b0b8cc4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_10",
+      "kind": "room",
+      "path": "comodos/sala_2_10.json",
+      "sha": "87bc5118f895b6209be1a5287b2560d118fa5f56",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_11",
+      "kind": "room",
+      "path": "comodos/sala_2_11.json",
+      "sha": "4237d59fbcfd4d18fb6cafcad7d7de6562ef9930",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_12",
+      "kind": "room",
+      "path": "comodos/sala_2_12.json",
+      "sha": "0964b8b242931cad6a4434fd2ae793fe798a709b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_13",
+      "kind": "room",
+      "path": "comodos/sala_2_13.json",
+      "sha": "3f4ea85c3535e10d49125b246ae3617bf883747d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_14",
+      "kind": "room",
+      "path": "comodos/sala_2_14.json",
+      "sha": "c6c3c54f26280a77476039a29fdd637975a75b9c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_15",
+      "kind": "room",
+      "path": "comodos/sala_2_15.json",
+      "sha": "7cf22fac62408e3abb5587083bcdbe880427c06f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_16",
+      "kind": "room",
+      "path": "comodos/sala_2_16.json",
+      "sha": "06a86ac856e3687f47949030ef821be8097120bf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_17",
+      "kind": "room",
+      "path": "comodos/sala_2_17.json",
+      "sha": "d20af3efa02e2fa66ec365bf25ab6a76a676952b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_18",
+      "kind": "room",
+      "path": "comodos/sala_2_18.json",
+      "sha": "7700f314d332be689a64263be3bd728b7a5ee3be",
+      "indexOK": true
+    },
+    {
+      "id": "sala_2_19",
+      "kind": "room",
+      "path": "comodos/sala_2_19.json",
+      "sha": "36f8e9cf1550779340f170c1aa5989d83d774067",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_0",
+      "kind": "room",
+      "path": "comodos/sala_3_0.json",
+      "sha": "3103f59ee2ced62cc430caabefacc54025a92b39",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_1",
+      "kind": "room",
+      "path": "comodos/sala_3_1.json",
+      "sha": "d9e3a45daedd455c264750677922b4d7ec6b3966",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_2",
+      "kind": "room",
+      "path": "comodos/sala_3_2.json",
+      "sha": "4d1707e1d735a180c429aef75cb5f920d1ad6271",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_3",
+      "kind": "room",
+      "path": "comodos/sala_3_3.json",
+      "sha": "4bf98c2b3549c19b0e93bb9a6a95e4ae0390581d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_4",
+      "kind": "room",
+      "path": "comodos/sala_3_4.json",
+      "sha": "2754c2b8a1bfa6a17f70d08b2afed0ff744139ab",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_5",
+      "kind": "room",
+      "path": "comodos/sala_3_5.json",
+      "sha": "0559b3c975a88147fe1b14d15e49ff7d3a4b0d27",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_6",
+      "kind": "room",
+      "path": "comodos/sala_3_6.json",
+      "sha": "439f7ee088675e7ed89c8415b5eed9436b8da64f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_7",
+      "kind": "room",
+      "path": "comodos/sala_3_7.json",
+      "sha": "2937ab78ea4e49adb7e86a83b31e2177b6d021c3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_8",
+      "kind": "room",
+      "path": "comodos/sala_3_8.json",
+      "sha": "1d62b9ff3478f8e9c8066929e0991e5fd45fdda1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_9",
+      "kind": "room",
+      "path": "comodos/sala_3_9.json",
+      "sha": "7916e9e3fedb7289c8a04b019e213df04009d107",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_10",
+      "kind": "room",
+      "path": "comodos/sala_3_10.json",
+      "sha": "d1e273191e4c8122bd81775e2b6e35853b308a26",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_11",
+      "kind": "room",
+      "path": "comodos/sala_3_11.json",
+      "sha": "6f3c0cc5c2fb5bb0a9f4d948274aae4d575522dc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_12",
+      "kind": "room",
+      "path": "comodos/sala_3_12.json",
+      "sha": "97ffa0e0fbdec1673ea9b1a288c45094335aee44",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_13",
+      "kind": "room",
+      "path": "comodos/sala_3_13.json",
+      "sha": "50d913c9289519ed32d108cbbbfb142cb8fd9b84",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_14",
+      "kind": "room",
+      "path": "comodos/sala_3_14.json",
+      "sha": "1f2a889aec4ca6dca67b664adb22a6d77007a11b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_15",
+      "kind": "room",
+      "path": "comodos/sala_3_15.json",
+      "sha": "1f51b6241c9b7f90eab43c52b32e9c9ee42d63e5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_16",
+      "kind": "room",
+      "path": "comodos/sala_3_16.json",
+      "sha": "fd417f3cda796e25c93094ce75ee0c3f6b7a7438",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_17",
+      "kind": "room",
+      "path": "comodos/sala_3_17.json",
+      "sha": "931f4de1057b2a99723bb2c2ca5a04c403c24258",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_18",
+      "kind": "room",
+      "path": "comodos/sala_3_18.json",
+      "sha": "b165a4b60102ad58b63a6b8a2663aa90120cd763",
+      "indexOK": true
+    },
+    {
+      "id": "sala_3_19",
+      "kind": "room",
+      "path": "comodos/sala_3_19.json",
+      "sha": "0a7533f2f60ff1f05a9815e2f74d400bb16c8f71",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_0",
+      "kind": "room",
+      "path": "comodos/sala_4_0.json",
+      "sha": "25f422ec7956dfdb14d2c7dd608f2551e91a31c5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_1",
+      "kind": "room",
+      "path": "comodos/sala_4_1.json",
+      "sha": "011c955a453a28b08d84fb44738300f7e8e5e80e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_2",
+      "kind": "room",
+      "path": "comodos/sala_4_2.json",
+      "sha": "364f99d863607bb8c9052ee781f877967b1a4202",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_3",
+      "kind": "room",
+      "path": "comodos/sala_4_3.json",
+      "sha": "408eb0bd0ae0677b03d01e118246849149efc1c0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_4",
+      "kind": "room",
+      "path": "comodos/sala_4_4.json",
+      "sha": "c40fb4d1382e80d1f02c465530fba1f64375b3ed",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_5",
+      "kind": "room",
+      "path": "comodos/sala_4_5.json",
+      "sha": "9a2bfaef94e1faed6e9ed5e1c92398188e83aea9",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_6",
+      "kind": "room",
+      "path": "comodos/sala_4_6.json",
+      "sha": "6a0503f6c7f21f74ae4fb0e401966e8c251fa25a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_7",
+      "kind": "room",
+      "path": "comodos/sala_4_7.json",
+      "sha": "f322d9049d8d133764a9477a4a188f10af4ba99e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_8",
+      "kind": "room",
+      "path": "comodos/sala_4_8.json",
+      "sha": "f1af8699ef09c95634d3478d11486fcf11da8040",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_9",
+      "kind": "room",
+      "path": "comodos/sala_4_9.json",
+      "sha": "57806e4856abf7cb910ad576b4ff560ac835d740",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_10",
+      "kind": "room",
+      "path": "comodos/sala_4_10.json",
+      "sha": "f010834f246e4d290f8ec1086fb83341cfde78ec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_11",
+      "kind": "room",
+      "path": "comodos/sala_4_11.json",
+      "sha": "792c6df52864a40d5b9031a8a16af7ee2816b6a3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_12",
+      "kind": "room",
+      "path": "comodos/sala_4_12.json",
+      "sha": "cc214dd3401047a9d4cbb4310566fef2467645d8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_13",
+      "kind": "room",
+      "path": "comodos/sala_4_13.json",
+      "sha": "005e58d815c8d2a410d2f84a45759d554852de6a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_14",
+      "kind": "room",
+      "path": "comodos/sala_4_14.json",
+      "sha": "63cbe17deda556cde96f037f77b8a9c953f7902a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_15",
+      "kind": "room",
+      "path": "comodos/sala_4_15.json",
+      "sha": "36f7ea8aba57769fc3c62696536c79367b97bd1f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_16",
+      "kind": "room",
+      "path": "comodos/sala_4_16.json",
+      "sha": "b6960f6d67477caa05fba37b1e0b16b2c29c3736",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_17",
+      "kind": "room",
+      "path": "comodos/sala_4_17.json",
+      "sha": "364fc60bff5cf1e95755bdedafa60b00616712bf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_18",
+      "kind": "room",
+      "path": "comodos/sala_4_18.json",
+      "sha": "14a5591c81f4d73406041e8344aa7f40485d74c6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_4_19",
+      "kind": "room",
+      "path": "comodos/sala_4_19.json",
+      "sha": "15e74692f084fc69cf2ce78e1b93043df82f3187",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_0",
+      "kind": "room",
+      "path": "comodos/sala_5_0.json",
+      "sha": "a2154517d9c3f230a08af7569661d952f4481f82",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_1",
+      "kind": "room",
+      "path": "comodos/sala_5_1.json",
+      "sha": "c25da3124d32a0cb28889d2dca778c159b81a9e0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_2",
+      "kind": "room",
+      "path": "comodos/sala_5_2.json",
+      "sha": "84e98df28a144604447faec8711bef57381093c2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_3",
+      "kind": "room",
+      "path": "comodos/sala_5_3.json",
+      "sha": "09e82185f0d30a255b38f8c6a37a75590f991fcd",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_4",
+      "kind": "room",
+      "path": "comodos/sala_5_4.json",
+      "sha": "5cb98e46aad5ddd1787b1a2da19ca65d570654e5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_5",
+      "kind": "room",
+      "path": "comodos/sala_5_5.json",
+      "sha": "f7567d0ba99bf79eda638d886f27ae3a9a98d7f0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_6",
+      "kind": "room",
+      "path": "comodos/sala_5_6.json",
+      "sha": "fee0222223c619037260fb305051dd8d402789d4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_7",
+      "kind": "room",
+      "path": "comodos/sala_5_7.json",
+      "sha": "fa15112d2c4ab776831a51fddddaa3615ab91fb5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_8",
+      "kind": "room",
+      "path": "comodos/sala_5_8.json",
+      "sha": "57c0f13136fdf87f62d9cecd9d0dcbcbedc4e790",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_9",
+      "kind": "room",
+      "path": "comodos/sala_5_9.json",
+      "sha": "692148b58a9bbf599e677a0ea5b9fe2467440427",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_10",
+      "kind": "room",
+      "path": "comodos/sala_5_10.json",
+      "sha": "33d9a5f352c5316ca0c5538140f58a154d24282e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_11",
+      "kind": "room",
+      "path": "comodos/sala_5_11.json",
+      "sha": "ddee0b1a1b312e7775c1fab9245007281fdf4f47",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_12",
+      "kind": "room",
+      "path": "comodos/sala_5_12.json",
+      "sha": "edb58d37ce4768537924f009c4ca0fb1fd041df9",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_13",
+      "kind": "room",
+      "path": "comodos/sala_5_13.json",
+      "sha": "c24a202597f9c301dbc35875904ce9a2f7cd1028",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_14",
+      "kind": "room",
+      "path": "comodos/sala_5_14.json",
+      "sha": "b917b6c01eddd78a4e4bd97f57cf052c834e7525",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_15",
+      "kind": "room",
+      "path": "comodos/sala_5_15.json",
+      "sha": "d28cdcc109309dffc5531cd73ba03177733b0531",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_16",
+      "kind": "room",
+      "path": "comodos/sala_5_16.json",
+      "sha": "1d537b60f8a0abed36730a98a1d49a9e7d44b249",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_17",
+      "kind": "room",
+      "path": "comodos/sala_5_17.json",
+      "sha": "4824a11a2b94324f0796ea6d837647ad892a33cc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_18",
+      "kind": "room",
+      "path": "comodos/sala_5_18.json",
+      "sha": "ac0e99a04aa7dd8e1694172b77afa9a96667c41b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_5_19",
+      "kind": "room",
+      "path": "comodos/sala_5_19.json",
+      "sha": "ee9fcfb7bab5824c55585d1e74f89a5aed2b9440",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_0",
+      "kind": "room",
+      "path": "comodos/sala_6_0.json",
+      "sha": "83fd8506642e2727323355b77c296f45fe830296",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_1",
+      "kind": "room",
+      "path": "comodos/sala_6_1.json",
+      "sha": "f12dac04b3d5eeeb9e479db5b5a49ab7815cb93e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_2",
+      "kind": "room",
+      "path": "comodos/sala_6_2.json",
+      "sha": "2260a14d90e0d19618dde0150ddf70950ba334c0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_3",
+      "kind": "room",
+      "path": "comodos/sala_6_3.json",
+      "sha": "82f9bae70b875d65561c6709b7d4b3a2d274f046",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_4",
+      "kind": "room",
+      "path": "comodos/sala_6_4.json",
+      "sha": "9343d277c4fc903d89bc7f24a28691c596cbb8ca",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_5",
+      "kind": "room",
+      "path": "comodos/sala_6_5.json",
+      "sha": "ad800b528257cf742127f5e2dfc91dead21c1959",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_6",
+      "kind": "room",
+      "path": "comodos/sala_6_6.json",
+      "sha": "760447e939cbd972198b7a9788c7f99e79dc3dec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_7",
+      "kind": "room",
+      "path": "comodos/sala_6_7.json",
+      "sha": "c806a77cde7a27c22a103aafc0ece5f2fe8bc4b7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_8",
+      "kind": "room",
+      "path": "comodos/sala_6_8.json",
+      "sha": "8283182e827fc62c01c45fac9954e5ebdef3ee02",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_9",
+      "kind": "room",
+      "path": "comodos/sala_6_9.json",
+      "sha": "13fd7bb0c43d6f4d977f62abb07aca6d09c41dac",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_10",
+      "kind": "room",
+      "path": "comodos/sala_6_10.json",
+      "sha": "1da8ccf01d3ce668939493495e7e0cfcd910654c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_11",
+      "kind": "room",
+      "path": "comodos/sala_6_11.json",
+      "sha": "8bd4808f09f5b2911a260defdc2db307715b08e7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_12",
+      "kind": "room",
+      "path": "comodos/sala_6_12.json",
+      "sha": "ccffb100d996730f8b80752f3f927830f8594d38",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_13",
+      "kind": "room",
+      "path": "comodos/sala_6_13.json",
+      "sha": "8437567303d996a63f7ea48b11d1b9e7fb444f4a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_14",
+      "kind": "room",
+      "path": "comodos/sala_6_14.json",
+      "sha": "96c3ece6e67a7a4f0286e9017d71748b35f1d5be",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_15",
+      "kind": "room",
+      "path": "comodos/sala_6_15.json",
+      "sha": "e42e351e3fa5bbe95735ad693ca9a85eca2e3969",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_16",
+      "kind": "room",
+      "path": "comodos/sala_6_16.json",
+      "sha": "d13297202b42ca4758da8f2046f173252ef45a87",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_17",
+      "kind": "room",
+      "path": "comodos/sala_6_17.json",
+      "sha": "761ed70168a216d625d1776016efbd1464d3f095",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_18",
+      "kind": "room",
+      "path": "comodos/sala_6_18.json",
+      "sha": "b0646623c758d1e79c06f793bbe29e2fa1faa17c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_6_19",
+      "kind": "room",
+      "path": "comodos/sala_6_19.json",
+      "sha": "2f97928e0bb4304c81b201074757fd4aca7f9587",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_0",
+      "kind": "room",
+      "path": "comodos/sala_7_0.json",
+      "sha": "cda98753b21230f216d50e48945422e5fab31a61",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_1",
+      "kind": "room",
+      "path": "comodos/sala_7_1.json",
+      "sha": "6c29212841d74c5f08e5e8f857b805e726e47fdf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_2",
+      "kind": "room",
+      "path": "comodos/sala_7_2.json",
+      "sha": "a38d48556893c4da5856b07f80d45406752eeaa1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_3",
+      "kind": "room",
+      "path": "comodos/sala_7_3.json",
+      "sha": "a0feee484e6ad8c41135c9472daf18f545e4fe35",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_4",
+      "kind": "room",
+      "path": "comodos/sala_7_4.json",
+      "sha": "b7b30b083fe38d4258cdc285897bb5d7c447dbe5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_5",
+      "kind": "room",
+      "path": "comodos/sala_7_5.json",
+      "sha": "c2e2fa2c32a96ab15869c8f06af0c79455b2eb63",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_6",
+      "kind": "room",
+      "path": "comodos/sala_7_6.json",
+      "sha": "da5399fbc26fbe407960bc52922b2a144206ac89",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_7",
+      "kind": "room",
+      "path": "comodos/sala_7_7.json",
+      "sha": "f35142c9c943bc4b4cb03aa2b4d2fb61afae66fb",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_8",
+      "kind": "room",
+      "path": "comodos/sala_7_8.json",
+      "sha": "e3bb40f59884a5a64475558b48cb91b3e670e4e0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_9",
+      "kind": "room",
+      "path": "comodos/sala_7_9.json",
+      "sha": "0014838ae572e13cdcebb51beb2de7e409fb6b18",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_10",
+      "kind": "room",
+      "path": "comodos/sala_7_10.json",
+      "sha": "e79c55193ca89bf1202384c3cadd62226b73e2a8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_11",
+      "kind": "room",
+      "path": "comodos/sala_7_11.json",
+      "sha": "72e054727ce1064b4c02648b6f4b50da21399525",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_12",
+      "kind": "room",
+      "path": "comodos/sala_7_12.json",
+      "sha": "9536a33fca43298a97954a9ee9eef8f6c065e1ff",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_13",
+      "kind": "room",
+      "path": "comodos/sala_7_13.json",
+      "sha": "d9f05cc78fb576fa9230aeba760400d48a6407ef",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_14",
+      "kind": "room",
+      "path": "comodos/sala_7_14.json",
+      "sha": "02cbd0a00a3cf8e9e17650fd7054765de57e5fcf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_15",
+      "kind": "room",
+      "path": "comodos/sala_7_15.json",
+      "sha": "ef2ff89952044bdeb585452cce7f97ad5672a138",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_16",
+      "kind": "room",
+      "path": "comodos/sala_7_16.json",
+      "sha": "5841931622b15ad763b2caf2c3ab9a09464f2551",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_17",
+      "kind": "room",
+      "path": "comodos/sala_7_17.json",
+      "sha": "3ba183ee1b3ac3f0878ba31314e04d4b5a693300",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_18",
+      "kind": "room",
+      "path": "comodos/sala_7_18.json",
+      "sha": "ac3f2fecdd90b591b7d9b086678646cb79150997",
+      "indexOK": true
+    },
+    {
+      "id": "sala_7_19",
+      "kind": "room",
+      "path": "comodos/sala_7_19.json",
+      "sha": "70aae9b64714530ae271e2c148bd24f98c9ddff0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_0",
+      "kind": "room",
+      "path": "comodos/sala_8_0.json",
+      "sha": "494d7d2bd5242aebf04e85c5d2efb945ed49948c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_1",
+      "kind": "room",
+      "path": "comodos/sala_8_1.json",
+      "sha": "7b01117419d83efd0fba29aeb1442845f7a72d28",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_2",
+      "kind": "room",
+      "path": "comodos/sala_8_2.json",
+      "sha": "e82cbd5d4d7a55ff6918ef3338957c4471402477",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_3",
+      "kind": "room",
+      "path": "comodos/sala_8_3.json",
+      "sha": "3cff013f8b27436057aff1bb6c3c57d9acf7dd7b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_4",
+      "kind": "room",
+      "path": "comodos/sala_8_4.json",
+      "sha": "aa82feec0e9472b440db49512f826986108e8cd1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_5",
+      "kind": "room",
+      "path": "comodos/sala_8_5.json",
+      "sha": "ab4774a30bc4450d8a5c39353c6fcb25b0a623eb",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_6",
+      "kind": "room",
+      "path": "comodos/sala_8_6.json",
+      "sha": "39412bca89702a6cbc77842bd5fad56c23c8b26d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_7",
+      "kind": "room",
+      "path": "comodos/sala_8_7.json",
+      "sha": "a8bc84483a96506b6e46b0bea422527265c638f0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_8",
+      "kind": "room",
+      "path": "comodos/sala_8_8.json",
+      "sha": "95e28c0375a21138c31c3d260223c91ffc11e8e7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_9",
+      "kind": "room",
+      "path": "comodos/sala_8_9.json",
+      "sha": "d15b3323d6f6b3bd2a742bd04ac0d3f1167c91fe",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_10",
+      "kind": "room",
+      "path": "comodos/sala_8_10.json",
+      "sha": "b42a2f4c407b855194acf292e3cd36be3f7a1587",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_11",
+      "kind": "room",
+      "path": "comodos/sala_8_11.json",
+      "sha": "361dfa540c25972d9fbb1a9c131ce48f7823e6e4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_12",
+      "kind": "room",
+      "path": "comodos/sala_8_12.json",
+      "sha": "5804e96931b0e17581a748b8b65210c311a261a4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_13",
+      "kind": "room",
+      "path": "comodos/sala_8_13.json",
+      "sha": "2e2074591aa349796ff384d483f019c5ffd89d1f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_14",
+      "kind": "room",
+      "path": "comodos/sala_8_14.json",
+      "sha": "1dbb0404efc2a76a7a2874ff30d2073b8fcb00e6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_15",
+      "kind": "room",
+      "path": "comodos/sala_8_15.json",
+      "sha": "af26d24ad90f30a63571e2a54250d7043aac4181",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_16",
+      "kind": "room",
+      "path": "comodos/sala_8_16.json",
+      "sha": "800cb234d2e5253122ebca343c9e9b0d56032263",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_17",
+      "kind": "room",
+      "path": "comodos/sala_8_17.json",
+      "sha": "e592e2a9303c5962b26b710bbbf43a58d6f6988a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_18",
+      "kind": "room",
+      "path": "comodos/sala_8_18.json",
+      "sha": "eddf1863d626e4b5f0ca5395177a7e9dbdabefb3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_8_19",
+      "kind": "room",
+      "path": "comodos/sala_8_19.json",
+      "sha": "315b7710b695c283292a2d7d7bbad76b2a4364f2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_0",
+      "kind": "room",
+      "path": "comodos/sala_9_0.json",
+      "sha": "66137b6fa4bbdf9ce0cdf46a04cf0175beeb3b30",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_1",
+      "kind": "room",
+      "path": "comodos/sala_9_1.json",
+      "sha": "3cc0ee7fb2cf1e661ff9406b8f9a1abe1e4731cc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_2",
+      "kind": "room",
+      "path": "comodos/sala_9_2.json",
+      "sha": "e10d7f00f3a10892eb8f8e5e18535b1eb44a6cb4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_3",
+      "kind": "room",
+      "path": "comodos/sala_9_3.json",
+      "sha": "d5f5dc2b31985b88a79b887aa95034ef8d2d6ff5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_4",
+      "kind": "room",
+      "path": "comodos/sala_9_4.json",
+      "sha": "c3a1454e29ed84aefae654df1f07c8ebe6bd7c57",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_5",
+      "kind": "room",
+      "path": "comodos/sala_9_5.json",
+      "sha": "f245003a3f8a3242d0de03420074ec8a7e281793",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_6",
+      "kind": "room",
+      "path": "comodos/sala_9_6.json",
+      "sha": "6c999a44f5f3b24dd04185e0af4ae534b486e502",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_7",
+      "kind": "room",
+      "path": "comodos/sala_9_7.json",
+      "sha": "505319655b56b3c4995b7a3dd1b9405844155a57",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_8",
+      "kind": "room",
+      "path": "comodos/sala_9_8.json",
+      "sha": "a42bf06c8f7084c2dd411f214662b25512a5da83",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_9",
+      "kind": "room",
+      "path": "comodos/sala_9_9.json",
+      "sha": "7ec7b9b5173c7a51daa298daf7fa6cad44fc70b1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_10",
+      "kind": "room",
+      "path": "comodos/sala_9_10.json",
+      "sha": "c4d2bdbac113b7dd655ddc5a9c782f0c4b1a328d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_11",
+      "kind": "room",
+      "path": "comodos/sala_9_11.json",
+      "sha": "b994db6cabe3669fad6f4a9acce456f206b98357",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_12",
+      "kind": "room",
+      "path": "comodos/sala_9_12.json",
+      "sha": "8b18070f3321d524d4972dc378b0a292d6073393",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_13",
+      "kind": "room",
+      "path": "comodos/sala_9_13.json",
+      "sha": "6605ba316fe8f17ec59058262ab04efb037e391f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_14",
+      "kind": "room",
+      "path": "comodos/sala_9_14.json",
+      "sha": "c7919fcb5fe6da4787c08d7e770848e8c0a52d1d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_15",
+      "kind": "room",
+      "path": "comodos/sala_9_15.json",
+      "sha": "39d195d3d8e8e4cb3f6c1ce971c7398c908172e3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_16",
+      "kind": "room",
+      "path": "comodos/sala_9_16.json",
+      "sha": "22e8472bf48712101f47616ee497ebadb23be6b1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_17",
+      "kind": "room",
+      "path": "comodos/sala_9_17.json",
+      "sha": "5a67ae131946263145dd4cefba47a70730e3b2ae",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_18",
+      "kind": "room",
+      "path": "comodos/sala_9_18.json",
+      "sha": "58e8c76fe88b69e746f23c307cc4958335d5ab5d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_9_19",
+      "kind": "room",
+      "path": "comodos/sala_9_19.json",
+      "sha": "751014afd718605347196c968f89a8ea51d3ab5c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_0",
+      "kind": "room",
+      "path": "comodos/sala_10_0.json",
+      "sha": "5d5dad544bf55cef96f9bb5af85f2ce206eb0270",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_1",
+      "kind": "room",
+      "path": "comodos/sala_10_1.json",
+      "sha": "635fec642695dee7474de4898a8d40d8088aa916",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_2",
+      "kind": "room",
+      "path": "comodos/sala_10_2.json",
+      "sha": "c3fb49d23dfdd482586a17f1fcaf3aabd66d1139",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_3",
+      "kind": "room",
+      "path": "comodos/sala_10_3.json",
+      "sha": "d2e3c74d146f44f7344df4ab51c00ab3cc72688d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_4",
+      "kind": "room",
+      "path": "comodos/sala_10_4.json",
+      "sha": "5a2429d5979e1fa2cdc91d5088eefd72b92b1d90",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_5",
+      "kind": "room",
+      "path": "comodos/sala_10_5.json",
+      "sha": "fdceb89459fe5eddbf394d205dd944de77f568a7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_6",
+      "kind": "room",
+      "path": "comodos/sala_10_6.json",
+      "sha": "d45ac16a2d912c8bf44b05df0e6e4a78591675c1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_7",
+      "kind": "room",
+      "path": "comodos/sala_10_7.json",
+      "sha": "6d7523e519d3038be72b0a9c3dd60e73aaa16a0c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_8",
+      "kind": "room",
+      "path": "comodos/sala_10_8.json",
+      "sha": "b51af167bd2234611e8adc2056cd6275b8f997ae",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_9",
+      "kind": "room",
+      "path": "comodos/sala_10_9.json",
+      "sha": "4e03e375d63c1198961ce6bc1a0d275db755aec0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_10",
+      "kind": "room",
+      "path": "comodos/sala_10_10.json",
+      "sha": "44370193caeda3bedb03f753f6afa95cbf048011",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_11",
+      "kind": "room",
+      "path": "comodos/sala_10_11.json",
+      "sha": "bf5889ca0e31d7128ac83f5eaa7c4d260ecdacc1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_12",
+      "kind": "room",
+      "path": "comodos/sala_10_12.json",
+      "sha": "f3a42e0ae62eca576b64096956189395eb4c9f9e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_13",
+      "kind": "room",
+      "path": "comodos/sala_10_13.json",
+      "sha": "0a94f05084a672262c25a43723a9e9077be7d874",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_14",
+      "kind": "room",
+      "path": "comodos/sala_10_14.json",
+      "sha": "88cefc7fdf8e17552c192a3994e5cade68b1e4bd",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_15",
+      "kind": "room",
+      "path": "comodos/sala_10_15.json",
+      "sha": "f5e0c95fd31e1721491ef228b876b913dc50e2f8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_16",
+      "kind": "room",
+      "path": "comodos/sala_10_16.json",
+      "sha": "a5e3c20cc618320aa56f4b8166fc1fc54444a223",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_17",
+      "kind": "room",
+      "path": "comodos/sala_10_17.json",
+      "sha": "33d2b4620dcfdb16300a59c28ba25787313a5268",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_18",
+      "kind": "room",
+      "path": "comodos/sala_10_18.json",
+      "sha": "9529f5a096966fdef7f4aef7d2b8eaac9544539c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_10_19",
+      "kind": "room",
+      "path": "comodos/sala_10_19.json",
+      "sha": "1bcc9383b3514ac8bcebf79edd3aeb9e2ca048f5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_0",
+      "kind": "room",
+      "path": "comodos/sala_11_0.json",
+      "sha": "8d5ed1c74e28c94716e3dde170de025083c5945b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_1",
+      "kind": "room",
+      "path": "comodos/sala_11_1.json",
+      "sha": "967221ae153d26b68fa8ceb5ca49e01e8637b593",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_2",
+      "kind": "room",
+      "path": "comodos/sala_11_2.json",
+      "sha": "a0f192c4de871db949dfaf597368e48d043cb8a6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_3",
+      "kind": "room",
+      "path": "comodos/sala_11_3.json",
+      "sha": "0c0dcf178aeb8be8eaaa5c9e39b6804f5f3358b1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_4",
+      "kind": "room",
+      "path": "comodos/sala_11_4.json",
+      "sha": "e4578355f0527f6cfe37d329196fcd2f4d711ad5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_5",
+      "kind": "room",
+      "path": "comodos/sala_11_5.json",
+      "sha": "5e3c2250a75b0d5cb5239f4218643d3f44acb5ba",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_6",
+      "kind": "room",
+      "path": "comodos/sala_11_6.json",
+      "sha": "7ce88bdd2a65b9a65a5febd2bff8a4a48bb99e18",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_7",
+      "kind": "room",
+      "path": "comodos/sala_11_7.json",
+      "sha": "5159f64b0bf36473dc70a912a3c7f685b3d8b0d5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_8",
+      "kind": "room",
+      "path": "comodos/sala_11_8.json",
+      "sha": "53ef949d623947c1431ba2d476bed14b863e4179",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_9",
+      "kind": "room",
+      "path": "comodos/sala_11_9.json",
+      "sha": "c4d369b9cdd1dff055315575e0bd256476efebc8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_10",
+      "kind": "room",
+      "path": "comodos/sala_11_10.json",
+      "sha": "a8f01eec3b3d09db7425756fbc0c84de5d17ae35",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_11",
+      "kind": "room",
+      "path": "comodos/sala_11_11.json",
+      "sha": "0adb1e68f53a5d7c7fb5000b9827fb450a4f0373",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_12",
+      "kind": "room",
+      "path": "comodos/sala_11_12.json",
+      "sha": "4dc64e4d10fba5b1c7e149757c03cf5448630178",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_13",
+      "kind": "room",
+      "path": "comodos/sala_11_13.json",
+      "sha": "db27de7b8fd0c0952d08e6584e3b3d6f1128b666",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_14",
+      "kind": "room",
+      "path": "comodos/sala_11_14.json",
+      "sha": "6b0220990ca67a0576609702477b5bca7ebc9b44",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_15",
+      "kind": "room",
+      "path": "comodos/sala_11_15.json",
+      "sha": "70dc74df2b1ef0fe6daea4b138f543103911af3f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_16",
+      "kind": "room",
+      "path": "comodos/sala_11_16.json",
+      "sha": "33d0c2f57900ee50e200fba2ac9ea12980b1d59e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_17",
+      "kind": "room",
+      "path": "comodos/sala_11_17.json",
+      "sha": "410571440a56c8c70d25bb115de44e590e836ead",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_18",
+      "kind": "room",
+      "path": "comodos/sala_11_18.json",
+      "sha": "c28cf0364023b66e2768e73b1a1ddc0465e648ec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_11_19",
+      "kind": "room",
+      "path": "comodos/sala_11_19.json",
+      "sha": "cf4879cd79d53c7f87d7359b167541d9911adbf1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_0",
+      "kind": "room",
+      "path": "comodos/sala_12_0.json",
+      "sha": "eff348327ab805c65498b2ae989755920d8f3fc2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_1",
+      "kind": "room",
+      "path": "comodos/sala_12_1.json",
+      "sha": "a64f017348eae0902d3bd3ee21a9233f1837dac2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_2",
+      "kind": "room",
+      "path": "comodos/sala_12_2.json",
+      "sha": "a15aa075dc35de0b03b6d5dfbf69a9151ba2c273",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_3",
+      "kind": "room",
+      "path": "comodos/sala_12_3.json",
+      "sha": "f7f940ac8e1af3bf7694fb410e0824718404d711",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_4",
+      "kind": "room",
+      "path": "comodos/sala_12_4.json",
+      "sha": "055f5a53901e50ef4ca301c75da3341b461d3d12",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_5",
+      "kind": "room",
+      "path": "comodos/sala_12_5.json",
+      "sha": "5ba0525a17d0e2fd6a4c996eb27611ccae55c4c1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_6",
+      "kind": "room",
+      "path": "comodos/sala_12_6.json",
+      "sha": "2897b83557200f8a74b21d7f98fdc11569fdebac",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_7",
+      "kind": "room",
+      "path": "comodos/sala_12_7.json",
+      "sha": "7a49f350714d10dc3624b7493bd7800483030311",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_8",
+      "kind": "room",
+      "path": "comodos/sala_12_8.json",
+      "sha": "ed08850faa8438f8e6e2da7addd75d47b5ade41b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_9",
+      "kind": "room",
+      "path": "comodos/sala_12_9.json",
+      "sha": "71fa03d123b1d98af4384d077ae6b39bf13cd534",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_10",
+      "kind": "room",
+      "path": "comodos/sala_12_10.json",
+      "sha": "3bb9112ea4fdaa249014b457d4ff6fe7d400d206",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_11",
+      "kind": "room",
+      "path": "comodos/sala_12_11.json",
+      "sha": "1f3fffc450b553dc280aac583fe8a2b29374c007",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_12",
+      "kind": "room",
+      "path": "comodos/sala_12_12.json",
+      "sha": "a99282209edb6d3992420d2a5dc06ce02dff040c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_13",
+      "kind": "room",
+      "path": "comodos/sala_12_13.json",
+      "sha": "8fad10b39fc700835654b531540dcdedcad92b0d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_14",
+      "kind": "room",
+      "path": "comodos/sala_12_14.json",
+      "sha": "1c44727d759e6f55457c7b727aab388069d0230c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_15",
+      "kind": "room",
+      "path": "comodos/sala_12_15.json",
+      "sha": "e869fa9a3972fb140205f1dd0efb309630bd996c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_16",
+      "kind": "room",
+      "path": "comodos/sala_12_16.json",
+      "sha": "65785d3e151dc019d7fcc7392125a3239a9d1445",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_17",
+      "kind": "room",
+      "path": "comodos/sala_12_17.json",
+      "sha": "9ba168d177e6cc306b0a2af40c9d50d2f844c402",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_18",
+      "kind": "room",
+      "path": "comodos/sala_12_18.json",
+      "sha": "09c259940ee3446a7c772e91f900fe402c941b70",
+      "indexOK": true
+    },
+    {
+      "id": "sala_12_19",
+      "kind": "room",
+      "path": "comodos/sala_12_19.json",
+      "sha": "36fd1e9099c64802f47afd7ebf095ac94ed76a9e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_0",
+      "kind": "room",
+      "path": "comodos/sala_13_0.json",
+      "sha": "7686949f9cfd42260e1ceaf3520a2998639ea35a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_1",
+      "kind": "room",
+      "path": "comodos/sala_13_1.json",
+      "sha": "baa29ddb261374a620fcb5b3c2ea586ce4661a40",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_2",
+      "kind": "room",
+      "path": "comodos/sala_13_2.json",
+      "sha": "ae5fa1573a25033b84ef220dc0a4b053511a8b8e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_3",
+      "kind": "room",
+      "path": "comodos/sala_13_3.json",
+      "sha": "642374c7d1358e34e1364846be0e695a01e513a6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_4",
+      "kind": "room",
+      "path": "comodos/sala_13_4.json",
+      "sha": "25a838ea3fc14811ce1d2a1f8bb21ef8ca05ff90",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_5",
+      "kind": "room",
+      "path": "comodos/sala_13_5.json",
+      "sha": "2411dad1e6455ca5c98544f6eac402d1e4124bef",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_6",
+      "kind": "room",
+      "path": "comodos/sala_13_6.json",
+      "sha": "1b6d2d9dd039a5915a21f04ff8262cc438c2e304",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_7",
+      "kind": "room",
+      "path": "comodos/sala_13_7.json",
+      "sha": "4ca544c8379e6fab8f08c98da76efd47524934b9",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_8",
+      "kind": "room",
+      "path": "comodos/sala_13_8.json",
+      "sha": "053c68c6ec21ff7c99d9d2acd8f269ea7ea6c196",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_9",
+      "kind": "room",
+      "path": "comodos/sala_13_9.json",
+      "sha": "3cbcc52af690882664f38991447c56e25a295a32",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_10",
+      "kind": "room",
+      "path": "comodos/sala_13_10.json",
+      "sha": "2dbd3d38924a5817ceba1b325a8f1150b1c65e84",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_11",
+      "kind": "room",
+      "path": "comodos/sala_13_11.json",
+      "sha": "c5c5f77a16b62323b1464ee5201edbde09567c59",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_12",
+      "kind": "room",
+      "path": "comodos/sala_13_12.json",
+      "sha": "1f9013d0c4bfdc94f6b13750df67a46808f326c5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_13",
+      "kind": "room",
+      "path": "comodos/sala_13_13.json",
+      "sha": "62350c7226817c724dcb01fc99578dcf0da3697f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_14",
+      "kind": "room",
+      "path": "comodos/sala_13_14.json",
+      "sha": "de6561ab2f8e5aa28443b17646647dfb353c62f6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_15",
+      "kind": "room",
+      "path": "comodos/sala_13_15.json",
+      "sha": "9ed19b4321e2a52fad24bd4da28a5d49ca1f79b7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_16",
+      "kind": "room",
+      "path": "comodos/sala_13_16.json",
+      "sha": "a0f0b8e00c0622bc76683ce2fca580c63dc9a653",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_17",
+      "kind": "room",
+      "path": "comodos/sala_13_17.json",
+      "sha": "ed091a06356c67d4a4b07055af621a49f5143b09",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_18",
+      "kind": "room",
+      "path": "comodos/sala_13_18.json",
+      "sha": "61185953657d4ab236160854b4bd98a7e9adf4bd",
+      "indexOK": true
+    },
+    {
+      "id": "sala_13_19",
+      "kind": "room",
+      "path": "comodos/sala_13_19.json",
+      "sha": "f1e4f42564bbe0088a3c2c5d7575446fb052947b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_0",
+      "kind": "room",
+      "path": "comodos/sala_14_0.json",
+      "sha": "7c75a2cd2a5c2dc28995e291cdf3ee1ccbf8a149",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_1",
+      "kind": "room",
+      "path": "comodos/sala_14_1.json",
+      "sha": "6e807d6e98e0410112aafac80959ff3684636b5e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_2",
+      "kind": "room",
+      "path": "comodos/sala_14_2.json",
+      "sha": "a561e515647307a8e7da243d7d62933bc7094157",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_3",
+      "kind": "room",
+      "path": "comodos/sala_14_3.json",
+      "sha": "580b7818ebacccfdee0b1a2308c3f6484a6c78c3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_4",
+      "kind": "room",
+      "path": "comodos/sala_14_4.json",
+      "sha": "372f6232094bff043a8ac2877d69b92ac8cd909e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_5",
+      "kind": "room",
+      "path": "comodos/sala_14_5.json",
+      "sha": "4d643c75786b31c796d0b7e6fc4482e340773a17",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_6",
+      "kind": "room",
+      "path": "comodos/sala_14_6.json",
+      "sha": "bf6c09a588f50e8ee25b9ddd7de37a0402713bb2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_7",
+      "kind": "room",
+      "path": "comodos/sala_14_7.json",
+      "sha": "b0c4d0667551b618255d579491ed65effd9b354c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_8",
+      "kind": "room",
+      "path": "comodos/sala_14_8.json",
+      "sha": "31d2c7038a3049299e164b461a11623ea2a2e957",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_9",
+      "kind": "room",
+      "path": "comodos/sala_14_9.json",
+      "sha": "af41c72ae7a7c7e924d8826354d41d4d1ed6d649",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_10",
+      "kind": "room",
+      "path": "comodos/sala_14_10.json",
+      "sha": "edf45955d3751c76e56782efe36b8caca30731d8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_11",
+      "kind": "room",
+      "path": "comodos/sala_14_11.json",
+      "sha": "1b1a5f0d52621862632f538c572e203d22551b09",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_12",
+      "kind": "room",
+      "path": "comodos/sala_14_12.json",
+      "sha": "f6754ed17f47d959297be1ee5f662bfa92a4efea",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_13",
+      "kind": "room",
+      "path": "comodos/sala_14_13.json",
+      "sha": "3c1a3005a0eb89d6915773dd1d1d8b42ffb0cee2",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_14",
+      "kind": "room",
+      "path": "comodos/sala_14_14.json",
+      "sha": "e1196a1ed02678866287894c9e638a3fa128a87d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_15",
+      "kind": "room",
+      "path": "comodos/sala_14_15.json",
+      "sha": "5056819aef93afd8415410656df1e9e42aefa034",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_16",
+      "kind": "room",
+      "path": "comodos/sala_14_16.json",
+      "sha": "5cd87e64825a9213a8d11516ccddb165f9597e72",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_17",
+      "kind": "room",
+      "path": "comodos/sala_14_17.json",
+      "sha": "25a93b1c105909cd66089e1d2ccf11df63e8126a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_18",
+      "kind": "room",
+      "path": "comodos/sala_14_18.json",
+      "sha": "a22e668d35c85864dd49d15fc8877136adfb6034",
+      "indexOK": true
+    },
+    {
+      "id": "sala_14_19",
+      "kind": "room",
+      "path": "comodos/sala_14_19.json",
+      "sha": "37b8baa3bdc88a6f6d393ef7037c65155ae70d35",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_0",
+      "kind": "room",
+      "path": "comodos/sala_15_0.json",
+      "sha": "2050f2f0c3c42172ebfcd964bf87b61126ac45fa",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_1",
+      "kind": "room",
+      "path": "comodos/sala_15_1.json",
+      "sha": "0f538a6bcdeba0a53c94f4555e5ef5afddfec362",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_2",
+      "kind": "room",
+      "path": "comodos/sala_15_2.json",
+      "sha": "dec6eaa5f87aeecbf2499e0072a90b459a29e133",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_3",
+      "kind": "room",
+      "path": "comodos/sala_15_3.json",
+      "sha": "58512b191336fcb5d579bf8276243c6f04b9897e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_4",
+      "kind": "room",
+      "path": "comodos/sala_15_4.json",
+      "sha": "f637bae8ced9e7d1e50673ed35176b28024813c0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_5",
+      "kind": "room",
+      "path": "comodos/sala_15_5.json",
+      "sha": "559dff064e5b5886f6035a8b23a2d370574e1378",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_6",
+      "kind": "room",
+      "path": "comodos/sala_15_6.json",
+      "sha": "d4ded6dc29955d0c6497b1e4a013349643437c9a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_7",
+      "kind": "room",
+      "path": "comodos/sala_15_7.json",
+      "sha": "15a441cd6baed9621bf7072bdff80ab2d7df6ba0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_8",
+      "kind": "room",
+      "path": "comodos/sala_15_8.json",
+      "sha": "25d4ee87f935ca176bfd7ee0d3d01c464ec5f4f9",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_9",
+      "kind": "room",
+      "path": "comodos/sala_15_9.json",
+      "sha": "f2510a439321c110598735f4cead3dfaf021c586",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_10",
+      "kind": "room",
+      "path": "comodos/sala_15_10.json",
+      "sha": "c1e8e062784d32a3885cf0b307da371f2945eb35",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_11",
+      "kind": "room",
+      "path": "comodos/sala_15_11.json",
+      "sha": "a7790069a52b16aeeaa5e50a57c6287f1777edc8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_12",
+      "kind": "room",
+      "path": "comodos/sala_15_12.json",
+      "sha": "a23b53ef55fa8dfb08f2cf8ee24ca0d215d2740e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_13",
+      "kind": "room",
+      "path": "comodos/sala_15_13.json",
+      "sha": "2318dd966b21f83f86dc2aade97553aeeacbc6d5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_14",
+      "kind": "room",
+      "path": "comodos/sala_15_14.json",
+      "sha": "256728212b38c86c33baadeb44f4dd018e92c566",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_15",
+      "kind": "room",
+      "path": "comodos/sala_15_15.json",
+      "sha": "f81c6cfe1997eb681b1b83c5a722bbe3007611e3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_16",
+      "kind": "room",
+      "path": "comodos/sala_15_16.json",
+      "sha": "1a1cd3b615418b49587dbbd76d0c62c3ec1fa4cc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_17",
+      "kind": "room",
+      "path": "comodos/sala_15_17.json",
+      "sha": "1794a770db3a047059e0a81210f5e7785fd82262",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_18",
+      "kind": "room",
+      "path": "comodos/sala_15_18.json",
+      "sha": "c4e86bb00f0a76bdc053812fb87e9892f12f99aa",
+      "indexOK": true
+    },
+    {
+      "id": "sala_15_19",
+      "kind": "room",
+      "path": "comodos/sala_15_19.json",
+      "sha": "5d40d6889b1b2b2322f672e6ad964cd337ae7252",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_0",
+      "kind": "room",
+      "path": "comodos/sala_16_0.json",
+      "sha": "b184cd3678ad318ca03e2be07b0020e111ce705b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_1",
+      "kind": "room",
+      "path": "comodos/sala_16_1.json",
+      "sha": "5550ce7e4206693c18d8ad2caad6a9aef6eab2e8",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_2",
+      "kind": "room",
+      "path": "comodos/sala_16_2.json",
+      "sha": "5eb5eb971d225367bcfb1a3b4eb8c68dbf92ce66",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_3",
+      "kind": "room",
+      "path": "comodos/sala_16_3.json",
+      "sha": "13608764c29e4b0917ef4ed656222bf5f7c39efb",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_4",
+      "kind": "room",
+      "path": "comodos/sala_16_4.json",
+      "sha": "511405b5806eb69f53e58e86504e2c421b24d5ed",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_5",
+      "kind": "room",
+      "path": "comodos/sala_16_5.json",
+      "sha": "8ecd75829eb24f5ce57b1d7cbd8f44124121d9d3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_6",
+      "kind": "room",
+      "path": "comodos/sala_16_6.json",
+      "sha": "ac4c467d2019e7321fb4406dad61dd47d89a9889",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_7",
+      "kind": "room",
+      "path": "comodos/sala_16_7.json",
+      "sha": "9943014e9d2170586e343df1ac93dd4852c10dd0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_8",
+      "kind": "room",
+      "path": "comodos/sala_16_8.json",
+      "sha": "90a1b0140da845f9b14ecb883369026eb0ed2943",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_9",
+      "kind": "room",
+      "path": "comodos/sala_16_9.json",
+      "sha": "b70ee440ecd23529a57d83af9de7c1590cc6cc6f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_10",
+      "kind": "room",
+      "path": "comodos/sala_16_10.json",
+      "sha": "33e5fd441c4a72da27b11a0bc20202c73fa21906",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_11",
+      "kind": "room",
+      "path": "comodos/sala_16_11.json",
+      "sha": "b65292c18993ac2cf73d261dd58095f06eddef7a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_12",
+      "kind": "room",
+      "path": "comodos/sala_16_12.json",
+      "sha": "1c6f76fda1ed66d6d49facb1accf37572fc987d9",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_13",
+      "kind": "room",
+      "path": "comodos/sala_16_13.json",
+      "sha": "f19368b1f140fbb2e271b72cb1e5acbf9e5e9dee",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_14",
+      "kind": "room",
+      "path": "comodos/sala_16_14.json",
+      "sha": "354775cd11e903ff0fe4e5e6c6e0f5ef81931bef",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_15",
+      "kind": "room",
+      "path": "comodos/sala_16_15.json",
+      "sha": "d295f56be770e81d59c87b8e139adb908fb39df3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_16",
+      "kind": "room",
+      "path": "comodos/sala_16_16.json",
+      "sha": "da9970a5feb55b8d75a6422bf40e35100da18415",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_17",
+      "kind": "room",
+      "path": "comodos/sala_16_17.json",
+      "sha": "2cb6245713f57eaf54d2ac8be3c274a97381432a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_18",
+      "kind": "room",
+      "path": "comodos/sala_16_18.json",
+      "sha": "e58a8337dfa7b8a4cc38965361a60528b3ef513e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_16_19",
+      "kind": "room",
+      "path": "comodos/sala_16_19.json",
+      "sha": "b61ba0efc447bbb7a5171a440bbaa4c96834f97d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_0",
+      "kind": "room",
+      "path": "comodos/sala_17_0.json",
+      "sha": "bc0afa9a4b8f5c7efd75a97aa6500c619bd4380d",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_1",
+      "kind": "room",
+      "path": "comodos/sala_17_1.json",
+      "sha": "412cf58cdf11e922c5da85a40f1d0ef39b63ea02",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_2",
+      "kind": "room",
+      "path": "comodos/sala_17_2.json",
+      "sha": "49fe86016eb9c7110f26bf5d314aac5a2792e7d5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_3",
+      "kind": "room",
+      "path": "comodos/sala_17_3.json",
+      "sha": "3474012a35c186862145a842640b466bdda9ddcf",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_4",
+      "kind": "room",
+      "path": "comodos/sala_17_4.json",
+      "sha": "0a8d8ea40436a701c5d023e9451f9fcd0f4fd953",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_5",
+      "kind": "room",
+      "path": "comodos/sala_17_5.json",
+      "sha": "c1a20ce01fb6aca8b78c576808498f2c18f985b7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_6",
+      "kind": "room",
+      "path": "comodos/sala_17_6.json",
+      "sha": "9c05a2963fd0304eda9010e83f9eb30dc0828e02",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_7",
+      "kind": "room",
+      "path": "comodos/sala_17_7.json",
+      "sha": "074a7aab27eb857a2834d6cec7a4157742e3933b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_8",
+      "kind": "room",
+      "path": "comodos/sala_17_8.json",
+      "sha": "5f78d215d4ce65364eaf97e2a0f71e799588ef4b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_9",
+      "kind": "room",
+      "path": "comodos/sala_17_9.json",
+      "sha": "999b180d3b7800b7eab03291e9d26dce5f869e43",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_10",
+      "kind": "room",
+      "path": "comodos/sala_17_10.json",
+      "sha": "9dece7662993aac4c784955aacf40cc4d027b5fb",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_11",
+      "kind": "room",
+      "path": "comodos/sala_17_11.json",
+      "sha": "16fbfa8fe9011f3f7dcde5bd6e8e65c6ff02218e",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_12",
+      "kind": "room",
+      "path": "comodos/sala_17_12.json",
+      "sha": "eb698be298e9421783c006548f5760a295d9874f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_13",
+      "kind": "room",
+      "path": "comodos/sala_17_13.json",
+      "sha": "59909d8b52c01e45a1cdb3f5fe65b72b8a2f2865",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_14",
+      "kind": "room",
+      "path": "comodos/sala_17_14.json",
+      "sha": "6dbab71434684121a77c165b1ec79fb58462f4f1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_15",
+      "kind": "room",
+      "path": "comodos/sala_17_15.json",
+      "sha": "02b8ba58258d62cb62cab4f26b4a67673198fc0a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_16",
+      "kind": "room",
+      "path": "comodos/sala_17_16.json",
+      "sha": "941af893f563bf004c5750cd399ff23895d06076",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_17",
+      "kind": "room",
+      "path": "comodos/sala_17_17.json",
+      "sha": "1fb2b52f5189a3b2ca12c0678ec229f9f6257179",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_18",
+      "kind": "room",
+      "path": "comodos/sala_17_18.json",
+      "sha": "574f5bcb8ab976b4880599856c9f5f79e8598b62",
+      "indexOK": true
+    },
+    {
+      "id": "sala_17_19",
+      "kind": "room",
+      "path": "comodos/sala_17_19.json",
+      "sha": "d4fd63455b7733a292439ff79c433cd3eeb3dfcc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_0",
+      "kind": "room",
+      "path": "comodos/sala_18_0.json",
+      "sha": "ffa7ddec1b65f02a90b1974b65699014783fe835",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_1",
+      "kind": "room",
+      "path": "comodos/sala_18_1.json",
+      "sha": "7605506f5272bd3ba482be49675e477a5f3945fe",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_2",
+      "kind": "room",
+      "path": "comodos/sala_18_2.json",
+      "sha": "884f807660e05d8e40416719146b1bd6ff2488a3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_3",
+      "kind": "room",
+      "path": "comodos/sala_18_3.json",
+      "sha": "7bc3815db2a1309d65d66ac92f03cde116b3749a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_4",
+      "kind": "room",
+      "path": "comodos/sala_18_4.json",
+      "sha": "342441585e8f55b5b450d41e668962d364d0a5bd",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_5",
+      "kind": "room",
+      "path": "comodos/sala_18_5.json",
+      "sha": "ff47e1d56d639e92685542472294fd22bb093f66",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_6",
+      "kind": "room",
+      "path": "comodos/sala_18_6.json",
+      "sha": "961a840885a0a4d295b262939cfd359b9643e9fa",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_7",
+      "kind": "room",
+      "path": "comodos/sala_18_7.json",
+      "sha": "c63c14e39e99fc97a599ac0064d4fd7db58c5307",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_8",
+      "kind": "room",
+      "path": "comodos/sala_18_8.json",
+      "sha": "44da723f4937f6e94528b4973c125a3921594c86",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_9",
+      "kind": "room",
+      "path": "comodos/sala_18_9.json",
+      "sha": "011cd0006439b55f4c11d0a2fb308ffa2c99f179",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_10",
+      "kind": "room",
+      "path": "comodos/sala_18_10.json",
+      "sha": "f8d687ef4694441c89a82214dd7e8d25c01fd458",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_11",
+      "kind": "room",
+      "path": "comodos/sala_18_11.json",
+      "sha": "2bb5943a3dd5448e2e22e025eb287fcb79db4a84",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_12",
+      "kind": "room",
+      "path": "comodos/sala_18_12.json",
+      "sha": "1f13366d835acf3c80417d38fb2710f161ff739a",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_13",
+      "kind": "room",
+      "path": "comodos/sala_18_13.json",
+      "sha": "0e7ed4a4c133d756f7a66dfdbcd1c9215883cfc5",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_14",
+      "kind": "room",
+      "path": "comodos/sala_18_14.json",
+      "sha": "c199b60db3c78bf5479833ef262d2564bccbf182",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_15",
+      "kind": "room",
+      "path": "comodos/sala_18_15.json",
+      "sha": "699328725ac88729d009d624af8968c364174b92",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_16",
+      "kind": "room",
+      "path": "comodos/sala_18_16.json",
+      "sha": "041f9df830a38e939a7d547821ca64d32f09fd1c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_17",
+      "kind": "room",
+      "path": "comodos/sala_18_17.json",
+      "sha": "de115fb48dd20f44a379449e1fa1555f72552ed0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_18",
+      "kind": "room",
+      "path": "comodos/sala_18_18.json",
+      "sha": "4180857ca54c83d6c0e5ab22acf0d057daf5bcc4",
+      "indexOK": true
+    },
+    {
+      "id": "sala_18_19",
+      "kind": "room",
+      "path": "comodos/sala_18_19.json",
+      "sha": "09fc85f15af40656c4f22147a13590dfc406061b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_0",
+      "kind": "room",
+      "path": "comodos/sala_19_0.json",
+      "sha": "95cc689988911614caf4d3df14ca82abb5c59fec",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_1",
+      "kind": "room",
+      "path": "comodos/sala_19_1.json",
+      "sha": "ed657c77e69de82d6a99cdad9d996663651dc3fc",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_2",
+      "kind": "room",
+      "path": "comodos/sala_19_2.json",
+      "sha": "f6727da078227cc9caa6d6674daafd3bba60dbc0",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_3",
+      "kind": "room",
+      "path": "comodos/sala_19_3.json",
+      "sha": "e601863cec989c1e00fc0dd6eac294eefed439ca",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_4",
+      "kind": "room",
+      "path": "comodos/sala_19_4.json",
+      "sha": "81a78c559823264aa29f4ab42309ab40b76966b6",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_5",
+      "kind": "room",
+      "path": "comodos/sala_19_5.json",
+      "sha": "2397dedd99f48c94044c4eb9afff865aed11f09c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_6",
+      "kind": "room",
+      "path": "comodos/sala_19_6.json",
+      "sha": "52b1b71ed2ec0099cba7cae6f7c594ba5ce43369",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_7",
+      "kind": "room",
+      "path": "comodos/sala_19_7.json",
+      "sha": "efd723c11aa6371007b94341962fbe281996d3a1",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_8",
+      "kind": "room",
+      "path": "comodos/sala_19_8.json",
+      "sha": "514ec38d06c3bb4e26d8c3b51fcabc9fc4c42eed",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_9",
+      "kind": "room",
+      "path": "comodos/sala_19_9.json",
+      "sha": "c73cdebfd049e17270da716060fb36d23691f29f",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_10",
+      "kind": "room",
+      "path": "comodos/sala_19_10.json",
+      "sha": "ff3401b2b843e4e550f6cc19e9e1d92e7f19d0c3",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_11",
+      "kind": "room",
+      "path": "comodos/sala_19_11.json",
+      "sha": "ae4bb0a100c40710c3eb42fa8504805c0f53048c",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_12",
+      "kind": "room",
+      "path": "comodos/sala_19_12.json",
+      "sha": "0a3facae6c3ea838c9f1daa6ea6d8a4d8a21c4b7",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_13",
+      "kind": "room",
+      "path": "comodos/sala_19_13.json",
+      "sha": "de99a116ade0493de7a1584f7f19e31836db9051",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_14",
+      "kind": "room",
+      "path": "comodos/sala_19_14.json",
+      "sha": "83f72b513a37433879d0307be2fbac97f6d1b24b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_15",
+      "kind": "room",
+      "path": "comodos/sala_19_15.json",
+      "sha": "e662570bd700ea4f0b643e912d8ae10457940bbe",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_16",
+      "kind": "room",
+      "path": "comodos/sala_19_16.json",
+      "sha": "f7fa7717e5df2502f850bacaf5152c37ec4f1532",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_17",
+      "kind": "room",
+      "path": "comodos/sala_19_17.json",
+      "sha": "afd202f992bcd49a764d88449351d1d5f9713c5b",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_18",
+      "kind": "room",
+      "path": "comodos/sala_19_18.json",
+      "sha": "278f28dca9012de8d02b2e4eb621a2c8fd2be278",
+      "indexOK": true
+    },
+    {
+      "id": "sala_19_19",
+      "kind": "room",
+      "path": "comodos/sala_19_19.json",
+      "sha": "9ef93d17bf3c62aacc80455e586120e2f963c1bb",
+      "indexOK": true
+    }
+  ]
+}
