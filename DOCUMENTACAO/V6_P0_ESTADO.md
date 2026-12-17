@@ -102,3 +102,6 @@ Run 49979492538: 14 PNG, manifesto sem erros. Rosto e título confirmados. Captu
 
 ## Rodada 33 — Rotação renderizada e colisão coerentes
 O Studio usa x'=x cos+z sen, z'=-x sen+z cos. O jogo invertia o sinal no Three.js, embora a colisão OBB usasse o sinal correto. Corrigido. 8173 verificações com Three.js real, 728 peças em cinco mundos reais e 361 caixas sintéticas. 1432 pontos divergiam antes; nenhum depois. Não é captura WebGL. Rampas legadas +X preservadas; o Studio usa -Z e precisa migração individual, sem alterar a física validada do vale às cegas.
+
+## Rodada 34 — Convenção de rampas explícita
+Studio nativo -Z, t00 e laboratório já validados +X. Importador registra eixo, malha, suporte, inclinação e sensor usam a mesma convenção. 3233 verificações, 468 pontos de superfície via raycaster Three.js, 5 mundos reais, 16 rampas sintéticas, 3 perfis de laboratório e 8 trajetos de ida/volta do Vale. Corrigida autorização NaN. Não habilita física vertical em todos os mundos nem modifica o Studio original; requer novas capturas e validação de circuitos fora dos pilotos.

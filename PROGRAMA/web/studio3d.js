@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ESCALA } from './studio_dados.js';
+import { eixoRampa } from './rampa_v6.js';
 
 function geometria(p, E) {
   const w = p.w * E, h = p.h * E, d = p.d * E;
@@ -11,7 +12,7 @@ function geometria(p, E) {
     case 'sphere': { const g = new THREE.SphereGeometry(0.5, 20, 14); g.scale(w, h, d); return g; }
     case 'cone': return new THREE.ConeGeometry(w / 2, h, 24);
     case 'rounded': return new RoundedBoxGeometry(w, h, d, 3, Math.max(0.5, Math.min(w, h, d) * 0.22));
-    case 'ramp': { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, -h / 2, -d / 2); return g; }   // sobe para +X na física vertical V6 legada; rampas nativas do Studio sobem para -Z (migração separada).
+    case 'ramp': { const native=eixoRampa(p)==='-Z',length=native?d:w,width=native?w:d;const s=new THREE.Shape();s.moveTo(-length/2,0);s.lineTo(length/2,0);s.lineTo(length/2,h);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:width,bevelEnabled:false});g.translate(0,-h/2,-width/2);if(native)g.rotateY(Math.PI/2);return g; }
     default: return new THREE.BoxGeometry(w, h, d);
   }
 }

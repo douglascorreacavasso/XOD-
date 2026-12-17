@@ -1,5 +1,6 @@
 // studio_dados.js — lê e confere os mundos do XODÓ Studio (formato V33) e calcula colisões do bichinho (06/12/2026). Lógica pura (Node e navegador).
 // Escala: 1 unidade do Studio = ESCALA unidades da cena do XODÓ. y é a BASE da peça; x e z são o centro. Arquivo estranho ou gigante vira erro claro.
+import { eixoRampaMundo } from './rampa_v6.js';
 export const ESCALA = 40;
 export const LIMITE_PECAS = 5000;
 export const TIPOS = ['box', 'slab', 'cylinder', 'sphere', 'cone', 'rounded', 'hexprism', 'ramp'];
@@ -16,7 +17,7 @@ export function validarMundo(w) {
   for (const o of w.objects) {
     if (!o || typeof o !== 'object') continue; const w0 = num(o.w), h0 = num(o.h), d0 = num(o.d);
     if (!(w0 > 0 && h0 > 0 && d0 > 0) || w0 > 2000 || h0 > 2000 || d0 > 2000) continue;
-    pecas.push({ id: String(o.id || '').slice(0, 60), tipo: TIPOS.includes(o.type) ? o.type : 'box', nome: String(o.name || '').slice(0, 60), x: num(o.x), y: num(o.y), z: num(o.z), w: w0, h: h0, d: d0, rot: num(o.rot), cor: cor(o.color), regra: !!(o.rule || o.knowledge || o.creature || o.economy), origem: copiaJSON(o) });
+    pecas.push({ id: String(o.id || '').slice(0, 60), tipo: TIPOS.includes(o.type) ? o.type : 'box', nome: String(o.name || '').slice(0, 60), x: num(o.x), y: num(o.y), z: num(o.z), w: w0, h: h0, d: d0, rot: num(o.rot), ...(o.type==='ramp'?{rampAxis:eixoRampaMundo(String(w.id||'mundo').slice(0,60))}:{}), cor: cor(o.color), regra: !!(o.rule || o.knowledge || o.creature || o.economy), origem: copiaJSON(o) });
   }
   if (!pecas.length) return { ok: false, erro: 'nenhuma peça válida' };
   const sp = (w.portal && w.portal.spawn) || {}; const regras = w.worldRules && typeof w.worldRules === 'object' ? w.worldRules : {};

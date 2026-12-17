@@ -1,4 +1,5 @@
 // Sensor virtual de apoio: geometria e metadados, não medição de atrito real.
+import { fracaoRampa, inclinacaoRampa } from './rampa_v6.js';
 const nomes=[[/gelo|escorregadio/,'gelo'],[/areia/,'areia'],[/lama/,'lama'],[/neve/,'neve'],[/cascalho/,'cascalho'],[/pedra/,'pedra'],[/poça|agua|água/,'agua_rasa'],[/ponte/,'ponte'],[/degrau|escad/,'degraus']];
 const bases={grass:'grama',sand:'areia',ice:'gelo',snow:'neve',mud:'lama',stone:'pedra',dirt:'terra'};
 export function detectarApoio(pecas,x,z,y,base,escala=40){
@@ -8,13 +9,13 @@ export function detectarApoio(pecas,x,z,y,base,escala=40){
   if(!['box','slab','ramp'].includes(p.tipo)||p.origem?.rule?.solid===false)continue;
   const a=(p.rot||0)*Math.PI/180,dx=x/escala-p.x,dz=z/escala-p.z,u=dx*Math.cos(a)-dz*Math.sin(a),v=dx*Math.sin(a)+dz*Math.cos(a);
   if(Math.abs(u)>p.w/2+1e-8||Math.abs(v)>p.d/2+1e-8)continue;
-  const topo=(p.y+p.h*(p.tipo==='ramp'?Math.max(0,Math.min(1,u/p.w+.5)):1))*escala;
+  const topo=(p.y+p.h*(p.tipo==='ramp'?fracaoRampa(p,u,v):1))*escala;
   // Tolera película de piso fina, mas não confunde um teto ou plataforma elevada com apoio.
   if(Math.abs(topo-y)>3.5||melhor&&topo<=melhor.topo)continue;
   const o=p.origem||{},nome=String(o.name||p.nome||'').toLowerCase();
   const terreno=p.tipo==='ramp'?'rampa':nomes.find(([r])=>r.test(nome))?.[1]||(o.terrainBase?bases[base]:null)||null;
   const fr=Number.isFinite(o.friction)&&o.friction>=0&&o.friction<=2?o.friction:null;
-  melhor={id:p.id,topo,terreno,friction:fr,inclinacao:p.tipo==='ramp'?Math.atan(p.h/p.w)*180/Math.PI:0};
+  melhor={id:p.id,topo,terreno,friction:fr,inclinacao:p.tipo==='ramp'?Math.atan(inclinacaoRampa(p))*180/Math.PI:0};
  }
  return melhor;
 }
