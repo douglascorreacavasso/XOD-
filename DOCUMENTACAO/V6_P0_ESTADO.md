@@ -90,3 +90,6 @@ Alternativa de posição para móveis ainda não instalados quando âncora está
 
 ## Vigésima nona rodada: rota física até a porta do quarto
 Roteador retorna pontos intermediários e verifica segmentos analiticamente contra discos (sem lacunas de amostragem); caminho revalidado durante aproximação, sem cobrança em caso de bloqueio. Autonomia de móveis suspensa durante a ida. 427 verificações, 200 origens simuladas na disposição da rodada anterior: 101 rotas confirmadas, 99 recusas conservadoras, 323 segmentos. Não prova travessia animada, dinâmica/empilhamento nem execução DOM. Origens bloqueadas não são teleportadas.
+
+## Rodada 30 — Correções após captura real
+A execução Chromium do run 49927271812 mostrou visores apagados no zoom. O visor criava outro Rosto mas não chamava passo() nem atualizava a textura. Corrigido o ciclo, sincronização de expressão, título que estava inadvertidamente em comentário, enquadramento pela esfera da malha e pausa do render quando fechado. Teste isolado de 1000 quadros, atualização de textura e casos sem rosto. A confirmação visual após alteração exige novas capturas; não equivale a reparo de malha ou homologação N5.
