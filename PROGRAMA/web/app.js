@@ -14,6 +14,7 @@ import * as VV from './vale_vertical_v6.js';
 import * as FL from './fluxo_visita_v6.js';
 import * as RT from './retorno_v6.js';
 import * as PI from './ida_portal_v6.js';
+import { LIMITES, amortecerJunta } from './juntas_v6.js';
 import * as CR from './criaturas_v6.js';
 import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
@@ -1169,6 +1170,7 @@ function laco(agora) {
   if (visita) { oclusaoAnel(dt, agora); } else if (anelOclusao) anelOclusao.visible = false;
   if (!evoluindo) modelo.rotation.y += ((dancando > agora ? agora / 300 : (alvo ? ang : Math.atan2(camera.position.x - pos.x, camera.position.z - pos.y))) - modelo.rotation.y) * Math.min(1, dt * 3);
   for (const [k, o] of Object.entries(J)) {
+    if(o.userData.juntaV6&&LIMITES[o.userData.juntaV6]){const tipo=o.userData.juntaV6,lim=LIMITES[tipo],lado=o.userData.lado||1,axis=tipo==='garra'?'y':'x',alvoJ=alvo?Math.sin(fase+(lado<0?0:Math.PI))*lim:0;o.rotation[axis]=amortecerJunta(o.rotation[axis],alvoJ,dt,lim);continue;}
     if (k.startsWith('perna_')) o.rotation.x = alvo ? Math.sin(fase + (k.endsWith('-1') ? 0 : Math.PI)) * 0.5 : 0;
     if (k.startsWith('braco_')) o.rotation.z = (o.userData.lado || 1) * ((dancando > agora ? 1.6 + Math.sin(agora / 200) * 0.5 : 0.15 + Math.sin(agora / 700) * 0.1));
     if (k.startsWith('orelha_')) o.rotation.z = (o.userData.lado || 1) * Math.sin(agora / 400) * 0.15;

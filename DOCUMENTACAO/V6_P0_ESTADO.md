@@ -111,3 +111,6 @@ Bloqueio de callbacks obsoletos, rota substituível, cancelamento em morte/reset
 
 ## Rodada 36 — Concorrência de animação e recuperação de ida
 Animação de dobradiça com token: abrir/fechar interrompe comando anterior. 1800 verificações em relógio controlado (300 sequências). Falha de rota mantém posição corrente, falha após travessia restaura último ponto de aproximação; confirmação de pagamento/primeira viagem só após fade e destino válido. Botão do habitat recebe proteção contra callbacks atrasados. Sintaxe conferida; teste integrado em navegador permanece pendente.
+
+## Rodada 37 — Auditoria corporal
+Validador executado nos 197 corpos reais. Corrigida divergência de montagem dos rotores entre N4 e jogo. Juntas do jogo limitadas e amortecidas. Relatório por corpo em v6_auditoria_corpos_37.json; contatos suspeitos não são automaticamente defeitos nem homologação.
