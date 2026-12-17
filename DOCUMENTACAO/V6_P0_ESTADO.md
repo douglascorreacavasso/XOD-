@@ -96,3 +96,24 @@ A execução Chromium do run 49927271812 mostrou visores apagados no zoom. O vis
 
 ## Rodada 31 — Fluxograma de formas
 Painel opcional por origem, renderizado no jogo, com 63 formas e 393 transições verificadas por 513 estados-testemunha aceitos pela regra estadoEvolucao. 1028 verificações; nenhuma forma sem entrada exceto ovo, nenhuma sem saída exceto lendas. Não altera requisitos nem save; exemplos não são condições suficientes. Catálogo de 197 corpos permanece distinto. Ainda requer comprovação visual do painel.
+
+## Rodada 32 — montagem das formas narrativas e painel estreito
+Run 49979492538: 14 PNG, manifesto sem erros. Rosto e título confirmados. Capturas revelaram pernas soltas de Parafuso, esfera da Lenda atravessando o visor e cartões cortados. Adicionados quadris e ombros, eixo/suporte de rodas, base de antena; visor colocado além da superfície máxima, aura elevada e cartões responsivos. 2576 verificações dimensionais sintéticas; não comprovam encaixes articulados nem corrigem todos os 197 corpos N5. Nova captura necessária.
+
+## Rodada 33 — Rotação renderizada e colisão coerentes
+O Studio usa x'=x cos+z sen, z'=-x sen+z cos. O jogo invertia o sinal no Three.js, embora a colisão OBB usasse o sinal correto. Corrigido. 8173 verificações com Three.js real, 728 peças em cinco mundos reais e 361 caixas sintéticas. 1432 pontos divergiam antes; nenhum depois. Não é captura WebGL. Rampas legadas +X preservadas; o Studio usa -Z e precisa migração individual, sem alterar a física validada do vale às cegas.
+
+## Rodada 34 — Convenção de rampas explícita
+Studio nativo -Z, t00 e laboratório já validados +X. Importador registra eixo, malha, suporte, inclinação e sensor usam a mesma convenção. 3233 verificações, 468 pontos de superfície via raycaster Three.js, 5 mundos reais, 16 rampas sintéticas, 3 perfis de laboratório e 8 trajetos de ida/volta do Vale. Corrigida autorização NaN. Não habilita física vertical em todos os mundos nem modifica o Studio original; requer novas capturas e validação de circuitos fora dos pilotos.
+
+## Rodada 35 — Travessia de ida com identidade
+Bloqueio de callbacks obsoletos, rota substituível, cancelamento em morte/reset, validação após awaits e carregamento remoto, estorno único, proteção de evolução durante viagem. 15000 verificações isoladas com regras reais de pagamento. Sintaxe do app verificada, sem execução DOM/servidor nesta rodada. A animação de ida e o fluxo de retorno precisam de novo teste integrado; não é homologação final.
+
+## Rodada 36 — Concorrência de animação e recuperação de ida
+Animação de dobradiça com token: abrir/fechar interrompe comando anterior. 1800 verificações em relógio controlado (300 sequências). Falha de rota mantém posição corrente, falha após travessia restaura último ponto de aproximação; confirmação de pagamento/primeira viagem só após fade e destino válido. Botão do habitat recebe proteção contra callbacks atrasados. Sintaxe conferida; teste integrado em navegador permanece pendente.
+
+## Rodada 37 — Auditoria corporal
+Validador executado nos 197 corpos reais. Corrigida divergência de montagem dos rotores entre N4 e jogo. Juntas do jogo limitadas e amortecidas. Relatório por corpo em v6_auditoria_corpos_37.json; contatos suspeitos não são automaticamente defeitos nem homologação.
+
+## Rodada 38 — Progressão persistente de mundos e lote
+Nível efetivo é o maior entre nível atual e nível confirmado naquele mundo no retorno físico. Sem alterar mundo durante a visita. 5 arquivos reais, 770 registros de índice conferidos contra árvore Studio; 2420 verificações de persistência. Auditoria completa por arquivo disponível no script; não declarar aprovação integral jogável.

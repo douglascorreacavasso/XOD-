@@ -1,0 +1,55 @@
+{
+  "checks": 3233,
+  "samples": 468,
+  "worlds": [
+    {
+      "id": "t00",
+      "ramps": 11,
+      "axis": "+X",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4"
+    },
+    {
+      "id": "t01",
+      "ramps": 13,
+      "axis": "-Z",
+      "sha": "88c74e9261ac56c0cacabb04c8d91f335bdea2e0"
+    },
+    {
+      "id": "v31island",
+      "ramps": 4,
+      "axis": "-Z",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e"
+    },
+    {
+      "id": "m0_0",
+      "ramps": 4,
+      "axis": "-Z",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473"
+    },
+    {
+      "id": "m1_0",
+      "ramps": 4,
+      "axis": "-Z",
+      "sha": "c2ee50565401da8ee8b3efc23ea548dd603ac05a"
+    }
+  ],
+  "synthetic": [
+    {
+      "id": "synthetic",
+      "ramps": 8,
+      "axis": "-Z"
+    },
+    {
+      "id": "M-FISICA-V6",
+      "ramps": 8,
+      "axis": "+X"
+    }
+  ],
+  "labProfiles": [
+    "pernas",
+    "rodas",
+    "esteira"
+  ],
+  "valeRoundTrips": 8,
+  "scope": "Raycaster Three.js real sobre malhas; comparação com runtime Studio, física e sensor. Não são screenshots; não homologa todos os mundos."
+}

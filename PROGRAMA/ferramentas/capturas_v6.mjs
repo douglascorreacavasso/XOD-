@@ -24,6 +24,10 @@ try{
  for(const tab of tabs){const button=page.locator('[data-aba="'+tab+'"]');if(await button.isDisabled()){errors.push('aba bloqueada: '+tab);continue;}await button.click();await page.waitForTimeout(500);await capture(page,'tela-'+tab,{forma:advanced.id,aba:tab});}
  await page.locator('.mapa-evol-v6 summary').click();await page.locator('.mapa-evol-v6 select').waitFor();for(const id of ['capsula','faisca','pipoquinha','parafuso']){await page.locator('.mapa-evol-v6 select').selectOption(id);await page.locator('.mapa-evol-v6').scrollIntoViewIfNeeded();await capture(page,'fluxograma-'+id,'Fluxograma da regra real: '+id);}
  await page.locator('.mapa-evol-v6 summary').click();
+ await open('faisca');await capture(page,'quarto-nivel-inicial','Quarto no estágio bebê, prévia nativa');
+ await open('lendario');await page.waitForTimeout(1200);await capture(page,'quarto-nivel-avancado','Quarto no estágio lenda, prévia nativa');
+ await page.locator('[data-aba="roupas"]').click();await page.locator('#fcF').waitFor({timeout:20000});
+ for(const [id,phase] of [['c_drone_0','7'],['c_seis_pernas_0','5'],['c_humanoide_completo_0','8']]){await page.locator('#fcF').selectOption(phase);await page.locator('[data-corpo="'+id+'"]').click({timeout:20000});await page.waitForFunction(id=>window.__xodo.X.corpoEstilo===id,id,{timeout:15000});await page.locator('#bZoom').click();await page.waitForTimeout(600);await capture(page,'modelo-'+id,'Modelo de fábrica selecionado pela interface real');await page.locator('#bFechaZoom').click();}
  await open('parafuso');await page.waitForTimeout(1800);
  await page.evaluate(()=>window.__xodo.usarObjeto('portal'));await page.waitForTimeout(400);await capture(page,'portal-01-abrindo','Porta em animação');await page.waitForTimeout(700);await capture(page,'portal-02-aberto','Porta aberta');
  await page.evaluate(()=>window.__xodo.usarObjeto('portal'));await page.locator('.pp-topo').waitFor({timeout:45000});await capture(page,'portal-03-destinos','Painel real da alavanca e destinos');

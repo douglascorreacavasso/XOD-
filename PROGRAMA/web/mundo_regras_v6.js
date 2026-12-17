@@ -4,7 +4,7 @@ export function estadoMundos(s){
  const mundos=Object.create(null);
  for(const [id,v] of Object.entries(s?.mundos||{}).slice(0,1000)){
   if(!idOk(id)||!v||typeof v!=='object')continue;
-  mundos[id]={coletados:[...new Set(Array.isArray(v.coletados)?v.coletados.filter(idOk):[])].slice(0,5000)};
+  mundos[id]={nivelConfirmado:Number.isFinite(v.nivelConfirmado)?Math.max(0,Math.min(100,Math.floor(v.nivelConfirmado))):0,coletados:[...new Set(Array.isArray(v.coletados)?v.coletados.filter(idOk):[])].slice(0,5000)};
  }
  const livros=Object.create(null);for(const [id,v] of Object.entries(s?.livros||{}).slice(0,1000)){if(!/^LIVRO-[0-9]{3,6}$/.test(id)||!idOk(v?.mundo)||!idOk(v?.peca))continue;livros[id]={mundo:v.mundo,peca:v.peca};}
  return {mundos,livros};
@@ -21,10 +21,11 @@ export function recompensaMoedas(p){
 }
 export function livroDaPeca(p){const r=p.origem?.rule,k=p.origem?.knowledge;return idOk(p.id)&&r?.action==='collect'&&r.solid===false&&k?.requiresReading===true&&typeof k.bookId==='string'&&/^LIVRO-[0-9]{3,6}$/.test(k.bookId)&&!recompensaMoedas(p)?k.bookId:null;}
 export function prepararMundo(m,nivel,estado){
- const pagos=new Set(estado?.mundos?.[m.id]?.coletados||[]),freq=new Map();
+ const atual=Number.isFinite(nivel)?Math.max(0,Math.min(100,Math.floor(nivel))):0,memoria=estadoMundos(estado).mundos[m.id];const nivelEfetivo=Math.max(atual,memoria?.nivelConfirmado||0);
+ const pagos=new Set(memoria?.coletados||[]),freq=new Map();
  for(const p of m.pecas)freq.set(p.id,(freq.get(p.id)||0)+1);
- const pecas=m.pecas.filter(p=>disponivel(p,nivel)&&!(recompensaMoedas(p)&&freq.get(p.id)===1&&pagos.has(p.id))&&!(livroDaPeca(p)&&freq.get(p.id)===1&&Object.hasOwn(estado?.livros||{},livroDaPeca(p))));
- return {...m,pecas,coletas:pecas.filter(p=>freq.get(p.id)===1&&recompensaMoedas(p)),livros:pecas.filter(p=>freq.get(p.id)===1&&livroDaPeca(p)),pendentes:[],livrosPendentes:[]};
+ const pecas=m.pecas.filter(p=>disponivel(p,nivelEfetivo)&&!(recompensaMoedas(p)&&freq.get(p.id)===1&&pagos.has(p.id))&&!(livroDaPeca(p)&&freq.get(p.id)===1&&Object.hasOwn(estado?.livros||{},livroDaPeca(p))));
+ return {...m,nivelEfetivo,pecas,coletas:pecas.filter(p=>freq.get(p.id)===1&&recompensaMoedas(p)),livros:pecas.filter(p=>freq.get(p.id)===1&&livroDaPeca(p)),pendentes:[],livrosPendentes:[]};
 }
 export function tocou(p,x,z,chaoY,{escala=40,raio=26,altura=85}={}){
  if(![x,z,chaoY,escala,raio,altura].every(Number.isFinite)||escala<=0||raio<0||altura<=0)return false;
@@ -47,5 +48,5 @@ export function consolidar(X,m){
  let moedas=0;for(const q of m.pendentes){if(ids.has(q.id)||!porId.has(q.id)||recompensaMoedas(porId.get(q.id))!==q.moedas)continue;ids.add(q.id);moedas+=q.moedas;}
  const livros=[],porLivro=new Map((m.livros||[]).map(p=>[p.id,p]));for(const q of m.livrosPendentes||[]){if(Object.hasOwn(s.livros,q.id)||!porLivro.has(q.peca)||livroDaPeca(porLivro.get(q.peca))!==q.id)continue;s.livros[q.id]={mundo:m.id,peca:q.peca};livros.push(q.id);}
  if(ids.size>5000||!Number.isSafeInteger(X.economia.moedas+moedas)||Object.keys(s.livros).length>1000||(!Object.hasOwn(s.mundos,m.id)&&Object.keys(s.mundos).length>=1000))return {ok:false,moedas:0};
- w.coletados=[...ids];s.mundos[m.id]=w;X.mundosV6=s;X.economia.moedas+=moedas;m.pendentes=[];m.livrosPendentes=[];return {ok:true,moedas,livros};
+ w.coletados=[...ids];w.nivelConfirmado=Math.max(w.nivelConfirmado||0,Number.isFinite(m.nivelEfetivo)?Math.max(0,Math.min(100,Math.floor(m.nivelEfetivo))):0);s.mundos[m.id]=w;X.mundosV6=s;X.economia.moedas+=moedas;m.pendentes=[];m.livrosPendentes=[];return {ok:true,moedas,livros};
 }

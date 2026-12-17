@@ -1,4 +1,4 @@
-name: Evidência visual XODÓ V6
+name: XODO V6 - validacao 37 e 38
 on:
   push:
     branches: [v6-capturas-reais]
@@ -6,6 +6,33 @@ on:
 permissions:
   contents: read
 jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/Studio-XODO
+          ref: a183770fa9eaa242886ed5da1d8c1837edbf078b
+          path: STUDIO_FONTE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lote real e regressao
+        run: |
+          mkdir -p evidencias-37-38
+          node PROGRAMA/ferramentas/auditar_770_v6.mjs STUDIO_FONTE evidencias-37-38/auditoria-770.json
+          node PROGRAMA/ferramentas/testes_v6_persistencia_ambientes.mjs
+          node PROGRAMA/ferramentas/testes_v6_ida_portal.mjs
+          node PROGRAMA/ferramentas/testes_v6_animacao_porta.mjs
+          node PROGRAMA/ferramentas/testes_v6_portal.mjs
+          node PROGRAMA/ferramentas/testes_v6_auditoria_corpos.mjs > evidencias-37-38/auditoria-corpos.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: XODO-V6-auditoria-37-38
+          path: evidencias-37-38/
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -14,16 +41,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Preparar dependências reais já versionadas
+      - name: Preparar dependencias
         run: |
           ln -s "$(pwd)/CELULAR/nucleo" PROGRAMA/web/nucleo
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Executar aplicação original e capturar
+      - name: Capturas do jogo
         run: node PROGRAMA/ferramentas/capturas_v6.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: XODO-V6-validacao-zoom-fluxograma
+          name: XODO-V6-capturas-37-38
           path: capturas-v6/
           if-no-files-found: error

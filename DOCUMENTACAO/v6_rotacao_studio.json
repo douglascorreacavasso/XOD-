@@ -1,0 +1,48 @@
+{
+  "worlds": [
+    {
+      "id": "t00",
+      "sha": "5bf929c1489a704649193397fa1523c6560307f4",
+      "pieces": 282,
+      "rotated": 0,
+      "oldMismatch": 0
+    },
+    {
+      "id": "v23world1",
+      "sha": "44eb5f24a9047f52b4d396bea82c96d91ef471a7",
+      "pieces": 75,
+      "rotated": 0,
+      "oldMismatch": 0
+    },
+    {
+      "id": "m18_0",
+      "sha": "5afd5687121205901ae9177a1c09a2aee5a5f6d6",
+      "pieces": 138,
+      "rotated": 0,
+      "oldMismatch": 0
+    },
+    {
+      "id": "v31island",
+      "sha": "46ca4b6acfc04e01a7a1b8beb2ca7529dea28c4e",
+      "pieces": 121,
+      "rotated": 0,
+      "oldMismatch": 0
+    },
+    {
+      "id": "m0_0",
+      "sha": "baf5aab905a3994a126aa93abaf6ec393b278473",
+      "pieces": 112,
+      "rotated": 0,
+      "oldMismatch": 0
+    }
+  ],
+  "synthetic": {
+    "pieces": 361,
+    "rotated": 358,
+    "oldMismatch": 1432
+  },
+  "checks": 8173,
+  "oldMismatch": 1432,
+  "threeSha": "9807b610d02fd0a1833fa7ceae44239652c78f3c",
+  "scope": "Transformação de pontos locais via matrizes reais Three.js e inversa OBB; sem rasterização WebGL, rampas +X legadas preservadas."
+}

@@ -1,4 +1,5 @@
 // Física de solo experimental V6. Unidades da cena. Sem queda livre, voo ou empilhamento arbitrário.
+import { fracaoRampa, inclinacaoRampa } from './rampa_v6.js';
 export const LAB='M-FISICA-V6';
 export const ESCALA=40;
 export const PERFIS=Object.freeze({pernas:{subida:24,descida:24,inclinacao:.8},rodas:{subida:8,descida:8,inclinacao:.35},esteira:{subida:18,descida:18,inclinacao:.55}});
@@ -19,7 +20,7 @@ function local(p,x,z){
 function topo(p,x,z){
  const {u,v}=local(p,x,z),hw=p.w*ESCALA/2,hd=p.d*ESCALA/2;
  if(Math.abs(u)>hw+1e-6||Math.abs(v)>hd+1e-6)return null;
- const h=p.tipo==='ramp'?p.y+p.h*Math.max(0,Math.min(1,(u+hw)/(2*hw))):p.y+p.h;
+ const h=p.tipo==='ramp'?p.y+p.h*fracaoRampa(p,u/ESCALA,v/ESCALA):p.y+p.h;
  return h*ESCALA;
 }
 function cruza(p,x,z,raio){
@@ -28,7 +29,7 @@ function cruza(p,x,z,raio){
 }
 export function suporte(pecas,x,z,anterior,p){
  if(!p||![x,z,anterior].every(Number.isFinite))return null;
- const candidatos=pecas.filter(q=>q.origem?.walkable===true&&['box','slab','ramp'].includes(q.tipo)).map(q=>({p:q,y:topo(q,x,z)})).filter(q=>q.y!==null&&q.y-anterior<=p.subida+1e-6&&anterior-q.y<=p.descida+1e-6&&(q.p.tipo!=='ramp'||q.p.h/q.p.w<=p.inclinacao)).sort((a,b)=>b.y-a.y);
+ const candidatos=pecas.filter(q=>q.origem?.walkable===true&&['box','slab','ramp'].includes(q.tipo)).map(q=>({p:q,y:topo(q,x,z)})).filter(q=>q.y!==null&&q.y-anterior<=p.subida+1e-6&&anterior-q.y<=p.descida+1e-6&&(q.p.tipo!=='ramp'||inclinacaoRampa(q.p)<=p.inclinacao)).sort((a,b)=>b.y-a.y);
  return candidatos[0]||null;
 }
 export function passoSolo(pecas,estado,destino,p,{raio=26,altura=85,limite=440}={}){
@@ -44,8 +45,8 @@ export function passoSolo(pecas,estado,destino,p,{raio=26,altura=85,limite=440}=
    if(o===q.p||o.origem?.rule?.solid===false||!cruza(o,x,z,raio))continue;
    const base=o.y*ESCALA,t=(o.y+o.h)*ESCALA;
    // Rampa vizinha: avaliar altura local no ponto mais próximo, não o máximo da caixa.
-   const l=local(o,x,z),rampa=o.tipo==='ramp',top=rampa?(o.y+o.h*Math.max(0,Math.min(1,(l.u+o.w*ESCALA/2)/(o.w*ESCALA))))*ESCALA:t;
-   const degrauAlcancavel=o.origem?.walkable===true&&top-y<=p.subida+1e-6&&(!rampa||o.h/o.w<=p.inclinacao);
+   const l=local(o,x,z),rampa=o.tipo==='ramp',top=rampa?(o.y+o.h*fracaoRampa(o,l.u/ESCALA,l.v/ESCALA))*ESCALA:t;
+   const degrauAlcancavel=o.origem?.walkable===true&&top-y<=p.subida+1e-6&&(!rampa||inclinacaoRampa(o)<=p.inclinacao);
    if(base<y+altura&&top>y+1e-6&&!degrauAlcancavel)return {ok:false,motivo:'OBSTACULO',estado:s};
   }
   s={x,z,y,apoio:q.p.id};

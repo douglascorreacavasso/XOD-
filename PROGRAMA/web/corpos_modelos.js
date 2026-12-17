@@ -6,6 +6,7 @@ import { Rosto } from '/nucleo/rosto.js';
 import { mat, caixa } from '/nucleo/pecas.js';
 import { CORPOS_V2 } from './corpos_v2.js';
 import { criarVistaExplodida } from './desmontagem_visual_v6.js';
+import { pecasMontagem } from './juntas_v6.js';
 import './player-malhas-core.js';
 import './studio-games-mesh.js';
 import './studio-games-quality.js';
@@ -55,7 +56,7 @@ export function montarCorpoModelo(chave, forma, p) {
   const grupos = {};
   for (const [nome, gd] of Object.entries(spec.grupos || {})) {
     const gr = new THREE.Group(); gr.position.set(gd.pv[0] * K, gd.pv[1] * K, gd.pv[2] * K); corpo.add(gr); grupos[nome] = gr;
-    gr.userData.lado = gd.lado || 1;
+    gr.userData.lado = gd.lado || 1; gr.userData.juntaV6=gd.anim;
     if (gd.anim === 'roda') rodas.push(gr);
     else if (gd.anim === 'perna' || gd.anim === 'braco' || gd.anim === 'garra') { J[`${gd.anim}_${nome}_${(gd.lado || 1) < 0 ? '-1' : '1'}`] = gr; }
   }
@@ -63,7 +64,7 @@ export function montarCorpoModelo(chave, forma, p) {
   for(const [nome,gd] of Object.entries(spec.grupos||{})){if(gd.parent&&grupos[gd.parent]){const gr=grupos[nome],pa=grupos[gd.parent],pv=spec.grupos[gd.parent].pv;gr.position.set(...gd.pv.map((v,i)=>(v-pv[i])*K));pa.add(gr);}}
   let rosto = null, tela = null, topo = 0; const olhos=[];
   const pecasPorIndice=[];
-  for (const [indice,pc] of spec.pecas.entries()) {
+  for (const [indice,pc] of pecasMontagem(spec).entries()) {
     const pai = pc.j && grupos[pc.j] ? grupos[pc.j] : corpo;
     const off = pai === corpo ? null : new THREE.Vector3(...spec.grupos[pc.j].pv).multiplyScalar(K);
     topo = Math.max(topo, (pc.p?.[1] || 0) + (pc.s?.[1] || 0));
