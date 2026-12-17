@@ -174,3 +174,6 @@ body.m001-em-trabalho #fita,body.m001-em-trabalho #lateral,body.m001-em-trabalho
 
 /* Fluxograma V6: possibilidades a partir da forma escolhida, sem alterar a vida. */
 .mapa-evol-v6{margin:10px 0;border:1px solid var(--borda);border-radius:12px;padding:10px;font-size:12px}.mapa-evol-v6 summary{cursor:pointer;font-weight:700}.mapa-evol-v6 select{width:100%;max-width:100%;margin:7px 0;padding:6px}.mapa-evol-rotas{display:grid;gap:6px}.mapa-evol-origem,.mapa-evol-ramo{border:1px solid var(--borda);padding:8px;border-radius:8px;text-align:center;overflow-wrap:anywhere}.mapa-evol-origem{background:#7c5cff25;font-weight:bold}.mapa-evol-ramo{display:grid;gap:3px;background:#9fd4b41c}.mapa-evol-ramo span{color:var(--sub);font-size:16px}.mapa-evol-ramo small{line-height:1.4}
+
+/* O painel lateral pode ser estreito mesmo no desktop. */
+.evol-resumo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px;margin:12px 0}.evol-cartao{min-width:0;min-height:110px;padding:10px;overflow-wrap:anywhere}.evol-cartao b{font-size:clamp(16px,1.45vw,22px);line-height:1.15}.evol-cartao small{font-size:10px;line-height:1.25}.evol-cartao span{font-size:12px}.evol-seta{font-size:22px}@media(max-width:700px){.evol-resumo{grid-template-columns:1fr}}

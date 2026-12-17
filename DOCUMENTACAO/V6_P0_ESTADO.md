@@ -96,3 +96,6 @@ A execução Chromium do run 49927271812 mostrou visores apagados no zoom. O vis
 
 ## Rodada 31 — Fluxograma de formas
 Painel opcional por origem, renderizado no jogo, com 63 formas e 393 transições verificadas por 513 estados-testemunha aceitos pela regra estadoEvolucao. 1028 verificações; nenhuma forma sem entrada exceto ovo, nenhuma sem saída exceto lendas. Não altera requisitos nem save; exemplos não são condições suficientes. Catálogo de 197 corpos permanece distinto. Ainda requer comprovação visual do painel.
+
+## Rodada 32 — montagem das formas narrativas e painel estreito
+Run 49979492538: 14 PNG, manifesto sem erros. Rosto e título confirmados. Capturas revelaram pernas soltas de Parafuso, esfera da Lenda atravessando o visor e cartões cortados. Adicionados quadris e ombros, eixo/suporte de rodas, base de antena; visor colocado além da superfície máxima, aura elevada e cartões responsivos. 2576 verificações dimensionais sintéticas; não comprovam encaixes articulados nem corrigem todos os 197 corpos N5. Nova captura necessária.
