@@ -13,6 +13,7 @@ import { rotaEstatica, segmentoLivre } from './rota_estatica_v6.js';
 import * as VV from './vale_vertical_v6.js';
 import * as FL from './fluxo_visita_v6.js';
 import * as RT from './retorno_v6.js';
+import * as PI from './ida_portal_v6.js';
 import * as CR from './criaturas_v6.js';
 import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
@@ -88,6 +89,7 @@ let estacaoM001=null;
 function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();irRotaM001([x,z],abrir);},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
 function irRotaM001(dest,final){const v=visita;if(!v||v.mundo.id!=='M001')return false;const r=M001.rotaM001([pos.x,pos.y],dest,ESC_STUDIO,(x,z)=>bloqueia(v.caixas,x,z,v.chaoY));if(!r){falar('Não encontrei uma rota livre. Ajude-me a contornar.','curioso');return false}const proximo=()=>{if(visita!==v)return;const p=r.shift();if(!p){final();return}alvo=new THREE.Vector2(...p);chegada=proximo};proximo();return true}
 function voltarUltimaEvolucao() {
+  if(porta.indo||porta.transitando)return falar('Finalize a viagem antes de restaurar o corpo.','neutro');
   if(visita?.vertical||visita?.mecanismos||visita?.mundo.id===FV.LAB)return falar('Volte ao quarto antes de restaurar o corpo.','neutro');
   if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const hist = Array.isArray(X.evolucoesAnteriores) ? X.evolucoesAnteriores : [], e = hist.pop();
@@ -96,6 +98,7 @@ function voltarUltimaEvolucao() {
   registrar(X, `Restaurou a evolução anterior: ${FORMAS[e.forma].nome}.`); trocarModelo(); renderPainel(); abrirZoom(); salvarEstado();
 }
 function reciclarParaOvo(manterConhecimento) {
+  if(visita||porta.transitando||porta.indo)return falar('Volte ao quarto e finalize a viagem primeiro.','neutro');cancelarIdaV6();
   if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const nome = X.nome, geracao = X.geracao + 1, vocab = manterConhecimento ? [...X.vocabulario] : ['bip', 'mã'];
   const descobertas = manterConhecimento ? [...X.descobertas] : ['capsula']; const antigoHabitat = X.habitat;
@@ -205,7 +208,7 @@ function quebrarObjeto(info) {
 }
 function aoImpactoObjeto(id, intensidade, origem) { const o=quarto.objs.get(id); if(!o||o.quebrado||intensidade<90)return; const dano=Math.max(1,Math.round((intensidade-70)/10));o.durabilidade=Math.max(0,(o.durabilidade??100)-dano);registrar(X,`${o.nome} bateu na ${origem}: integridade ${o.durabilidade}%.`);aprendiz.episodio('fisica_objeto',`impacto_${id}`,`${origem}, força ${Math.round(intensidade)}, dano ${dano}`,'uso_programa');if(!o.durabilidade)quebrarObjeto(o); }
 function morteFisica(motivo) {
-  MV6.cancelarInterrupcao(X);porta.indo=false;porta.transitando=false;
+  MV6.cancelarInterrupcao(X);cancelarIdaV6();
   // 07/12 (regra do doug): morrer = reinício. Volta ao quarto, perde o que pegou no mundo (os itens voltam aos lugares), fica zonzo e precisa descansar. O aprendizado (grafo) CONTINUA e a morte vira erro para ele não repetir.
   if (visita) sairMundoStudio(true); else if (X.habitat) X.habitat.mundoAtual = null;
   const r = RJ.morrerEReiniciar(X, motivo, Date.now(), { minutos: RJ.duracaoDescanso(0, /ataque|monstro|criatura/i.test(motivo)) });
@@ -590,6 +593,7 @@ function animarComer() { const J = modelo.userData.J; let i = 0; const t = setIn
 
 // ------------------------------------------------------------ evolução (animação)
 async function fazerEvolucao() {
+  if(porta.indo||porta.transitando)return falar('Finalize a viagem antes de evoluir.','neutro');
   if(visita?.vertical||visita?.mecanismos||visita?.mundo.id===FV.LAB)return falar('Volte ao quarto antes de evoluir neste ambiente físico.','neutro');
   if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo) return;
@@ -687,13 +691,14 @@ function sairMundoStudio(silencioso = false) {
 }
 let listaStudio = null;
 async function listarStudio() { if (!listaStudio) listaStudio = (await api('/api/studio/listar', {})).mundos || []; return listaStudio; }
-async function abrirStudioPorId(id, gratis = true) { const r = await api('/api/studio/mundo', { id }); return visitarMundoStudio(r.mundo, { gratis }); }
+async function abrirStudioPorId(id, gratis = true, valido=()=>true) { const r = await api('/api/studio/mundo', { id }); if(!valido())return {ok:false,erro:'Viagem cancelada.'};return visitarMundoStudio(r.mundo, { gratis }); }
 // cada mundo da porta do habitat ganha um mundo do Studio fixo (pela semente dele), para a porta virar um lugar de verdade
-async function studioParaMundoDaPorta(m) { try { const todos = await listarStudio(); if (!todos.length) return; const tema = `${m.nome} ${m.tema || ''}`.toLowerCase(), pref = /pesca|mar|ilha|aqu/.test(tema) ? /canais|água|agua|ilha|lago/i : /doce|fábrica|fabrica|cozinha/.test(tema) ? /jardins e coleta|vila|coleta/i : /jardim|floresta|horta/.test(tema) ? /jardins|bosque|floresta/i : null; const l0 = pref ? todos.filter(w => pref.test(`${w.categoria || ''} ${w.nome}`)) : [], l = l0.length ? l0 : todos; const e = l[(m.semente || 0) % l.length]; /* 07/12: o mundo do Studio combina com o tema da porta */ await abrirStudioPorId(e.id, true); registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
+async function studioParaMundoDaPorta(m,valido=()=>true) { try { const todos = await listarStudio(); if (!valido()||!todos.length) return; const tema = `${m.nome} ${m.tema || ''}`.toLowerCase(), pref = /pesca|mar|ilha|aqu/.test(tema) ? /canais|água|agua|ilha|lago/i : /doce|fábrica|fabrica|cozinha/.test(tema) ? /jardins e coleta|vila|coleta/i : /jardim|floresta|horta/.test(tema) ? /jardins|bosque|floresta/i : null; const l0 = pref ? todos.filter(w => pref.test(`${w.categoria || ''} ${w.nome}`)) : [], l = l0.length ? l0 : todos; const e = l[(m.semente || 0) % l.length]; /* 07/12: o mundo do Studio combina com o tema da porta */ const r=await abrirStudioPorId(e.id,true,valido);if(!valido()||!r?.ok)return; registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
 // ------------------------------------------------------------ 07/12: PORTA DOS MUNDOS DE VERDADE (pedido do doug + Livro Mestre 18.1/18.2)
 // 1º toque abre a folha. 2º toque (ou "ir até a porta") ele ANDA até ela. Chegando, aparece a alavanca: puxar = dado de 100 lados → mundo, nome e preço.
 // Pagou: o vórtice aparece, ele ENTRA pela abertura e a cena muda. A volta é pela porta do mundo (grátis). Nada de teleporte por clique.
-const porta = { aberta: false, indo: false, perto: false, destino: null };
+const porta = { aberta: false, indo: false, perto: false, destino: null, ida:null, rotaId:0, uiId:0 };
+function cancelarIdaV6(){PI.cancelar(porta,RJ.finalizarEntrada);porta.rotaId++;porta.uiId++;if(chegada===porta.chegada){alvo=null;chegada=null;}porta.chegada=null;porta.falhaIda=null;porta.indo=false;porta.transitando=false;porta.perto=false;porta.aberta=false;porta.destino=null;painelPorta('');quarto.mostrarVortice(false);quarto.mostrarAlavanca(false);quarto.fecharPortal();$('#fadeMundo')?.classList.remove('on');if(modelo)modelo.scale.setScalar(1);}
 const PORTA_XZ = { x: 265, z: -323 };
 function painelPorta(html) {
   let el = $('#portaPainel'); if (!el) { el = document.createElement('div'); el.id = 'portaPainel'; el.className = 'porta-painel'; $('#cena').appendChild(el); }
@@ -703,19 +708,19 @@ function listaDestinosBase() { return [[MU.MUSEU,'Museu Vivo · experiências'],
 async function cliqueNaPorta() {
   if (!X || X.estagio==='ovo' || visita || evoluindo || porta.transitando) return;
   if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
-  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
+  if (!porta.aberta) { const dono=X,id=++porta.uiId;porta.aberta = true; await quarto.abrirPortal(); if(X!==dono||id!==porta.uiId||!porta.aberta)return;quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
   if (pertoDaPorta()) { painelAlavanca(); return; }
   irAtePorta(() => { painelAlavanca(); });
 }
 function obstaculosQuartoV6(){return [...quarto.objs.values()].filter(o=>o.grupo.visible&&!o.quebrado&&!['janela','espelho'].includes(o.id)).map(o=>({id:o.id,x:o.x,z:o.z,r:Math.max(12,o.raio*.72)}));}
 function pertoDaPorta() { const o=quarto.objs.get('portal');return !visita&&porta.perto&&!!o&&Math.hypot(pos.x-o.x,pos.y-SALA.zmin)<5&&segmentoQuarto({x:pos.x,z:pos.y},{x:o.x,z:SALA.zmin},obstaculosQuartoV6(),SALA); }
 function irAtePorta(depois) {
-  if(porta.indo&&chegada===porta.chegada)return true;
+  const rotaId=++porta.rotaId; // substituir callback antigo, inclusive se a rota já estava em andamento
   const o=quarto.objs.get('portal'),dono=X,ini={x:pos.x,z:pos.y},fim={x:o.x,z:SALA.zmin},rota=rotaQuarto(ini,fim,obstaculosQuartoV6(),SALA);
   if(!rota){porta.indo=false;porta.perto=false;alvo=null;chegada=null;falar('Não encontrei um caminho livre até a porta.','curioso');return false;}
   porta.indo=true;porta.perto=false;porta.indoT=performance.now();falar('Indo até a porta…','animado');
-  const falha=()=>{porta.indo=false;porta.perto=false;alvo=null;chegada=null;porta.chegada=null;porta.transitando=false;falar('O caminho até a porta foi bloqueado. Nenhuma moeda cobrada.','curioso');};
-  const proximo=()=>{if(X!==dono||visita||!porta.indo)return;const p=rota.shift();if(!p){if(Math.hypot(pos.x-fim.x,pos.y-fim.z)>=5)return falha();porta.indo=false;porta.perto=true;ang=Math.atan2(PORTA_XZ.x-pos.x,PORTA_XZ.z-pos.y);depois?.();return;}if(!segmentoQuarto({x:pos.x,z:pos.y},p,obstaculosQuartoV6(),SALA))return falha();alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};
+  const falha=()=>{if(rotaId!==porta.rotaId||X!==dono)return;cancelarIdaV6();alvo=null;chegada=null;falar('O caminho até a porta foi bloqueado. Nenhuma moeda cobrada.','curioso');};
+  const proximo=()=>{if(X!==dono||visita||!porta.indo||rotaId!==porta.rotaId)return;const p=rota.shift();if(!p){if(Math.hypot(pos.x-fim.x,pos.y-fim.z)>=5)return falha();porta.indo=false;porta.perto=true;ang=Math.atan2(PORTA_XZ.x-pos.x,PORTA_XZ.z-pos.y);depois?.();return;}if(!segmentoQuarto({x:pos.x,z:pos.y},p,obstaculosQuartoV6(),SALA))return falha();alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};
   porta.chegada=proximo;porta.falhaIda=falha;proximo();return porta.indo||porta.perto;
 }
 function painelAlavanca(extra = '') {
@@ -727,7 +732,7 @@ function painelAlavanca(extra = '') {
   const b = $('#ppPuxar'); if (b) b.onclick = puxarAlavancaNaPorta;
   document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase===MU.MUSEU)return abrirMuseu();if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
 }
-async function fecharPorta() { painelPorta(''); porta.perto = false; porta.aberta = false; porta.destino = null; await quarto.fecharPortal(); }
+async function fecharPorta() { if(porta.transitando)return;cancelarIdaV6(); }
 async function listaMundosSorteio() {
   let lista = []; try { lista = (await listarStudio()).map(w => ({ id: w.id, nome: w.nome, dificuldade: w.dificuldade || 3, pecas: w.pecas || 0, studio: true })); } catch (e) {}
   if (!lista.length) lista = MUNDOS.map(m => ({ id: m.id, nome: m.nome, dificuldade: 1 + m.perigo + (m.tamanho > 6 ? 1 : 0), pecas: m.tamanho * 60, studio: false }));
@@ -740,11 +745,11 @@ async function girarDado(el, numeroFinal) {
   for (let i = 0; i < 12; i++) { num.textContent = String(1 + Math.floor(Math.random() * 100)); await new Promise(r => setTimeout(r, 90 + i * 14)); } num.textContent = String(numeroFinal);
 }
 async function puxarAlavancaNaPorta() {
-  const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();
+  const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();const dono=X,id=++porta.uiId,valid=()=>X===dono&&porta.uiId===id&&porta.aberta&&!porta.transitando&&!!$('#ppRes');
   $('#ppPuxar').disabled = true; falar('Vou puxar a alavanca!', 'animado'); await quarto.puxarAlavanca();
-  const lista = await listaMundosSorteio(), n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
+  if(!valid())return;const lista=await listaMundosSorteio();if(!valid())return;const n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
   if (!sort) { $('#ppRes').textContent = 'Nenhum mundo disponível agora.'; return; }
-  RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);
+  RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);if(!valid())return;
   const niv = nivelDesenvolvimento(), rec = RJ.nivelRecomendado(sort.dificuldade);
   $('#ppRes').innerHTML = `<div class="pp-sorteio"><b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b><br>dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv < rec ? '<br><i>Ele ainda é fraco para esse mundo; se não der conta, volta de graça.</i>' : ''}</div><div class="pp-linha"><button class="btn" id="ppPagar">${RJ.primeiraViagemGratis(X) ? 'Atravessar (1ª viagem grátis' + ')' : 'Pagar 🪙 ' + sort.preco + ' e atravessar'}</button><button class="btn s" id="ppNao">Agora não</button></div>`;
   $('#ppNao').onclick = () => { falar('Fica para outra vez.', 'neutro'); painelAlavanca(); };
@@ -752,26 +757,31 @@ async function puxarAlavancaNaPorta() {
 }
 // leva o Xodó pela porta até o destino (mundo do Studio ou mundo da porta). destino.preco já foi pago antes de chamar.
 async function atravessar(destino) {
-  if (!destino || visita || X.estagio==='ovo' || porta.transitando) return; porta.transitando = true; painelPorta(''); porta.destino = destino;
-  const dono = X; let iniciada = false; const entradaId = destino.entradaId || RJ.novaEntrada(X);
-  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); }
-  const entrar = async () => {
-    if (iniciada || !porta.transitando || X !== dono) return; iniciada = true;
-    const gr = destino.sorteada && RJ.primeiraViagemGratis(X); const preco = gr ? 0 : destino.preco || 0;
-    if (preco) { const r = RJ.pagarEntrada(X,{entradaId,preco}); if (!r.ok) { porta.transitando = false; falar(r.texto,'triste'); painelAlavanca(); return; } salvarEstado(); }
-    quarto.mostrarVortice(true); falar(`Lá vou eu para ${destino.nome}!`, 'surpreso'); await new Promise(r => setTimeout(r, 500));
-    await entrarNaAbertura(PORTA_XZ.x, PORTA_XZ.z); await fade(true);
-    X.sessaoMundo = { itens: {} }; const h = habitat();
-    let ok = true;
-    try { if (destino.obj) { const r = await visitarMundoStudio(destino.obj, { gratis: true }); ok = !!(r && r.ok); } else if (destino.studio) { const r = await abrirStudioPorId(destino.id, true); ok = !!(r && r.ok); } else { const m = MUNDOS.find(q => q.id === destino.id); h.mundoAtual = m.id; if (!h.mundosVisitados.includes(m.id)) h.mundosVisitados.push(m.id); X.habitat = h; registrar(X, `Atravessou a porta para ${m.nome}.`); await studioParaMundoDaPorta(m); ok = !!visita; } } catch (e) { ok = false; }
-    if (ok) { const lm = RJ.lembrarMundo(X, destino.id || (destino.obj && destino.obj.id) || destino.nome, destino.nome); if (lm && lm.visitas > 1) setTimeout(() => falar(`Já estive aqui ${lm.visitas - 1} ${lm.visitas === 2 ? 'vez' : 'vezes'}!`, 'feliz'), 1800); }
-    if (preco) RJ.finalizarEntrada(X, entradaId, ok); if (ok && gr) RJ.usarPrimeiraViagem(X);
-    if (!ok) { h.mundoAtual = null; registrar(X, `O mundo ${destino.nome} não abriu.${preco?' As moedas voltaram.':''}`); falar('Esse mundo não abriu.', 'triste'); }
-    if (modelo) modelo.scale.setScalar(1);
-    quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
-    if (visita) colocarPortaDeVolta(); await fade(false); porta.transitando = false; salvarEstado(); if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
+  if(!destino||!X||visita||X.estagio==='ovo'||porta.transitando||evoluindo||MV6.emServico(X)||RJ.descansando(X))return;
+  const dono=X,entradaId=destino.entradaId||RJ.novaEntrada(dono),t=PI.iniciar(porta,dono,entradaId);if(!t)return;
+  porta.uiId++;porta.transitando=true;painelPorta('');porta.destino=destino;
+  const valido=()=>PI.atual(porta,t,X)&&porta.transitando;
+  const falhar=(texto)=>{if(!valido())return;if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;dono.sessaoMundo={itens:{}};pos.set(PORTA_XZ.x-20,PORTA_XZ.z+95);falar(texto,'triste');salvarEstado();renderPainel();};
+  const entrar=async()=>{
+    if(!valido()||!PI.comecar(porta,t,X))return;
+    try{
+      const gr=destino.sorteada&&RJ.primeiraViagemGratis(dono),preco=gr?0:destino.preco||0;
+      if(preco){const r=RJ.pagarEntrada(dono,{entradaId,preco});if(!r.ok){falhar(r.texto);return;}t.reservada=true;salvarEstado();}
+      quarto.mostrarVortice(true);falar('Lá vou eu para '+destino.nome+'!','surpreso');await new Promise(r=>setTimeout(r,500));if(!valido())return;
+      await entrarNaAbertura(PORTA_XZ.x,PORTA_XZ.z,valido);if(!valido())return;await fade(true);if(!valido())return;
+      dono.sessaoMundo={itens:{}};let ok=false;const h=habitat();
+      if(destino.obj){const r=await visitarMundoStudio(destino.obj,{gratis:true});ok=!!r?.ok;}
+      else if(destino.studio){const r=await abrirStudioPorId(destino.id,true,valido);ok=!!r?.ok;}
+      else{const m=MUNDOS.find(q=>q.id===destino.id);if(m){await studioParaMundoDaPorta(m,valido);if(!valido())return;ok=!!visita;if(ok){h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);dono.habitat=h;registrar(dono,'Atravessou a porta para '+m.nome+'.');}}}
+      if(!valido())return;if(!ok||!visita){falhar('Esse mundo não abriu. Entrada devolvida quando cobrada.');return;}
+      RJ.lembrarMundo(dono,destino.id||destino.obj?.id||destino.nome,destino.nome);
+      if(gr)RJ.usarPrimeiraViagem(dono);if(t.reservada){RJ.finalizarEntrada(dono,entradaId,true);t.reservada=false;}
+      if(modelo)modelo.scale.setScalar(1);quarto.mostrarVortice(false);porta.aberta=false;porta.perto=false;quarto.fecharPortal();colocarPortaDeVolta();
+      await fade(false);if(!valido())return;PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;salvarEstado();
+      if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
+    }catch(e){falhar('Não consegui concluir a viagem: '+String(e?.message||e));}
   };
-  if (pertoDaPorta()) entrar(); else { if(!irAtePorta(entrar)){porta.transitando=false;return;} const tentativa = porta.chegada; setTimeout(() => { if (!iniciada && porta.destino === destino) { iniciada = true; porta.transitando = false; porta.indo = false; if (chegada === tentativa) { chegada = null; alvo = null; } falar('Não consegui chegar à porta. Nenhuma moeda cobrada.','curioso'); } }, 45000); }
+  try{if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();}if(!valido())return;if(pertoDaPorta())entrar();else if(!irAtePorta(entrar)){falhar('Não encontrei caminho livre até a porta.');return;}setTimeout(()=>{if(valido()&&PI.atual(porta,t,X,'ROTA'))falhar('Não consegui chegar à porta. Nenhuma moeda cobrada.');},45000);}catch(e){falhar('Não consegui abrir a porta.');}
 }
 function fade(escurecer) { let f = $('#fadeMundo'); if (!f) { f = document.createElement('div'); f.id = 'fadeMundo'; $('#cena').appendChild(f); } f.classList.toggle('on', !!escurecer); return new Promise(r => setTimeout(r, 450)); }
 // caminha para dentro da abertura (sem colisão: é a travessia) e encolhe um pouco, como quem entra
@@ -1007,7 +1017,7 @@ function renderPainel() {
       const sn = d.ponto.snap; try { cerebro.importar(sn.cerebro); atencao.importar(sn.atencao); emocao.importar(sn.emocao); conversa.importar(sn.conversa); } catch (e) { $('#resetBox').textContent = 'Não consegui restaurar esse ponto: ' + e.message; return; }
       anelPontos = d.anel; api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); registrar(X, 'Desfez o último aprendizado (voltou a um ponto anterior).'); salvarEstado(); falar('Voltei a como eu pensava antes.', 'neutro'); renderPainel(); };
     $('#bApagarTudo').onclick = () => { if (!confirm(RJ.PERGUNTA_RESET)) return; $('#resetBox').innerHTML = 'Para confirmar, escreva <b>APAGAR</b>: <input id="resetPalavra" type="text" style="width:90px"> <button class="btn s" id="bApagarOk">Apagar de vez</button><div id="resetErro"></div>';
-      $('#bApagarOk').onclick = () => { const r = RJ.resetTotal(X, novoXodo, { confirmou1: true, palavra: $('#resetPalavra').value }); if (!r.ok) { $('#resetErro').textContent = r.texto; return; } const nome = X.nome; X = r.X; cerebro = new Cerebro(); atencao = new Atencao(); emocao = new MotorEmocional('brincalhao'); conversa = new Conversa(nome); conversa.aprendiz = aprendiz; for(const spec of meus){const o=quarto.objs.get(spec.id);if(o){quarto.raiz.remove(o.grupo);quarto.objs.delete(spec.id);}} meus = []; salvarObjetos(); anelPontos = []; if (visita) sairMundoStudio(true); pos.set(0, 0); alvo = null; chegada=null; achados=[]; comidasNoChao.clear(); inter?.cancelarManipulacao(); quarto.reiniciarAmbiente(); trocarModelo(); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: [] } }).catch(() => {}); salvarEstado(); renderPainel(); falar('Tudo apagado. Estou começando do zero.', 'sono'); }; };
+      $('#bApagarOk').onclick = () => { const r = RJ.resetTotal(X, novoXodo, { confirmou1: true, palavra: $('#resetPalavra').value }); if (!r.ok) { $('#resetErro').textContent = r.texto; return; } const nome = X.nome; cancelarIdaV6(); X = r.X; cerebro = new Cerebro(); atencao = new Atencao(); emocao = new MotorEmocional('brincalhao'); conversa = new Conversa(nome); conversa.aprendiz = aprendiz; for(const spec of meus){const o=quarto.objs.get(spec.id);if(o){quarto.raiz.remove(o.grupo);quarto.objs.delete(spec.id);}} meus = []; salvarObjetos(); anelPontos = []; if (visita) sairMundoStudio(true); pos.set(0, 0); alvo = null; chegada=null; achados=[]; comidasNoChao.clear(); inter?.cancelarManipulacao(); quarto.reiniciarAmbiente(); trocarModelo(); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: [] } }).catch(() => {}); salvarEstado(); renderPainel(); falar('Tudo apagado. Estou começando do zero.', 'sono'); }; };
     $('#bPasta').onclick = () => api('/api/abrir_pasta', { qual: 'dados' });
   } else if (abaAtual === 'ajuda') {
     p.innerHTML = `<h3>Como funciona</h3><div class="texto"><p>O XODÓ é um bichinho robô que nasce de uma cápsula e evolui por 7 estágios (Ovo, Bebê, Criança, Jovem, Adulto, Mestre, Lenda), com ${Object.keys(FORMAS).length} formas diferentes. A forma depende de como você cuida: carinho, treino, batalhas, conversa e erros de cuidado (ideia do V-Pet Digimon).</p>

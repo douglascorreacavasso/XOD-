@@ -105,3 +105,6 @@ O Studio usa x'=x cos+z sen, z'=-x sen+z cos. O jogo invertia o sinal no Three.j
 
 ## Rodada 34 — Convenção de rampas explícita
 Studio nativo -Z, t00 e laboratório já validados +X. Importador registra eixo, malha, suporte, inclinação e sensor usam a mesma convenção. 3233 verificações, 468 pontos de superfície via raycaster Three.js, 5 mundos reais, 16 rampas sintéticas, 3 perfis de laboratório e 8 trajetos de ida/volta do Vale. Corrigida autorização NaN. Não habilita física vertical em todos os mundos nem modifica o Studio original; requer novas capturas e validação de circuitos fora dos pilotos.
+
+## Rodada 35 — Travessia de ida com identidade
+Bloqueio de callbacks obsoletos, rota substituível, cancelamento em morte/reset, validação após awaits e carregamento remoto, estorno único, proteção de evolução durante viagem. 15000 verificações isoladas com regras reais de pagamento. Sintaxe do app verificada, sem execução DOM/servidor nesta rodada. A animação de ida e o fluxo de retorno precisam de novo teste integrado; não é homologação final.
