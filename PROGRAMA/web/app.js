@@ -591,6 +591,7 @@ function cuidar(nome, fn = CUIDADOS[nome]) {
   registrar(X, `${nome}: ${r.texto || 'carinho'}`);
   $('#ultima').textContent = nome;
   renderLateral(); if (['cuidar', 'diario'].includes(abaAtual)) renderPainel();
+  if(SAVE_V7&&r.ok)salvarEstado();
 }
 function animarComer() { const J = modelo.userData.J; let i = 0; const t = setInterval(() => { if (J.tronco) J.tronco.rotation.x = (i % 2 ? 0.18 : -0.05); if (++i > 6) { clearInterval(t); if (J.tronco) J.tronco.rotation.x = 0; } }, 180); }
 
@@ -920,7 +921,8 @@ function renderPainel() {
   const p = $('#painel'); if (!X) return;
   if(X.estagio==='ovo'){
     const inicio=X.inicio||{},pronto=inicio.acariciou&&inicio.alimentou;
-    p.innerHTML='<div class="inicio-guia"><small>PRIMEIROS CUIDADOS</small><h2>'+(!inicio.acariciou?'1. Faça carinho na cápsula':!inicio.alimentou?'2. Alimente a cápsula':'Pronta para eclodir')+'</h2>'+(!inicio.acariciou?'<p>Toque suavemente na casca. Ela vai reconhecer o cuidador.</p>':!inicio.alimentou?'<p>Coloque a única barra de bateria perto do ovo e encoste nela.</p><button class="btn inicio-acao" id="inicioComida">🔋 Colocar barra de bateria</button>':'<p>A cápsula está se preparando para nascer.</p>')+'<div class="inicio-progresso"><i style="width:'+((Number(!!inicio.acariciou)+Number(!!inicio.alimentou))*50)+'%"></i></div></div>';
+    p.innerHTML='<div class="inicio-guia"><small>PRIMEIROS CUIDADOS</small><h2>'+(!inicio.acariciou?'1. Faça carinho na cápsula':!inicio.alimentou?'2. Alimente a cápsula':'Pronta para eclodir')+'</h2>'+(!inicio.acariciou?'<p>Toque suavemente na casca. Ela vai reconhecer o cuidador.</p>'+(SAVE_V7?'<button class="btn inicio-acao" id="inicioCarinhoV7">🤗 Fazer carinho</button>':''):!inicio.alimentou?'<p>Coloque a única barra de bateria perto do ovo e encoste nela.</p><button class="btn inicio-acao" id="inicioComida">🔋 Colocar barra de bateria</button>':'<p>A cápsula está se preparando para nascer.</p>')+'<div class="inicio-progresso"><i style="width:'+((Number(!!inicio.acariciou)+Number(!!inicio.alimentou))*50)+'%"></i></div></div>';
+    const bc=$('#inicioCarinhoV7');if(bc)bc.onclick=()=>cuidar('carinho');
     const b=$('#inicioComida');if(b){b.disabled=!(X.inventarioComida?.bateria>0);b.onclick=()=>comerCardapio('bateria')}
     return;
   }
