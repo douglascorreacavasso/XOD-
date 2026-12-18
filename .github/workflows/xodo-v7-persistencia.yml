@@ -1,0 +1,38 @@
+name: XODO V7 - persistencia
+on:
+  push:
+    branches: ['v7-r37-r38-persistencia']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regressao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node PROGRAMA/ferramentas/testes_regras.mjs 100000
+      - run: node PROGRAMA/ferramentas/testes_v6_persistencia_ambientes.mjs
+      - run: node PROGRAMA/ferramentas/testes_m001_v5.mjs
+      - run: node --check PROGRAMA/web/app.js
+      - run: python -m py_compile PROGRAMA/build_celular.py
+      - run: node --test PROGRAMA/web/v7/testes/*.test.mjs PROGRAMA/web/v7/historico/xodo-r37/test.mjs
+  navegador-bancada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node PROGRAMA/web/v7/testes/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-bancada-v7
+          path: PROGRAMA/web/v7/evidencias/
