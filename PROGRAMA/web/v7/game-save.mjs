@@ -42,8 +42,8 @@ export async function gameStore({name='xodo-v7-jogo',readLegacy,allowNew=false}=
 }
 // A compact accessible panel; no new dependencies, and no legacy-mode changes.
 export function installBackupPanel(store,getState,{beforeRestore=async()=>true,afterRestoreError=()=>{}}={}){
- const status=document.querySelector('.status');if(!status)return;
- const button=document.createElement('button');button.className='btn s';button.textContent='Backup V7';button.type='button';status.append(button);
+ const toolbar=document.querySelector('#fita');if(!toolbar)return;
+ const button=document.createElement('button');button.className='btn s';button.id='backupV7';button.textContent='Backup V7';button.type='button';button.style.cssText='min-height:44px;flex-shrink:0';const brand=toolbar.querySelector('.marca');if(brand)brand.after(button);else toolbar.prepend(button);
  const dialog=document.createElement('dialog');dialog.style.cssText='max-width:min(94vw,560px);padding:20px;border-radius:12px;background:#24172e;color:white;border:1px solid #b889c6';
  const h=document.createElement('h2');h.textContent='Backup do XODÓ';dialog.append(h);
  const note=document.createElement('p');note.setAttribute('role','status');note.setAttribute('aria-live','polite');
