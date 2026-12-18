@@ -48,6 +48,12 @@ def copiar():
         if n.endswith(('.js', '.html')):
             s = s.replace("'/nucleo/", "'./nucleo/").replace('"/nucleo/', '"./nucleo/').replace('`/nucleo/', '`./nucleo/')
         gravar(os.path.join(SAIDA, n), s)
+    # V7: módulos opcionais de runtime (não levar testes/histórico ao jogador).
+    fonte_v7 = os.path.join(WEB, 'v7')
+    if os.path.isdir(fonte_v7):
+        for n in sorted(os.listdir(fonte_v7)):
+            if n.endswith(('.mjs', '.html')) and os.path.isfile(os.path.join(fonte_v7,n)):
+                gravar(os.path.join(SAIDA,'v7',n),ler(os.path.join(fonte_v7,n)))
     # 07/12: imagens do jogo (porta dos mundos, arte das comidas, miniaturas dos 197 corpos). Sem isso o celular ficava sem porta e sem miniaturas.
     if os.path.isdir(os.path.join(WEB, 'assets')): shutil.copytree(os.path.join(WEB, 'assets'), os.path.join(SAIDA, 'assets'))
     # peças comuns
