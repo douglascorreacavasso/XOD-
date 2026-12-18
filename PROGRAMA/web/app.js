@@ -52,6 +52,8 @@ import { montarObjeto, specPrimitiva, specDesenho, specDeArquivo, comoObjeto, FO
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PARAM = new URLSearchParams(location.search);
+const SAVE_V7=PARAM.get('flags')?.split(',').includes('saveV7')&&!PARAM.get('forma');
+let armazenamentoV7=null, pausarV7=false;
 
 // ------------------------------------------------------------ cena 3D (quartinho)
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: PARAM.has('foto') });
@@ -79,7 +81,7 @@ let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual
 const comidasNoChao=new Map();
 let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 // ?forma= é só para ver uma forma: não grava por cima do seu Xodó
-const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; if(X.ambienteV6)quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); return true; } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; return false; } };
+const salvarEstado = async () => { if (!X || PARAM.get('forma') || pausarV7) return; if(X.ambienteV6)quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { if(SAVE_V7){if(!armazenamentoV7?.leader)throw Error('Outra aba controla a gravação');await armazenamentoV7.persist(X);}else await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); return true; } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; return false; } };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -767,7 +769,7 @@ async function atravessar(destino) {
     if(!valido()||!PI.comecar(porta,t,X))return;t.aproximacao={x:pos.x,z:pos.y};
     try{
       const gr=destino.sorteada&&RJ.primeiraViagemGratis(dono),preco=gr?0:destino.preco||0;
-      if(preco){const r=RJ.pagarEntrada(dono,{entradaId,preco});if(!r.ok){falhar(r.texto);return;}t.reservada=true;salvarEstado();}
+      if(preco){const r=RJ.pagarEntrada(dono,{entradaId,preco});if(!r.ok){falhar(r.texto);return;}t.reservada=true;if(SAVE_V7){if(!await salvarEstado()){falhar('Não consegui gravar a reserva. Entrada cancelada.');return;}if(!valido())return;}else salvarEstado();}
       quarto.mostrarVortice(true);falar('Lá vou eu para '+destino.nome+'!','surpreso');await new Promise(r=>setTimeout(r,500));if(!valido())return;
       await entrarNaAbertura(PORTA_XZ.x,PORTA_XZ.z,valido);if(!valido())return;await fade(true);if(!valido())return;
       dono.sessaoMundo={itens:{}};let ok=false;const h=habitat();
@@ -777,7 +779,7 @@ async function atravessar(destino) {
       if(!valido())return;if(!ok||!visita){falhar('Esse mundo não abriu. Entrada devolvida quando cobrada.');return;}
       RJ.lembrarMundo(dono,destino.id||destino.obj?.id||destino.nome,destino.nome);
       if(modelo)modelo.scale.setScalar(1);quarto.mostrarVortice(false);porta.aberta=false;porta.perto=false;quarto.fecharPortal();colocarPortaDeVolta();
-      await fade(false);if(!valido())return;if(gr)RJ.usarPrimeiraViagem(dono);PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;salvarEstado();
+      await fade(false);if(!valido())return;if(gr)RJ.usarPrimeiraViagem(dono);PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;if(SAVE_V7){if(!await salvarEstado())falar('Falha ao salvar a chegada. Exporte um backup.','triste');}else salvarEstado();
       if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
     }catch(e){falhar('Não consegui concluir a viagem: '+String(e?.message||e));}
   };
@@ -1194,12 +1196,22 @@ function laco(agora) {
   if (agora > salvarEm) { salvarEm = agora + 20000; salvarEstado(); }
 }
 window.addEventListener('beforeunload', salvarEstado);
+if(SAVE_V7){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')salvarEstado();});}
 
 // ------------------------------------------------------------ início
 (async function iniciar() {
   const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); const nomePlaca = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'WebGL';
   $('#stMotor').textContent = /swiftshader|llvmpipe|basic render/i.test(nomePlaca) ? '3D: processador (modo leve)' : '3D: placa de vídeo — ' + String(nomePlaca).replace(/ANGLE \(|\)$/g, '').slice(0, 50);
-  let salvo = null; try { salvo = (await api('/api/estado/ler', { slot: 'xodo' })).estado; } catch (e) {}
+  let salvo = null;
+  if(SAVE_V7){
+    try{
+      const {gameStore,installBackupPanel}=await import('./v7/game-save.mjs');
+      armazenamentoV7=await gameStore({readLegacy:async()=>{const r=await api('/api/estado/ler',{slot:'xodo'});if(!r||!Object.hasOwn(r,'estado'))throw Error('Resposta de leitura inválida');return r.estado},allowNew:PARAM.get('novoV7')==='1'});
+      salvo=armazenamentoV7.read();
+      installBackupPanel(armazenamentoV7,()=>X||armazenamentoV7.read(),{beforeRestore:async()=>{pausarV7=true;return true},afterRestoreError:()=>{pausarV7=false}});
+      if(!armazenamentoV7.leader){$('#stSalvo').textContent='Somente leitura: '+armazenamentoV7.reason;$('#cena').append(Object.assign(document.createElement('p'),{textContent:'Outra aba controla o Xodó. Feche-a e recarregue para jogar; Backup V7 permite exportar o save.'}));return;}
+    }catch(e){$('#stSalvo').textContent='Não abriu o save V7: '+e.message;$('#cena').append(Object.assign(document.createElement('p'),{textContent:'Nenhum progresso foi substituído. '+e.message}));return;}
+  }else try { salvo = (await api('/api/estado/ler', { slot: 'xodo' })).estado; } catch (e) {}
   if (PARAM.get('forma') && FORMAS[PARAM.get('forma')]) { X = novoXodo('Xodó'); X.forma = PARAM.get('forma'); X.estagio = FORMAS[X.forma].estagio; X.descobertas.push(X.forma); }
   else if (salvo) {
     X = validar(salvo); emocao.importar(salvo.emocao); conversa.importar(salvo.conversa);
@@ -1211,7 +1223,7 @@ window.addEventListener('beforeunload', salvarEstado);
   if (salvo && salvo.atencao) atencao.importar(salvo.atencao);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
   await carregarObjetos(); X.ambienteV6=normalizarAmbiente(X.ambienteV6); quarto.restaurarAmbiente(X.ambienteV6);
-  presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); requestAnimationFrame(laco);
+  presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); if(SAVE_V7&&!await salvarEstado()){$('#stSalvo').textContent='Gravação inicial falhou. Exporte um backup antes de jogar.';return;} requestAnimationFrame(laco);
   inter = criarInteracao({ renderer, camera, controles, quarto, restricoes:()=>({servico:MV6.emServico(X),transicao:!!porta.transitando}), pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
   $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto&&X.estagio!=='ovo')setTimeout(fazerTour,350);}),500); }
