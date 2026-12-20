@@ -34,7 +34,7 @@ jobs:
           node-version: "22"
       - run: npm install --no-save --ignore-scripts playwright@1.62.1
       - run: npx playwright install --with-deps chromium
-      - name: Save real em Chromium (CELULAR): gravar, recarregar, IndexedDB, cota, duas abas
+      - name: "Save real em Chromium (CELULAR): gravar, recarregar, IndexedDB, cota, duas abas"
         run: node PROGRAMA/ferramentas/testes_navegador_save_v6.mjs
       - uses: actions/upload-artifact@v4
         if: always()
