@@ -126,3 +126,7 @@ Fila de gravação pura (`save_confiavel_v6.js`): uma gravação por vez, instan
 ## Rodada 40: celular em dia, Web Locks e CI que confere (20/12/2026)
 
 `CELULAR/` regenerado a partir de `PROGRAMA/web` (build autossuficiente com `CELULAR/nucleo` quando `_COMUM` não existe): 293 arquivos, `conferir_celular.mjs` → 70 iguais / 0 diferentes. Liderança de aba por Web Locks (`pedirLideranca`) com a trava por localStorage como reserva; 1031 verificações na bancada. CI passa a checar sintaxe de `app.js` (PC e celular) e a divergência CELULAR × web. Não testado em navegador. Detalhes: `DOCUMENTACAO/RODADA_40_CELULAR_E_LIDERANCA.md`.
+
+## Rodada 41: save provado em Chromium (20/12/2026)
+
+Teste de navegador `testes_navegador_save_v6.mjs` sobre `CELULAR/`: save antigo em texto cru lido; gravação em localStorage (envelope) e IndexedDB; reload mantém; sem localStorage, IndexedDB devolve; `QuotaExceededError` no localStorage cai para o IndexedDB sem mudar o localStorage; segunda aba fica só leitura com aviso; 0 exceções JS. `window.__xodo.salvar` exposto para o teste. Job `navegador-save` (ubuntu-24.04, Playwright 1.62.1) no CI. Executado no sandbox com Chromium 151 headless: `{checks:10, erros:0, falha:null}`. Não é celular físico. Detalhes: `DOCUMENTACAO/RODADA_41_TESTE_NAVEGADOR.md`.
