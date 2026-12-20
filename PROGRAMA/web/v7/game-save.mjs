@@ -44,7 +44,7 @@ export async function gameStore({name='xodo-v7-jogo',readLegacy,allowNew=false}=
 export function installBackupPanel(store,getState,{beforeRestore=async()=>true,afterRestoreError=()=>{}}={}){
  const toolbar=document.querySelector('#fita');if(!toolbar)return;
  const button=document.createElement('button');button.className='btn s';button.id='backupV7';button.textContent='Backup V7';button.type='button';button.style.cssText='min-height:44px;flex-shrink:0';const brand=toolbar.querySelector('.marca');if(brand)brand.after(button);else toolbar.prepend(button);
- const dialog=document.createElement('dialog');dialog.style.cssText='max-width:min(94vw,560px);padding:20px;border-radius:12px;background:#24172e;color:white;border:1px solid #b889c6';
+ const dialog=document.createElement('dialog');dialog.style.cssText='position:fixed;inset:0;margin:auto;width:min(94vw,560px);max-width:94vw;max-height:90dvh;overflow:auto;box-sizing:border-box;padding:20px;border-radius:12px;background:#24172e;color:white;border:1px solid #b889c6';
  const h=document.createElement('h2');h.textContent='Backup do XODÓ';dialog.append(h);
  const note=document.createElement('p');note.setAttribute('role','status');note.setAttribute('aria-live','polite');
  const text=document.createElement('textarea');text.rows=5;text.style.width='100%';text.setAttribute('aria-label','Código ou JSON do backup');
