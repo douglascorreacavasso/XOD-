@@ -1,0 +1,21 @@
+name: CI XODÓ
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regras — desgaste, economia, ataque aleatório
+        run: node PROGRAMA/ferramentas/testes_regras.mjs 2000
+      - name: Portal — reserva, estorno e identidade de tentativa
+        run: node PROGRAMA/ferramentas/testes_v6_ida_portal.mjs
+      - name: Gravação confiável e trava de abas (rodada 39)
+        run: node PROGRAMA/ferramentas/testes_v6_save_confiavel.mjs

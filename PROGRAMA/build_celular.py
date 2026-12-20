@@ -26,12 +26,60 @@ def ler(p): return open(p, encoding='utf-8', newline='').read()
 def gravar(p, s): os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8', newline='').write(s)
 
 FALLBACK = """
-// ---- versão celular: sem servidor, o estado fica no próprio navegador (localStorage)
+// ---- versão celular (rodada 39): sem servidor; o estado fica no próprio navegador.
+// Grava em localStorage (síncrono: sobrevive a fechar a aba) E em IndexedDB (espaço maior).
+// Envelope {__xodo:1, t, d} guarda a hora; save antigo (texto cru) continua valendo.
 const _apiRede = api;
+const _XODO_DB = 'xodo_v6', _XODO_LOJA = 'estados';
+let _xodoDbP = null;
+function _xodoDb() {
+  if (!_xodoDbP) _xodoDbP = new Promise((ok, erro) => {
+    try {
+      const r = indexedDB.open(_XODO_DB, 1);
+      r.onupgradeneeded = () => { try { r.result.createObjectStore(_XODO_LOJA); } catch (e) {} };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => erro(r.error || new Error('banco indisponível'));
+      r.onblocked = () => erro(new Error('banco bloqueado por outra aba'));
+    } catch (e) { erro(e); }
+  });
+  return _xodoDbP;
+}
+function _idbLer(chave) {
+  return _xodoDb().then(db => new Promise((ok, erro) => {
+    try { const q = db.transaction(_XODO_LOJA, 'readonly').objectStore(_XODO_LOJA).get(chave); q.onsuccess = () => ok(q.result || null); q.onerror = () => erro(q.error); } catch (e) { erro(e); }
+  }));
+}
+function _idbGravar(chave, valor) {
+  return _xodoDb().then(db => new Promise((ok, erro) => {
+    try { const t = db.transaction(_XODO_LOJA, 'readwrite'); t.oncomplete = () => ok(true); t.onerror = () => erro(t.error); t.onabort = () => erro(t.error || new Error('gravação cancelada')); t.objectStore(_XODO_LOJA).put(valor, chave); } catch (e) { erro(e); }
+  }));
+}
+function _lerLS(chave) {
+  let txt = null; try { txt = localStorage.getItem(chave); } catch (e) {}
+  if (!txt) return null;
+  try { const o = JSON.parse(txt); if (o && o.__xodo === 1 && typeof o.d === 'string') return { t: +o.t || 0, estado: JSON.parse(o.d) }; return { t: 0, estado: o }; } catch (e) { return null; }
+}
 async function _apiLocal(rota, dados) {
   const chave = 'xodo_' + String((dados && dados.slot) || 'estado').replace(/[^a-z0-9_]/gi, '').slice(0, 40);
-  if (rota === '/api/estado/gravar') { try { localStorage.setItem(chave, JSON.stringify(dados.estado)); } catch (e) { throw new Error('o navegador não deixou gravar (espaço cheio ou modo privado)'); } return { gravado: true }; }
-  if (rota === '/api/estado/ler') { let t = null; try { t = localStorage.getItem(chave); } catch (e) {} return { estado: t ? JSON.parse(t) : null }; }
+  if (rota === '/api/estado/gravar') {
+    const t = Date.now(), json = JSON.stringify(dados.estado), env = JSON.stringify({ __xodo: 1, t, d: json });
+    let erroLS = null;
+    try { localStorage.setItem(chave, env); } catch (e) { erroLS = e; }          // síncrono: sobrevive a fechar a aba
+    let noIdb = false, erroIdb = null;
+    try { await _idbGravar(chave, { t, json }); noIdb = true; } catch (e) { erroIdb = e; }
+    if (erroLS && !noIdb) {
+      const cheio = /quota|exceed/i.test(String(erroLS.name || '') + ' ' + String(erroLS.message || ''));
+      throw new Error(cheio ? 'o navegador está sem espaço para gravar' : 'o navegador não deixou gravar (modo privado ou armazenamento bloqueado)');
+    }
+    return { gravado: true, local: !erroLS, idb: noIdb };
+  }
+  if (rota === '/api/estado/ler') {
+    const a = _lerLS(chave);
+    let b = null;
+    try { const v = await _idbLer(chave); if (v && typeof v.json === 'string') b = { t: +v.t || 0, estado: JSON.parse(v.json) }; } catch (e) {}
+    const v = (a && b) ? (b.t > a.t ? b : a) : (a || b);
+    return { estado: v ? v.estado : null };
+  }
   throw new Error('sem servidor (versão celular)');
 }
 """

@@ -1,5 +1,7 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
+import { criarFilaSave } from './save_confiavel_v6.js';
+import { criarTravaAbas } from './trava_abas_v6.js';
 import * as M001 from './m001_v5.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -62,7 +64,11 @@ let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual
 const comidasNoChao=new Map();
 let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 // ?forma= é só para ver uma forma: não grava por cima do seu Xodó
-const salvarEstado = async () => { if (!X || PARAM.get('forma')) return; X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; } };
+// 39: gravação confiável — fila com repetição (save_confiavel_v6.js) e trava de abas (trava_abas_v6.js)
+const _filaSave = criarFilaSave({ gravar: async (snap) => { await api('/api/estado/gravar', { slot: 'xodo', estado: snap }); }, aoMudar: (s) => { const el = $('#stSalvo'); if (!el) return; if (s.pendente && s.ultimoErro) el.textContent = 'não salvou: ' + s.ultimoErro + ' — tentando de novo…'; else if (s.gravando) el.textContent = 'salvando…'; else if (s.ultimoSucessoEm) el.textContent = 'salvo ' + new Date(s.ultimoSucessoEm).toLocaleTimeString('pt-BR'); } });
+const _travaAba = (typeof localStorage !== 'undefined') ? criarTravaAbas({ id: 'aba_' + Math.random().toString(36).slice(2) + Date.now().toString(36), ler: () => { try { return JSON.parse(localStorage.getItem('xodo_aba_dona_v6') || 'null'); } catch (e) { return null; } }, gravar: (v) => localStorage.setItem('xodo_aba_dona_v6', JSON.stringify(v)), remover: () => localStorage.removeItem('xodo_aba_dona_v6') }) : null;
+function _instantaneo() { X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); return X; }
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return false; if (_travaAba && !_travaAba.souDona()) return false; const r = await _filaSave.pedir(_instantaneo()); return !!r.ok; };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -966,6 +972,17 @@ function laco(agora) {
   if (agora > salvarEm) { salvarEm = agora + 20000; salvarEstado(); }
 }
 window.addEventListener('beforeunload', salvarEstado);
+// 39: grava ao esconder/fechar a aba (celular incluído) e garante uma aba só gravando
+window.addEventListener('pagehide', () => { salvarEstado(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') salvarEstado(); });
+if (_travaAba) {
+  const _avisoAba = document.createElement('div'); _avisoAba.id = 'avisoAba'; _avisoAba.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#3a2a10;color:#ffe6a8;border:1px solid #c9a24a;border-radius:10px;padding:8px 14px;font:13px system-ui,sans-serif;display:none;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)'; _avisoAba.textContent = 'O XODÓ já está aberto em outra aba. Esta aba só lê enquanto a outra estiver ativa.'; document.body.appendChild(_avisoAba);
+  let _eraDona = _travaAba.souDona();
+  const _cicloTrava = () => { try { const dona = _travaAba.souDona(); if (!dona) { _avisoAba.style.display = 'block'; _eraDona = false; return; } if (!_eraDona) { location.reload(); return; } _travaAba.renovar(); _avisoAba.style.display = 'none'; _eraDona = true; } catch (e) {} };
+  _cicloTrava(); setInterval(_cicloTrava, 5000);
+  window.addEventListener('pagehide', () => { try { _travaAba.liberar(); } catch (e) {} });
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _travaAba.renovar(); _eraDona = true; _cicloTrava(); } });
+}
 
 // ------------------------------------------------------------ início
 (async function iniciar() {

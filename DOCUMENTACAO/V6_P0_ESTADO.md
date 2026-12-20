@@ -117,3 +117,8 @@ Validador executado nos 197 corpos reais. Corrigida divergência de montagem dos
 
 ## Rodada 38 — Progressão persistente de mundos e lote
 Nível efetivo é o maior entre nível atual e nível confirmado naquele mundo no retorno físico. Sem alterar mundo durante a visita. 5 arquivos reais, 770 registros de índice conferidos contra árvore Studio; 2420 verificações de persistência. Auditoria completa por arquivo disponível no script; não declarar aprovação integral jogável.
+
+
+## Rodada 39: gravação confiável do save (20/12/2026)
+
+Fila de gravação pura (`save_confiavel_v6.js`): uma gravação por vez, instantâneo mais novo nunca perdido, repetição com espera crescente até 5 tentativas, `pagehide`/`visibilitychange` disparam gravação. Trava de abas (`trava_abas_v6.js`): uma aba grava, outra só lê e avisa. Celular: `FALLBACK` grava em localStorage **e** IndexedDB com envelope `{__xodo:1,t,d}`; leitura escolhe a mais nova; save antigo continua valendo. 1025 verificações novas em bancada Node (mais 15000 do portal e 114 de regras, todos passando). CI em `.github/workflows/ci.yml`. Não testado em navegador. `CELULAR/app.js` está de 15/12 (fa0cb53), atrás de `PROGRAMA/web/app.js`; não foi regenerado. Detalhes: `DOCUMENTACAO/RODADA_39_SAVE_CONFIAVEL.md`.
