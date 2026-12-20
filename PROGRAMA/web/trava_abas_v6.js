@@ -30,3 +30,19 @@ export function criarTravaAbas({ ler, gravar, remover, agora = () => Date.now(),
 
   return { estado, renovar, liberar, souDona: () => estado() !== 'outra' };
 }
+
+// Web Locks (quando o navegador tem) é a eleição de verdade: uma aba recebe a trava; a outra recebe null.
+// Devolve null se não houver Web Locks (navegador antigo ou contexto sem HTTPS) — aí vale a trava por localStorage.
+export async function pedirLideranca({ locks = (typeof globalThis !== 'undefined' && globalThis.navigator && globalThis.navigator.locks) || null, nome = 'xodo_save_v6' } = {}) {
+  if (!locks || typeof locks.request !== 'function') return null;
+  let liberar, obtido;
+  const portao = new Promise((r) => { liberar = r; });
+  const pronto = new Promise((r) => { obtido = r; });
+  let tarefa;
+  try {
+    tarefa = locks.request(nome, { mode: 'exclusive', ifAvailable: true }, async (lock) => { obtido(!!lock); if (lock) await portao; });
+  } catch (e) { return null; }
+  Promise.resolve(tarefa).catch(() => obtido(false));
+  const lider = await pronto;
+  return { lider, liberar: () => { try { liberar(); } catch (e) {} return Promise.resolve(tarefa).catch(() => {}); } };
+}

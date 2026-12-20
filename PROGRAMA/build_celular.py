@@ -9,9 +9,22 @@ import os, re, shutil, sys, json
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, 'web')
-NUCLEO = next((p for p in (os.path.abspath(os.path.join(AQUI, '..', '..', '_COMUM', '_NUCLEO_ROBOS', 'web')), os.path.abspath(os.path.join(AQUI, '..', '..', '_NUCLEO_ROBOS', 'web'))) if os.path.isdir(p)), os.path.abspath(os.path.join(AQUI, '..', '..', '_COMUM', '_NUCLEO_ROBOS', 'web')))   # 07/12: o núcleo mora em _COMUM
 SAIDA = os.path.abspath(os.path.join(AQUI, '..', 'CELULAR'))
-assert os.path.isdir(WEB) and os.path.isdir(NUCLEO), (WEB, NUCLEO)
+def _achar_nucleo():
+    # 07/12: o núcleo mora em _COMUM (fora do repositório). 40: se ele não existir, usa a cópia já gerada em CELULAR/nucleo
+    # (copiada para pasta temporária, porque o build recria CELULAR do zero). Assim o build funciona num clone do repositório.
+    for p in (os.path.abspath(os.path.join(AQUI, '..', '..', '_COMUM', '_NUCLEO_ROBOS', 'web')), os.path.abspath(os.path.join(AQUI, '..', '..', '_NUCLEO_ROBOS', 'web'))):
+        if os.path.isdir(p): return p
+    alt = os.path.join(SAIDA, 'nucleo')
+    if os.path.isdir(alt):
+        import tempfile
+        tmp = os.path.join(tempfile.mkdtemp(prefix='xodo_nucleo_'), 'nucleo')
+        shutil.copytree(alt, tmp)
+        print('nucleo: usando a copia do proprio repositorio (CELULAR/nucleo)')
+        return tmp
+    return None
+NUCLEO = _achar_nucleo()
+assert os.path.isdir(WEB) and NUCLEO and os.path.isdir(NUCLEO), (WEB, NUCLEO)
 
 # só estas peças comuns são usadas pelo XODÓ (nada de modelos, nada de ROBOFICINA)
 USADOS = ['rosto.js', 'bmo_caras.js', 'emocao.js', 'voz.js', 'conversa.js', 'aprendizado.js', 'pecas.js']   # 07/12: rosto.js importa bmo_caras.js (sem ele o jogo do celular nem abria)
@@ -101,7 +114,9 @@ def copiar():
     # peças comuns
     for n in USADOS:
         s = ler(os.path.join(NUCLEO, n)).replace("'/nucleo/", "'./").replace('"/nucleo/', '"./')
-        if n == 'aprendizado.js':
+        if n == 'aprendizado.js' and 'api_rede' in s:
+            pass          # 40: a cópia do repositório (CELULAR/nucleo) já está transformada: usa como está
+        elif n == 'aprendizado.js':
             # a função api passa a tentar a rede e, se não houver servidor, usa o armazenamento do navegador
             s = s.replace('export async function api(rota, dados = {}) {', 'async function api_rede(rota, dados = {}) {', 1)
             s += FALLBACK.replace('const _apiRede = api;\n', '') + """

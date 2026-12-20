@@ -2,7 +2,7 @@
 // Rodar: node PROGRAMA/ferramentas/testes_v6_save_confiavel.mjs
 import assert from 'node:assert/strict';
 import { criarFilaSave } from '../web/save_confiavel_v6.js';
-import { criarTravaAbas } from '../web/trava_abas_v6.js';
+import { criarTravaAbas, pedirLideranca } from '../web/trava_abas_v6.js';
 
 let checks = 0;
 const ck = (v, msg) => { assert.ok(v, msg); checks++; };
@@ -97,6 +97,20 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
   ck(memoria.v === null && a.estado() === 'livre', 'B libera');
   const c = criarTravaAbas({ id: 'C', ler: () => { throw new Error('sem armazenamento'); }, gravar: () => { throw new Error('modo privado'); }, remover: () => {}, agora: () => relogio.t });
   ck(c.souDona() && c.renovar(), 'sem armazenamento a aba age como dona (não trava o jogo)');
+}
+
+// ---------- liderança por Web Locks (eleição do próprio navegador)
+{
+  let ocupada = false;
+  const locks = { request(nome, opcoes, chamado) { if (ocupada) { chamado(null); return Promise.resolve(); } ocupada = true; return Promise.resolve(chamado({ nome })).finally(() => { ocupada = false; }); } };
+  const a = await pedirLideranca({ locks }); ck(a && a.lider === true, 'primeira aba recebe a liderança');
+  const b = await pedirLideranca({ locks }); ck(b && b.lider === false, 'segunda aba recebe null (ifAvailable) e fica só leitura');
+  await a.liberar();
+  const c = await pedirLideranca({ locks }); ck(c && c.lider === true, 'depois de liberar, outra aba assume');
+  await c.liberar();
+  ck((await pedirLideranca({ locks: null })) === null, 'sem Web Locks devolve null (usa a trava por localStorage)');
+  ck((await pedirLideranca({ locks: { request() { throw new Error('sem permissão'); } } })) === null, 'Web Locks que lança erro devolve null');
+  ck((await pedirLideranca({ locks: { request() { return Promise.reject(new Error('negado')); } } })).lider === false, 'Web Locks que rejeita a promessa vira aba só leitura');
 }
 
 console.log({ checks });

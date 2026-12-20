@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { mat, caixa, cilindro, esfera, torno } from './nucleo/pecas.js';
 import { CATALOGO, POR_ID } from './objetos.js';
+import { atualizarCamada, ativarMovel, transitorio, visibilidadeMovel, limparTransitorios, posicaoSalvaValida, planejarInstalacao } from './ambiente_v6.js';
+import { criarAnimadorPortal } from './animacao_porta_v6.js';
 
 export const SALA = { xmin: -330, xmax: 330, zmin: -230, zmax: 210 };     // onde ele pode andar
 // position e rotation do three.js são só de leitura: copia em vez de atribuir
@@ -22,7 +24,7 @@ export function criarQuarto(cena) {
     // explicitamente com movel:false (janela, parede) ficam fixos.
     grupo.userData.reqNivel = Number.isFinite(extra.reqNivel) ? extra.reqNivel : (REQ[id] ?? 3);
     const box=new THREE.Box3().setFromObject(grupo), tam=new THREE.Vector3();box.getSize(tam);const baseLocal=box.min.y-grupo.position.y;
-    const r = { id, grupo, x, z, raio, nome: d.nome || extra.nome || id, desc: d.desc || extra.desc || '', movel: extra.movel !== false, y0: grupo.position.y, baseLocal, altura:Math.max(8,tam.y), reqNivel: grupo.userData.reqNivel, durabilidade: 100, quebrado: false }; objs.set(id, r); return r;
+    const r = { id, grupo, x, z, raio, nome: d.nome || extra.nome || id, desc: d.desc || extra.desc || '', movel: extra.movel !== false, y0: grupo.position.y, baseLocal, altura:Math.max(8,tam.y), reqNivel: grupo.userData.reqNivel, durabilidade: 100, quebrado: false, original:{x,y:grupo.position.y,z} }; objs.set(id, r); return r;
   };
 
   // No nível zero existe somente esta pequena plataforma e o ovo.
@@ -67,7 +69,10 @@ export function criarQuarto(cena) {
     g.add(COLOCA(caixa(170, 8, 110, M(0xe8e0ff), 4), { position: new THREE.Vector3(0, 26, 0) }));
     g.add(COLOCA(caixa(56, 14, 38, M(0xffffff), 6), { position: new THREE.Vector3(-52, 36, 0) }));
     g.add(COLOCA(caixa(8, 56, 112, M(0x8a6ae0), 3), { position: new THREE.Vector3(-88, 28, 0) }));
-    regs('cama', g, -290, -250, 100); }
+    const cama=regs('cama', g, -290, -250, 100); cama.camadas=[{n:2,mesh:g.children[2]},{n:2,mesh:g.children[3]}];
+    // Costuras e acabamento ficam no interior do volume existente, sem ampliar o colisor.
+    for(const dz of [-35,35]){const m=caixa(92,1,2,M(0xa28ce4),0);m.position.set(24,30.6,dz);g.add(m);cama.camadas.push({n:3,mesh:m});}
+    for(let i=0;i<5;i++){const m=caixa(2,1,60,M(0xc8baf2),0);m.position.set(-12+i*16,30.7,0);g.add(m);cama.camadas.push({n:4,mesh:m});} }
 
   // ---- abajur sobre uma mesinha (a lâmpada que liga e desliga a luz do quarto)
   const lampB = new THREE.MeshStandardMaterial({ color: 0xfff1c4, emissive: 0xffd36b, emissiveIntensity: 1.6, roughness: 0.4 });
@@ -211,12 +216,57 @@ export function criarQuarto(cena) {
       g.userData.moscas.forEach((f, i) => { f.position.set(Math.cos(t / 200 + i * 3) * 18, 30 + Math.sin(t / 150 + i) * 6, Math.sin(t / 200 + i * 3) * 18); });
     }
   }
-  function aplicarProgressao(nivel){nivel=Math.max(0,Number(nivel)||0);baseOvo.visible=nivel<1;for(const o of raiz.children){if(o===baseOvo)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;else if(o.userData?.sujeira)o.visible=nivel>=1;}for(const o of objs.values())o.grupo.visible=nivel>=o.reqNivel;}
-  function abrirPortal(){return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y,ate=-Math.PI*.72;const q=t=>{const k=Math.min(1,(t-ini)/720),s=k*k*(3-2*k);portalFolha.rotation.y=de+(ate-de)*s;if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
-  function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return new Promise(resolve=>{if(!portalFolha)return resolve();const ini=performance.now(),de=portalFolha.rotation.y;const q=t=>{const k=Math.min(1,(t-ini)/650),s=k*k*(3-2*k);portalFolha.rotation.y=de*(1-s);if(k<1)requestAnimationFrame(q);else resolve();};requestAnimationFrame(q);});}
+  // Camadas de acabamento do piso sem alteração de altura de colisão.
+  const detalhesPiso=new THREE.Group();raiz.add(detalhesPiso);detalhesPiso.userData.reqNivel=1;
+  const pisoDetalhes=[];
+  for(let i=-8;i<=8;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.2,638),M(0xd9cbd0));m.rotation.x=-Math.PI/2;m.position.set(i*50,0.08,-10);detalhesPiso.add(m);pisoDetalhes.push({n:2,mesh:m});}
+  for(let i=-7;i<=7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(48,1.2),M(0xcbb8c3));m.rotation.x=-Math.PI/2;m.position.set(i*50+25,.09,i%2?100:-100);detalhesPiso.add(m);pisoDetalhes.push({n:3,mesh:m});}
+  let ultimoPlanejamento=-Infinity;
+  const solido=o=>!['janela','espelho'].includes(o.id)&&!o.quebrado;
+  const disco=o=>({id:o.id,x:o.x,z:o.z,r:Math.max(12,o.raio*.72),solido:solido(o)});
+  function aplicarProgressao(nivel,estado=null,pos=null,agora=0){
+    nivel=Math.max(0,Number(nivel)||0);baseOvo.visible=nivel<1;
+    const camada=estado?atualizarCamada(estado,nivel):0;
+    for(const o of raiz.children){if(o===baseOvo||o.userData?.objId)continue;const req=o.userData?.reqNivel;if(Number.isFinite(req))o.visible=nivel>=req;else if(o.userData?.sujeira)o.visible=nivel>=1;}
+    if(estado&&pos&&nivel>=1&&agora-ultimoPlanejamento>=500){
+      ultimoPlanejamento=agora;
+      limparTransitorios(estado,[...objs.keys()]);
+      const existentes=[...objs.values()].filter(o=>estado.ativos.includes(o.id)&&solido(o)).map(disco);
+      const portal=objs.get('portal'),saida={x:portal.x,z:SALA.zmin};
+      for(const o of objs.values()){
+        if(transitorio(o.id)||o.quebrado||nivel<o.reqNivel||estado.ativos.includes(o.id))continue;
+        // A porta original é a âncora de saída, não um móvel novo.
+        if(o.id==='portal'){estado.ativos.push(o.id);existentes.push(disco(o));continue;}
+        const r=planejarInstalacao(estado,disco(o),existentes,{pos:{x:pos.x,z:pos.y},saida,limites:SALA,raio:34},{movel:o.movel});
+        o.pendenciaV6=r.ok?null:r.motivo;if(r.ok){if(r.realocado){o.x=r.x;o.z=r.z;o.grupo.position.x=r.x;o.grupo.position.z=r.z;}if(solido(o))existentes.push(disco(o));}
+      }
+    }
+    for(const o of objs.values()){
+      o.grupo.visible=visibilidadeMovel(o,nivel,estado);
+      for(const d of o.camadas||[])d.mesh.visible=camada>=d.n;
+    }
+    for(const d of pisoDetalhes)d.mesh.visible=camada>=d.n;
+  }
+  function capturarAmbiente(estado){
+    limparTransitorios(estado,[...objs.keys()]);
+    for(const o of objs.values())if(!transitorio(o.id)&&estado.ativos.includes(o.id)){const original=o.original||{x:o.x,y:o.y0,z:o.z},s={x:o.x,y:o.grupo.position.y,z:o.z,vida:o.durabilidade??100,quebrado:!!o.quebrado};if(posicaoSalvaValida(s,original,SALA))estado.objetos[o.id]=s;}
+  }
+  function restaurarAmbiente(estado){
+    ultimoPlanejamento=-Infinity;
+    limparTransitorios(estado,[...objs.keys()]);
+    for(const o of objs.values()){const s=estado.objetos[o.id];if(!s)continue;const original=o.original||{x:o.x,y:o.y0,z:o.z};if(o.movel&&posicaoSalvaValida(s,original,SALA)){o.x=s.x;o.z=s.z;o.grupo.position.set(s.x,s.y,s.z);}o.durabilidade=s.vida;o.quebrado=s.quebrado||s.vida===0;}
+  }
+  function reiniciarAmbiente(){
+    ultimoPlanejamento=-Infinity;
+    for(const [id,o] of objs){if(transitorio(id)){raiz.remove(o.grupo);objs.delete(id);continue;}const p=o.original;if(p){o.x=p.x;o.z=p.z;o.grupo.position.set(p.x,p.y,p.z);}o.durabilidade=100;o.quebrado=false;o.pendenciaV6=null;}
+    aplicarProgressao(0);
+  }
+  const animarFolha=criarAnimadorPortal({agora:()=>performance.now(),quadro:f=>requestAnimationFrame(f),ler:()=>portalFolha?.rotation.y||0,escrever:y=>{if(portalFolha)portalFolha.rotation.y=y;}});
+  function abrirPortal(){return portalFolha?animarFolha(-Math.PI*.72,720):Promise.resolve(false);}
+  function fecharPortal(){mostrarVortice(false);if(alavanca)alavanca.visible=false;return portalFolha?animarFolha(0,650):Promise.resolve(false);}
   let girando=false;function mostrarVortice(on){if(!vortice)return;vortice.visible=!!on;if(on&&!girando){girando=true;const q=()=>{if(!vortice.visible){girando=false;return;}vortice.rotation.z-=.035;requestAnimationFrame(q);};q();}}
   function mostrarAlavanca(on){if(alavanca)alavanca.visible=!!on;}
   function puxarAlavanca(){return new Promise(resolve=>{if(!alavanca)return resolve();alavanca.visible=true;const h=alavanca.userData.haste,ini=performance.now();const q=t=>{const k=Math.min(1,(t-ini)/900),ida=k<.45?k/.45:1-(k-.45)/.55;h.rotation.z=.55-1.1*Math.sin(Math.min(1,ida)*Math.PI/2);if(k<1)requestAnimationFrame(q);else{h.rotation.z=.55;resolve();}};requestAnimationFrame(q);});}
   aplicarProgressao(0);
-  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, abrirPortal, fecharPortal, mostrarVortice, mostrarAlavanca, puxarAlavanca };
+  return { raiz, objs, luz, sujeiras, sincronizarSujeira, animar, lampLuz, SALA, adicionar: regs, aplicarProgressao, capturarAmbiente, restaurarAmbiente, reiniciarAmbiente, abrirPortal, fecharPortal, mostrarVortice, mostrarAlavanca, puxarAlavanca };
 }

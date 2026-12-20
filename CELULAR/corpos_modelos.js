@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { Rosto } from './nucleo/rosto.js';
 import { mat, caixa } from './nucleo/pecas.js';
 import { CORPOS_V2 } from './corpos_v2.js';
+import { criarVistaExplodida } from './desmontagem_visual_v6.js';
+import { pecasMontagem } from './juntas_v6.js';
 import './player-malhas-core.js';
 import './studio-games-mesh.js';
 import './studio-games-quality.js';
@@ -35,7 +37,7 @@ function corDe(c, c1, c2) { return c === '$1' ? c1 : (c === '$2' ? c2 : new THRE
 // Os mapas N5 são realmente amostrados pelo MeshPhysicalMaterial, com reflexo do ambiente PMREM.
 // O mesmo pack neutro é compartilhado por toda a família (cor base por peça); não alocar por robô.
 let mapasN5=null;
-function mapas(){if(mapasN5)return mapasN5;const size=512,pack=globalThis.XodoN5Surface.pack(size),out={};
+function mapas(){if(mapasN5)return mapasN5;const size=1024,pack=globalThis.XodoN5Surface.pack(size),out={};
   for(const [id,buf] of Object.entries(pack.channels)){const t=new THREE.DataTexture(new Uint8Array(buf.buffer,buf.byteOffset,buf.byteLength),size,size,THREE.RGBAFormat);if(id==='albedo')t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;out[id]=t;}mapasN5=out;return out}
 function materialN5(p,cor){const css='#'+new THREE.Color(cor).getHexString(),s=globalThis.XodoBodyN4.surface(p,css),t=mapas(),g=p.g||0;
   return new THREE.MeshPhysicalMaterial({color:cor,map:t.albedo,normalMap:t.normal,normalScale:new THREE.Vector2(s.strength*.45,s.strength*.45),roughnessMap:t.roughness,roughness:Math.min(1,s.roughness*2),metalnessMap:t.metallic,metalness:s.metalness,aoMap:t.ao,aoMapIntensity:.30,clearcoat:s.clearcoat,clearcoatRoughness:.075,ior:1.46,envMapIntensity:1.15,emissive:g?cor:0,emissiveIntensity:g*.9});
@@ -54,14 +56,15 @@ export function montarCorpoModelo(chave, forma, p) {
   const grupos = {};
   for (const [nome, gd] of Object.entries(spec.grupos || {})) {
     const gr = new THREE.Group(); gr.position.set(gd.pv[0] * K, gd.pv[1] * K, gd.pv[2] * K); corpo.add(gr); grupos[nome] = gr;
-    gr.userData.lado = gd.lado || 1;
+    gr.userData.lado = gd.lado || 1; gr.userData.juntaV6=gd.anim;
     if (gd.anim === 'roda') rodas.push(gr);
     else if (gd.anim === 'perna' || gd.anim === 'braco' || gd.anim === 'garra') { J[`${gd.anim}_${nome}_${(gd.lado || 1) < 0 ? '-1' : '1'}`] = gr; }
   }
   // Garras descendem do braço: o pivô permanece ligado durante toda a animação.
   for(const [nome,gd] of Object.entries(spec.grupos||{})){if(gd.parent&&grupos[gd.parent]){const gr=grupos[nome],pa=grupos[gd.parent],pv=spec.grupos[gd.parent].pv;gr.position.set(...gd.pv.map((v,i)=>(v-pv[i])*K));pa.add(gr);}}
   let rosto = null, tela = null, topo = 0; const olhos=[];
-  for (const pc of spec.pecas) {
+  const pecasPorIndice=[];
+  for (const [indice,pc] of pecasMontagem(spec).entries()) {
     const pai = pc.j && grupos[pc.j] ? grupos[pc.j] : corpo;
     const off = pai === corpo ? null : new THREE.Vector3(...spec.grupos[pc.j].pv).multiplyScalar(K);
     topo = Math.max(topo, (pc.p?.[1] || 0) + (pc.s?.[1] || 0));
@@ -78,11 +81,11 @@ export function montarCorpoModelo(chave, forma, p) {
     }
     const mesh = malha(pc, K, c1, c2); if (!mesh) continue;
     if (off) mesh.position.sub(off);
-    pai.add(mesh); if(pc.n==='olho'&&spec.id==='c_ovo_0')olhos.push(mesh);
+    pai.add(mesh); pecasPorIndice[indice]=mesh; if(pc.n==='olho'&&spec.id==='c_ovo_0')olhos.push(mesh);
     if ((pc.g || 0) > 0 && mesh.material) luzes.push(mesh);
   }
   if(spec.id==='c_ovo_0'){J.cabeca=corpo;let target=1;rosto={definir(nome){target=/sono|dormindo/.test(nome)?.20:1;return true},passo(dt){for(const eye of olhos)eye.scale.y+=(target-eye.scale.y)*Math.min(1,dt*10)}};}
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15 };
+  g.userData = { chave, J, luzes, rodas, esteiras, rosto, tela, altura: topo * K * 1.15, vistaOficina:criarVistaExplodida(spec,grupos,pecasPorIndice,K), liberarN5(){const geometries=new Set(),materials=new Set(),textures=new Set();corpo.traverse(o=>{if(!o.isMesh)return;if(o.geometry)geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m)materials.add(m);if(o.userData?.textura)textures.add(o.userData.textura);});for(const geo of geometries)geo.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();} };
   return g;
 }

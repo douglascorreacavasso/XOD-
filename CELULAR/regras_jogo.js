@@ -3,6 +3,7 @@
 // reset total com dupla confirmação, roupas que rasgam ao crescer, trava de corpos por nível e desgaste das peças.
 // Todos os números são PROPOSTAS de equilíbrio (o doug ajusta). Nada aqui chama professor externo.
 import { aplicarTrecho, estadoDaVida, eficiencia, custoConserto, intensidade } from './desgaste.js';
+import { emEstacao, emServico } from './manutencao_v6.js';
 
 const num = (v, d = 0) => (Number.isFinite(+v) ? +v : d);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -75,14 +76,30 @@ export function mundoDoNumero(n, mundos, semente = 1) {
 }
 export const PORTAL_ESPERA_MIN = 3;                                   // girar de novo exige esperar (não vira máquina de caça-níquel)
 export function podeGirar(X, agora = Date.now()) { const t = num(X.portal?.ultimoGiro, 0); return agora - t >= PORTAL_ESPERA_MIN * 60000 ? { ok: true } : { ok: false, faltaMin: Math.ceil((PORTAL_ESPERA_MIN * 60000 - (agora - t)) / 60000) }; }
-export function registrarGiro(X, resultado, agora = Date.now()) { X.portal = X.portal || {}; X.portal.ultimoGiro = agora; X.portal.ultimo = resultado ? { numero: resultado.numero, id: resultado.mundo.id, preco: resultado.preco } : null; }
+export function novaEntrada(X) {
+  X.portal = X.portal || {};
+  const n = Math.max(0, X.portal.entradaSeq || 0, X.portal.ultimaEntradaPaga || 0);
+  if (!Number.isSafeInteger(n) || n >= Number.MAX_SAFE_INTEGER) throw Error('Contador de entradas inválido.');
+  return X.portal.entradaSeq = n + 1;
+}
+export function registrarGiro(X, resultado, agora = Date.now()) { X.portal = X.portal || {}; X.portal.ultimoGiro = agora; if (resultado) resultado.entradaId = novaEntrada(X); X.portal.ultimo = resultado ? { numero: resultado.numero, id: resultado.mundo.id, preco: resultado.preco, entradaId: resultado.entradaId } : null; }
 export function pagarEntrada(X, resultado) {
   X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 };
   if (!resultado) return { ok: false, texto: 'Nenhum mundo sorteado.' };
+  if (X.portal?.estornoPendente) return { ok: false, texto: 'Já existe uma entrada em processamento.' };
+  const id = resultado.entradaId;
+  if (!Number.isSafeInteger(id) || id < 1 || id !== X.portal?.entradaSeq || id <= (X.portal?.ultimaEntradaPaga || 0)) return { ok: false, texto: 'Entrada inválida, expirada ou já processada.' };
   const preco = Math.floor(num(resultado.preco, NaN)); if (!Number.isFinite(preco) || preco < 1 || preco > 100000) return { ok: false, texto: 'Preço inválido.' };
   resultado = { ...resultado, preco };
   if (X.economia.moedas < resultado.preco) return { ok: false, texto: `Faltam ${resultado.preco - X.economia.moedas} moedas.` };
-  X.economia.moedas -= resultado.preco; X.portal = X.portal || {}; X.portal.pagos = (X.portal.pagos || 0) + 1; return { ok: true, texto: `Pagou ${resultado.preco} moedas pela ida.` };
+  X.economia.moedas -= resultado.preco; X.portal = X.portal || {}; X.portal.pagos = (X.portal.pagos || 0) + 1; X.portal.ultimaEntradaPaga = id; X.portal.estornoPendente = { id, preco }; return { ok: true, texto: `Pagou ${resultado.preco} moedas pela ida.` };
+}
+// A reserva de uma entrada só pode ser confirmada ou devolvida uma vez.
+export function finalizarEntrada(X, id, sucesso) {
+  const p = X.portal?.estornoPendente;
+  if (!p || p.id !== id) return false;
+  if (!sucesso) { X.economia.moedas += p.preco; X.portal.pagos = Math.max(0, (X.portal.pagos || 0) - 1); }
+  X.portal.estornoPendente = null; return true;
 }
 // o mundo se adapta ao nível: nível alto libera o mundo inteiro; nível baixo ele só vê a parte fácil e pode voltar de graça
 export const nivelRecomendado = (dif) => ({ 1: 0, 2: 4, 3: 9, 4: 16, 5: 31, 6: 47 })[clamp(Math.round(num(dif, 1)), 1, 6)];
@@ -143,28 +160,33 @@ export const nivelMinimoDoCorpo = (fase) => NIVEL_FASE[clamp(Math.floor(num(fase
 export const corpoLiberado = (corpo, nivel) => num(nivel) >= nivelMinimoDoCorpo(corpo?.fase);
 
 // ------------------------------------------------------------ desgaste das peças do corpo
-const PECAS_POR_LOCO = { rodas: ['roda', 'motor'], esteira: ['esteira', 'motor'], pernas: ['perna', 'motor'], voo: ['motor'], flutuar: ['motor'], salto: ['perna'], rolar: ['motor'], trilho: ['roda', 'motor'], fixo: [], nenhuma: [], 'balanço': ['braco', 'motor'], serpentear: ['motor'], 'água': ['motor'] };
-export function pecasDoCorpo(loco, temBraco = false) { const l = PECAS_POR_LOCO[String(loco || '').toLowerCase()] || ['perna']; return temBraco ? [...l, 'braco'] : l; }
+const PECAS_POR_LOCO = { rodas: ['roda', 'motor'], esteira: ['esteira', 'motor'], pernas: ['perna', 'motor'], voo: ['motor'], flutuar: ['motor'], salto: ['perna'], rolar: ['motor'], trilho: ['roda', 'motor'], fixo: [], nenhuma: [], abstrata: [], 'balanço': ['braco', 'motor'], serpentear: ['motor'], 'água': ['motor'] };
+export function pecasDoCorpo(loco, temBraco = false) { const l = PECAS_POR_LOCO[String(loco || '').toLowerCase()] || ['perna']; return [...new Set([...l,...(Array.isArray(temBraco)?temBraco.filter(p=>['roda','perna','braco','garra'].includes(p)):temBraco?['braco']:[])])]; }
 export function garantirPecas(X, loco, temBraco = false) {
   X.desgaste = X.desgaste || { pecas: {} }; X.desgaste.pecas = X.desgaste.pecas || {};
-  for (const p of pecasDoCorpo(loco, temBraco)) if (!(p in X.desgaste.pecas)) X.desgaste.pecas[p] = 100;
+  X.desgaste.ativas = [...new Set(pecasDoCorpo(loco, temBraco))];
+  for (const p of X.desgaste.ativas) if (!(p in X.desgaste.pecas)) X.desgaste.pecas[p] = 100;
   return X.desgaste.pecas;
 }
-export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga = 0, incl = 0, choque = 0, bateria = 100, manut = 0, nivel = 0 } = {}) {
-  const pecas = X.desgaste?.pecas || {}; for (const p of Object.keys(pecas)) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
+export function desgastarTrecho(X, { terreno = 'liso', minutos = 0, v = 1, carga = 0, incl = 0, choque = 0, bateria = 100, manut = 0, nivel = 0, pecasEmUso = null } = {}) {
+  const pecas = X.desgaste?.pecas || {}; for (const p of new Set(X.desgaste?.ativas || [])) if (Object.hasOwn(pecas,p)&&(!Array.isArray(pecasEmUso)||pecasEmUso.includes(p))) pecas[p] = aplicarTrecho(pecas[p], p, terreno, minutos, { v, carga, incl, choque, bateria, manut, nivel }); return pecas;
 }
 // quanto a locomoção rende: a pior peça manda; peça quebrada = não anda (0)
 export function eficienciaDaLocomocao(X, loco) {
+  if (emServico(X)||['fixo','nenhuma'].includes(loco)) return 0;
   const pecas = X.desgaste?.pecas || {}, mov = pecasDoCorpo(loco).filter(p => p in pecas); if (!mov.length) return 1; return Math.min(...mov.map(p => eficiencia(pecas[p])));
 }
-export function consertarPeca(X, tipo, precoPeca = 60) {
+export function consertarPeca(X, tipo, precoPeca = 60, contexto = {}) {
+  if(emServico(X)) return {ok:false,texto:'Finalize ou cancele o serviço avançado.'};
+  if (!emEstacao(contexto)) return {ok:false,texto:'O conserto exige presença na bancada de manutenção.'};
+  if (!X.desgaste?.ativas?.includes(tipo)) return {ok:false,texto:'Esta peça não está instalada no corpo atual.'};
   precoPeca = clamp(num(precoPeca, 60), 0, 100000);
   const v = X.desgaste?.pecas?.[tipo]; if (v === undefined) return { ok: false, texto: 'Essa peça não existe neste corpo.' };
   const c = custoConserto(precoPeca, v); if (!c) return { ok: false, texto: 'Essa peça está inteira.' };
   if ((X.economia?.moedas || 0) < c) return { ok: false, texto: `Faltam ${c - (X.economia?.moedas || 0)} moedas (conserto custa ${c}).` };
   X.economia.moedas -= c; X.desgaste.pecas[tipo] = 100; return { ok: true, custo: c, texto: `Peça consertada por ${c} moedas.` };
 }
-export const resumoDesgaste = (X) => Object.entries(X.desgaste?.pecas || {}).map(([p, v]) => ({ peca: p, vida: Math.round(v), estado: estadoDaVida(v) }));
+export const resumoDesgaste = (X) => Object.entries(X.desgaste?.pecas || {}).map(([p, v]) => ({ peca: p, vida: Math.round(v), estado: estadoDaVida(v), ativa: !!X.desgaste?.ativas?.includes(p) }));
 export { intensidade, estadoDaVida };
 
 // ------------------------------------------------------------ carregador e comida
@@ -215,10 +237,12 @@ export function concluirTrabalho(X, { chave, N, total }) {
   if (!X) return { ok: false, texto: 'sem xodó' }; X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; X.n = X.n || {};
   if (num(X.n.energia, 0) < 15) return { ok: false, texto: 'Ele está cansado demais para trabalhar.' };
   const t = Math.max(1, Math.floor(num(total, 1))), n = Math.max(0, Math.min(t, Math.floor(num(N, 0))));
-  const pagos = Array.isArray(X.economia.pagos) ? X.economia.pagos : []; const k = String(chave || '').slice(0, 60), repetido = !!k && pagos.includes(k);
+  const pagos = Array.isArray(X.economia.pagos) ? X.economia.pagos : []; const k = typeof chave === 'string' ? chave.trim() : '';
+  if (!k || k.length > 60) return { ok: false, texto: 'Pedido sem identificador válido.' };
+  const repetido = pagos.includes(k);
   const ganho = repetido ? 0 : pagamentoTrabalho({ N: n, Q: n / t, V: 1, U: 1, E: num(X.n.energia, 0) / 100 });
   X.n.energia = Math.max(0, num(X.n.energia, 0) - TRABALHO_ENERGIA); X.economia.moedas += ganho; X.economia.trabalhos = (X.economia.trabalhos || 0) + 1;
   X.economia.qualidade = Math.round(((X.economia.qualidade || 0) * (X.economia.trabalhos - 1) + (n / t) * 100) / X.economia.trabalhos);
-  if (k && !repetido && ganho > 0) { pagos.push(k); X.economia.pagos = pagos.slice(-300); }
+  if (!repetido && ganho > 0) { pagos.push(k); X.economia.pagos = pagos; }
   return { ok: true, ganho, repetido, acertos: n, total: t };
 }

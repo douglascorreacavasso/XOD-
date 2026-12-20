@@ -1,7 +1,7 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
 import { criarFilaSave } from './save_confiavel_v6.js';
-import { criarTravaAbas } from './trava_abas_v6.js';
+import { criarTravaAbas, pedirLideranca } from './trava_abas_v6.js';
 import * as M001 from './m001_v5.js';
 import * as MV6 from './manutencao_v6.js';
 import { normalizarAmbiente, rotaQuarto, segmentoQuarto } from './ambiente_v6.js';
@@ -85,7 +85,9 @@ let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 const _filaSave = criarFilaSave({ gravar: async (snap) => { await api('/api/estado/gravar', { slot: 'xodo', estado: snap }); }, aoMudar: (s) => { const el = $('#stSalvo'); if (!el) return; if (s.pendente && s.ultimoErro) el.textContent = 'não salvou: ' + s.ultimoErro + ' — tentando de novo…'; else if (s.gravando) el.textContent = 'salvando…'; else if (s.ultimoSucessoEm) el.textContent = 'salvo ' + new Date(s.ultimoSucessoEm).toLocaleTimeString('pt-BR'); } });
 const _travaAba = (typeof localStorage !== 'undefined') ? criarTravaAbas({ id: 'aba_' + Math.random().toString(36).slice(2) + Date.now().toString(36), ler: () => { try { return JSON.parse(localStorage.getItem('xodo_aba_dona_v6') || 'null'); } catch (e) { return null; } }, gravar: (v) => localStorage.setItem('xodo_aba_dona_v6', JSON.stringify(v)), remover: () => localStorage.removeItem('xodo_aba_dona_v6') }) : null;
 function _instantaneo() { if (X.ambienteV6) quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); return X; }
-const salvarEstado = async () => { if (!X || PARAM.get('forma')) return false; if (_travaAba && !_travaAba.souDona()) return false; const r = await _filaSave.pedir(_instantaneo()); return !!r.ok; };
+let _liderAba = null;
+const _possoGravar = () => { if (_liderAba) return !!_liderAba.lider; if (_travaAba) return _travaAba.souDona(); return true; };
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return false; if (!_possoGravar()) return false; const r = await _filaSave.pedir(_instantaneo()); return !!r.ok; };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -1206,10 +1208,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if (_travaAba) {
   const _avisoAba = document.createElement('div'); _avisoAba.id = 'avisoAba'; _avisoAba.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#3a2a10;color:#ffe6a8;border:1px solid #c9a24a;border-radius:10px;padding:8px 14px;font:13px system-ui,sans-serif;display:none;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)'; _avisoAba.textContent = 'O XODÓ já está aberto em outra aba. Esta aba só lê enquanto a outra estiver ativa.'; document.body.appendChild(_avisoAba);
   let _eraDona = _travaAba.souDona();
-  const _cicloTrava = () => { try { const dona = _travaAba.souDona(); if (!dona) { _avisoAba.style.display = 'block'; _eraDona = false; return; } if (!_eraDona) { location.reload(); return; } _travaAba.renovar(); _avisoAba.style.display = 'none'; _eraDona = true; } catch (e) {} };
+  const _mostraAviso = (dona) => { _avisoAba.style.display = dona ? 'none' : 'block'; _eraDona = dona; };
+  const _cicloTrava = () => { try { if (_liderAba) return _mostraAviso(!!_liderAba.lider); if (!_travaAba.souDona()) return _mostraAviso(false); if (!_eraDona) { location.reload(); return; } _travaAba.renovar(); _mostraAviso(true); } catch (e) {} };
   _cicloTrava(); setInterval(_cicloTrava, 5000);
-  window.addEventListener('pagehide', () => { try { _travaAba.liberar(); } catch (e) {} });
-  window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _travaAba.renovar(); _eraDona = true; _cicloTrava(); } });
+  // 40: com Web Locks a eleição é do próprio navegador: uma aba recebe a trava, a outra recebe null.
+  const _pedirLider = () => pedirLideranca().then((r) => { if (!r) return null; _liderAba = r; try { _travaAba.liberar(); } catch (e) {} _cicloTrava(); return r; });
+  _pedirLider();
+  window.addEventListener('pagehide', () => { if (_liderAba) { _liderAba.liberar(); _liderAba = null; } else { try { _travaAba.liberar(); } catch (e) {} } });
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _liderAba = null; _eraDona = true; _travaAba.renovar(); _cicloTrava(); _pedirLider(); } });
 }
 
 // ------------------------------------------------------------ início

@@ -5,11 +5,12 @@ import { Rosto } from './nucleo/rosto.js';
 import { mat, caixa, cilindro, esfera, tubo, esteira } from './nucleo/pecas.js';
 import { montarRoupa } from './roupas3d.js';
 import { montarCorpoModelo } from './corpos_modelos.js';
+import { geometriaBasica } from './encaixes_basicos_v6.js';
 
 export function montarForma(chave, forma) {
   if (forma.corpo.tipo === 'modelo') return montarCorpoModelo(chave, forma, forma.corpo); // corpos da fábrica (corpos_modelos.js)
   const p = forma.corpo, T = p.tam, c1 = new THREE.Color(p.cor).getHex(), c2 = new THREE.Color(p.cor2).getHex();
-  const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo);
+  const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo); const geo=geometriaBasica(p);
   const J = {}, luzes = [], rodas = [], esteiras = [];
   let rosto = null, tela = null, y = 0;
   const brilho = (cor) => mat(cor, { emissivo: cor, brilho: 1.2 });
@@ -38,6 +39,7 @@ export function montarForma(chave, forma) {
   if (p.pernas || p.pes) {
     for (const lado of [-1, 1]) {
       const q = new THREE.Group(); q.position.set(lado * T * 0.2, T * (p.pernas ? 0.42 : 0.14), 0); corpo.add(q); J['perna_' + lado] = q;
+      const juntaQuadril=esfera(geo.quadril,mat(c2,{rugosidade:.4,metal:.15}));q.add(juntaQuadril);
       if (p.pernas) { const pe = caixa(T * 0.2, T * 0.34, T * 0.18, mat(c1), 3); pe.position.y = -T * 0.2; q.add(pe); }
       const pe = p.pernas ? caixa(T * 0.26, T * 0.09, T * 0.36, mat(c2), 3) : esfera(T * 0.13, mat(c2), 1, 0.55, 1.35);
       pe.position.set(0, p.pernas ? -T * 0.37 : -T * 0.07, T * 0.06); q.add(pe);
@@ -45,7 +47,8 @@ export function montarForma(chave, forma) {
     y = p.pernas ? T * 0.42 : T * 0.1;
   } else if (p.rodas) {
     for (const lado of [-1, 1]) { const r = new THREE.Group(); r.position.set(lado * T * 0.42, T * 0.16, 0); corpo.add(r); const rd = cilindro(T * 0.16, T * 0.16, T * 0.12, 0x24262a, 32); rd.rotation.z = Math.PI / 2; r.add(rd); rodas.push(r); }
-    y = T * 0.14;
+    const eixo=cilindro(T*.065,T*.065,T*.84,mat(c2,{metal:.25}),20);eixo.rotation.z=Math.PI/2;eixo.position.y=T*.16;corpo.add(eixo);
+    const suporte=caixa(T*.45,T*.18,T*.24,mat(c2),T*.04,3);suporte.position.y=T*.22;corpo.add(suporte);y = T * 0.14;
   } else if (p.esteira) {
     for (const lado of [-1, 1]) { const e = esteira(T * 0.12, T * 0.55, T * 0.13, c2, 28); e.position.set(lado * T * 0.42, T * 0.13, 0); corpo.add(e); esteiras.push(e); }
     y = T * 0.16;
@@ -57,7 +60,7 @@ export function montarForma(chave, forma) {
   if (p.tipo === 'bola' || p.tipo === 'redonda') { cab = esfera(T / 2, mat(c1, { rugosidade: 0.35 }), 1, H / T * (p.tipo === 'bola' ? 1.0 : 0.95), 0.92); cab.position.y = H / 2; }
   else { cab = caixa(T, H, T * (p.tipo === 'tv' ? 0.62 : 0.86), mat(c1, { rugosidade: 0.4 }), T * (p.tipo === 'tv' ? 0.08 : 0.2), 4); cab.position.y = H / 2; }
   tronco.add(cab); cab.userData.sensor = 'cabeca';
-  const frente = p.tipo === 'tv' ? T * 0.31 : (p.tipo === 'caixa' ? T * 0.43 : T * 0.46 * 0.92);
+  const frente = geo.frente;
   const tl = T * (p.tipo === 'tv' ? 0.78 : 0.62), ta = tl * (p.tipo === 'tv' ? 0.62 : 0.7);
   rosto = new Rosto(p.rosto || 'xodo', 512, Math.round(512 * ta / tl));
   const tex = new THREE.CanvasTexture(rosto.canvas); tex.colorSpace = THREE.SRGBColorSpace;
@@ -66,6 +69,7 @@ export function montarForma(chave, forma) {
   tela.userData.textura = tex;
   if (p.bracos) for (const lado of [-1, 1]) {
     const o = new THREE.Group(); o.position.set(lado * T * 0.5, H * 0.42, 0); tronco.add(o); J['braco_' + lado] = o; o.userData.lado = lado;
+    const ombro=esfera(geo.ombro,mat(c2,{rugosidade:.4,metal:.12}));o.add(ombro);
     const b = esfera(T * 0.1, mat(c2, { rugosidade: 0.4 }), 0.75, 1.8, 0.7); b.position.set(lado * T * 0.04, -T * 0.14, 0); o.add(b);
   }
   if (p.orelhas) for (const lado of [-1, 1]) {
@@ -74,7 +78,7 @@ export function montarForma(chave, forma) {
   }
   if (p.antena) {
     const ant = new THREE.Group(); ant.position.set(0, H, 0); tronco.add(ant); J.antena = ant;
-    const haste = cilindro(1.2, 1.2, T * 0.32, 0x9aa0a8, 10); haste.position.y = T * 0.16; ant.add(haste);
+    ant.add(esfera(T*.045,mat(c2,{metal:.15})));const haste = cilindro(1.2, 1.2, T * 0.32, 0x9aa0a8, 10); haste.position.y = T * 0.16; ant.add(haste);
     const bola = esfera(T * 0.07, brilho(c2)); bola.position.y = T * 0.34; ant.add(bola); luzes.push(bola);
   }
   if (p.fones) {
@@ -86,7 +90,7 @@ export function montarForma(chave, forma) {
   if (p.oculos) adorno('oculos'); if (p.chapeu) adorno(p.chapeu === 'cartola' ? 'cartola' : 'boina'); if (p.asas) adorno('asinhas'); if (p.coroa) adorno('coroa'); if (p.capa) adorno('capa');
   if (p.cauda) { for (let i = 0; i < 4; i++) { const b = esfera(T * (0.11 - i * 0.02), mat(c2, { rugosidade: 0.5 })); b.position.set(0, H * (0.32 + i * 0.06), -T * (0.5 + i * 0.1)); tronco.add(b); } }
   if (p.helice) { const caule = cilindro(1.4, 1.4, T * 0.2, mat(0x4a9a58), 8); caule.position.y = H + T * 0.08; tronco.add(caule); for (const s of [-1, 1]) { const fo = esfera(T * 0.12, mat(c2, { rugosidade: 0.5 }), 1.5, 0.35, 0.8); fo.position.set(s * T * 0.12, H + T * 0.19, 0); fo.rotation.z = -s * 0.5; tronco.add(fo); J['folha_' + s] = fo; } }
-  if (p.aura) { const aura = new THREE.Mesh(new THREE.TorusGeometry(T * 0.75, 2.4, 10, 64), brilho(0xffd36b)); aura.rotation.x = Math.PI / 2; aura.position.y = H * 0.5; tronco.add(aura); luzes.push(aura); J.aura = aura; }
+  if (p.aura) { const aura = new THREE.Mesh(new THREE.TorusGeometry(T * 0.75, 2.4, 10, 64), brilho(0xffd36b)); aura.rotation.x = Math.PI / 2; aura.position.y = geo.auraY; tronco.add(aura); luzes.push(aura); J.aura = aura; }
   return finalizar();
 
   function finalizar() {

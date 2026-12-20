@@ -1,9 +1,26 @@
 // app.js — tela do XODÓ. Escrito pelo Claude em 16/11/2026 (infraestrutura).
 import * as THREE from 'three';
 import { criarFilaSave } from './save_confiavel_v6.js';
-import { criarTravaAbas } from './trava_abas_v6.js';
+import { criarTravaAbas, pedirLideranca } from './trava_abas_v6.js';
 import * as M001 from './m001_v5.js';
+import * as MV6 from './manutencao_v6.js';
+import { normalizarAmbiente, rotaQuarto, segmentoQuarto } from './ambiente_v6.js';
+import * as MU from './museu_v6.js';
+import * as WM from './mundo_regras_v6.js';
+import * as FV from './fisica_vertical_v6.js';
+import * as ME from './mecanismos_v6.js';
+import * as AV from './aprendizado_v6.js';
+import * as SV from './sensores_v6.js';
+import { rotaEstatica, segmentoLivre } from './rota_estatica_v6.js';
+import * as VV from './vale_vertical_v6.js';
+import * as FL from './fluxo_visita_v6.js';
+import * as RT from './retorno_v6.js';
+import * as PI from './ida_portal_v6.js';
+import { LIMITES, amortecerJunta } from './juntas_v6.js';
+import * as CR from './criaturas_v6.js';
+import * as PX from './proximidade_v6.js';
 import { criarEstacao, renderArvore, adicionarCatalogo } from './m001_ui.js';
+import { montarMapaEvolucao } from './mapa_evolucao_v6.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { FORMAS, ESTAGIOS, NOME_ESTAGIO, DURACAO_MIN, novoXodo, passarTempo, CUIDADOS, treinar, brincar, batalhar, aprenderPalavras, falaDoEstagio,
@@ -22,11 +39,11 @@ import { Atencao, AREAS, sortearAchado, nosDoAchado, sortearPasseio, utilidade }
 import { tocar, somDaComida, estado as estadoSom } from './sons.js';
 import { ROUPAS, ROUPA_POR_ID, SLOTS, vestir, tirar, ganharRoupa, sortearRoupa } from './roupas.js';
 import { aplicarRoupas } from './roupas3d.js';
-import { ESTILOS, corpoEfetivo, estiloValido, MODELOS, MODELO_POR_ID, nomeDoEstilo } from './corpos.js';
+import { ESTILOS, corpoEfetivo, estiloValido, MODELOS, MODELO_POR_ID, nomeDoEstilo, perfilCorporal } from './corpos.js';
 import { gerarMundo, explorarCelula, percentualDoMundo, explorado as exploradoDe, zonaDaPesca, resultadoPesca, rodarMasmorra, LADO } from './mundo.js';
 import { MOVEIS, MUNDOS, validarHabitat, adicionarComodo, removerComodo, ligarComodos, sortearPortal, comprarMovel, colocarMovel, consertar } from './habitat.js';
 import { criarQuarto, SALA } from './quarto.js';
-import { validarMundo, caixasDoMundo, bloqueia, pontoLivre, alvoNoMundo, ESCALA as ESC_STUDIO } from './studio_dados.js';
+import { validarMundo, caixasDoMundo, bloqueia, pontoLivre, alvoNoMundo, candidatosColisao, ESCALA as ESC_STUDIO } from './studio_dados.js';
 import { montarMundo3D } from './studio3d.js';
 import * as RJ from './regras_jogo.js';          // 07/12: slots, carrinho, dado de 100, morte-reinício, reset, roupas que rasgam, desgaste
 import { iniciarTour } from './tour.js';
@@ -67,8 +84,10 @@ let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 // 39: gravação confiável — fila com repetição (save_confiavel_v6.js) e trava de abas (trava_abas_v6.js)
 const _filaSave = criarFilaSave({ gravar: async (snap) => { await api('/api/estado/gravar', { slot: 'xodo', estado: snap }); }, aoMudar: (s) => { const el = $('#stSalvo'); if (!el) return; if (s.pendente && s.ultimoErro) el.textContent = 'não salvou: ' + s.ultimoErro + ' — tentando de novo…'; else if (s.gravando) el.textContent = 'salvando…'; else if (s.ultimoSucessoEm) el.textContent = 'salvo ' + new Date(s.ultimoSucessoEm).toLocaleTimeString('pt-BR'); } });
 const _travaAba = (typeof localStorage !== 'undefined') ? criarTravaAbas({ id: 'aba_' + Math.random().toString(36).slice(2) + Date.now().toString(36), ler: () => { try { return JSON.parse(localStorage.getItem('xodo_aba_dona_v6') || 'null'); } catch (e) { return null; } }, gravar: (v) => localStorage.setItem('xodo_aba_dona_v6', JSON.stringify(v)), remover: () => localStorage.removeItem('xodo_aba_dona_v6') }) : null;
-function _instantaneo() { X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); return X; }
-const salvarEstado = async () => { if (!X || PARAM.get('forma')) return false; if (_travaAba && !_travaAba.souDona()) return false; const r = await _filaSave.pedir(_instantaneo()); return !!r.ok; };
+function _instantaneo() { if (X.ambienteV6) quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); return X; }
+let _liderAba = null;
+const _possoGravar = () => { if (_liderAba) return !!_liderAba.lider; if (_travaAba) return _travaAba.souDona(); return true; };
+const salvarEstado = async () => { if (!X || PARAM.get('forma')) return false; if (!_possoGravar()) return false; const r = await _filaSave.pedir(_instantaneo()); return !!r.ok; };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -79,12 +98,17 @@ let estacaoM001=null;
 function initM001(){estacaoM001=criarEstacao({THREE,escala:ESC_STUDIO,cena,renderer,camera,controles,estado:()=>X,visita:()=>visita,disponivel:()=>!!(X&&X.estagio!=='ovo'&&visita?.mundo.id==='M001'&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo),irAte:([x,z],abrir)=>{if(Math.hypot(pos.x-x,pos.y-z)<=45)return abrir();irRotaM001([x,z],abrir);},registrar:t=>registrar(X,t),atualizar:renderLateral,salvar:salvarEstado})}
 function irRotaM001(dest,final){const v=visita;if(!v||v.mundo.id!=='M001')return false;const r=M001.rotaM001([pos.x,pos.y],dest,ESC_STUDIO,(x,z)=>bloqueia(v.caixas,x,z,v.chaoY));if(!r){falar('Não encontrei uma rota livre. Ajude-me a contornar.','curioso');return false}const proximo=()=>{if(visita!==v)return;const p=r.shift();if(!p){final();return}alvo=new THREE.Vector2(...p);chegada=proximo};proximo();return true}
 function voltarUltimaEvolucao() {
+  if(porta.indo||porta.transitando)return falar('Finalize a viagem antes de restaurar o corpo.','neutro');
+  if(visita?.vertical||visita?.mecanismos||visita?.mundo.id===FV.LAB)return falar('Volte ao quarto antes de restaurar o corpo.','neutro');
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const hist = Array.isArray(X.evolucoesAnteriores) ? X.evolucoesAnteriores : [], e = hist.pop();
   if (!e || !FORMAS[e.forma]) return falar('Não há uma evolução anterior para restaurar.', 'triste');
   X.forma = e.forma; X.estagio = FORMAS[e.forma].estagio; X.minutosEstagio = Math.max(0, e.minutosEstagio || 0); X.evolucoesAnteriores = hist;
   registrar(X, `Restaurou a evolução anterior: ${FORMAS[e.forma].nome}.`); trocarModelo(); renderPainel(); abrirZoom(); salvarEstado();
 }
 function reciclarParaOvo(manterConhecimento) {
+  if(visita||porta.transitando||porta.indo)return falar('Volte ao quarto e finalize a viagem primeiro.','neutro');cancelarIdaV6();
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   const nome = X.nome, geracao = X.geracao + 1, vocab = manterConhecimento ? [...X.vocabulario] : ['bip', 'mã'];
   const descobertas = manterConhecimento ? [...X.descobertas] : ['capsula']; const antigoHabitat = X.habitat;
   const n = novoXodo(nome); n.geracao = geracao; n.vocabulario = vocab; n.descobertas = descobertas; n.habitat = antigoHabitat; n.conhecimentoMantido = manterConhecimento;
@@ -92,12 +116,12 @@ function reciclarParaOvo(manterConhecimento) {
 }
 
 function trocarModelo() {
-  if (modelo) cena.remove(modelo);
+  if (modelo) { cena.remove(modelo); modelo.userData.liberarN5?.(); }
   const corpoE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); modelo = montarForma(X.forma, { ...FORMAS[X.forma], corpo: corpoE }); cena.add(modelo); aplicarRoupas(modelo, corpoE, X.vestido);
   voz = new Voz(FORMAS[X.forma].corpo.rosto || 'xodo'); voz.perfil = { ...voz.perfil, tom: { ovo: 2, bebe: 2, crianca: 1.9, jovem: 1.7, adulto: 1.45, mestre: 1.25, lenda: 1.1 }[X.estagio] || 1.6 };
   voz.ligada = vozLigada; voz.sons = vozLigada;
   conversa.nome = X.nome;
-  renderLateral();
+  sincronizarPecasAtivas(); renderLateral();
 }
 function expr(nome, s = 3) { const r = modelo?.userData.rosto; if (r && r.definir(nome)) { exprAtual = nome; exprAte = performance.now() + s * 1000; } }
 let balaoT = 0;
@@ -120,14 +144,14 @@ const FALAS_USO = { cama: 'Hmm, que caminha gostosa…', carregador: 'Carregando
 const nomeNec = { alegria: 'alegria', energia: 'energia', higiene: 'higiene', sono: 'sono', saude: 'saúde', disciplina: 'disciplina' };
 function objetoDe(id) { const b = POR_ID[id]; if (b) return { id, nome: b.nome, cat: b.cat, interesse: b.interesse }; const m = meus.find(q => q.id === id); if (!m) return null; const o = comoObjeto(m); o.interesse = interesseDoCriado(o); return o; }
 function pulsar(info) { if (info && info.grupo) pulsos.push({ g: info.grupo, t0: performance.now(), s0: info.grupo.scale.x }); }
-function posicaoSolida(x,z,ignorar=null,raio=34){if(visita?.mundo.id==='M001'){const m=visita.mundo.area*ESC_STUDIO/2-40;return new THREE.Vector2(Math.max(-m,Math.min(m,x)),Math.max(-m,Math.min(m,z)));}let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
+function posicaoSolida(x,z,ignorar=null,raio=34){if(visita){const m=Math.max(0,visita.mundo.area*ESC_STUDIO/2-40);return new THREE.Vector2(Math.max(-m,Math.min(m,x)),Math.max(-m,Math.min(m,z)));}let px=x,pz=z;for(let volta=0;volta<3;volta++)for(const o of quarto.objs.values()){if(o.id===ignorar||o.id==='janela'||o.id==='espelho'||!o.grupo.visible||o.quebrado)continue;const dx=px-o.x,dz=pz-o.z,d=Math.hypot(dx,dz),min=raio+Math.max(12,o.raio*.72);if(d<min){const ux=d>.01?dx/d:1,uz=d>.01?dz/d:0;px=o.x+ux*min;pz=o.z+uz*min;}}return new THREE.Vector2(Math.max(SALA.xmin,Math.min(SALA.xmax,px)),Math.max(SALA.zmin,Math.min(SALA.zmax,pz)));}
 function irAte(id, depois) {
   const o = quarto.objs.get(id); if (!o) return; const dx = pos.x - o.x, dz = pos.y - o.z, d = Math.hypot(dx, dz) || 1, k = Math.min(o.raio * .72 + 34, d);
   alvo = new THREE.Vector2(Math.max(SALA.xmin, Math.min(SALA.xmax, o.x + dx / d * k)), Math.max(SALA.zmin, Math.min(SALA.zmax, o.z + dz / d * k))); chegada = depois;
 }
 function usarObjeto(id, quem = 'doug', semAndar = false) {
-  if (String(id).startsWith('achado_')) { pegarAchado(id, 'doug'); return; }
-  if (!X || evoluindo) return; const info = quarto.objs.get(id); if (!info) return;
+  if (String(id).startsWith('achado_')) { if(!visita)pegarAchado(id, 'doug'); return; }
+  if (!X || evoluindo || visita || MV6.emServico(X)) return; const info = quarto.objs.get(id); if (!info || !info.grupo.visible || info.quebrado) return;
   if (id === 'portal') { cliqueNaPorta(); return; }        // 07/12: abre; 2º toque ele anda até ela e puxa a alavanca (Livro Mestre 18.1)
   if(id==='estante'&&livrosEstado().inventario.length){const livro=livrosEstado().inventario[0];lerLivro(livro);renderPainel();return;}
   if (id === 'abajur') { pulsar(info); cuidar('luz'); return; }
@@ -161,9 +185,10 @@ function executarUso(id, quem) {
   $('#ultima').textContent = o.nome; renderLateral(); if (['objetos', 'cuidar', 'diario'].includes(abaAtual)) renderPainel();
 }
 function autonomo(dt) {
+  if (visita||porta.indo||porta.transitando) return; // não usar móveis durante exploração ou travessia
   if (!X || !modelo || evoluindo || alimentando || X.dormindo || X.hibernando || X.estagio === 'ovo' || X.estagio === 'bebe' || passeando || alvo || chegada || (inter && inter.est.segurando)) return;
   tempoAuto -= dt * (fatorTempo >= 60 ? 6 : 1); if (tempoAuto > 0) return; tempoAuto = 9 + Math.random() * 9;
-  const opcoes = [...quarto.objs.keys()].filter(id => !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
+  const opcoes = [...quarto.objs.keys()].filter(id => quarto.objs.get(id)?.grupo.visible && !SEM_USO.has(id) && !(id === 'cama' && X.n.sono > 60) && !(id === 'carregador' && X.n.energia > 90) && !(id === 'banheira' && X.n.higiene > 85) && !(id === 'espelho' && false)).map(objetoDe).filter(Boolean);
   const esc = cerebro.escolher(opcoes, X.n); if (!esc) return;
   motivoAtual = esc.motivo === 'curiosidade' ? 'curiosidade' : 'o que mais ajuda agora';
   usarObjeto(esc.obj.id, 'xodo');
@@ -192,6 +217,7 @@ function quebrarObjeto(info) {
 }
 function aoImpactoObjeto(id, intensidade, origem) { const o=quarto.objs.get(id); if(!o||o.quebrado||intensidade<90)return; const dano=Math.max(1,Math.round((intensidade-70)/10));o.durabilidade=Math.max(0,(o.durabilidade??100)-dano);registrar(X,`${o.nome} bateu na ${origem}: integridade ${o.durabilidade}%.`);aprendiz.episodio('fisica_objeto',`impacto_${id}`,`${origem}, força ${Math.round(intensidade)}, dano ${dano}`,'uso_programa');if(!o.durabilidade)quebrarObjeto(o); }
 function morteFisica(motivo) {
+  MV6.cancelarInterrupcao(X);cancelarIdaV6();
   // 07/12 (regra do doug): morrer = reinício. Volta ao quarto, perde o que pegou no mundo (os itens voltam aos lugares), fica zonzo e precisa descansar. O aprendizado (grafo) CONTINUA e a morte vira erro para ele não repetir.
   if (visita) sairMundoStudio(true); else if (X.habitat) X.habitat.mundoAtual = null;
   const r = RJ.morrerEReiniciar(X, motivo, Date.now(), { minutos: RJ.duracaoDescanso(0, /ataque|monstro|criatura/i.test(motivo)) });
@@ -201,21 +227,33 @@ function morteFisica(motivo) {
   pos.set(0, 0); alvo = null; chegada = null; quarto.raiz.visible = true; quarto.oculto = false; trocarModelo(); renderPainel(); salvarEstado();
   falar(`Ai… acordei zonzo no meu quarto. Preciso descansar ${r.minutos} min. Não vou repetir esse erro!`, 'sono');
 }
-function locoDoCorpo() { const m = MODELO_POR_ID[X?.corpoEstilo]; return m ? m.loco : 'pernas'; }
+function perfilAtualCorpo(){return perfilCorporal(FORMAS[X?.forma]?.corpo||FORMAS.capsula.corpo,X?.corpoEstilo);}
+function locoDoCorpo(){return perfilAtualCorpo().loco;}
+function sincronizarPecasAtivas(){const p=perfilAtualCorpo();return RJ.garantirPecas(X,p.loco,p.extras);}
 function terrenoAqui() {      // sem dados de zona nos mundos do Studio ainda: o tema do mundo manda (proposta; refinar quando a Oficina gravar o piso por região)
   if (!visita) return 'liso'; const t = `${visita.mundo.nome} ${visita.mundo.categoria || ''}`.toLowerCase();
   const mapa = [[/lava|vulc/, 'lava'], [/gelo|gelad/, 'gelo'], [/neve/, 'neve'], [/lama|vala|pântano|brejo/, 'lama'], [/areia|deserto|duna/, 'areia'], [/escada|degrau|zigurate|templo/, 'degraus'], [/rampa|espiral|torre/, 'rampa'], [/ponte|suspens/, 'ponte'], [/canal|válvula|água|rio|lago/, 'agua_rasa'], [/pedra|caverna|túnel|cascalho|ruína|salto/, 'pedra'], [/jardim|bosque|floresta|vila|horta/, 'grama']];
   for (const [re, ter] of mapa) if (re.test(t)) return ter; return 'terra';
 }
-const PRECO_PECA = { roda: 50, esteira: 80, perna: 60, braco: 70, garra: 40, motor: 120 };
+const PRECO_PECA = MV6.PRECOS;
 function ondeEstou() { return visita ? visita.mundo.id : 'casa'; }
 function tirarPonto(rotulo) { anelPontos = RJ.tirarCheckpoint(anelPontos, { cerebro: cerebro.exportar(), atencao: atencao.exportar(), emocao: emocao.exportar(), conversa: conversa.exportar() }, Date.now(), rotulo); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); }
+let trechosMovimentoV6 = new Map();
+function apoioAtualV6(){
+ if(!visita)return {terreno:'liso',friction:null,inclinacao:0};
+ if(visita.mecanismos){const o=visita.mecanismos.objects.find(o=>o.id===visita.mecanismos.actor.ground);return o?{terreno:o.id==='plataforma'?'esteira_rolante':'liso',friction:Number.isFinite(o.friction)?o.friction:null,inclinacao:0}:null;}
+ const m=visita.mundo,ids=new Set(candidatosColisao(visita.caixas,pos.x,pos.y,0).map(c=>c.id));
+ // A lista é reduzida por identidade; a verificação de contato ainda usa geometria original.
+ const pecas=[...ids].map(id=>visita.pecasPorId.get(id)).filter(Boolean);
+ return SV.detectarApoio(pecas,pos.x,pos.y,visita.chaoY,m.metadados?.terrain?.base,ESC_STUDIO);
+}
 function tickRegras(min, agora) {
+  const trechos=trechosMovimentoV6;trechosMovimentoV6=new Map();
   if (!X || PARAM.get('forma')) return;
   if (X.descanso && RJ.encerrarDescanso(X)) { falar('Já descansei. Tô melhor!', 'feliz'); registrar(X, 'Terminou o descanso depois da morte.'); }
-  if (alvo && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
-    RJ.garantirPecas(X, locoDoCorpo()); const antes = { ...X.desgaste.pecas };
-    RJ.desgastarTrecho(X, { terreno: terrenoAqui(), minutos: min, v: 1, carga: RJ.slotsUsados(X.inventarioComida) / Math.max(1, RJ.slotsDe(X.estagio)), nivel: nivelDesenvolvimento(), bateria: X.n.energia });
+  if (trechos.size > 0 && !MV6.emServico(X) && !X.dormindo && !X.hibernando && X.estagio !== 'ovo') {
+    sincronizarPecasAtivas(); const antes = { ...X.desgaste.pecas };
+    for(const q of trechos.values()){RJ.desgastarTrecho(X,{terreno:q.terreno,minutos:q.dt/60*fatorTempo,v:1,incl:q.incl/q.dt,carga:RJ.slotsUsados(X.inventarioComida)/Math.max(1,RJ.slotsDe(X.estagio)),nivel:nivelDesenvolvimento(),bateria:X.n.energia,pecasEmUso:RJ.pecasDoCorpo(locoDoCorpo())});SV.guardarObservacao(X,q);}
     for (const [pc, v] of Object.entries(X.desgaste.pecas)) { const e0 = RJ.estadoDaVida(antes[pc]), e1 = RJ.estadoDaVida(v); if (e0 !== e1 && ultimoAvisoPeca[pc] !== e1) { ultimoAvisoPeca[pc] = e1; registrar(X, `Peça ${pc}: ${e1}.`); falar(e1 === 'quebrada' ? `Minha peça "${pc}" quebrou! Preciso de conserto.` : `Minha peça "${pc}" está ${e1}.`, e1 === 'quebrada' ? 'triste' : 'neutro'); if (e1 === 'quebrada') alvo = null; } }
   }
   if (X.estagio !== 'ovo' && agora - ultimoPonto > RJ.CHECKPOINT_INTERVALO_MIN * 60000) { ultimoPonto = agora; tirarPonto('automático'); }
@@ -351,7 +389,86 @@ async function entrarMasmorra() {
   ultimoEp = aprendiz.episodio(`${X.estagio}_masmorra`, r.venceu ? 'masmorra_vitoria' : 'masmorra_volta', r.texto, 'uso_programa', [{ nome: `regra_masmorra_${r.venceu ? 'vitoria' : 'volta'}`, tipo: 'regra', camada: 'regras', texto: `Regra medida: ${r.texto} Poder usado: força+agilidade+vida+disciplina+saúde. ${r.log.join(' ')}` }]);
   falar(r.texto, r.venceu ? 'orgulhoso' : 'triste'); const lg = $('#logMasmorra'); if (lg) lg.textContent = r.log.join('\n'); passeando = false; renderLateral();
 }
+let estacaoMuseuSelecionada=null;
+function contextoMuseu(){return {mundoId:visita?.mundo.id,presentes:(visita?.mundo.metadados?.stations||[]).map(e=>e.id),nivel:nivelDesenvolvimento(),x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO};}
+function abrirMuseu(){
+ if(!X||X.estagio==='ovo'||visita||porta.transitando)return;
+ atravessar({id:MU.MUSEU,nome:'Museu Vivo V6',obj:MU.mundoMuseu(X.museuV6,nivelDesenvolvimento()),preco:0});
+}
+function rotaMuseu(x,z,final){
+ const v=visita;if(v?.mundo.id!==MU.MUSEU)return false;
+ const pts=[[0,pos.y],[0,z],[x,z]],livre=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/10));for(let i=0;i<=n;i++){const t=i/n;if(bloqueia(v.caixas,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,v.chaoY))return false;}return true;};
+ let anterior=[pos.x,pos.y];for(const p of pts){if(!livre(anterior,p))return false;anterior=p;}
+ const proximo=()=>{if(visita!==v)return;const p=pts.shift();if(!p){final();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();return true;
+}
+let autoMuseuEm=0;
+function executarExperienciaMuseu(e,acao,auto=false){
+ const r=MU.experiencia(X,e.id,acao,contextoMuseu());if(!r.ok)return false;
+ FL.resultado(visita?.fluxo,'experimento',true,true);AV.observar(X,e.id,acao,r.medida);
+ const msg=e.nome+': '+e.acoes[acao]+' → '+r.medida+' '+r.unidade;registrar(X,msg);aprendiz.episodio('museu_experiencia','museu_'+e.id,msg,auto?'uso_programa':'douglas_feedback');salvarEstado();return true;
+}
+function executarHipoteseMuseu(e,acao,auto=false){
+ const r=MU.inferir(X,e.id,acao,contextoMuseu());if(!r.ok)return false;
+ FL.resultado(visita?.fluxo,'hipotese',r.acerto,true);AV.feedback(X,e.id,acao,r.acerto);const msg=e.nome+': hipótese '+(r.acerto?'confirmada':'rejeitada');registrar(X,msg);aprendiz.episodio('museu_hipotese','museu_'+e.id,msg,auto?'uso_programa':'douglas_feedback');
+ if(r.novo)X.competencias.inteligencia=Math.min(100,(X.competencias.inteligencia||0)+1);falar(msg,r.acerto?'feliz':'curioso');salvarEstado();return true;
+}
+function autoMuseu(agora){
+ if(visita?.mundo.id!==MU.MUSEU||!X.aprendizadoV6?.auto||X.dormindo||X.hibernando||X.n.energia<20||RJ.descansando(X)||evoluindo||passeando||porta.indo||porta.transitando||alvo||chegada||inter?.est.segurando||agora<autoMuseuEm)return;
+ autoMuseuEm=agora+3500;const c=contextoMuseu(),e=MU.liberadas(X.museuV6,c.nivel).find(e=>c.presentes.includes(e.id)&&!X.museuV6?.registros?.[e.id]?.concluido);if(!e)return;
+ if(!MU.emEstacaoMuseu(e,c)){if(!rotaMuseu(e.x*ESC_STUDIO,e.z*ESC_STUDIO,()=>{if(abaAtual==='mundo')renderPainel();})){X.aprendizadoV6.auto=false;falar('Não confirmei a rota; pausei a pesquisa.','curioso');salvarEstado();}return;}
+ const d=AV.proximaAcao(X.aprendizadoV6,e.id);
+ if(d.tipo==='incerto'){X.aprendizadoV6.auto=false;falar('Resultados inconclusivos; preciso de orientação.','curioso');salvarEstado();}
+ else if(d.tipo==='experimento')executarExperienciaMuseu(e,d.acao,true);else executarHipoteseMuseu(e,d.acao,true);
+ if(abaAtual==='mundo')renderPainel();
+}
+function painelMuseu(p){
+ const c=contextoMuseu(),estado=MU.estadoMuseu(X.museuV6),abertas=MU.liberadas(estado,c.nivel),presentes=abertas.filter(e=>c.presentes.includes(e.id));
+ if(!presentes.some(e=>e.id===estacaoMuseuSelecionada))estacaoMuseuSelecionada=presentes[0]?.id;
+ const e=presentes.find(e=>e.id===estacaoMuseuSelecionada),q=e&&estado.registros[e.id],perto=MU.emEstacaoMuseu(e,c),ensaios=q?.ensaios||[0,0];
+ p.innerHTML='<h3>Museu Vivo V6</h3><div class="dica">Experimentos didáticos: observe os dois resultados, formule uma hipótese e teste. As novas estações são construídas na próxima visita. Volta gratuita.</div><div class="grade">'+MU.ESTACOES.map(i=>'<button class="cap" data-museu="'+i.id+'" '+(c.presentes.includes(i.id)?'':'disabled')+'>'+esc(i.nome)+'<small>'+(estado.registros[i.id]?.concluido?'Explorada':c.presentes.includes(i.id)?'Disponível':'Nível '+i.n+' e experiência anterior')+'</small></button>').join('')+'</div>';
+ if(e)p.insertAdjacentHTML('beforeend','<h3>'+esc(e.nome)+'</h3><p>'+esc(e.pergunta)+'</p><button class="btn" id="museuIr">Ir até a estação</button><div class="dica">'+(perto?'Ao alcance':'Aproxime-se para experimentar')+'</div><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-experiencia="'+i+'" '+(perto?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">'+e.acoes.map((t,i)=>esc(t)+': '+(ensaios[i]?e.medidas[i]+' '+esc(e.unidade)+' ('+ensaios[i]+' ensaios)':'não observado')).join('<br>')+'</div><h3>Qual condição produz a maior medida?</h3><div class="linha">'+e.acoes.map((t,i)=>'<button class="btn s" data-hipotese="'+i+'" '+(perto&&ensaios.every(n=>n>0)?'':'disabled')+'>'+esc(t)+'</button>').join('')+'</div><div class="dica">Acertos: '+(q?.acertos||0)+' · erros: '+(q?.erros||0)+'</div>');
+ p.insertAdjacentHTML('beforeend','<div class="linha"><button class="btn s" id="museuAuto">'+(X.aprendizadoV6?.auto?'Pausar pesquisa autônoma':'Ativar pesquisa autônoma')+'</button><button class="btn s" id="museuVoltar">Voltar pela porta</button></div><div class="dica">A autonomia observa amostras, compara médias e pausa por energia baixa ou resultado inconclusivo. Estações novas na próxima visita.</div>');
+ const mem=e&&X.aprendizadoV6?.observacoes?.[e.id];if(mem)p.insertAdjacentHTML('beforeend','<div class="dica">Memória observacional: '+mem.amostras.map((a,i)=>esc(e.acoes[i])+': '+a.n+' amostras'+(a.n?' · média '+a.media.toFixed(3):'')).join(' | ')+'</div>');
+ p.querySelector('#museuAuto').onclick=()=>{X.aprendizadoV6=AV.estadoAprendizado(X.aprendizadoV6);X.aprendizadoV6.auto=!X.aprendizadoV6.auto;salvarEstado();renderPainel();};
+ p.querySelectorAll('[data-museu]').forEach(b=>b.onclick=()=>{estacaoMuseuSelecionada=b.dataset.museu;painelMuseu(p)});
+ const ir=p.querySelector('#museuIr');if(ir&&e)ir.onclick=()=>{if(porta.indo||porta.transitando)return;if(!rotaMuseu(e.x*ESC_STUDIO,e.z*ESC_STUDIO,()=>{if(abaAtual==='mundo')renderPainel();}))falar('Rota não confirmada.','curioso');};
+ const pronto=()=>!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!porta.indo&&!porta.transitando;
+ p.querySelectorAll('[data-experiencia]').forEach(b=>b.onclick=()=>{if(pronto()){executarExperienciaMuseu(e,+b.dataset.experiencia);renderPainel();}});
+ p.querySelectorAll('[data-hipotese]').forEach(b=>b.onclick=()=>{if(pronto()){executarHipoteseMuseu(e,+b.dataset.hipotese);renderPainel();}});
+ p.querySelector('#museuVoltar').onclick=voltarPelaPorta;
+}
+function abrirLabFisica(){
+ if(!X||visita||porta.transitando||nivelDesenvolvimento()<9)return;
+ if(!FV.perfil(locoDoCorpo())){falar('O laboratório piloto aceita pernas, rodas e esteiras.','neutro');return;}
+ atravessar({id:FV.LAB,nome:'Laboratório de física vertical',obj:FV.mundoLaboratorio(),preco:0});
+}
+function rotaLab(x,z,final){
+ const v=visita;if(v?.mundo.id!==FV.LAB)return false;
+ const pts=[[pos.x,0],[x,0],[x,z]];
+ const proximo=()=>{if(visita!==v)return;const p=pts.shift();if(!p){final?.();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();return true;
+}
+function painelLab(p){
+ const pf=FV.perfil(locoDoCorpo());
+ p.innerHTML='<h3>Laboratório de física vertical V6</h3><div class="dica">Piloto de apoio, rampa e degrau: sem queda livre ou voo. Cada locomoção tem limites provisórios. Rodas não devem subir o degrau que pernas e esteiras conseguem vencer.</div><p>Altura atual: '+(visita.chaoY/ESC_STUDIO).toFixed(2)+' u · corpo '+esc(locoDoCorpo())+'</p><div class="linha"><button class="btn" data-lab="4">Subir ao patamar</button><button class="btn" data-lab="7">Testar degrau</button><button class="btn s" data-lab="-5">Descer ao piso</button><button class="btn s" id="labVoltar">Voltar pela porta</button></div><div class="dica">Limite de degrau: '+(pf?pf.subida/ESC_STUDIO:'incompatível')+' u.</div>';
+ p.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{if(!porta.indo&&!porta.transitando)rotaLab(+b.dataset.lab*ESC_STUDIO,0,()=>{if(abaAtual==='mundo')renderPainel();});});p.querySelector('#labVoltar').onclick=voltarPelaPorta;
+}
+function abrirLabMecanismos(){
+ if(!X||visita||porta.transitando||nivelDesenvolvimento()<9)return;
+ if(!FV.perfil(locoDoCorpo())){falar('O laboratório aceita pernas, rodas e esteiras.','neutro');return;}
+ atravessar({id:ME.LAB,nome:'Laboratório de mecanismos móveis',obj:ME.mundoMecanismos(),preco:0});
+}
+function painelMecanismos(p){
+ const s=visita.mecanismos;
+ p.innerHTML='<h3>Laboratório de mecanismos móveis</h3><div class="dica">Plataforma por embarque: aproximação física, transporte automático, desembarque e retorno sem atravessar obstáculos. Motor do Studio integrado neste piloto.</div><p>Estado: '+(s.actor.ground===ME.ID?'Embarcado':'No solo')+'</p><div class="linha"><button class="btn" id="meEmbarcar">Embarcar</button><button class="btn" id="meSair">Desembarcar ao lado</button><button class="btn s" id="meVoltar">Voltar pela porta</button></div>';
+ const mover=(x,z)=>{if(porta.indo||porta.transitando)return;visita.querEmbarcar=false;alvo=new THREE.Vector2(x*ESC_STUDIO,z*ESC_STUDIO);chegada=()=>{if(abaAtual==='mundo')renderPainel();};};
+ p.querySelector('#meEmbarcar').onclick=()=>{if(porta.indo||porta.transitando||ME.embarcou(s))return;const o=ME.alvoEmbarque(s);if(o){mover(o.x,o.z);visita.querEmbarcar=true;}};
+ p.querySelector('#meSair').onclick=()=>mover(s.actor.x,-3);
+ p.querySelector('#meVoltar').onclick=voltarPelaPorta;
+}
 function painelMundo(p) {
+  if(visita?.mundo.id===ME.LAB){painelMecanismos(p);return;}
+  if(visita?.mundo.id===FV.LAB){painelLab(p);return;}
+  if(visita?.mundo.id===MU.MUSEU){painelMuseu(p);return;}
   if (pescaAnima) { cancelAnimationFrame(pescaAnima); pescaAnima = null; }
   const mundo = gerarMundo(), dia = mundo.dia, pct = percentualDoMundo(X, mundo), aqui = X.mundo && X.mundo.dia === dia ? X.mundo.pos : 12, z = zonaDaPesca(X.atrib.agil);
   const cel = mundo.celulas.map(c => { const A = AREAS[c.tipo], ex = exploradoDe(X, dia, c.i); return `<button class="cel ${c.i === aqui ? 'aqui' : ''}" data-cel="${c.i}" title="${esc(A.nome)} · ameaça ${c.ameaca} · ${esc(c.clima)}"><b>${A.emoji}</b><small>${ex}%</small><i>${'⚠'.repeat(c.ameaca)}</i></button>`; }).join('');
@@ -372,16 +489,48 @@ function painelMundo(p) {
     tocar('fisgada'); const passo = () => { posP += dir * 1.8; if (posP > 100 || posP < 0) dir *= -1; const c = $('#cursorPesca'); if (c) c.style.left = `calc(${Math.max(0, Math.min(100, posP))}% - 3px)`; pescaAnima = requestAnimationFrame(passo); }; passo();
   };
   $('#bMasmorra').onclick = () => entrarMasmorra();
+  const livrosStudio=Object.entries(X.mundosV6?.livros||{});if(livrosStudio.length)p.insertAdjacentHTML('beforeend','<h3>Acervo encontrado no Studio</h3><div class="dica">Identidades originais preservadas; leitura e conhecimento aguardam correspondência documental.</div>'+livrosStudio.map(([id,v])=>'<div class="linha">'+esc(id)+' · '+esc(v.mundo)+'</div>').join(''));
+  const fluxos=Object.entries(X.fluxosV6?.mundos||{});if(fluxos.length)p.insertAdjacentHTML('beforeend','<h3>Histórico de exploração V6</h3><div class="dica">Resultados de ações observadas. Coletas durante visita não significam recompensa consolidada; objetivos integrais não homologados.</div>'+fluxos.slice(-20).map(([id,v])=>'<div class="linha">'+esc(id)+' · '+v.visitas+' visitas · '+v.fisicos+' retornos físicos · '+v.emergencias+' recuperações</div><div class="dica">'+Object.entries(v.acoes).map(([k,q])=>esc(k)+' '+q.ok+'✓ / '+q.erro+' erros').join(' · ')+'</div>').join(''));
+  const encontros=Object.entries(X.criaturasV6?.mundos||{});if(encontros.length)p.insertAdjacentHTML('beforeend','<h3>Memória de criaturas</h3><div class="dica">Contatos observados, sem prêmio automático. Criaturas hostis causam dano por exposição; as demais são observações sem combate.</div>'+encontros.slice(-20).map(([id,qs])=>'<div class="linha">'+esc(id)+' · '+Object.keys(qs).length+' criaturas conhecidas</div><div class="dica">'+Object.values(qs).reduce((s,q)=>s+q.encontros,0)+' encontros · '+Object.values(qs).reduce((s,q)=>s+q.dano,0)+' dano acumulado</div>').join(''));
+  painelSensorV6(p);
+  const obs=Object.entries(X.sensoresV6?.apoio||{});if(obs.length)p.insertAdjacentHTML('beforeend','<h3>Memória de superfícies</h3><div class="dica">'+obs.map(([k,v])=>esc(k)+' · '+v.distancia.toFixed(1)+' u percorridas'+(v.friccaoSegundos?' · atrito declarado médio '+(v.friccaoSoma/v.friccaoSegundos).toFixed(2):'')).join('<br>')+'</div>');
+  p.insertAdjacentHTML('beforeend','<h3>Museu Vivo</h3><button class="btn s" id="bMuseuV6">Visitar museu evolutivo (grátis)</button>');$('#bMuseuV6').onclick=abrirMuseu;
+  if(nivelDesenvolvimento()>=9){p.insertAdjacentHTML('beforeend','<h3>Laboratório V6</h3><button class="btn s" id="bLabFisica">Testar física vertical (piloto grátis)</button>');$('#bLabFisica').onclick=abrirLabFisica;p.insertAdjacentHTML('beforeend','<button class="btn s" id="bLabMecanismos">Testar plataforma móvel (piloto grátis)</button>');$('#bLabMecanismos').onclick=abrirLabMecanismos;}
 }
 let filtroCorpos = { q: '', g: 'Todos', f: 'todas' };
+function contextoManutencao() {
+  return {mundoId:visita?.mundo.id,estacaoId:visita?.mundo.metadados?.stations?.find(e=>e.id===MV6.ESTACAO_MANUTENCAO.id)?.id,x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO};
+}
+function irManutencao() {
+  if(MV6.emServico(X))return;
+  if (!X || nivelDesenvolvimento()<9 || porta.transitando) return;
+  if (visita?.mundo.id===MV6.MUNDO_MANUTENCAO) {
+    const e=MV6.ESTACAO_MANUTENCAO;
+    if (MV6.emEstacao(contextoManutencao())) { falar('Estou na bancada.', 'feliz'); return; }
+    alvo=new THREE.Vector2(e.x*ESC_STUDIO,e.z*ESC_STUDIO); chegada=()=>{falar('Cheguei à bancada. Abra as peças do corpo para reparar.','feliz');renderPainel();}; return;
+  }
+  if (visita) { falar('Volte gratuitamente ao quarto antes de ir à oficina.','neutro'); return; }
+  if (RJ.eficienciaDaLocomocao(X,locoDoCorpo())===0) {
+    if (!confirm('Peça quebrada: usar transporte gratuito de recuperação até a bancada, sem travessia física?')) return;
+    porta.transitando=true;
+    visitarMundoStudio(MV6.mundoManutencao({socorro:true}),{gratis:true}).then(r=>{if(r.ok){colocarPortaDeVolta();registrar(X,'Transporte de recuperação até a oficina de manutenção.');salvarEstado();renderPainel();}else falar(r.erro,'triste');}).catch(e=>falar(String(e),'triste')).finally(()=>{porta.transitando=false;});
+    return;
+  }
+  atravessar({id:MV6.MUNDO_MANUTENCAO,nome:'Oficina de manutenção gratuita',obj:MV6.mundoManutencao(),preco:0});
+}
+function painelOficinaAvancada(){
+ const s=MV6.estadoOficina(X.oficinaV6),q=s.servico,perto=MV6.emEstacao(contextoManutencao()),btn=(acao,tipo,txt)=>'<button class="btn s" data-oficina="'+acao+'" data-tipo="'+tipo+'" '+(perto||acao==='cancelar'?'':'disabled')+'>'+txt+'</button>';
+ if(q)return '<h3>Serviço avançado</h3><p>'+esc(q.tipo)+' · '+esc(q.fase)+' · integridade original '+q.antes.toFixed(1)+'%</p>'+ (q.fase==='diagnostico'?btn('desmontar',q.tipo,'Desmontar'):q.fase==='desmontado'?btn('reparo',q.tipo,'Preparar reparo')+btn('troca',q.tipo,'Preparar substituição'):btn('testar',q.tipo,'Confirmar teste de montagem'))+btn('cancelar',q.tipo,'Cancelar e remontar original')+'<div class="dica">Locomoção bloqueada durante o serviço. A vista explodida separa somente grupos identificados no catálogo. Motor interno e peças sem identificação continuam paramétricos.</div>';
+ return '<h3>Oficina avançada · estoque de sobressalentes</h3><div class="dica">Compre uma peça compatível ou repare a existente; o serviço usa etapas de diagnóstico, desmontagem, montagem e teste.</div>'+RJ.resumoDesgaste(X).filter(o=>o.ativa&&Object.hasOwn(PRECO_PECA,o.peca)).map(o=>'<div class="linha">'+esc(o.peca)+' · estoque '+(s.estoque[o.peca]||0)+' '+btn('comprar',o.peca,'Comprar 🪙 '+PRECO_PECA[o.peca])+(o.vida<100?btn('diagnosticar',o.peca,'Diagnosticar'):'')+'</div>').join('')+'<div class="dica">Serviços registrados: '+s.historico.length+'</div>';
+}
 function secaoPecasBolsa() {
-  const nv = nivelDesenvolvimento(), loco = locoDoCorpo(); RJ.garantirPecas(X, loco); const ond = ondeEstou();
-  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)</span>${q.vida < 100 ? `<button class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
+  const nv = nivelDesenvolvimento(), loco = locoDoCorpo(); sincronizarPecasAtivas(); const ond = ondeEstou();
+  const pecas = RJ.resumoDesgaste(X).map(q => `<div class="linha"><span>${esc(q.peca)} · ${esc(q.estado)} (${q.vida}%)${q.ativa?'':' · guardada'}</span>${q.ativa && q.vida < 100 && nv<MV6.NIVEL_OFICINA && !MV6.emServico(X) ? `<button ${MV6.emEstacao(contextoManutencao())?'':'disabled'} class="btn s" data-consertar="${esc(q.peca)}">Consertar 🪙 ${Math.ceil((PRECO_PECA[q.peca] || 60) * 0.6 * (100 - (X.desgaste.pecas[q.peca] ?? 100)) / 100)}</button>` : ''}</div>`).join('') || '<div class="dica">Este corpo não tem peças que se gastam.</div>';
   const inv = Object.entries(X.inventarioComida || {}).filter(([, n]) => n > 0), car = X.carrinho || { construido: false, itens: {} };
   const bolsa = inv.map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span>${car.construido ? `<button class="btn s" data-pracarrinho="${esc(i)}">→ carrinho</button>` : ''}</div>`).join('') || '<div class="dica">Bolsa vazia.</div>';
   const doCar = Object.entries(car.itens || {}).map(([i, n]) => `<div class="linha"><span>${esc(i)} ×${n}</span><button class="btn s" data-dacarrinho="${esc(i)}">← bolsa</button></div>`).join('') || '<div class="dica">Carrinho vazio.</div>';
-  return `<h3>Peças do corpo (desgaste)</h3><div class="dica">${nv < 9 ? 'Por enquanto não gasta: o desgaste começa no nível 9 e fica completo no 31. ' : ''}Quanto mais ele anda em terreno difícil, mais rápido, e quanto mais carga leva, mais as peças gastam. Desgastada (≤25%) anda a 85%; quase quebrando (≤10%) a 60%; quebrada ele não anda.</div>${pecas}
-    <h3>Bolsa e carrinho</h3><div class="dica">Bolsa: ${RJ.slotsUsados(X.inventarioComida)}/${RJ.slotsDe(X.estagio)} espaços (cresce com a evolução: 2 → 6 → 12). O carrinho é um objeto do mundo, não a bolsa: fica onde foi deixado e segue as regras do mundo.</div>${bolsa}
+  return `<h3>Peças do corpo (desgaste)</h3><div class="dica">${nv < 9 ? 'Por enquanto não gasta: o desgaste começa no nível 9 e fica completo no 31. ' : ''}Quanto mais ele anda em terreno difícil, mais rápido, e quanto mais carga leva, mais as peças gastam. Desgastada (≤25%) anda a 85%; quase quebrando (≤10%) a 60%; quebrada ele não anda.</div>${pecas}${nv>=9?`<div class="linha"><button class="btn s" id="bManutencao">${visita?.mundo.id===MV6.MUNDO_MANUTENCAO?'Ir até a bancada':'Oficina de manutenção (entrada grátis)'}</button></div><div class="dica">${MV6.emEstacao(contextoManutencao())?'Bancada ao alcance: reparo disponível.':'Reparo só na bancada; peças guardadas não se desgastam.'}</div>`:''}
+    ${nv>=MV6.NIVEL_OFICINA?painelOficinaAvancada():''}<h3>Bolsa e carrinho</h3><div class="dica">Bolsa: ${RJ.slotsUsados(X.inventarioComida)}/${RJ.slotsDe(X.estagio)} espaços (cresce com a evolução: 2 → 6 → 12). O carrinho é um objeto do mundo, não a bolsa: fica onde foi deixado e segue as regras do mundo.</div>${bolsa}
     ${car.construido ? `<div class="dica">Carrinho está em: <b>${esc(car.onde)}</b>${car.onde === ond ? ' (ao alcance)' : ' (longe daqui)'}</div>${doCar}` : `<div class="linha"><button class="btn s" id="bCarrinho">Montar um carrinho · 🪙 ${RJ.CARRINHO.custoMoedas} (nível ${RJ.CARRINHO.nivelMin})</button></div>`}`;
 }
 function painelRoupas(p) {
@@ -399,10 +548,12 @@ function painelRoupas(p) {
     if (f) f.onchange = () => { filtroCorpos.f = f.value; renderPainel(); }; }
   preencherPrevias(p);
   p.querySelectorAll('[data-corpo]').forEach(b => b.onclick = () => {
-    if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
+    if (MV6.emServico(X)) { falar('Finalize ou cancele o serviço primeiro.','neutro');return; } if (visita?.vertical||[FV.LAB,ME.LAB].includes(visita?.mundo.id)) { falar('Troque o corpo depois de retornar ao quarto.','neutro'); return; } if (!X || X.estagio === 'ovo') { falar('A cápsula ainda não tem corpo para trocar.', 'sono'); return; } { const mm = MODELO_POR_ID[b.dataset.corpo]; if (mm && !RJ.corpoLiberado(mm, nivelDesenvolvimento())) { falar(`Esse corpo só abre no nível ${RJ.nivelMinimoDoCorpo(mm.fase)}. Eu estou no ${nivelDesenvolvimento()}.`, 'neutro'); return; } } X.corpoEstilo = estiloValido(b.dataset.corpo); trocarModelo(); tocar('roupa');
     registrar(X, `Trocou o corpo: ${nomeDoEstilo(X.corpoEstilo)}.`); aprendiz.episodio('corpo_estilo', `corpo_${X.corpoEstilo}`, `corpo ${nomeDoEstilo(X.corpoEstilo)}`, 'douglas_feedback'); falar(`Agora sou ${nomeDoEstilo(X.corpoEstilo)}!`, 'surpreso'); salvarEstado(); renderPainel();
   });
-  p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
+  { const bm=p.querySelector('#bManutencao'); if(bm)bm.onclick=irManutencao; }
+  p.querySelectorAll('[data-oficina]').forEach(b=>b.onclick=()=>{if(porta.indo||porta.transitando)return;sincronizarPecasAtivas();const r=MV6.operarOficina(X,b.dataset.oficina,b.dataset.tipo,contextoManutencao(),nivelDesenvolvimento());if(r.ok){alvo=null;chegada=null;if(MV6.emServico(X))inter?.cancelarManipulacao();registrar(X,r.texto);aprendiz.episodio('oficina_v6','peca_'+b.dataset.tipo,r.texto,'uso_programa');}falar(r.texto,r.ok?'feliz':'neutro');salvarEstado();renderPainel();});
+  p.querySelectorAll('[data-consertar]').forEach(b => b.onclick = () => { sincronizarPecasAtivas(); const r = RJ.consertarPeca(X, b.dataset.consertar, PRECO_PECA[b.dataset.consertar] || 60, contextoManutencao()); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); });
   p.querySelectorAll('[data-pracarrinho]').forEach(b => b.onclick = () => { const r = RJ.jogarNoCarrinho(X, ondeEstou(), b.dataset.pracarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   p.querySelectorAll('[data-dacarrinho]').forEach(b => b.onclick = () => { const r = RJ.pegarDoCarrinho(X, ondeEstou(), b.dataset.dacarrinho, 1); if (!r.ok) falar(r.texto, 'neutro'); salvarEstado(); renderBolsa(); renderPainel(); });
   { const bc = p.querySelector('#bCarrinho'); if (bc) bc.onclick = () => { if (nivelDesenvolvimento() < RJ.CARRINHO.nivelMin) { falar(`Carrinho só a partir do nível ${RJ.CARRINHO.nivelMin}.`, 'neutro'); return; } const r = RJ.construirCarrinho(X); falar(r.texto, r.ok ? 'feliz' : 'neutro'); if (r.ok) registrar(X, r.texto); salvarEstado(); renderPainel(); }; }
@@ -451,6 +602,9 @@ function animarComer() { const J = modelo.userData.J; let i = 0; const t = setIn
 
 // ------------------------------------------------------------ evolução (animação)
 async function fazerEvolucao() {
+  if(porta.indo||porta.transitando)return falar('Finalize a viagem antes de evoluir.','neutro');
+  if(visita?.vertical||visita?.mecanismos||visita?.mundo.id===FV.LAB)return falar('Volte ao quarto antes de evoluir neste ambiente físico.','neutro');
+  if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
   estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo) return;
   evoluindo = 1; voz.bipes('surpreso');
   const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
@@ -468,6 +622,20 @@ async function fazerEvolucao() {
 
 // ------------------------------------------------------------ visão ampliada: giro 360°, ficha e reciclagem
 let zoom3d = null;
+function enquadrarZoom(z){
+  if(!z.boneco||z.el.clientWidth<2||z.el.clientHeight<2)return;
+  z.r.setSize(z.el.clientWidth,z.el.clientHeight,false);z.c.aspect=z.el.clientWidth/z.el.clientHeight;
+  const b=new THREE.Box3().setFromObject(z.boneco),e=b.getBoundingSphere(new THREE.Sphere());
+  if(!Number.isFinite(e.radius)||e.radius<=0)return;
+  // Esfera contém a malha em qualquer rotação; enquadra também formas altas e largas.
+  const v=THREE.MathUtils.degToRad(z.c.fov*.5),h=Math.atan(Math.tan(v)*z.c.aspect),dist=e.radius*1.16/Math.sin(Math.min(v,h));
+  z.c.position.set(0,e.center.y,dist+Math.hypot(e.center.x,e.center.z));z.c.lookAt(0,e.center.y,0);z.c.near=Math.max(.1,dist-e.radius*2);z.c.far=dist+e.radius*4+100;z.c.updateProjectionMatrix();
+}
+function atualizarRostoZoom(z,dt){
+  const ud=z.boneco?.userData;if(!ud)return;
+  if(ud.rosto){if(z.expr!==exprAtual){ud.rosto.definir(exprAtual);z.expr=exprAtual;}ud.rosto.passo(dt);}
+  const tex=ud.tela?.userData?.textura;if(tex)tex.needsUpdate=true;
+}
 function prepararZoom3d() {
   if (zoom3d) return zoom3d;
   const el = $('#zoomVisor'), r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(el.clientWidth, el.clientHeight, false); r.outputColorSpace = THREE.SRGBColorSpace; el.prepend(r.domElement);
@@ -477,11 +645,11 @@ function prepararZoom3d() {
   el.addEventListener('pointerdown', e => { zoom3d.arrastando = true; zoom3d.x = e.clientX; el.setPointerCapture(e.pointerId); });
   el.addEventListener('pointermove', e => { if (!zoom3d.arrastando) return; zoom3d.ry += (e.clientX - zoom3d.x) * .012; zoom3d.x = e.clientX; });
   el.addEventListener('pointerup', () => zoom3d.arrastando = false); el.addEventListener('pointercancel', () => zoom3d.arrastando = false);
-  const loop = () => { if (!zoom3d) return; if (zoom3d.boneco) zoom3d.boneco.rotation.y += (zoom3d.ry - zoom3d.boneco.rotation.y) * .18; zoom3d.r.render(zoom3d.s, zoom3d.c); requestAnimationFrame(loop); }; loop(); return zoom3d;
+  let anterior=performance.now();const loop = (agora=performance.now()) => { if (!zoom3d) return;const dt=Math.max(0,Math.min(.1,(agora-anterior)/1000));anterior=agora;if(!$('#zoomXodo').classList.contains('oculto')&&zoom3d.boneco){zoom3d.boneco.rotation.y += (zoom3d.ry - zoom3d.boneco.rotation.y) * .18;atualizarRostoZoom(zoom3d,dt);zoom3d.r.render(zoom3d.s,zoom3d.c);}requestAnimationFrame(loop); };new ResizeObserver(()=>enquadrarZoom(zoom3d)).observe(el);loop();return zoom3d;
 }
 function abrirZoom() {
-  const z = prepararZoom3d(); $('#zoomXodo').classList.remove('oculto'); z.r.setSize(Math.max(1, z.el.clientWidth), Math.max(1, z.el.clientHeight), false); z.c.aspect = Math.max(1, z.el.clientWidth) / Math.max(1, z.el.clientHeight); z.c.updateProjectionMatrix();      // 06/12: o visor era medido escondido (0×0) e abria vazio $('#zoomNome').textContent = X.nome; $('#zoomForma').textContent = `${FORMAS[X.forma].nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
-  if (z.boneco) z.s.remove(z.boneco); { const cE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); z.boneco = montarForma(X.forma, { ...FORMAS[X.forma], corpo: cE }); aplicarRoupas(z.boneco, cE, X.vestido); } z.s.add(z.boneco); z.ry = 0;
+  const z = prepararZoom3d(); $('#zoomXodo').classList.remove('oculto'); $('#zoomNome').textContent = X.nome; $('#zoomForma').textContent = `${FORMAS[X.forma].nome} · ${NOME_ESTAGIO[X.estagio]} · geração ${X.geracao}`;
+  if (z.boneco) {z.s.remove(z.boneco);z.boneco.userData.liberarN5?.();} { const cE = corpoEfetivo(FORMAS[X.forma].corpo, X.corpoEstilo); z.boneco = montarForma(X.forma, { ...FORMAS[X.forma], corpo: cE }); aplicarRoupas(z.boneco, cE, X.vestido); } z.s.add(z.boneco); z.ry = 0;z.expr=null;atualizarRostoZoom(z,0);enquadrarZoom(z);
   const le=livrosEstado(),aprendidos=X.vocabulario.length+Object.keys(X.objetosUsados||{}).length+Object.keys(X.comidas||{}).length+Object.values(le.conhecimento).reduce((a,b)=>a+b,0),corpo=FORMAS[X.forma].corpo;
   $('#zoomDados').innerHTML = `<h3>Estado completo do ${esc(X.nome)}</h3>${barra('Maturidade',Math.min(100,ESTAGIOS.indexOf(X.estagio)*20+10),'#e7a9c3')}${barra('Inteligência',X.competencias.inteligencia||0,'#9fc6d4')}${barra('Conhecimento',Math.min(100,aprendidos/4),'#9fc6d4')}${barra('Integridade',X.competencias.integridade||0,'#9fd4b4')}${barra('Alegria',X.n.alegria,'#e8cf96')}${barra('Energia',X.n.energia,'#9fd4b4')}<h3>Corpo</h3><p class="dica">Tipo ${esc(corpo.tipo)} · tamanho ${corpo.tam} · ${[corpo.bracos?'braços':'',corpo.pes||corpo.pernas?'pernas/pés':'',corpo.rodas?'rodas':'',corpo.esteira?'esteiras':'',corpo.antena?'antena':''].filter(Boolean).join(' · ')||'corpo básico'}</p><h3>Alimentação</h3><p class="dica">Experimentou ${Object.keys(X.comidas||{}).length} tipos · peso ${Math.round(X.n.peso)} · inventário ${Object.values(X.inventarioComida||{}).reduce((a,b)=>a+b,0)} itens</p><h3>Conhecimento e memória</h3><div class="zoom-grade"><span><b>${X.vocabulario.length}</b> palavras</span><span><b>${le.lidos.length}</b> livros</span><span><b>${Object.keys(le.conhecimento).length}</b> assuntos</span><span><b>${X.diario.length}</b> memórias</span></div><p class="dica">${Object.entries(le.conhecimento).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')||'Ainda não incorporou livros de conhecimento.'}</p><p class="dica">Arraste o corpo para girar em 3D. O diário é o livro pessoal desta vida: registra experiências, descobertas e conhecimentos incorporados.</p>`;
   $('#bVoltarEvolucao').disabled = !(X.evolucoesAnteriores || []).length;
@@ -505,48 +673,64 @@ function oclusaoAnel(dt, agora) {
 }
 // ------------------------------------------------------------ XODÓ Studio: visitar mundos construídos no Studio (06/12)
 async function visitarMundoStudio(w, { gratis = true } = {}) {
+  if(MV6.emServico(X))return {ok:false,erro:'Serviço de manutenção ativo.'};
   if(!X||X.estagio==='ovo')return {ok:false,erro:'A cápsula ainda não abriu.'};
   const v = validarMundo(w); if (!v.ok) { falar('Esse mundo não abriu: ' + v.erro, 'triste'); return { ok: false, erro: v.erro }; }
-  const m = v.mundo; if (!gratis && m.entradaMoedas) { X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; if (X.economia.moedas < m.entradaMoedas) { falar(`Faltam ${m.entradaMoedas - X.economia.moedas} moedas para entrar.`, 'triste'); return { ok: false, erro: 'sem moedas' }; } X.economia.moedas -= m.entradaMoedas; }
-  sairMundoStudio(true); const caixas = caixasDoMundo(m), grupo = montarMundo3D(m), chaoY = m.spawn.y * ESC_STUDIO;
-  quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
-  let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO; if (bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY); if (livre) { px = livre.x; pz = livre.z; } }
-  pos.set(px, pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, chaoY };
+  const m = WM.prepararMundo(v.mundo,nivelDesenvolvimento(),X.mundosV6);
+  const vertical=VV.prepararVertical(m,nivelDesenvolvimento(),locoDoCorpo());
+  if([FV.LAB,ME.LAB].includes(m.id)&&!FV.perfil(locoDoCorpo()))return {ok:false,erro:'Locomoção incompatível com o laboratório piloto.'}; const caixas = caixasDoMundo(m), chaoY = m.spawn.y * ESC_STUDIO;
+  let px = m.spawn.x * ESC_STUDIO, pz = m.spawn.z * ESC_STUDIO;
+  const limite=Math.max(0,m.area*ESC_STUDIO/2-40),dentro=(x,z)=>Math.abs(x)<=limite&&Math.abs(z)<=limite;
+  if (!dentro(px,pz)||bloqueia(caixas, px, pz, chaoY)) { const livre = pontoLivre(caixas, px, pz, chaoY, Math.random, {aceita:dentro}); if (!livre) return {ok:false,erro:'Entrada bloqueada.'}; px = livre.x; pz = livre.z; }
+  if(vertical){const s={x:px,z:pz,y:chaoY},r=VV.mover(vertical,s,s);if(!r.ok)return {ok:false,erro:'Entrada vertical sem apoio confirmado.'};VV.iniciarTrilha(vertical,r.estado);}
+  if (!gratis && m.entradaMoedas) { X.economia = X.economia || { moedas: 0, trabalhos: 0, qualidade: 0 }; if (X.economia.moedas < m.entradaMoedas) { falar(`Faltam ${m.entradaMoedas - X.economia.moedas} moedas para entrar.`, 'triste'); return { ok: false, erro: 'sem moedas' }; } X.economia.moedas -= m.entradaMoedas; }
+  const mecanismos=m.id===ME.LAB?ME.iniciarMecanismos({...w,objects:m.pecas.map(p=>p.origem)},FV.perfil(locoDoCorpo())):null;
+  if(mecanismos&&!mecanismos.spawnFound)return {ok:false,erro:'Sem apoio no laboratório.'};
+  const grupo = montarMundo3D(m); sairMundoStudio(true);
+  inter?.cancelarManipulacao(); quarto.raiz.visible = false; quarto.oculto = true; cena.add(grupo);
+  pos.set(mecanismos?mecanismos.actor.x*ESC_STUDIO:px, mecanismos?mecanismos.actor.z*ESC_STUDIO:pz); alvo = null; chegada = null; visita = { mundo: m, grupo, caixas, pecasPorId:new Map(m.pecas.map(p=>[p.id,p])), chaoY:mecanismos?mecanismos.actor.y*ESC_STUDIO:vertical?vertical.trilha[0].y:chaoY,mecanismos,vertical,encontros:CR.iniciarEncontros(m) };
+  visita.fluxo=FL.iniciarVisita(m,{posicaoValidada:true,museu:m.id===MU.MUSEU,criaturas:visita.encontros.criaturas.length>0,sensor:!mecanismos&&m.id!=='M001'});
   const A = m.area * ESC_STUDIO; usouCamera = true; controles.target.set(px, chaoY + 40, pz); camera.position.set(px + 380, chaoY + 520, pz + 820); controles.maxDistance = A * 2.5; controles.update();      // a câmera segue o Xodó no mundo
   registrar(X, `Visitou o mundo ${m.nome} (${m.pecas.length} peças).`); falar(`Cheguei em ${m.nome}!`, 'surpreso'); aprendiz.episodio('studio_visita', `mundo_${m.id}`, m.nome, 'douglas_feedback');
   return { ok: true, mundo: m };
 }
 function sairMundoStudio(silencioso = false) {
-  estacaoM001?.fechar();if (!visita) return; if (!silencioso && X) X.sessaoMundo = { itens: {} }; { const bv = $('#bVoltarPorta'); if (bv) bv.style.display = 'none'; } cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
+  estacaoM001?.fechar();if (!visita) return; RT.invalidar(visita);if (!silencioso && X) X.sessaoMundo = { itens: {} }; { const bv = $('#bVoltarPorta'); if (bv) bv.style.display = 'none'; } cena.remove(visita.grupo); if (anelOclusao) anelOclusao.visible = false; ocluido = false; if (visita.grupo.userData.liberar) visita.grupo.userData.liberar(); visita = null; quarto.raiz.visible = true; quarto.oculto = false;
   pos.set(0, 60); alvo = null; chegada = null; controles.maxDistance = 1800; usouCamera = false; enquadrar(); if (!silencioso) falar('Voltei pra casa!', 'feliz');
 }
 let listaStudio = null;
 async function listarStudio() { if (!listaStudio) listaStudio = (await api('/api/studio/listar', {})).mundos || []; return listaStudio; }
-async function abrirStudioPorId(id, gratis = true) { const r = await api('/api/studio/mundo', { id }); return visitarMundoStudio(r.mundo, { gratis }); }
+async function abrirStudioPorId(id, gratis = true, valido=()=>true) { const r = await api('/api/studio/mundo', { id }); if(!valido())return {ok:false,erro:'Viagem cancelada.'};return visitarMundoStudio(r.mundo, { gratis }); }
 // cada mundo da porta do habitat ganha um mundo do Studio fixo (pela semente dele), para a porta virar um lugar de verdade
-async function studioParaMundoDaPorta(m) { try { const todos = await listarStudio(); if (!todos.length) return; const tema = `${m.nome} ${m.tema || ''}`.toLowerCase(), pref = /pesca|mar|ilha|aqu/.test(tema) ? /canais|água|agua|ilha|lago/i : /doce|fábrica|fabrica|cozinha/.test(tema) ? /jardins e coleta|vila|coleta/i : /jardim|floresta|horta/.test(tema) ? /jardins|bosque|floresta/i : null; const l0 = pref ? todos.filter(w => pref.test(`${w.categoria || ''} ${w.nome}`)) : [], l = l0.length ? l0 : todos; const e = l[(m.semente || 0) % l.length]; /* 07/12: o mundo do Studio combina com o tema da porta */ await abrirStudioPorId(e.id, true); registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
+async function studioParaMundoDaPorta(m,valido=()=>true) { try { const todos = await listarStudio(); if (!valido()||!todos.length) return; const tema = `${m.nome} ${m.tema || ''}`.toLowerCase(), pref = /pesca|mar|ilha|aqu/.test(tema) ? /canais|água|agua|ilha|lago/i : /doce|fábrica|fabrica|cozinha/.test(tema) ? /jardins e coleta|vila|coleta/i : /jardim|floresta|horta/.test(tema) ? /jardins|bosque|floresta/i : null; const l0 = pref ? todos.filter(w => pref.test(`${w.categoria || ''} ${w.nome}`)) : [], l = l0.length ? l0 : todos; const e = l[(m.semente || 0) % l.length]; /* 07/12: o mundo do Studio combina com o tema da porta */ const r=await abrirStudioPorId(e.id,true,valido);if(!valido()||!r?.ok)return; registrar(X, `A porta levou a ${m.nome}, vindo da biblioteca de mundos como "${e.nome}".`); } catch (err) { /* sem a pasta do Studio, a porta continua só como estado */ } }
 // ------------------------------------------------------------ 07/12: PORTA DOS MUNDOS DE VERDADE (pedido do doug + Livro Mestre 18.1/18.2)
 // 1º toque abre a folha. 2º toque (ou "ir até a porta") ele ANDA até ela. Chegando, aparece a alavanca: puxar = dado de 100 lados → mundo, nome e preço.
 // Pagou: o vórtice aparece, ele ENTRA pela abertura e a cena muda. A volta é pela porta do mundo (grátis). Nada de teleporte por clique.
-const porta = { aberta: false, indo: false, perto: false, destino: null };
+const porta = { aberta: false, indo: false, perto: false, destino: null, ida:null, rotaId:0, uiId:0 };
+function cancelarIdaV6(){PI.cancelar(porta,RJ.finalizarEntrada);porta.rotaId++;porta.uiId++;if(chegada===porta.chegada){alvo=null;chegada=null;}porta.chegada=null;porta.falhaIda=null;porta.indo=false;porta.transitando=false;porta.perto=false;porta.aberta=false;porta.destino=null;painelPorta('');quarto.mostrarVortice(false);quarto.mostrarAlavanca(false);quarto.fecharPortal();$('#fadeMundo')?.classList.remove('on');if(modelo)modelo.scale.setScalar(1);}
 const PORTA_XZ = { x: 265, z: -323 };
 function painelPorta(html) {
   let el = $('#portaPainel'); if (!el) { el = document.createElement('div'); el.id = 'portaPainel'; el.className = 'porta-painel'; $('#cena').appendChild(el); }
   el.innerHTML = html || ''; el.style.display = html ? 'block' : 'none'; return el;
 }
-function listaDestinosBase() { return [['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
+function listaDestinosBase() { return [[MU.MUSEU,'Museu Vivo · experiências'],['M001','Mundo Free M001 · trabalho gratuito'],['m2_0', '🎣 Ilha de pesca'], ['m4_0', '🍬 Fábrica de doces'], ['m0_0', '🌿 Jardim suspenso']]; }
 async function cliqueNaPorta() {
-  if (!X || X.estagio==='ovo' || visita || evoluindo) return;
+  if (!X || X.estagio==='ovo' || visita || evoluindo || porta.transitando) return;
   if (RJ.descansando(X)) { falar(`Estou zonzo… preciso descansar mais ${RJ.minutosDeDescanso(X)} min antes de sair.`, 'sono'); return; }
-  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
+  if (!porta.aberta) { const dono=X,id=++porta.uiId;porta.aberta = true; await quarto.abrirPortal(); if(X!==dono||id!==porta.uiId||!porta.aberta)return;quarto.mostrarAlavanca(true); falar('A porta abriu! Toque nela de novo e eu vou até lá puxar a alavanca.', 'curioso'); return; }
   if (pertoDaPorta()) { painelAlavanca(); return; }
   irAtePorta(() => { painelAlavanca(); });
 }
-function pertoDaPorta() { const o = quarto.objs.get('portal'); return !visita && porta.perto && !!o && Math.hypot(pos.x - o.x, pos.y - o.z) < (o.raio || 60) + 90; }
+function obstaculosQuartoV6(){return [...quarto.objs.values()].filter(o=>o.grupo.visible&&!o.quebrado&&!['janela','espelho'].includes(o.id)).map(o=>({id:o.id,x:o.x,z:o.z,r:Math.max(12,o.raio*.72)}));}
+function pertoDaPorta() { const o=quarto.objs.get('portal');return !visita&&porta.perto&&!!o&&Math.hypot(pos.x-o.x,pos.y-SALA.zmin)<5&&segmentoQuarto({x:pos.x,z:pos.y},{x:o.x,z:SALA.zmin},obstaculosQuartoV6(),SALA); }
 function irAtePorta(depois) {
-  if (porta.indo && performance.now() - (porta.indoT || 0) < 15000 && chegada === porta.chegada) return;     // já está indo (sem travar para sempre se outra coisa tomou o caminho)
-  porta.indo = true; porta.indoT = performance.now(); falar('Indo até a porta…', 'animado');
-  irAte('portal', () => { porta.indo = false; porta.perto = true; ang = Math.atan2(PORTA_XZ.x - pos.x, PORTA_XZ.z - pos.y); depois && depois(); }); porta.chegada = chegada;
+  const rotaId=++porta.rotaId; // substituir callback antigo, inclusive se a rota já estava em andamento
+  const o=quarto.objs.get('portal'),dono=X,ini={x:pos.x,z:pos.y},fim={x:o.x,z:SALA.zmin},rota=rotaQuarto(ini,fim,obstaculosQuartoV6(),SALA);
+  if(!rota){porta.indo=false;porta.perto=false;alvo=null;chegada=null;falar('Não encontrei um caminho livre até a porta.','curioso');return false;}
+  porta.indo=true;porta.perto=false;porta.indoT=performance.now();falar('Indo até a porta…','animado');
+  const falha=()=>{if(rotaId!==porta.rotaId||X!==dono)return;cancelarIdaV6();alvo=null;chegada=null;falar('O caminho até a porta foi bloqueado. Nenhuma moeda cobrada.','curioso');};
+  const proximo=()=>{if(X!==dono||visita||!porta.indo||rotaId!==porta.rotaId)return;const p=rota.shift();if(!p){if(Math.hypot(pos.x-fim.x,pos.y-fim.z)>=5)return falha();porta.indo=false;porta.perto=true;ang=Math.atan2(PORTA_XZ.x-pos.x,PORTA_XZ.z-pos.y);depois?.();return;}if(!segmentoQuarto({x:pos.x,z:pos.y},p,obstaculosQuartoV6(),SALA))return falha();alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};
+  porta.chegada=proximo;porta.falhaIda=falha;proximo();return porta.indo||porta.perto;
 }
 function painelAlavanca(extra = '') {
   const pg = RJ.podeGirar(X), base = listaDestinosBase().map(([id, n]) => `<button class="btn s" data-pbase="${id}">${n}</button>`).join(' ');
@@ -555,9 +739,9 @@ function painelAlavanca(extra = '') {
     <div id="ppRes">${extra}</div><div class="dica">Mundo base (sempre grátis):</div><div class="pp-base">${base}</div>`);
   $('#ppFechar').onclick = fecharPorta;
   const b = $('#ppPuxar'); if (b) b.onclick = puxarAlavancaNaPorta;
-  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
+  document.querySelectorAll('[data-pbase]').forEach(x => x.onclick = () => { if(x.dataset.pbase===MU.MUSEU)return abrirMuseu();if(x.dataset.pbase==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m = MUNDOS.find(q => q.id === x.dataset.pbase); if (m) atravessar({ id: m.id, nome: m.nome, studio: false, preco: 0 }); });
 }
-async function fecharPorta() { painelPorta(''); porta.perto = false; porta.aberta = false; porta.destino = null; await quarto.fecharPortal(); }
+async function fecharPorta() { if(porta.transitando)return;cancelarIdaV6(); }
 async function listaMundosSorteio() {
   let lista = []; try { lista = (await listarStudio()).map(w => ({ id: w.id, nome: w.nome, dificuldade: w.dificuldade || 3, pecas: w.pecas || 0, studio: true })); } catch (e) {}
   if (!lista.length) lista = MUNDOS.map(m => ({ id: m.id, nome: m.nome, dificuldade: 1 + m.perigo + (m.tamanho > 6 ? 1 : 0), pecas: m.tamanho * 60, studio: false }));
@@ -570,53 +754,70 @@ async function girarDado(el, numeroFinal) {
   for (let i = 0; i < 12; i++) { num.textContent = String(1 + Math.floor(Math.random() * 100)); await new Promise(r => setTimeout(r, 90 + i * 14)); } num.textContent = String(numeroFinal);
 }
 async function puxarAlavancaNaPorta() {
-  const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();
+  const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();const dono=X,id=++porta.uiId,valid=()=>X===dono&&porta.uiId===id&&porta.aberta&&!porta.transitando&&!!$('#ppRes');
   $('#ppPuxar').disabled = true; falar('Vou puxar a alavanca!', 'animado'); await quarto.puxarAlavanca();
-  const lista = await listaMundosSorteio(), n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
+  if(!valid())return;const lista=await listaMundosSorteio();if(!valid())return;const n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
   if (!sort) { $('#ppRes').textContent = 'Nenhum mundo disponível agora.'; return; }
-  RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);
+  RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);if(!valid())return;
   const niv = nivelDesenvolvimento(), rec = RJ.nivelRecomendado(sort.dificuldade);
   $('#ppRes').innerHTML = `<div class="pp-sorteio"><b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b><br>dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv < rec ? '<br><i>Ele ainda é fraco para esse mundo; se não der conta, volta de graça.</i>' : ''}</div><div class="pp-linha"><button class="btn" id="ppPagar">${RJ.primeiraViagemGratis(X) ? 'Atravessar (1ª viagem grátis' + ')' : 'Pagar 🪙 ' + sort.preco + ' e atravessar'}</button><button class="btn s" id="ppNao">Agora não</button></div>`;
   $('#ppNao').onclick = () => { falar('Fica para outra vez.', 'neutro'); painelAlavanca(); };
-  $('#ppPagar').onclick = () => { const gr = RJ.primeiraViagemGratis(X); const r = gr ? (RJ.usarPrimeiraViagem(X), { ok: true }) : RJ.pagarEntrada(X, sort); if (gr) sort.preco = 0; if (!r.ok) { falar(r.texto, 'triste'); $('#ppRes').insertAdjacentHTML('beforeend', `<div class="dica">${esc(r.texto)}</div>`); return; } registrar(X, `Pagou ${sort.preco} moedas na porta e vai para ${sort.mundo.nome} (dado ${sort.numero}).`); salvarEstado(); atravessar({ ...sort.mundo, preco: sort.preco }); };
+  $('#ppPagar').onclick = () => { if (porta.transitando) return; atravessar({ ...sort.mundo, preco: sort.preco, entradaId: sort.entradaId, sorteada: true }); };
 }
 // leva o Xodó pela porta até o destino (mundo do Studio ou mundo da porta). destino.preco já foi pago antes de chamar.
 async function atravessar(destino) {
-  if (!destino || visita || X.estagio==='ovo') return; painelPorta(''); porta.destino = destino;
-  if (!porta.aberta) { porta.aberta = true; await quarto.abrirPortal(); }
-  const entrar = async () => {
-    quarto.mostrarVortice(true); falar(`Lá vou eu para ${destino.nome}!`, 'surpreso'); await new Promise(r => setTimeout(r, 500));
-    await entrarNaAbertura(PORTA_XZ.x, PORTA_XZ.z); await fade(true);
-    X.sessaoMundo = { itens: {} }; const h = habitat();
-    let ok = true;
-    try { if (destino.obj) { const r = await visitarMundoStudio(destino.obj, { gratis: true }); ok = !!(r && r.ok); } else if (destino.studio) { const r = await abrirStudioPorId(destino.id, true); ok = !!(r && r.ok); } else { const m = MUNDOS.find(q => q.id === destino.id); h.mundoAtual = m.id; if (!h.mundosVisitados.includes(m.id)) h.mundosVisitados.push(m.id); X.habitat = h; registrar(X, `Atravessou a porta para ${m.nome}.`); await studioParaMundoDaPorta(m); ok = !!visita; } } catch (e) { ok = false; }
-    if (ok) { const lm = RJ.lembrarMundo(X, destino.id || (destino.obj && destino.obj.id) || destino.nome, destino.nome); if (lm && lm.visitas > 1) setTimeout(() => falar(`Já estive aqui ${lm.visitas - 1} ${lm.visitas === 2 ? 'vez' : 'vezes'}!`, 'feliz'), 1800); }
-    if (!ok && destino.preco) { X.economia.moedas += destino.preco; registrar(X, `O mundo ${destino.nome} não abriu; as ${destino.preco} moedas voltaram.`); falar('Esse mundo não abriu. Devolvi as moedas.', 'triste'); }   // Livro Mestre: nunca cobrar duas vezes por falha
-    if (modelo) modelo.scale.setScalar(1);
-    quarto.mostrarVortice(false); porta.aberta = false; porta.perto = false; quarto.fecharPortal();
-    if (visita) colocarPortaDeVolta(); await fade(false); salvarEstado(); renderPainel();
+  if(!destino||!X||visita||X.estagio==='ovo'||porta.transitando||evoluindo||MV6.emServico(X)||RJ.descansando(X))return;
+  const dono=X,entradaId=destino.entradaId||RJ.novaEntrada(dono),t=PI.iniciar(porta,dono,entradaId);if(!t)return;
+  porta.uiId++;porta.transitando=true;painelPorta('');porta.destino=destino;
+  const valido=()=>PI.atual(porta,t,X)&&porta.transitando;
+  const falhar=(texto)=>{if(!valido())return;const atravessou=t.fase==='TRAVESSIA';if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;dono.sessaoMundo={itens:{}};if(atravessou&&t.aproximacao)pos.set(t.aproximacao.x,t.aproximacao.z);falar(texto,'triste');salvarEstado();renderPainel();};
+  const entrar=async()=>{
+    if(!valido()||!PI.comecar(porta,t,X))return;t.aproximacao={x:pos.x,z:pos.y};
+    try{
+      const gr=destino.sorteada&&RJ.primeiraViagemGratis(dono),preco=gr?0:destino.preco||0;
+      if(preco){const r=RJ.pagarEntrada(dono,{entradaId,preco});if(!r.ok){falhar(r.texto);return;}t.reservada=true;salvarEstado();}
+      quarto.mostrarVortice(true);falar('Lá vou eu para '+destino.nome+'!','surpreso');await new Promise(r=>setTimeout(r,500));if(!valido())return;
+      await entrarNaAbertura(PORTA_XZ.x,PORTA_XZ.z,valido);if(!valido())return;await fade(true);if(!valido())return;
+      dono.sessaoMundo={itens:{}};let ok=false;const h=habitat();
+      if(destino.obj){const r=await visitarMundoStudio(destino.obj,{gratis:true});ok=!!r?.ok;}
+      else if(destino.studio){const r=await abrirStudioPorId(destino.id,true,valido);ok=!!r?.ok;}
+      else{const m=MUNDOS.find(q=>q.id===destino.id);if(m){await studioParaMundoDaPorta(m,valido);if(!valido())return;ok=!!visita;if(ok){h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);dono.habitat=h;registrar(dono,'Atravessou a porta para '+m.nome+'.');}}}
+      if(!valido())return;if(!ok||!visita){falhar('Esse mundo não abriu. Entrada devolvida quando cobrada.');return;}
+      RJ.lembrarMundo(dono,destino.id||destino.obj?.id||destino.nome,destino.nome);
+      if(modelo)modelo.scale.setScalar(1);quarto.mostrarVortice(false);porta.aberta=false;porta.perto=false;quarto.fecharPortal();colocarPortaDeVolta();
+      await fade(false);if(!valido())return;if(gr)RJ.usarPrimeiraViagem(dono);PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;salvarEstado();
+      if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
+    }catch(e){falhar('Não consegui concluir a viagem: '+String(e?.message||e));}
   };
-  if (pertoDaPorta()) entrar(); else irAtePorta(entrar);
+  try{if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();}if(!valido())return;if(pertoDaPorta())entrar();else if(!irAtePorta(entrar)){falhar('Não encontrei caminho livre até a porta.');return;}setTimeout(()=>{if(valido()&&PI.atual(porta,t,X,'ROTA'))falhar('Não consegui chegar à porta. Nenhuma moeda cobrada.');},45000);}catch(e){falhar('Não consegui abrir a porta.');}
 }
 function fade(escurecer) { let f = $('#fadeMundo'); if (!f) { f = document.createElement('div'); f.id = 'fadeMundo'; $('#cena').appendChild(f); } f.classList.toggle('on', !!escurecer); return new Promise(r => setTimeout(r, 450)); }
 // caminha para dentro da abertura (sem colisão: é a travessia) e encolhe um pouco, como quem entra
-function entrarNaAbertura(x, z) {
+function entrarNaAbertura(x, z, valido=()=>true) {
   return new Promise(resolve => { alvo = null; chegada = null; const ini = performance.now(), p0 = pos.clone(), dur = 900;
-    const q = t => { const k = Math.min(1, (t - ini) / dur); pos.set(p0.x + (x - p0.x) * k, p0.y + (z - p0.y) * k); ang = Math.atan2(x - p0.x, z - p0.y); if (modelo) modelo.scale.setScalar(1 - 0.35 * k); if (k < 1) requestAnimationFrame(q); else resolve(); }; requestAnimationFrame(q); });
+    const q = t => { if(!valido())return resolve(); const k = Math.min(1, (t - ini) / dur); pos.set(p0.x + (x - p0.x) * k, p0.y + (z - p0.y) * k); ang = Math.atan2(x - p0.x, z - p0.y); if (modelo) modelo.scale.setScalar(1 - 0.35 * k); if (k < 1) requestAnimationFrame(q); else resolve(); }; requestAnimationFrame(q); });
 }
 // no mundo: a mesma porta fica no ponto de chegada; voltar = andar até ela e atravessar (grátis)
 function colocarPortaDeVolta() {
   if (!visita) return; const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0xd9a7c0, roughness: .5 }), v = new THREE.MeshBasicMaterial({ color: 0xcdb8f0, transparent: true, opacity: .75, toneMapped: false });
-  const px = pos.x, pz = pos.y - 70; for (const [w, h, x, y] of [[12, 200, -55, 100], [12, 200, 55, 100], [122, 12, 0, 206]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), m); b.position.set(x, y, 0); g.add(b); }
-  const d = new THREE.Mesh(new THREE.CircleGeometry(46, 40), v); d.scale.set(1, 1.9, 1); d.position.set(0, 98, 1); g.add(d); g.position.set(px, visita.chaoY, pz); visita.grupo.add(g); visita.portaVolta = { x: px, z: pz + 30, g, disco: d };
+  const px = pos.x, pz = pos.y - 40; for (const [w, h, x, y] of [[12, 200, -55, 100], [12, 200, 55, 100], [122, 12, 0, 206]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), m); b.position.set(x, y, 0); g.add(b); }
+  const d = new THREE.Mesh(new THREE.CircleGeometry(46, 40), v); d.scale.set(1, 1.9, 1); d.position.set(0, 98, 1); g.add(d); g.position.set(px, visita.chaoY, pz); visita.grupo.add(g); visita.portaVolta = { x: px, z: pz + 40, y:visita.chaoY, g, disco: d };
   const b = $('#bVoltarPorta') || (() => { const e = document.createElement('button'); e.id = 'bVoltarPorta'; e.className = 'btn porta-voltar'; e.textContent = '🚪 Voltar pela porta (grátis)'; $('#cena').appendChild(e); return e; })();
-  b.style.display = 'block'; b.onclick = voltarPelaPorta;
+  b.style.display = 'block'; b.textContent='🚪 Voltar pela porta (grátis)'; b.onclick = voltarPelaPorta;
 }
 function voltarPelaPorta() {
-  estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo) return; const pv = visita.portaVolta; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
-  let feito = false; const ir = async () => { if (feito) return; feito = true; chegada = null; alvo = null; porta.indo = false; await entrarNaAbertura(pv.x, pv.z - 30); await fade(true); const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
-    if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); salvarEstado(); renderPainel(); };
-  if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],ir))porta.indo=false;return;}alvo = new THREE.Vector2(pv.x, pv.z); chegada = ir; setTimeout(() => { if (!feito && visita) {if(visita.mundo.id==='M001'){if(Math.hypot(pos.x-pv.x,pos.y-pv.z)<=10)ir();else {porta.indo=false;falar('O caminho está bloqueado; tente contornar até a porta.','curioso');}}else ir();} }, 7000);   // se um obstáculo prender o caminho, ele ainda chega à porta
+  if(MV6.emServico(X)){falar('Finalize ou cancele o serviço na bancada antes de sair.','neutro');return;}
+  estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo || porta.transitando) return; const mundoAtual = visita, pv = visita.portaVolta, tentativa=RT.iniciarRetorno(visita), dono=X; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
+  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual || X!==dono) return; if(!RT.travessia(visita,tentativa,{x:pos.x,z:pos.y,y:visita.chaoY},pv,emergencia)){if(!emergencia)falha();return;} feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else if(!visita.vertical)await entrarNaAbertura(pv.x,pv.z-30,()=>visita===mundoAtual&&X===dono&&RT.atual(visita,tentativa,'TRAVESSIA')); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA'))return; await fade(true); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA')){await fade(false);return;} const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');if(r.ok&&r.livros?.length)registrar(X,'Livros do Studio trazidos: '+r.livros.join(', ')+'. Conteúdo ainda sem correspondência confirmada.');if(!r.ok)registrar(X,'Recompensas não consolidadas: estado inválido ou limite de armazenamento.');}else if(mundoAtual.mundo.pendentes?.length||mundoAtual.mundo.livrosPendentes?.length)registrar(X,'Recuperação: recompensas não consolidadas retornam ao mundo.'); FL.finalizar(X,mundoAtual.fluxo,{fisico:!emergencia,emergencia}); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
+    if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; const gravado=await salvarEstado();FL.confirmarGravacao(mundoAtual.fluxo,gravado);renderPainel(); };
+  const falha = () => { if (feito || visita !== mundoAtual || !RT.falhar(visita,tentativa)) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
+  visita.falhaRetorno=falha;
+  if(visita.mecanismos){visita.querEmbarcar=false;const pts=[[pos.x,-3*ESC_STUDIO],[pv.x,-3*ESC_STUDIO],[pv.x,pv.z]];const proximo=()=>{if(visita!==mundoAtual||feito||!RT.atual(visita,tentativa,'ROTA'))return;const p=pts.shift();if(!p){ir();return;}alvo=new THREE.Vector2(...p);chegada=proximo;};proximo();}else if(visita.vertical){const rota=VV.retornoVertical(visita.vertical,{x:pos.x,z:pos.y,y:visita.chaoY});if(!rota){falha();return;}const proximo=()=>{if(visita!==mundoAtual||feito||!RT.atual(visita,tentativa,'ROTA'))return;const p=rota.shift();if(!p){ir();return;}alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};proximo();}else if(visita.mundo.id===FV.LAB){if(!rotaLab(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id===MU.MUSEU){if(!rotaMuseu(pv.x,pv.z,()=>ir())){falha();return;}}else if(visita.mundo.id==='M001'){if(!irRotaM001([pv.x,pv.z],()=>ir())) { falha(); return; }} else {
+    const limite=Math.max(0,visita.mundo.area*ESC_STUDIO/2-40),rota=rotaEstatica(visita.caixas,{x:pos.x,z:pos.y},{x:pv.x,z:pv.z},visita.chaoY,limite);
+    if(!rota){falha();return;}
+    const proximo=()=>{if(visita!==mundoAtual||feito||!RT.atual(visita,tentativa,'ROTA'))return;const p=rota.shift();if(!p){ir();return;}alvo=new THREE.Vector2(p.x,p.z);chegada=proximo;};proximo();
+  }
+  setTimeout(()=>{if(!feito&&visita===mundoAtual&&RT.atual(visita,tentativa,'ROTA')){if(RT.podeChegar({x:pos.x,z:pos.y,y:visita.chaoY},pv))ir();else falha();}},60000);
 }
 // ------------------------------------------------------------ 07/12 Livro Mestre 5.2: apontar no chão
 // 1 toque = chama a atenção (ele olha); 2 toques no mesmo ponto = "vá até ali". Ele decide (aceita, hesita, recusa, não entende).
@@ -627,12 +828,14 @@ function marcarPonto(x, z, cor) {
   const some = () => { if (!marcaApontar) return; if (performance.now() >= marcaAte) { marcaApontar.visible = false; return; } const k = (marcaAte - performance.now()) / 1400; marcaApontar.scale.setScalar(1 + (1 - k) * .6); marcaApontar.material.opacity = .9 * k; requestAnimationFrame(some); }; requestAnimationFrame(some);
 }
 function aoApontar(x, z, duplo) {
+  if(MV6.emServico(X)||porta.indo||porta.transitando)return;
+  if([FV.LAB,ME.LAB].includes(visita?.mundo.id))return; // percurso controlado pelos pilotos
   if (!X || !modelo || estacaoM001?.ativa || evoluindo || passeando || (inter && inter.est.segurando)) return;
   if (!visita) { x = Math.max(SALA.xmin, Math.min(SALA.xmax, x)); z = Math.max(SALA.zmin, Math.min(SALA.zmax, z)); }
-  else if (bloqueia(visita.caixas, x, z, visita.chaoY)) { const l = pontoLivre(visita.caixas, x, z, visita.chaoY); if (!l) return; x = l.x; z = l.z; }
+  else if (!visita.vertical&&bloqueia(visita.caixas, x, z, visita.chaoY)) { const l = pontoLivre(visita.caixas, x, z, visita.chaoY); if (!l) return; x = l.x; z = l.z; }
   if (!duplo) { marcarPonto(x, z, 0xffd6f0); if (X.estagio !== 'ovo' && !X.dormindo) { ang = Math.atan2(x - pos.x, z - pos.y); expr('curioso', 1.2); } return; }
   const d = RJ.decidirApontar(X); RJ.registrarApontar(X, d.acao); marcarPonto(x, z, d.acao === 'vai' || d.acao === 'hesita' ? 0xc8f0d8 : 0xf0c8c8);
-  const ir = () => { porta.indo = false; porta.perto = false; alvo = new THREE.Vector2(x, z); chegada = () => { expr('feliz', 1.2); }; };
+  const origemVisita=visita,donoPedido=X;const ir = () => { if(X!==donoPedido||visita!==origemVisita||porta.indo||porta.transitando||MV6.emServico(X))return; porta.perto = false; alvo = new THREE.Vector2(x, z); chegada = () => { expr('feliz', 1.2); }; };
   if (d.acao === 'vai') { motivoAtual = 'apontado pelo doug'; ir(); falar('Vou ali!', 'animado'); }
   else if (d.acao === 'hesita') { expr('desconfiado', 1.2); falar('Hum… ali?', 'curioso'); setTimeout(() => { if (!alvo && !passeando) ir(); }, 900 + Math.random() * 1100); }
   else if (d.acao === 'nao_entende') { ang = Math.atan2(x - pos.x, z - pos.y); expr('curioso', 1.5); falar('?', 'curioso'); }
@@ -641,16 +844,29 @@ function aoApontar(x, z, duplo) {
   aprendiz.episodio('apontar', `apontar_${d.acao}`, `o doug apontou um lugar; ele ${d.motivo}`, 'douglas_feedback');
   salvarEstado();
 }
+function painelSensorV6(p){
+ if(!visita||visita.mecanismos||visita.mundo.id==='M001')return;
+ const habilitado=nivelDesenvolvimento()>=9&&!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!porta.indo&&!porta.transitando&&!alvo&&!chegada;
+ const v=visita,q=v.ultimaLeituraV6;
+ p.insertAdjacentHTML('beforeend','<h3>Sensor de proximidade V6</h3><div class="dica">Oito raios horizontais a partir da posição atual, até 3 unidades. Primeiro envelope encontrado; não é reconhecimento visual nem prova de passagem livre. Disponível a partir do nível 9, parado.</div><button class="btn s" id="sensorV6Ler" '+(habilitado?'':'disabled')+'>Observar arredores</button>'+(q?'<div class="dica">'+q.raios.map(r=>esc(r.direcao)+': '+(r.hit?esc(r.hit.id)+' · '+r.hit.distancia.toFixed(3)+' u':'sem retorno')).join('<br>')+'</div>':''));
+ p.querySelector('#sensorV6Ler').onclick=()=>{
+  if(visita!==v||nivelDesenvolvimento()<9||X.dormindo||X.hibernando||RJ.descansando(X)||porta.indo||porta.transitando||alvo||chegada)return;
+  const ocultas=new Set(v.mundo.pecas.filter(o=>v.grupo.userData.pecasPorId.get(o.id)?.visible===false).map(o=>o.id));
+  const q=PX.observar(v.mundo,{x:pos.x/ESC_STUDIO,z:pos.y/ESC_STUDIO,y:v.chaoY/ESC_STUDIO},{ocultas});if(!q)return;
+  v.ultimaLeituraV6=q;if(PX.guardar(X,q)){FL.resultado(v.fluxo,'sensor_proximidade',true,true);const msg='Sensor em '+v.mundo.nome+': '+q.raios.filter(r=>r.hit).length+' retornos em 8 direções.';registrar(X,msg);aprendiz.episodio('sensor_v6','proximidade_'+v.mundo.id,msg,'uso_programa');salvarEstado();}renderPainel();
+ };
+}
 function painelStudio(p) {
   p.innerHTML = `<h3>Mundos de fora</h3><div class="dica">O XODÓ e a <b>Oficina</b> (onde você constrói terrenos e móveis) são programas separados, um não depende do outro. Aqui o XODÓ só <b>recebe</b> um mundo pronto: abra o arquivo .json que a Oficina salvou ou escolha um da biblioteca de mundos (se a pasta estiver no computador). O Xodó anda e desvia das peças; subir em plataformas altas ainda depende de uma física que não existe aqui.</div>
     <div class="linha"><input type="text" id="stBusca" placeholder="buscar mundo (ex.: labirinto, ilha, serpente)"></div><div class="linha"><select id="stLista" size="8" style="height:160px"><option>carregando…</option></select></div>
     <div class="linha"><label><input type="checkbox" id="stGratis" checked> modo ateliê (entrada grátis, sem gastar moedas)</label></div>
     <div class="linha"><button class="btn" id="stVisitar">🚪 Ir pela porta até este mundo</button><button class="btn s" id="stSair">🏠 Voltar pela porta</button></div>
     <div class="linha"><label class="btn s">📂 Abrir mundo da Oficina (.json)<input class="oculto" type="file" id="stArq" accept=".json,application/json"></label></div><div class="dica" id="stMsg">${visita ? 'Visitando: ' + esc(visita.mundo.nome) : ''}</div>`;
+  painelSensorV6(p);
   let todos = []; const desenhar = () => { const t = $('#stBusca').value.toLowerCase(); const l = todos.filter(m => !t || (m.nome + ' ' + m.id).toLowerCase().includes(t)).slice(0, 250); $('#stLista').innerHTML = l.map(m => `<option value="${esc(m.id)}">${esc(m.nome)} · ${m.pecas ?? '?'} peças</option>`).join('') || '<option disabled>nenhum</option>'; };
   listarStudio().then(l => { todos = l; desenhar(); if (!visita) $('#stMsg').textContent = `${l.length} mundos encontrados.`; }).catch(e => { $('#stLista').innerHTML = '<option disabled>biblioteca de mundos indisponível</option>'; $('#stMsg').textContent = 'Não achei a biblioteca de mundos (' + e.message + '). Use "Abrir mundo da Oficina".'; });
   $('#stBusca').oninput = desenhar;
-  $('#stVisitar').onclick = async () => { const id = $('#stLista').value; if (!id) return; if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const w = todos.find(m => m.id === id) || { id, nome: id, dificuldade: 3, pecas: 0 }; let preco = 0; if (!$('#stGratis').checked) { preco = RJ.precoMundo(w.dificuldade || 3, w.pecas || 0); const r = RJ.pagarEntrada(X, { mundo: w, preco }); if (!r.ok) { $('#stMsg').textContent = r.texto; return; } } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ id, nome: w.nome, studio: true, preco }); };
+  $('#stVisitar').onclick = () => { const id = $('#stLista').value; if (!id || porta.transitando) return; if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const w = todos.find(m => m.id === id) || { id, nome: id, dificuldade: 3, pecas: 0 }; const preco = $('#stGratis').checked ? 0 : RJ.precoMundo(w.dificuldade || 3, w.pecas || 0); $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ id, nome: w.nome, studio: true, preco }); };
   $('#stSair').onclick = () => { if (!visita) { $('#stMsg').textContent = 'Ele já está em casa.'; return; } voltarPelaPorta(); $('#stMsg').textContent = 'Ele está indo até a porta do mundo para voltar.'; };
   $('#stArq').onchange = async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 6e6) { $('#stMsg').textContent = 'Arquivo grande demais (6 MB).'; return; } try { if (visita) { $('#stMsg').textContent = 'Ele está num mundo: primeiro volte pela porta.'; return; } const obj = JSON.parse(await f.text()), v = validarMundo(obj); if (!v.ok) { $('#stMsg').textContent = v.erro; return; } $('#stMsg').textContent = 'Ele vai até a porta e atravessa…'; atravessar({ obj, nome: v.mundo.nome, preco: 0 }); } catch (err) { $('#stMsg').textContent = 'Não consegui ler o arquivo: ' + err.message; } };
 }
@@ -675,7 +891,7 @@ function painelHabitat(p) {
   p.querySelectorAll('[data-colocar]').forEach(b=>b.onclick=()=>{const id=h.inventario[+b.dataset.colocar],r=colocarMovel(h,id,'principal');if(r.habitat)X.habitat=r.habitat;msg(r.texto);renderPainel();});
   const entrarMundo=m=>{if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);X.sessaoMundo={itens:{}};h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);X.habitat=h;registrar(X,`Entrou no mundo ${m.nome}.`);falar(`A porta abriu para ${m.nome}!`,'surpreso');renderPainel();salvarEstado();studioParaMundoDaPorta(m);};
   p.querySelectorAll('[data-mundo-gratis]').forEach(b=>b.onclick=()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min.`); if(b.dataset.mundoGratis==='M001')return atravessar({id:'M001',nome:'Mundo Free M001',obj:M001.mundoM001(),preco:0});const m=MUNDOS.find(q=>q.id===b.dataset.mundoGratis); if(m)atravessar({id:m.id,nome:m.nome,studio:false,preco:0}); });
-  $('#habPortal').onclick=async()=>{ if(visita)return msg('Ele está num mundo: primeiro volte pela porta.'); if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`); if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
+  $('#habPortal').onclick=async()=>{if(visita)return msg('Ele está num mundo: primeiro volte pela porta.');if(porta.transitando||evoluindo||MV6.emServico(X)||X.estagio==='ovo')return; if(RJ.descansando(X))return msg(`Ele está zonzo: descansa mais ${RJ.minutosDeDescanso(X)} min antes de sair.`);const dono=X,id=++porta.uiId;if(!porta.aberta){porta.aberta=true;await quarto.abrirPortal();if(X!==dono||id!==porta.uiId||!porta.aberta||porta.transitando)return;quarto.mostrarAlavanca(true);} irAtePorta(()=>painelAlavanca()); };
   $('#habPiso').onchange=e=>{const f=e.target.files?.[0];if(!f||f.size>1_400_000)return msg('Use uma imagem de até 1,4 MB.');const rd=new FileReader();rd.onload=()=>{h.decoracaoChao=String(rd.result);X.habitat=h;msg('Desenho do piso guardado.');};rd.readAsDataURL(f);};
 }
 
@@ -696,7 +912,7 @@ function renderLateral() {
   if(nv>=1) necessidades += barra('Alegria',n.alegria)+barra('Higiene',n.higiene)+barra('Sono',n.sono)+barra('Saúde',n.saude,n.saude<40?'#f87171':'');
   if(nv>=4) necessidades += barra('Disciplina',n.disciplina,'#a78bfa')+barra('Peso',n.peso,n.peso>60?'#f59e0b':'#94a3b8')+`<h3>Atributos</h3>`+barra('Força',Math.min(100,X.atrib.forca),'#e8a0a0')+barra('Agilidade',Math.min(100,X.atrib.agil),'#a0d0e8')+barra('Vida',Math.min(100,X.atrib.vida),'#a0e8b8');
   if(nv>=13) necessidades += `<h3>Desenvolvimento</h3>`+barra('Inteligência',c.inteligencia||0,'#9fc6d4')+barra('Curiosidade',c.curiosidade||0,'#e8cf96')+barra('Criatividade',c.criatividade||0,'#e7a9c3')+barra('Autonomia',c.autonomia||0,'#9fd4b4')+`<p class="dica">Nível ${nv} · 🪙 ${X.economia?.moedas||0}</p>`;
-  if (nv >= 9 && X.estagio !== 'ovo') { RJ.garantirPecas(X, locoDoCorpo()); necessidades += '<h3>Peças do corpo</h3>' + RJ.resumoDesgaste(X).map(q => barra(`${q.peca} · ${q.estado}`, q.vida, q.vida <= 10 ? '#ef6666' : q.vida <= 25 ? '#f0c070' : '#8ed1a7')).join(''); }
+  if (nv >= 9 && X.estagio !== 'ovo') { sincronizarPecasAtivas(); necessidades += '<h3>Peças do corpo</h3>' + RJ.resumoDesgaste(X).map(q => barra(`${q.peca} · ${q.estado}`, q.vida, q.vida <= 10 ? '#ef6666' : q.vida <= 25 ? '#f0c070' : '#8ed1a7')).join(''); }
   $('#necessidades').innerHTML = necessidades;
   const falta = Math.max(0, DURACAO_MIN[X.estagio] - X.minutosEstagio);
   $('#vida').innerHTML = `<p>Idade: ${idadeTexto(X.minutosVida)}</p><p>Neste estágio: ${idadeTexto(X.minutosEstagio)}${Number.isFinite(falta) ? ` (pode evoluir em ${idadeTexto(falta)})` : ''}</p><p>Erros de cuidado: ${X.c.erros} (vida: ${X.vida.erros})</p><p>Treinos ${X.c.treinos} · batalhas ${X.c.batalhas} (${X.c.vitorias} vitórias)</p><p>Carinhos ${X.c.carinhos} · conversas ${X.c.conversas} · palavras ${X.vocabulario.length}</p>${X.dormindo ? '<p>💤 dormindo</p>' : ''}`;
@@ -775,7 +991,7 @@ function renderPainel() {
       <p>${estadoEvolucao(X).texto}</p>
       <p class="dica">A forma exata do próximo estágio não é mostrada antes da evolução. Ela depende de como você cuidou, ensinou e brincou com o XODÓ.</p></div>
       ${podeEvoluir(X) ? '<button class="btn" id="bEvoluir">✨ Evoluir agora</button>' : ''}`;
-    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
+    $('#bEvoluir')?.addEventListener('click', fazerEvolucao);montarMapaEvolucao(p,X);adicionarCatalogo(p,'marcos',nivelDesenvolvimento());
   } else if (abaAtual === 'diario') {
     p.innerHTML = `<h3>Diário</h3><div class="log" style="max-height:none">${X.diario.slice(-150).reverse().map(d => `${new Date(d.t).toLocaleString('pt-BR')}  ${esc(d.texto)}`).join('\n') || '(vazio)'}</div>`;
   } else if (abaAtual === 'objetos') {
@@ -809,7 +1025,7 @@ function renderPainel() {
       const sn = d.ponto.snap; try { cerebro.importar(sn.cerebro); atencao.importar(sn.atencao); emocao.importar(sn.emocao); conversa.importar(sn.conversa); } catch (e) { $('#resetBox').textContent = 'Não consegui restaurar esse ponto: ' + e.message; return; }
       anelPontos = d.anel; api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: anelPontos } }).catch(() => {}); registrar(X, 'Desfez o último aprendizado (voltou a um ponto anterior).'); salvarEstado(); falar('Voltei a como eu pensava antes.', 'neutro'); renderPainel(); };
     $('#bApagarTudo').onclick = () => { if (!confirm(RJ.PERGUNTA_RESET)) return; $('#resetBox').innerHTML = 'Para confirmar, escreva <b>APAGAR</b>: <input id="resetPalavra" type="text" style="width:90px"> <button class="btn s" id="bApagarOk">Apagar de vez</button><div id="resetErro"></div>';
-      $('#bApagarOk').onclick = () => { const r = RJ.resetTotal(X, novoXodo, { confirmou1: true, palavra: $('#resetPalavra').value }); if (!r.ok) { $('#resetErro').textContent = r.texto; return; } const nome = X.nome; X = r.X; cerebro = new Cerebro(); atencao = new Atencao(); emocao = new MotorEmocional('brincalhao'); conversa = new Conversa(nome); conversa.aprendiz = aprendiz; meus = []; anelPontos = []; if (visita) sairMundoStudio(true); pos.set(0, 0); alvo = null; quarto.aplicarProgressao(0); trocarModelo(); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: [] } }).catch(() => {}); salvarEstado(); renderPainel(); falar('Tudo apagado. Estou começando do zero.', 'sono'); }; };
+      $('#bApagarOk').onclick = () => { const r = RJ.resetTotal(X, novoXodo, { confirmou1: true, palavra: $('#resetPalavra').value }); if (!r.ok) { $('#resetErro').textContent = r.texto; return; } const nome = X.nome; cancelarIdaV6(); X = r.X; cerebro = new Cerebro(); atencao = new Atencao(); emocao = new MotorEmocional('brincalhao'); conversa = new Conversa(nome); conversa.aprendiz = aprendiz; for(const spec of meus){const o=quarto.objs.get(spec.id);if(o){quarto.raiz.remove(o.grupo);quarto.objs.delete(spec.id);}} meus = []; salvarObjetos(); anelPontos = []; if (visita) sairMundoStudio(true); pos.set(0, 0); alvo = null; chegada=null; achados=[]; comidasNoChao.clear(); inter?.cancelarManipulacao(); quarto.reiniciarAmbiente(); trocarModelo(); api('/api/estado/gravar', { slot: 'xodo_pontos', estado: { anel: [] } }).catch(() => {}); salvarEstado(); renderPainel(); falar('Tudo apagado. Estou começando do zero.', 'sono'); }; };
     $('#bPasta').onclick = () => api('/api/abrir_pasta', { qual: 'dados' });
   } else if (abaAtual === 'ajuda') {
     p.innerHTML = `<h3>Como funciona</h3><div class="texto"><p>O XODÓ é um bichinho robô que nasce de uma cápsula e evolui por 7 estágios (Ovo, Bebê, Criança, Jovem, Adulto, Mestre, Lenda), com ${Object.keys(FORMAS).length} formas diferentes. A forma depende de como você cuida: carinho, treino, batalhas, conversa e erros de cuidado (ideia do V-Pet Digimon).</p>
@@ -937,18 +1153,32 @@ function laco(agora) {
   }
   ro?.passo(dt); if (modelo.userData.tela) modelo.userData.tela.userData.textura.needsUpdate = true;
   // movimento: anda pelo tapete quando acordado
-  const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y;
-  if (!estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
-    if (!alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
-    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < 5) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);pos.copy(prox);if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
+  const J = modelo.userData.J; const px0 = pos.x, pz0 = pos.y; let locomocaoV6 = false;
+  if(visita?.mecanismos&&!porta.transitando){
+    const s=visita.mecanismos,ativo=!X.dormindo&&!X.hibernando&&!RJ.descansando(X)&&!evoluindo&&!passeando,vel=(40+ESTAGIOS.indexOf(X.estagio)*6)/ESC_STUDIO*RJ.eficienciaDaLocomocao(X,locoDoCorpo());
+    const objetivo=visita.querEmbarcar?ME.alvoEmbarque(s):alvo?{x:alvo.x/ESC_STUDIO,z:alvo.y/ESC_STUDIO}:null;
+    const r=ME.atualizar(s,dt,ativo?objetivo:null,ativo?vel:0);pos.set(s.actor.x*ESC_STUDIO,s.actor.z*ESC_STUDIO);visita.chaoY=s.actor.y*ESC_STUDIO;locomocaoV6=r.andou;
+    for(const o of ME.posicoes(s)){const mesh=visita.grupo.userData.pecasPorId.get(o.id);if(mesh)mesh.position.set(o.x*ESC_STUDIO,(o.y+o.h/2)*ESC_STUDIO,o.z*ESC_STUDIO);}
+    if(s.actor.dead){morteFisica('queda no laboratório');return;}
+    if(visita.querEmbarcar?ME.embarcou(s):r.chegou){visita.querEmbarcar=false;alvo=null;if(chegada){const f=chegada;chegada=null;f();}}if(r.andou)fase+=dt*9;
+  } else if (!visita?.mecanismos && !estacaoM001?.ativa && !X.dormindo && !X.hibernando && X.estagio !== 'ovo' && !evoluindo && !passeando && !RJ.descansando(X) && !(inter && inter.est.segurando && inter.est.segurando.tipo === 'pet')) {
+    if (visita?.mundo.id!==FV.LAB && !visita?.vertical && !porta.indo && !porta.transitando && !alvo && !chegada && Math.random() < dt * 0.1) { if (visita) { const t = alvoNoMundo(visita.mundo, visita.caixas, visita.chaoY); if (t) alvo = new THREE.Vector2(t.x, t.z); } else alvo = new THREE.Vector2((Math.random() - 0.5) * 420, -120 + Math.random() * 280); }
+    if(alvo&&!visita&&porta.indo&&chegada===porta.chegada&&!segmentoQuarto({x:pos.x,z:pos.y},{x:alvo.x,z:alvo.y},obstaculosQuartoV6(),SALA))porta.falhaIda?.();
+    if (alvo) { const d = alvo.clone().sub(pos); if (d.length() < (visita?.vertical||!visita&&porta.indo?0.5:5)) { alvo = null; if (chegada) { const f = chegada; chegada = null; f(); } } else { const v = Math.min(d.length(), dt * (40 + ESTAGIOS.indexOf(X.estagio) * 6) * RJ.eficienciaDaLocomocao(X, locoDoCorpo()) * (X.descanso ? 0.5 : 1)); ang = Math.atan2(d.x, d.y); const antes=pos.clone(),prox=posicaoSolida(pos.x+d.x/d.length()*v,pos.y+d.y/d.length()*v);if(visita?.mundo.id===FV.LAB||visita?.vertical){const s={x:pos.x,z:pos.y,y:visita.chaoY},d={x:prox.x,z:prox.y};const r=visita.vertical?VV.mover(visita.vertical,s,d):FV.passoSolo(visita.mundo.pecas,s,d,FV.perfil(locoDoCorpo()));pos.set(r.estado.x,r.estado.z);visita.chaoY=r.estado.y;if(!r.ok){alvo=null;chegada=null;if(porta.indo&&visita.falhaRetorno)visita.falhaRetorno();else {porta.indo=false;falar('Percurso bloqueado: '+r.motivo,'curioso');}if(abaAtual==='mundo')renderPainel();}}else pos.copy(prox);locomocaoV6 = pos.distanceTo(antes) > .001;if(pos.distanceTo(antes)<.05&&!chegada)alvo=null;fase += dt * 9; } }
   }
-  if (visita && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;if(visita.mundo.id==='M001'){chegada=null;porta.indo=false;} }
-  const pulo = dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
-  modelo.position.set(pos.x, Math.max(0, pulo) + (inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
+  if (visita && !porta.transitando && !visita.vertical && ![FV.LAB,ME.LAB].includes(visita.mundo.id) && bloqueia(visita.caixas, pos.x, pos.y, visita.chaoY)) { pos.set(px0, pz0); alvo = null;chegada=null;if(porta.indo&&visita.falhaRetorno)visita.falhaRetorno();else if(visita.mundo.id==='M001')porta.indo=false; }
+  if (locomocaoV6 && Math.hypot(pos.x-px0,pos.y-pz0) > .001) { if(visita&&!porta.transitando)FL.deslocamento(visita.fluxo,Math.hypot(pos.x-px0,pos.y-pz0)/ESC_STUDIO);if(visita?.vertical&&!porta.indo)VV.registrarTrilha(visita.vertical,{x:pos.x,z:pos.y,y:visita.chaoY}); const sensor=apoioAtualV6();SV.registrarTrecho(trechosMovimentoV6,sensor?.terreno||terrenoAqui(),dt,Math.hypot(pos.x-px0,pos.y-pz0)/ESC_STUDIO,sensor);
+    if(visita&&!porta.transitando){const m=visita.mundo;for(const p of m.coletas||[]){if(WM.recolher(m,p,pos.x,pos.y,visita.chaoY)){FL.resultado(visita.fluxo,'collect',true,true);const mesh=visita.grupo.userData.pecasPorId?.get(p.id);if(mesh)mesh.visible=false;registrar(X,'Coletou '+WM.recompensaMoedas(p)+' moedas; consolidação ao retornar pela porta.');falar('Encontrei moedas!','feliz');}}for(const p of m.livros||[]){if(WM.recolherLivro(m,p,pos.x,pos.y,visita.chaoY)){FL.resultado(visita.fluxo,'livro',true,true);const id=WM.livroDaPeca(p);for(const q of m.livros.filter(q=>WM.livroDaPeca(q)===id)){const mesh=visita.grupo.userData.pecasPorId?.get(q.id);if(mesh)mesh.visible=false;}registrar(X,'Encontrou '+id+'; será guardado ao retornar pela porta.');falar('Encontrei um livro do Studio!','surpreso');}}}
+  }
+  if(visita&&!porta.transitando&&!visita.mecanismos&&!estacaoM001?.ativa){const r=CR.atualizarEncontros(X,visita.encontros,{x:pos.x,z:pos.y,y:visita.chaoY},dt);for(const e of r.eventos){const tipo={friendly:'amigável',curious:'curiosa',neutral:'neutra',hostile:'hostil'}[e.tipo];const msg='Encontro com '+(e.nome||e.id)+' ('+tipo+').';FL.resultado(visita.fluxo,'criatura',e.tipo!=='hostile',true);registrar(X,msg);aprendiz.episodio('criatura_v6','criatura_'+e.id,msg,'uso_programa');falar(msg,e.tipo==='hostile'?'assustado':'curioso');}if(r.dano>0){feedbackDano(r.dano,X.competencias.integridade);if(r.morte){morteFisica('contato com criatura hostil');return;}}}
+  const pulo = visita?.vertical||[FV.LAB,ME.LAB].includes(visita?.mundo.id)?0:dancando > agora ? Math.abs(Math.sin(agora / 160)) * 14 : (alvo ? Math.abs(Math.sin(fase)) * 4 : Math.sin(agora / 600) * 1.5);
+  const servicoVisual=X.oficinaV6?.servico; modelo.userData.vistaOficina?.aplicar(servicoVisual?.tipo,MV6.emEstacao(contextoManutencao())?servicoVisual?.fase:null);
+  modelo.position.set(pos.x, Math.max(0, pulo) + (visita?.vertical||[FV.LAB,ME.LAB].includes(visita?.mundo.id)?0:inter ? inter.est.elevacao : 0) + (visita ? visita.chaoY : 0), pos.y);
   // atrás de parede no mundo do Studio: círculo pulsante (o bichinho não some, mas o doug sabe onde ele está)
   if (visita) { oclusaoAnel(dt, agora); } else if (anelOclusao) anelOclusao.visible = false;
   if (!evoluindo) modelo.rotation.y += ((dancando > agora ? agora / 300 : (alvo ? ang : Math.atan2(camera.position.x - pos.x, camera.position.z - pos.y))) - modelo.rotation.y) * Math.min(1, dt * 3);
   for (const [k, o] of Object.entries(J)) {
+    if(o.userData.juntaV6&&LIMITES[o.userData.juntaV6]){const tipo=o.userData.juntaV6,lim=LIMITES[tipo],lado=o.userData.lado||1,axis=tipo==='garra'?'y':'x',alvoJ=alvo?Math.sin(fase+(lado<0?0:Math.PI))*lim:0;o.rotation[axis]=amortecerJunta(o.rotation[axis],alvoJ,dt,lim);continue;}
     if (k.startsWith('perna_')) o.rotation.x = alvo ? Math.sin(fase + (k.endsWith('-1') ? 0 : Math.PI)) * 0.5 : 0;
     if (k.startsWith('braco_')) o.rotation.z = (o.userData.lado || 1) * ((dancando > agora ? 1.6 + Math.sin(agora / 200) * 0.5 : 0.15 + Math.sin(agora / 700) * 0.1));
     if (k.startsWith('orelha_')) o.rotation.z = (o.userData.lado || 1) * Math.sin(agora / 400) * 0.15;
@@ -963,7 +1193,7 @@ function laco(agora) {
   // luz do quarto (abajur): de noite a janela, o fundo e a luz mudam de verdade
   quarto.luz(X.luzApagada, dt, { hemi, sol, renderer });
   quarto.sincronizarSujeira(X.cocos, () => ({ x: pos.x + (Math.random() - 0.5) * 60, z: Math.min(SALA.zmax, pos.y + 20 + Math.random() * 30) })); quarto.animar(agora);
-  if(!estacaoM001?.ativa){if (inter) inter.passo(dt); autonomo(dt); atencaoAchados(agora, dt);} quarto.aplicarProgressao(nivelDesenvolvimento());
+  if(!estacaoM001?.ativa){if (inter&&!visita?.vertical&&![FV.LAB,ME.LAB].includes(visita?.mundo.id)) inter.passo(dt); autonomo(dt); autoMuseu(agora); if(!visita)atencaoAchados(agora, dt);} X.ambienteV6 ||= normalizarAmbiente(null); quarto.aplicarProgressao(nivelDesenvolvimento(),X.ambienteV6,visita?null:pos,agora);
   // Comida nunca aparece espalhada na sala: só entra no inventário por desafios dos mundos.
   for (let k = pulsos.length - 1; k >= 0; k--) { const q = pulsos[k], t = (agora - q.t0) / 420; if (t >= 1) { q.g.scale.setScalar(q.s0); pulsos.splice(k, 1); } else q.g.scale.setScalar(q.s0 * (1 + 0.12 * Math.sin(Math.PI * t))); }
   if(!estacaoM001?.passo(agora,dt) && visita) { const d = new THREE.Vector3(pos.x, visita.chaoY + 40, pos.y).sub(controles.target).multiplyScalar(Math.min(1, dt * 2)); controles.target.add(d); camera.position.add(d); }
@@ -978,10 +1208,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if (_travaAba) {
   const _avisoAba = document.createElement('div'); _avisoAba.id = 'avisoAba'; _avisoAba.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#3a2a10;color:#ffe6a8;border:1px solid #c9a24a;border-radius:10px;padding:8px 14px;font:13px system-ui,sans-serif;display:none;max-width:92vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)'; _avisoAba.textContent = 'O XODÓ já está aberto em outra aba. Esta aba só lê enquanto a outra estiver ativa.'; document.body.appendChild(_avisoAba);
   let _eraDona = _travaAba.souDona();
-  const _cicloTrava = () => { try { const dona = _travaAba.souDona(); if (!dona) { _avisoAba.style.display = 'block'; _eraDona = false; return; } if (!_eraDona) { location.reload(); return; } _travaAba.renovar(); _avisoAba.style.display = 'none'; _eraDona = true; } catch (e) {} };
+  const _mostraAviso = (dona) => { _avisoAba.style.display = dona ? 'none' : 'block'; _eraDona = dona; };
+  const _cicloTrava = () => { try { if (_liderAba) return _mostraAviso(!!_liderAba.lider); if (!_travaAba.souDona()) return _mostraAviso(false); if (!_eraDona) { location.reload(); return; } _travaAba.renovar(); _mostraAviso(true); } catch (e) {} };
   _cicloTrava(); setInterval(_cicloTrava, 5000);
-  window.addEventListener('pagehide', () => { try { _travaAba.liberar(); } catch (e) {} });
-  window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _travaAba.renovar(); _eraDona = true; _cicloTrava(); } });
+  // 40: com Web Locks a eleição é do próprio navegador: uma aba recebe a trava, a outra recebe null.
+  const _pedirLider = () => pedirLideranca().then((r) => { if (!r) return null; _liderAba = r; try { _travaAba.liberar(); } catch (e) {} _cicloTrava(); return r; });
+  _pedirLider();
+  window.addEventListener('pagehide', () => { if (_liderAba) { _liderAba.liberar(); _liderAba = null; } else { try { _travaAba.liberar(); } catch (e) {} } });
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) { _liderAba = null; _eraDona = true; _travaAba.renovar(); _cicloTrava(); _pedirLider(); } });
 }
 
 // ------------------------------------------------------------ início
@@ -999,9 +1233,9 @@ if (_travaAba) {
   if (salvo && salvo.cerebro) cerebro.importar(salvo.cerebro);
   if (salvo && salvo.atencao) atencao.importar(salvo.atencao);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
-  await carregarObjetos();
+  await carregarObjetos(); X.ambienteV6=normalizarAmbiente(X.ambienteV6); quarto.restaurarAmbiente(X.ambienteV6);
   presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); requestAnimationFrame(laco);
-  inter = criarInteracao({ renderer, camera, controles, quarto, pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
+  inter = criarInteracao({ renderer, camera, controles, quarto, restricoes:()=>({servico:MV6.emServico(X),transicao:!!porta.transitando}), pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
   $('#bTour').onclick = fazerTour; { let tourVisto=false,aberturaVista=false;try{tourVisto=!!localStorage.getItem('xodo_tour_visto');aberturaVista=!!localStorage.getItem('xodo_abertura_vista');}catch(e){}if(!PARAM.get('forma'))setTimeout(()=>mostrarAbertura(!aberturaVista,()=>{if(!tourVisto&&X.estagio!=='ovo')setTimeout(fazerTour,350);}),500); }
   document.querySelectorAll('#ferramentas [data-modo]').forEach(b => b.onclick = () => { inter.modo(b.dataset.modo);$('#moveGizmo').classList.toggle('oculto',b.dataset.modo!=='mao');clearTimeout(window.__dicaT); window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 7000); $('#dicaFerr').style.opacity = 1; document.querySelectorAll('#ferramentas [data-modo]').forEach(c => c.classList.toggle('on', c === b)); $('#dicaFerr').textContent = MODOS[b.dataset.modo].dica; });

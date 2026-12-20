@@ -17,5 +17,9 @@ jobs:
         run: node PROGRAMA/ferramentas/testes_regras.mjs 2000
       - name: Portal — reserva, estorno e identidade de tentativa
         run: node PROGRAMA/ferramentas/testes_v6_ida_portal.mjs
-      - name: Gravação confiável e trava de abas (rodada 39)
+      - name: Gravação confiável, trava de abas e Web Locks (rodada 39/40)
         run: node PROGRAMA/ferramentas/testes_v6_save_confiavel.mjs
+      - name: Sintaxe dos módulos principais (PC e celular)
+        run: node --input-type=module --check < PROGRAMA/web/app.js && node --input-type=module --check < CELULAR/app.js
+      - name: CELULAR em dia com PROGRAMA/web
+        run: node PROGRAMA/ferramentas/conferir_celular.mjs

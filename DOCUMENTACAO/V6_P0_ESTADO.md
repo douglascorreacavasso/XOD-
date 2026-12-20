@@ -122,3 +122,7 @@ Nível efetivo é o maior entre nível atual e nível confirmado naquele mundo n
 ## Rodada 39: gravação confiável do save (20/12/2026)
 
 Fila de gravação pura (`save_confiavel_v6.js`): uma gravação por vez, instantâneo mais novo nunca perdido, repetição com espera crescente até 5 tentativas, `pagehide`/`visibilitychange` disparam gravação. Trava de abas (`trava_abas_v6.js`): uma aba grava, outra só lê e avisa. Celular: `FALLBACK` grava em localStorage **e** IndexedDB com envelope `{__xodo:1,t,d}`; leitura escolhe a mais nova; save antigo continua valendo. 1025 verificações novas em bancada Node (mais 15000 do portal e 114 de regras, todos passando). CI em `.github/workflows/ci.yml`. Não testado em navegador. `CELULAR/app.js` está de 15/12 (fa0cb53), atrás de `PROGRAMA/web/app.js`; não foi regenerado. Detalhes: `DOCUMENTACAO/RODADA_39_SAVE_CONFIAVEL.md`.
+
+## Rodada 40: celular em dia, Web Locks e CI que confere (20/12/2026)
+
+`CELULAR/` regenerado a partir de `PROGRAMA/web` (build autossuficiente com `CELULAR/nucleo` quando `_COMUM` não existe): 293 arquivos, `conferir_celular.mjs` → 70 iguais / 0 diferentes. Liderança de aba por Web Locks (`pedirLideranca`) com a trava por localStorage como reserva; 1031 verificações na bancada. CI passa a checar sintaxe de `app.js` (PC e celular) e a divergência CELULAR × web. Não testado em navegador. Detalhes: `DOCUMENTACAO/RODADA_40_CELULAR_E_LIDERANCA.md`.
