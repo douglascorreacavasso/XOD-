@@ -53,7 +53,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PARAM = new URLSearchParams(location.search);
 const SAVE_V7=PARAM.get('flags')?.split(',').includes('saveV7')&&!PARAM.get('forma');
-let armazenamentoV7=null, pausarV7=false;
+let armazenamentoV7=null, pausarV7=false, consumoV7=false;
 
 // ------------------------------------------------------------ cena 3D (quartinho)
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: PARAM.has('foto') });
@@ -81,7 +81,7 @@ let fatorTempo = 1, abaAtual = 'cuidar', ultimoEp = null, exprAte = 0, exprAtual
 const comidasNoChao=new Map();
 let anelPontos=[], ultimoPonto=0, ultimoAvisoPeca={};
 // ?forma= é só para ver uma forma: não grava por cima do seu Xodó
-const salvarEstado = async () => { if (!X || PARAM.get('forma') || pausarV7) return; if(X.ambienteV6)quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { if(SAVE_V7){if(!armazenamentoV7?.leader)throw Error('Outra aba controla a gravação');await armazenamentoV7.persist(X);}else await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); return true; } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; return false; } };
+const salvarEstado = async () => { if (!X || PARAM.get('forma') || pausarV7 || (SAVE_V7&&(consumoV7||evoluindo))) return; if(X.ambienteV6)quarto.capturarAmbiente(X.ambienteV6); X.emocao = emocao.exportar(); X.conversa = conversa.exportar(); X.cerebro = cerebro.exportar(); X.atencao = atencao.exportar(); try { if(SAVE_V7){if(!armazenamentoV7?.leader)throw Error('Outra aba controla a gravação');await armazenamentoV7.persist(X);}else await api('/api/estado/gravar', { slot: 'xodo', estado: X }); $('#stSalvo').textContent = 'salvo ' + new Date().toLocaleTimeString('pt-BR'); return true; } catch (e) { $('#stSalvo').textContent = 'não salvou: ' + e.message; return false; } };
 
 function habitat() { X.habitat = validarHabitat(X.habitat); return X.habitat; }
 const NIVEL_BASE = { ovo:0, bebe:2, crianca:6, jovem:13, adulto:23, mestre:46, lenda:81 };
@@ -146,6 +146,7 @@ function irAte(id, depois) {
 function usarObjeto(id, quem = 'doug', semAndar = false) {
   if (String(id).startsWith('achado_')) { if(!visita)pegarAchado(id, 'doug'); return; }
   if (!X || evoluindo || visita || MV6.emServico(X)) return; const info = quarto.objs.get(id); if (!info || !info.grupo.visible || info.quebrado) return;
+  if(SAVE_V7&&comidasNoChao.has(id)){tentarComerItem(id);return;}
   if (id === 'portal') { cliqueNaPorta(); return; }        // 07/12: abre; 2º toque ele anda até ela e puxa a alavanca (Livro Mestre 18.1)
   if(id==='estante'&&livrosEstado().inventario.length){const livro=livrosEstado().inventario[0];lerLivro(livro);renderPainel();return;}
   if (id === 'abajur') { pulsar(info); cuidar('luz'); return; }
@@ -293,8 +294,13 @@ function desenharCardapio() {
 const ARTE_COMIDA={bateria:'./assets/comida_bateria.png',torta:'./assets/comida_torta_brocolis.png',peixinho:'./assets/comida_peixe_lata.png'};
 function objetoComida(id,comida){const g=new THREE.Group(),tex=new THREE.TextureLoader().load(ARTE_COMIDA[id]||ARTE_COMIDA.bateria);tex.colorSpace=THREE.SRGBColorSpace;const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}),s=new THREE.Sprite(mat);s.scale.set(68,52,1);s.position.y=27;g.add(s);const pts=new Float32Array(180);for(let i=0;i<pts.length;i+=3){pts[i]=(Math.random()-.5)*42;pts[i+1]=8+Math.random()*42;pts[i+2]=(Math.random()-.5)*18;}const pm=new THREE.PointsMaterial({color:id==='peixinho'?0x78ddff:id==='torta'?0x9cff72:0xff91cf,size:3.5,transparent:true,opacity:0,depthWrite:false}),poeira=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(pts,3)),pm);g.add(poeira);const estacao=quarto.objs.get('carregador'),x=X.estagio==='ovo'?-95:(estacao?.x??pos.x+80),z=X.estagio==='ovo'?55:(estacao?.z+70??pos.y+55),oid='comida_colocada_'+Date.now();const info=quarto.adicionar(oid,g,x,z,30,{nome:comida.nomeRobo||comida.nome,desc:'Comida física: pegue com a mão e solte onde quiser.',movel:true,reqNivel:0});const item={oid,g,s,poeira,info,id,comida};comidasNoChao.set(oid,item);return item;}
 function animarConsumo(item,r,antes){return new Promise(resolve=>{const inicio=performance.now(),dur=2100,J=modelo.userData.J;animarComer();const quadro=agora=>{const t=Math.min(1,(agora-inicio)/dur),mordidas=Math.floor(t*7)/7,resto=1-mordidas;item.s.scale.set(68*Math.max(.02,resto),52*Math.max(.02,resto),1);item.s.material.opacity=Math.max(0,1-t*1.12);item.s.position.y=27+Math.sin(t*Math.PI*14)*2;item.poeira.material.opacity=Math.sin(Math.PI*t)*.9;item.poeira.position.y=t*42;item.poeira.rotation.y=t*4;for(const [k,v] of Object.entries(r.real))X.n[k]=Math.max(0,Math.min(100,antes[k]+v*t));if(J.tronco)J.tronco.rotation.x=Math.sin(t*Math.PI*14)*.12;if(Math.floor(t*20)!==Math.floor((t-.02)*20))renderLateral();if(t<1)requestAnimationFrame(quadro);else{if(J.tronco)J.tronco.rotation.x=0;quarto.raiz.remove(item.g);quarto.objs.delete(item.oid);if(X.estagio==='ovo'){inter?.modo('tocar');document.querySelectorAll('#ferramentas [data-modo]').forEach(b=>b.classList.toggle('on',b.dataset.modo==='tocar'));}resolve();}};requestAnimationFrame(quadro);});}
-async function concluirComida(id,item) { const antes={...X.n},r=comer(X,id);if(!r.ok){alimentando=false;falar(r.texto,'nojo');return;}X.inventarioComida[id]=Math.max(0,(X.inventarioComida[id]||0)-1);for(const k of Object.keys(r.real))X.n[k]=antes[k];tocar(somDaComida(r.comida.categoria))||voz.bipes('feliz');emocao.evento('comida');await animarConsumo(item,r,antes);comidasNoChao.delete(item.oid);registrarComida(X,id);registrarUso(X,r.comida.interesse,'comida_'+id);if(X.estagio==='ovo'){X.inicio||={passo:0};X.inicio.alimentou=true;X.inicio.passo=X.inicio.acariciou?2:1;X.minutosEstagio=Math.max(X.minutosEstagio,DURACAO_MIN.ovo*(X.inicio.acariciou?1:.5));}marcarDiaCuidado(X);ultimoEp=aprendiz.episodio(`${X.estagio}_comida`,`come_${id}`,`comeu ${r.comida.nome} ${JSON.stringify(r.real)}`,'uso_programa',[{nome:`regra_comida_${id}`,tipo:'regra',camada:'regras',texto:`Regra medida: ${r.comida.nome} muda ${JSON.stringify(r.real)}; soma 1 ponto em ${r.comida.interesse}.`}]);falar(r.texto,'feliz');registrar(X,`Comeu ${r.comida.nomeRobo||r.comida.nome}.`);alimentando=false;renderLateral();renderPainel();salvarEstado();}
-function tentarComerItem(oid){const item=comidasNoChao.get(oid);if(!item||alimentando)return false;if(X.n.energia>75){falar('Não estou com fome. Vou deixar a comida aqui.', 'neutro');return false;}alimentando=true;falar('Estou com fome… vou até a comida!', 'animado');irAte(oid,()=>concluirComida(item.id,item));return true;}
+async function concluirComida(id,item) { const antes={...X.n},r=comer(X,id);if(!r.ok){alimentando=false;falar(r.texto,'nojo');return;}if(SAVE_V7)consumoV7=true;X.inventarioComida[id]=Math.max(0,(X.inventarioComida[id]||0)-1);for(const k of Object.keys(r.real))X.n[k]=antes[k];tocar(somDaComida(r.comida.categoria))||voz.bipes('feliz');emocao.evento('comida');await animarConsumo(item,r,antes);comidasNoChao.delete(item.oid);registrarComida(X,id);registrarUso(X,r.comida.interesse,'comida_'+id);if(X.estagio==='ovo'){X.inicio||={passo:0};X.inicio.alimentou=true;X.inicio.passo=X.inicio.acariciou?2:1;X.minutosEstagio=Math.max(X.minutosEstagio,DURACAO_MIN.ovo*(X.inicio.acariciou?1:.5));}marcarDiaCuidado(X);ultimoEp=aprendiz.episodio(`${X.estagio}_comida`,`come_${id}`,`comeu ${r.comida.nome} ${JSON.stringify(r.real)}`,'uso_programa',[{nome:`regra_comida_${id}`,tipo:'regra',camada:'regras',texto:`Regra medida: ${r.comida.nome} muda ${JSON.stringify(r.real)}; soma 1 ponto em ${r.comida.interesse}.`}]);falar(r.texto,'feliz');registrar(X,`Comeu ${r.comida.nomeRobo||r.comida.nome}.`);alimentando=false;consumoV7=false;renderLateral();renderPainel();salvarEstado();}
+function tentarComerItem(oid){const item=comidasNoChao.get(oid);if(!item||alimentando)return false;if(X.n.energia>75){falar('Não estou com fome. Vou deixar a comida aqui.', 'neutro');return false;}// Uma cápsula não possui locomoção: aguarda a bateria ao alcance em vez de criar uma rota que nunca termina.
+if(SAVE_V7&&X.estagio==='ovo'){
+  if(Math.hypot(item.info.x-pos.x,item.info.z-pos.y)>135){falar('Aproxime a bateria da cápsula antes de oferecer.','curioso');return false;}
+  alimentando=true;renderPainel();concluirComida(item.id,item);return true;
+}
+alimentando=true;falar('Estou com fome… vou até a comida!', 'animado');irAte(oid,()=>concluirComida(item.id,item));return true;}
 function comerCardapio(id) {
   if (!X || evoluindo || alimentando) return false;
   const reservadas=[...comidasNoChao.values()].filter(i=>i.id===id).length;
@@ -600,7 +606,7 @@ async function fazerEvolucao() {
   if(porta.indo||porta.transitando)return falar('Finalize a viagem antes de evoluir.','neutro');
   if(visita?.vertical||visita?.mecanismos||visita?.mundo.id===FV.LAB)return falar('Volte ao quarto antes de evoluir neste ambiente físico.','neutro');
   if(MV6.emServico(X))return falar('Finalize o serviço da oficina primeiro.','neutro');
-  estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo) return;
+  estacaoM001?.fechar();if (!podeEvoluir(X) || evoluindo || (SAVE_V7&&alimentando)) return;
   evoluindo = 1; voz.bipes('surpreso');
   const flash = new THREE.PointLight(0xffffff, 0, 800, 2); flash.position.set(pos.x, 80, pos.y + 40); cena.add(flash);
   falar('Eita… tô sentindo uma coisa diferente!', 'surpreso');
@@ -739,6 +745,8 @@ function painelAlavanca(extra = '') {
 async function fecharPorta() { if(porta.transitando)return;cancelarIdaV6(); }
 async function listaMundosSorteio() {
   let lista = []; try { lista = (await listarStudio()).map(w => ({ id: w.id, nome: w.nome, dificuldade: w.dificuldade || 3, pecas: w.pecas || 0, studio: true })); } catch (e) {}
+  // M001 pertence ao núcleo local. Não sortear um destino que exige a biblioteca Studio quando ela está indisponível.
+  if(SAVE_V7&&!lista.length)return [];
   if (!lista.length) lista = MUNDOS.map(m => ({ id: m.id, nome: m.nome, dificuldade: 1 + m.perigo + (m.tamanho > 6 ? 1 : 0), pecas: m.tamanho * 60, studio: false }));
   return lista;
 }
@@ -752,7 +760,7 @@ async function puxarAlavancaNaPorta() {
   const pg = RJ.podeGirar(X); if (!pg.ok) return painelAlavanca();const dono=X,id=++porta.uiId,valid=()=>X===dono&&porta.uiId===id&&porta.aberta&&!porta.transitando&&!!$('#ppRes');
   $('#ppPuxar').disabled = true; falar('Vou puxar a alavanca!', 'animado'); await quarto.puxarAlavanca();
   if(!valid())return;const lista=await listaMundosSorteio();if(!valid())return;const n = RJ.rolarD100(), sort = RJ.mundoDoNumero(n, lista, (X.geracao || 1) * 131 + (X.portal?.pagos || 0));
-  if (!sort) { $('#ppRes').textContent = 'Nenhum mundo disponível agora.'; return; }
+  if (!sort) { $('#ppRes').textContent = SAVE_V7?'Biblioteca Studio indisponível. Você pode entrar gratuitamente no Mundo Free M001 abaixo.':'Nenhum mundo disponível agora.'; $('#ppPuxar').disabled=false; return; }
   RJ.registrarGiro(X, sort); salvarEstado(); await girarDado($('#ppDado'), sort.numero);if(!valid())return;
   const niv = nivelDesenvolvimento(), rec = RJ.nivelRecomendado(sort.dificuldade);
   $('#ppRes').innerHTML = `<div class="pp-sorteio"><b>🎲 ${sort.numero}</b> → <b>${esc(sort.mundo.nome)}</b><br>dificuldade ${sort.dificuldade}/6 · ida <b>🪙 ${sort.preco}</b> (volta grátis) · recomendado nível ${rec}${niv < rec ? '<br><i>Ele ainda é fraco para esse mundo; se não der conta, volta de graça.</i>' : ''}</div><div class="pp-linha"><button class="btn" id="ppPagar">${RJ.primeiraViagemGratis(X) ? 'Atravessar (1ª viagem grátis' + ')' : 'Pagar 🪙 ' + sort.preco + ' e atravessar'}</button><button class="btn s" id="ppNao">Agora não</button></div>`;
@@ -765,7 +773,7 @@ async function atravessar(destino) {
   const dono=X,entradaId=destino.entradaId||RJ.novaEntrada(dono),t=PI.iniciar(porta,dono,entradaId);if(!t)return;
   porta.uiId++;porta.transitando=true;painelPorta('');porta.destino=destino;
   const valido=()=>PI.atual(porta,t,X)&&porta.transitando;
-  const falhar=(texto)=>{if(!valido())return;const atravessou=t.fase==='TRAVESSIA';if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;dono.sessaoMundo={itens:{}};if(atravessou&&t.aproximacao)pos.set(t.aproximacao.x,t.aproximacao.z);falar(texto,'triste');salvarEstado();renderPainel();};
+  const falhar=(texto)=>{if(!valido())return;const atravessou=t.fase==='TRAVESSIA';if(visita)sairMundoStudio(true);cancelarIdaV6();if(dono.habitat)dono.habitat.mundoAtual=null;if(SAVE_V7)dono.viagemV7=null;dono.sessaoMundo={itens:{}};if(atravessou&&t.aproximacao)pos.set(t.aproximacao.x,t.aproximacao.z);falar(texto,'triste');salvarEstado();renderPainel();};
   const entrar=async()=>{
     if(!valido()||!PI.comecar(porta,t,X))return;t.aproximacao={x:pos.x,z:pos.y};
     try{
@@ -779,6 +787,7 @@ async function atravessar(destino) {
       else{const m=MUNDOS.find(q=>q.id===destino.id);if(m){await studioParaMundoDaPorta(m,valido);if(!valido())return;ok=!!visita;if(ok){h.mundoAtual=m.id;if(!h.mundosVisitados.includes(m.id))h.mundosVisitados.push(m.id);dono.habitat=h;registrar(dono,'Atravessou a porta para '+m.nome+'.');}}}
       if(!valido())return;if(!ok||!visita){falhar('Esse mundo não abriu. Entrada devolvida quando cobrada.');return;}
       RJ.lembrarMundo(dono,destino.id||destino.obj?.id||destino.nome,destino.nome);
+      if(SAVE_V7){if(!h.mundosVisitados.includes(visita.mundo.id))h.mundosVisitados.push(visita.mundo.id);dono.habitat=h;dono.viagemV7={mundo:visita.mundo.id,entradaId};}
       if(modelo)modelo.scale.setScalar(1);quarto.mostrarVortice(false);porta.aberta=false;porta.perto=false;quarto.fecharPortal();colocarPortaDeVolta();
       await fade(false);if(!valido())return;if(gr)RJ.usarPrimeiraViagem(dono);PI.liquidar(porta,t,dono,true,RJ.finalizarEntrada);porta.transitando=false;porta.destino=null;if(SAVE_V7){if(!await salvarEstado())falar('Falha ao salvar a chegada. Exporte um backup.','triste');}else salvarEstado();
       if([MU.MUSEU,FV.LAB,ME.LAB].includes(visita?.mundo.id))irPara('mundo');else renderPainel();
@@ -803,7 +812,7 @@ function colocarPortaDeVolta() {
 function voltarPelaPorta() {
   if(MV6.emServico(X)){falar('Finalize ou cancele o serviço na bancada antes de sair.','neutro');return;}
   estacaoM001?.fechar();if (!visita || !visita.portaVolta || porta.indo || porta.transitando) return; const mundoAtual = visita, pv = visita.portaVolta, tentativa=RT.iniciarRetorno(visita), dono=X; porta.indo = true; falar('Vou voltar pela porta.', 'neutro');
-  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual || X!==dono) return; if(!RT.travessia(visita,tentativa,{x:pos.x,z:pos.y,y:visita.chaoY},pv,emergencia)){if(!emergencia)falha();return;} feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else if(!visita.vertical)await entrarNaAbertura(pv.x,pv.z-30,()=>visita===mundoAtual&&X===dono&&RT.atual(visita,tentativa,'TRAVESSIA')); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA'))return; await fade(true); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA')){await fade(false);return;} const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');if(r.ok&&r.livros?.length)registrar(X,'Livros do Studio trazidos: '+r.livros.join(', ')+'. Conteúdo ainda sem correspondência confirmada.');if(!r.ok)registrar(X,'Recompensas não consolidadas: estado inválido ou limite de armazenamento.');}else if(mundoAtual.mundo.pendentes?.length||mundoAtual.mundo.livrosPendentes?.length)registrar(X,'Recuperação: recompensas não consolidadas retornam ao mundo.'); FL.finalizar(X,mundoAtual.fluxo,{fisico:!emergencia,emergencia}); sairMundoStudio(); habitat().mundoAtual = null; X.sessaoMundo = { itens: {} };
+  let feito = false; const ir = async (emergencia = false) => { if (feito || visita !== mundoAtual || X!==dono) return; if(!RT.travessia(visita,tentativa,{x:pos.x,z:pos.y,y:visita.chaoY},pv,emergencia)){if(!emergencia)falha();return;} feito = true; chegada = null; alvo = null; porta.transitando = true; porta.indo = false; if (emergencia) registrar(X,'Retorno de emergência gratuito: rota física não confirmada.'); else if(!visita.vertical)await entrarNaAbertura(pv.x,pv.z-30,()=>visita===mundoAtual&&X===dono&&RT.atual(visita,tentativa,'TRAVESSIA')); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA'))return; await fade(true); if(visita!==mundoAtual||X!==dono||!RT.atual(visita,tentativa,'TRAVESSIA')){await fade(false);return;} const b = $('#bVoltarPorta'); if (b) b.style.display = 'none'; if(!emergencia){const r=WM.consolidar(X,mundoAtual.mundo);if(r.ok&&r.moedas)registrar(X,'Recompensas do mundo: +'+r.moedas+' moedas.');if(r.ok&&r.livros?.length)registrar(X,'Livros do Studio trazidos: '+r.livros.join(', ')+'. Conteúdo ainda sem correspondência confirmada.');if(!r.ok)registrar(X,'Recompensas não consolidadas: estado inválido ou limite de armazenamento.');}else if(mundoAtual.mundo.pendentes?.length||mundoAtual.mundo.livrosPendentes?.length)registrar(X,'Recuperação: recompensas não consolidadas retornam ao mundo.'); FL.finalizar(X,mundoAtual.fluxo,{fisico:!emergencia,emergencia}); sairMundoStudio(); habitat().mundoAtual = null;if(SAVE_V7)X.viagemV7=null; X.sessaoMundo = { itens: {} };
     if (modelo) modelo.scale.setScalar(1); pos.set(PORTA_XZ.x - 20, PORTA_XZ.z + 95); quarto.mostrarAlavanca(false); await fade(false); porta.transitando=false; const gravado=await salvarEstado();FL.confirmarGravacao(mundoAtual.fluxo,gravado);renderPainel(); };
   const falha = () => { if (feito || visita !== mundoAtual || !RT.falhar(visita,tentativa)) return; porta.indo=false; chegada=null; alvo=null; falar('Não encontrei caminho físico até a porta. Você pode tentar de novo ou pedir recuperação gratuita.','curioso'); const b=$('#bVoltarPorta'); if (b) { b.textContent='🚪 Tentar novamente ou recuperar (grátis)'; b.onclick=()=>{ if(confirm('Recuperar no quarto sem travessia física?')) ir(true); else voltarPelaPorta(); }; } };
   visita.falhaRetorno=falha;
@@ -923,7 +932,11 @@ function renderPainel() {
     const inicio=X.inicio||{},pronto=inicio.acariciou&&inicio.alimentou;
     p.innerHTML='<div class="inicio-guia"><small>PRIMEIROS CUIDADOS</small><h2>'+(!inicio.acariciou?'1. Faça carinho na cápsula':!inicio.alimentou?'2. Alimente a cápsula':'Pronta para eclodir')+'</h2>'+(!inicio.acariciou?'<p>Toque suavemente na casca. Ela vai reconhecer o cuidador.</p>'+(SAVE_V7?'<button class="btn inicio-acao" id="inicioCarinhoV7">🤗 Fazer carinho</button>':''):!inicio.alimentou?'<p>Coloque a única barra de bateria perto do ovo e encoste nela.</p><button class="btn inicio-acao" id="inicioComida">🔋 Colocar barra de bateria</button>':'<p>A cápsula está se preparando para nascer.</p>')+'<div class="inicio-progresso"><i style="width:'+((Number(!!inicio.acariciou)+Number(!!inicio.alimentou))*50)+'%"></i></div></div>';
     const bc=$('#inicioCarinhoV7');if(bc)bc.onclick=()=>cuidar('carinho');
-    const b=$('#inicioComida');if(b){b.disabled=!(X.inventarioComida?.bateria>0);b.onclick=()=>comerCardapio('bateria')}
+    const b=$('#inicioComida');if(b){
+      const bateria=SAVE_V7?[...comidasNoChao.values()].find(i=>i.id==='bateria'):null;
+      if(bateria){b.textContent=alimentando?'Alimentando…':'🔋 Oferecer bateria à cápsula';b.disabled=alimentando;b.onclick=()=>tentarComerItem(bateria.oid);}
+      else{b.disabled=!(X.inventarioComida?.bateria>0)||alimentando;b.onclick=()=>{if(comerCardapio('bateria')&&SAVE_V7)renderPainel();};}
+    }
     return;
   }
   if (abaAtual === 'cuidar') {
@@ -936,6 +949,7 @@ function renderPainel() {
       ${podeEvoluir(X) ? '<div class="alerta" style="background:rgba(255,211,107,.2);border-color:#ffd36b">✨ Ele está pronto para evoluir! Veja a aba Evolução.</div>' : ''}`;
     p.insertAdjacentHTML('beforeend', `<h3>Inventário de comida</h3><div class="dica">Você começa com poucas unidades. Depois, só conquista mais vencendo desafios pela porta dos mundos.</div><div class="linha"><input type="text" id="cardBusca" placeholder="buscar no inventário" value="${esc(cardBusca)}"></div><div class="chips" id="cardCats"></div><div class="grade" id="cardGrade"></div>`);
     $('#cardBusca').oninput = e => { cardBusca = e.target.value; desenharCardapio(); }; desenharCardapio();
+    if(SAVE_V7&&X.estagio==='bebe'&&!visita){p.insertAdjacentHTML('afterbegin','<button class="btn inicio-acao" id="inicioPortaV7">🚪 Porta dos mundos</button>');$('#inicioPortaV7').onclick=()=>cliqueNaPorta();}
     if(nivelDesenvolvimento()>=8){const le=livrosEstado();p.insertAdjacentHTML('beforeend',`<h3>Estante de conhecimento</h3><div class="dica">Livros são pacotes de pré-conhecimento. Depois da leitura, o assunto é incorporado ao grafo do XODÓ e registrado no diário pessoal.</div><div class="chips">${le.inventario.map(id=>{const l=LIVROS.find(q=>q.id===id);return l?`<button class="chip" data-ler-livro="${id}">${l.emoji} ler ${esc(l.nome)}</button>`:''}).join('')||'<span class="dica">Nenhum livro aguardando leitura.</span>'}</div><div class="grade">${LIVROS.filter(l=>!le.lidos.includes(l.id)&&!le.inventario.includes(l.id)).map(l=>`<button class="cap" data-comprar-livro="${l.id}">${l.emoji} ${esc(l.nome)}<small>${esc(l.tema)} · 🪙 ${l.preco}</small></button>`).join('')}</div><div class="dica">Lidos: ${le.lidos.length} · temas: ${Object.entries(le.conhecimento).map(([k,v])=>`${esc(k)} ${v}`).join(', ')||'nenhum'}</div>`);p.querySelectorAll('[data-ler-livro]').forEach(b=>b.onclick=()=>{lerLivro(b.dataset.lerLivro);renderPainel();});p.querySelectorAll('[data-comprar-livro]').forEach(b=>b.onclick=()=>{const l=LIVROS.find(q=>q.id===b.dataset.comprarLivro);if(X.economia.moedas<l.preco)return falar('Ainda faltam moedas para esse livro.','triste');X.economia.moedas-=l.preco;ganharLivro(l.id,'loja');renderPainel();salvarEstado();});}
     p.querySelectorAll('[data-c]').forEach(b => b.onclick = () => cuidar(b.dataset.c));
   } else if (abaAtual === 'brincar') {
@@ -1137,7 +1151,7 @@ function laco(agora) {
       if (e === 'sujeira') voz.bipes('nojo');
     }
     renderLateral();
-    if (X.estagio === 'ovo' && podeEvoluir(X)) fazerEvolucao();
+    if (X.estagio === 'ovo' && podeEvoluir(X) && !(SAVE_V7&&alimentando)) fazerEvolucao();
   }
   emocao.passo(dt);
   // necessidades puxam o humor
@@ -1210,7 +1224,7 @@ if(SAVE_V7){document.addEventListener('visibilitychange',()=>{if(document.visibi
       const {gameStore,installBackupPanel}=await import('./v7/game-save.mjs');
       armazenamentoV7=await gameStore({readLegacy:async()=>{const r=await api('/api/estado/ler',{slot:'xodo'});if(!r||!Object.hasOwn(r,'estado'))throw Error('Resposta de leitura inválida');return r.estado},allowNew:PARAM.get('novoV7')==='1'});
       salvo=armazenamentoV7.read();
-      installBackupPanel(armazenamentoV7,()=>X||armazenamentoV7.read(),{beforeRestore:async()=>{pausarV7=true;return true},afterRestoreError:()=>{pausarV7=false}});
+      installBackupPanel(armazenamentoV7,()=>consumoV7||evoluindo||porta.transitando?armazenamentoV7.read():(X||armazenamentoV7.read()),{beforeRestore:async()=>{if(consumoV7||evoluindo||porta.transitando)throw Error('Aguarde a ação atual terminar antes de restaurar.');pausarV7=true;return true},afterRestoreError:()=>{pausarV7=false}});
       if(!armazenamentoV7.leader){$('#stSalvo').textContent='Somente leitura: '+armazenamentoV7.reason;$('#cena').append(Object.assign(document.createElement('p'),{textContent:'Outra aba controla o Xodó. Feche-a e recarregue para jogar; Backup V7 permite exportar o save.'}));return;}
     }catch(e){$('#stSalvo').textContent='Não abriu o save V7: '+e.message;$('#cena').append(Object.assign(document.createElement('p'),{textContent:'Nenhum progresso foi substituído. '+e.message}));return;}
   }else try { salvo = (await api('/api/estado/ler', { slot: 'xodo' })).estado; } catch (e) {}
@@ -1225,6 +1239,7 @@ if(SAVE_V7){document.addEventListener('visibilitychange',()=>{if(document.visibi
   if (salvo && salvo.atencao) atencao.importar(salvo.atencao);
   try { anelPontos = (((await api('/api/estado/ler', { slot: 'xodo_pontos' })).estado) || {}).anel || []; if (!Array.isArray(anelPontos)) anelPontos = []; } catch (e) { anelPontos = []; }
   await carregarObjetos(); X.ambienteV6=normalizarAmbiente(X.ambienteV6); quarto.restaurarAmbiente(X.ambienteV6);
+  if(SAVE_V7&&(X.habitat?.mundoAtual||salvo?.viagemV7)){X.habitat.mundoAtual=null;X.viagemV7=null;X.sessaoMundo={itens:{}};registrar(X,'Reabertura segura no quarto; histórico de viagens preservado.');}
   presenteInicial(); trocarModelo(); redim(); renderPainel(); initM001(); if(SAVE_V7&&!await salvarEstado()){$('#stSalvo').textContent='Gravação inicial falhou. Exporte um backup antes de jogar.';return;} requestAnimationFrame(laco);
   inter = criarInteracao({ renderer, camera, controles, quarto, restricoes:()=>({servico:MV6.emServico(X),transicao:!!porta.transitando}), pet: () => modelo, pos, dica: $('#dica3d'), aoUsar: id => usarObjeto(id, 'doug'), aoSujeira, aoPetToque: () => cuidar('carinho'), aoPetDuplo:abrirZoom, aoApontar, aoSoltarPet, aoSoltarObjeto, aoNomear: () => nomeDoPet(), aoConsertar, aoImpactoPet, aoImpactoObjeto });
   window.__dicaT = setTimeout(() => { $('#dicaFerr').style.opacity = 0; }, 9000);
