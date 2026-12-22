@@ -1,0 +1,23 @@
+{
+  "app_id": "DouglasCorreaCavasso.XODO",
+  "nome": "XODO",
+  "versao": "0.1.0",
+  "modo": "web",
+  "executavel": "XODO.exe",
+  "icone": "CELULAR/icone.ico",
+  "web": {
+    "raiz": ".",
+    "indice": "index.html",
+    "excluir": [
+      "MATERIAL_BASE",
+      "DOCUMENTACAO",
+      "scripts",
+      "ferramentas_github",
+      "instalador.json",
+      "SIMULACOES"
+    ]
+  },
+  "teste_fumaca": {
+    "espera_segundos": 20
+  }
+}

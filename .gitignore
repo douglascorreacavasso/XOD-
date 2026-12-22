@@ -34,3 +34,6 @@ archives/
 Thumbs.db
 desktop.ini
 # --- fim do bloco ---
+
+instalador_gerado/
+_build_instalador/
