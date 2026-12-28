@@ -26,3 +26,5 @@ PROGRAMA/web/cain-corpos-v7.js -text
 
 CELULAR/cain-corpos-planner.js -text
 CELULAR/cain-corpos-v7.js -text
+
+DOCUMENTACAO/cain-decor-source/** -text -eol

@@ -1,3 +1,4 @@
+import {suggestDecor} from './cain-decor-v7.js';
 // Realismo funcional independente das opções gráficas. Limiares V6 propostos.
 export const LIMIARES=Object.freeze([0,1,9,31,63]);
 export function camadaNivel(n){n=Number.isFinite(n)?Math.max(0,n):0;let k=0;for(let i=1;i<LIMIARES.length;i++)if(n>=LIMIARES[i])k=i;return k}
@@ -84,5 +85,7 @@ export function planejarInstalacao(s,candidato,existentes,contexto,{movel=true,p
  pts.sort((a,b)=>a.d-b.d||a.x-b.x||a.z-b.z);
  // Limita as buscas de rota mais custosas; tentativa futura pode usar a posição nova do Xodó.
  let rotas=0;for(const p of pts){const q={...candidato,x:p.x,z:p.z};if(!rapido(q))continue;if(++rotas>24)break;const t=tentar(q);if(t.ok)return {...t,x:p.x,z:p.z,realocado:true};}
+ const cain=suggestDecor(s,candidato,existentes,contexto,ativarMovel,{nativeStep:passo,radius:raioBusca});
+ if(cain){s.ativos.push(candidato.id);return cain;}
  return {ok:false,motivo:'SEM_POSICAO_SEGURA'};
 }

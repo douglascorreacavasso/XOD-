@@ -1,0 +1,54 @@
+{
+  "checks": [
+    "runtime-sha",
+    "normal-native-byte-identical",
+    "native-exhaustion",
+    "new-virtual-position",
+    "independent-native-validator",
+    "no-existing-object-mutation",
+    "cold-positive",
+    "failed-route-keeps-state",
+    "objective-labels-both",
+    "8-descriptors",
+    "cold-no-weights",
+    "no-project-data",
+    "duplicate-receipt",
+    "non-decor-denied",
+    "fixed-not-moved",
+    "profile-reopen",
+    "empty-profile-separate",
+    "corrupt-profile-preserved",
+    "desktop-mobile-source-identical"
+  ],
+  "baseline": {
+    "ok": false,
+    "motivo": "SEM_POSICAO_SEGURA"
+  },
+  "fresh": {
+    "ok": true,
+    "x": 6,
+    "z": 6,
+    "realocado": true,
+    "cain": true,
+    "receipt": "4f9a0950970b5f0587575a3af3ffe61cbd1df472905e729f49b587377e230c1b"
+  },
+  "negative": {
+    "ok": false,
+    "motivo": "SEM_POSICAO_SEGURA"
+  },
+  "status": {
+    "status": "cold_start",
+    "samples": 4,
+    "cycles": 2,
+    "recipes": 1,
+    "initialSha": "9bba00ea6603dea84a06872c7e65c21cf3193c7635f3468ab1c132d446f9424e",
+    "weightPromoted": false
+  },
+  "labels": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "scope": "Only synthetic virtual room furniture and empty state, no save/catalog/profile access"
+}

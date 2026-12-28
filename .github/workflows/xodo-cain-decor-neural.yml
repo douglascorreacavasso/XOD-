@@ -1,0 +1,18 @@
+name: XODO V7 - CAIN decoracao virtual isolada
+on:
+  push:
+    branches: ['candidate/xodo-cain-decor-neural-20261228']
+permissions:
+  contents: read
+jobs:
+  prova-decoracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node PROGRAMA/ferramentas/teste-cain-decor-neural.mjs /tmp/xodo-decor-proof.json
