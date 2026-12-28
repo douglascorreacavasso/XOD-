@@ -51,3 +51,7 @@ CI no commit 8426d39bdec0bee055dd7f30b76e5e260ef31094: todos os 3 jobs concluíd
 - Teste adicional: `node PROGRAMA/web/v7/testes/onboarding-browser.mjs` (Playwright/Chromium com o núcleo local CELULAR).
 
 Resultado verificável: commit `21364f7f924c67e37a9eae408458121ac044a2b`; os três jobs da CI passaram. O navegador aprovou 8/8 cenários do jogo real, sem exceções JavaScript e sem recursos locais ausentes. As capturas, quatro vídeos WebM, backup e `onboarding-results.json` estão em `evidencias/r39b-final/`. O Chromium 151.0.7922.34 registrou média de 3,0 qps no quarto e 2,9 qps no M001 em renderização headless por software; isso não é medição de aparelho físico.
+
+## Candidato V7 · CAIN corpos virtuais
+
+Laboratório consultivo de formas benignas, com validação real e baseline direta. [Contrato, testes e compatibilidade](DOCUMENTACAO/CAIN_CORPOS_V7.md).

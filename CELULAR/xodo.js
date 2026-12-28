@@ -43,6 +43,15 @@ const zerosGosto = () => Object.fromEntries(INTERESSES.map(k => [k, 0]));
 const lim = (v, a = 0, b = 100) => Math.max(a, Math.min(b, Number.isFinite(v) ? v : a));
 
 import { SALDO_INICIAL } from './regras_jogo.js';
+import { normalizarAmbiente } from './ambiente_v6.js';
+import { estadoMuseu } from './museu_v6.js';
+import { estadoMundos } from './mundo_regras_v6.js';
+import { estadoOficina } from './manutencao_v6.js';
+import { estadoAprendizado } from './aprendizado_v6.js';
+import { estadoSensores } from './sensores_v6.js';
+import { estadoFluxos } from './fluxo_visita_v6.js';
+import { estadoCriaturas } from './criaturas_v6.js';
+import { estadoProximidade } from './proximidade_v6.js';
 export function novoXodo(nome = 'Xodó', agora = Date.now()) {
   return {
     versao: 1, nome: String(nome).slice(0, 24) || 'Xodó', forma: 'capsula', estagio: 'ovo', nascimento: agora, ultimoTick: agora,
@@ -248,7 +257,7 @@ export function morrerEVoltarAoOvo(x, motivo = 'dano físico', agora = Date.now(
 export function validar(x) {
   const base = novoXodo(x && x.nome);
   if (!x || typeof x !== 'object') return base;
-  const r = { ...base, ...x };
+  const r = { ...base, ...x }; r.ambienteV6=normalizarAmbiente(x.ambienteV6);r.museuV6=estadoMuseu(x.museuV6);r.mundosV6=estadoMundos(x.mundosV6);r.oficinaV6=estadoOficina(x.oficinaV6,{restaurando:true});r.aprendizadoV6=estadoAprendizado(x.aprendizadoV6);r.sensoresV6=estadoSensores(x.sensoresV6);r.fluxosV6=estadoFluxos(x.fluxosV6);r.criaturasV6=estadoCriaturas(x.criaturasV6);r.proximidadeV6=estadoProximidade(x.proximidadeV6);
   r.n = { ...base.n }; for (const k of Object.keys(base.n)) r.n[k] = lim(Number(x.n?.[k] ?? base.n[k]), k === 'peso' ? 1 : 0, k === 'peso' ? 99 : 100);
   r.c = { ...base.c }; for (const k of Object.keys(base.c)) r.c[k] = Math.max(0, Math.floor(Number(x.c?.[k]) || 0));
   r.vida = { ...base.vida }; for (const k of Object.keys(base.vida)) r.vida[k] = Math.max(0, Math.floor(Number(x.vida?.[k]) || 0));
@@ -270,9 +279,11 @@ export function validar(x) {
   // 07/12: regras novas (carrinho, portal, descanso após morte, desgaste das peças). Tudo conferido: lixo vira o padrão.
   { const n0 = (v) => Math.max(0, Math.floor(Number(v) || 0)), obj = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}); const mapa = (o, max) => Object.fromEntries(Object.entries(obj(o)).slice(0, max).map(([k, v]) => [String(k).slice(0, 30), n0(v)]));
     const ca = obj(x.carrinho); r.carrinho = { construido: !!ca.construido, onde: String(ca.onde || 'casa').slice(0, 40), itens: mapa(ca.itens, 100) };
-    const po = obj(x.portal); r.portal = { usouPrimeira: !!po.usouPrimeira, ultimoGiro: n0(po.ultimoGiro), pagos: n0(po.pagos), ultimo: po.ultimo && typeof po.ultimo === 'object' ? { numero: n0(po.ultimo.numero), id: String(po.ultimo.id || '').slice(0, 40), preco: n0(po.ultimo.preco) } : null };
+    const po = obj(x.portal); r.portal = { usouPrimeira: !!po.usouPrimeira, ultimoGiro: n0(po.ultimoGiro), pagos: n0(po.pagos), entradaSeq: Number.isSafeInteger(po.entradaSeq) ? Math.max(0, po.entradaSeq) : 0, ultimaEntradaPaga: Number.isSafeInteger(po.ultimaEntradaPaga) ? Math.max(0, po.ultimaEntradaPaga) : 0, estornoPendente: null, ultimo: po.ultimo && typeof po.ultimo === 'object' ? { numero: n0(po.ultimo.numero), id: String(po.ultimo.id || '').slice(0, 40), preco: n0(po.ultimo.preco), entradaId: n0(po.ultimo.entradaId) } : null };
+    // Uma reserva persistida sem conclusão pertence a uma viagem interrompida: reembolsar ao carregar.
+    const ep = obj(po.estornoPendente); if (Number.isSafeInteger(ep.id) && ep.id > 0 && ep.id === r.portal.ultimaEntradaPaga && Number.isSafeInteger(ep.preco) && ep.preco > 0 && ep.preco <= 100000) { r.economia.moedas += ep.preco; r.portal.pagos = Math.max(0, r.portal.pagos - 1); }
     const de = obj(x.descanso); r.descanso = Number(de.ate) > 0 ? { ate: Number(de.ate), minutos: n0(de.minutos), motivo: String(de.motivo || '').slice(0, 100) } : null;
-    r.sessaoMundo = { itens: mapa(obj(x.sessaoMundo).itens, 100) }; r.mortes = n0(x.mortes); if (r.economia && typeof r.economia === 'object') r.economia.pagos = Array.isArray(x.economia?.pagos) ? x.economia.pagos.filter(k => typeof k === 'string').map(k => k.slice(0, 60)).slice(-300) : [];
+    r.sessaoMundo = { itens: mapa(obj(x.sessaoMundo).itens, 100) }; r.mortes = n0(x.mortes); if (r.economia && typeof r.economia === 'object') r.economia.pagos = Array.isArray(x.economia?.pagos) ? x.economia.pagos.filter(k => typeof k === 'string' && k.length > 0 && k.length <= 60) : [];
     { const ap = obj(x.apontar); r.apontar = { pedidos: n0(ap.pedidos), foi: n0(ap.foi), recusou: n0(ap.recusou) }; }
     r.mundosLembrados = Object.fromEntries(Object.entries(obj(x.mundosLembrados)).slice(0, 200).map(([k, v]) => { const m = obj(v); return [String(k).slice(0, 40), { nome: String(m.nome || k).slice(0, 60), visitas: n0(m.visitas), primeira: n0(m.primeira), ultima: n0(m.ultima), trouxe: n0(m.trouxe) }]; }));
     r.desgaste = { pecas: Object.fromEntries(Object.entries(obj(obj(x.desgaste).pecas)).slice(0, 12).map(([k, v]) => [String(k).slice(0, 12), Math.max(0, Math.min(100, Number(v) || 0))])) }; }

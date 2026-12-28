@@ -1,0 +1,32 @@
+name: XODO V7 CAIN corpos virtuais
+on:
+  push:
+    branches: ['candidate/xodo-v7-cain-corpos-20261228']
+  pull_request:
+    branches: ['v7-r37-r38-persistencia']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: echo 'c54cf06603c864e7dbb878e14e7794f2ea9273d86d38981059ad5af43388820c  PROGRAMA/web/cain-corpos-planner.js' | sha256sum -c -
+      - run: node --check PROGRAMA/web/app.js && node --check PROGRAMA/web/cain-corpos-v7.js && node --check PROGRAMA/web/cain-corpos-ui-v7.js
+      - run: node --test --test-concurrency=1 PROGRAMA/ferramentas/testes_cain_corpos_v7.test.mjs PROGRAMA/ferramentas/testes_v6_fisica_vertical.mjs PROGRAMA/ferramentas/testes_v6_perfil_corporal.mjs PROGRAMA/ferramentas/testes_v6_encaixes_basicos.mjs PROGRAMA/web/v7/testes/core.test.mjs PROGRAMA/web/v7/testes/game-state.test.mjs PROGRAMA/web/v7/historico/xodo-r37/test.mjs
+  navegador-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node PROGRAMA/ferramentas/teste-cain-root-browser.mjs

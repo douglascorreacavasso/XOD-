@@ -2,6 +2,7 @@
 // Funciona com mouse e com dedo (eventos de ponteiro). Escrito pelo Claude em 01/12/2026 (infraestrutura), a pedido do doug.
 import * as THREE from 'three';
 import { SALA } from './quarto.js';
+import { permiteManipular } from './interacao_regras_v6.js';
 
 export const MODOS = { tocar: { icone: '👆', nome: 'Tocar', dica: 'Clique nos objetos para usar; passe o mouse para ver o nome.' },
   mao: { icone: '✋', nome: 'Agarrar', dica: 'Segure o Xodó ou um objeto e solte onde quiser. Um lançamento forte pode quebrar um móvel ou manchar a parede.' },
@@ -13,6 +14,8 @@ export function criarInteracao(deps) {
   const el = renderer.domElement; el.style.touchAction = 'none';
   const ray = new THREE.Raycaster(), p = new THREE.Vector2(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ponto = new THREE.Vector3();
   const est = { modo: 'tocar', segurando: null, selecionado:null, elevacao: 0, queda: null, voos: [], sobre: null, movimento:null };
+  const podeManipular=()=>permiteManipular({fora:!!quarto.oculto,...(deps.restricoes?.()||{})});
+  function cancelarManipulacao(){const id=est.movimento?.pointerId;if(id!=null&&el.hasPointerCapture?.(id))el.releasePointerCapture(id);if(secundario&&el.hasPointerCapture?.(secundario.id))el.releasePointerCapture(secundario.id);secundario=null;est.segurando=null;est.selecionado=null;est.movimento=null;est.queda=null;est.elevacao=0;ini=null;controles.enabled=true;}
   let apontarT=0,apontarXZ=null,ini = null,toquePetT=0,toquePetTimer=0,secundario=null,ultimoCarinho=null,carinhoDist=0;
 
   const alvos = () => { const l = quarto.oculto ? [] : [...quarto.objs.values()].filter(o=>o.grupo.visible&&!o.quebrado).map(o => o.grupo); if (!quarto.oculto) l.push(...quarto.sujeiras); const m = pet(); if (m) l.push(m); return l; };
@@ -53,7 +56,7 @@ export function criarInteracao(deps) {
 
   el.addEventListener('pointermove', ev => {
     if(secundario&&ev.pointerId===secundario.id){const dx=ev.clientX-secundario.x;secundario.x=ev.clientX;moverLado(dx);return;}
-    if (est.segurando) { arrastar(ev); return; }
+    if (est.segurando) { if(!podeManipular()){cancelarManipulacao();return;}arrastar(ev); return; }
     const a = achar(ev); if (ev.pointerType !== 'touch') mostrarDica(ev, a);
     if(est.modo==='tocar'&&a?.tipo==='pet'){el.style.cursor='grab';if(ultimoCarinho){carinhoDist+=Math.hypot(ev.clientX-ultimoCarinho.x,ev.clientY-ultimoCarinho.y);if(carinhoDist>=90){carinhoDist=0;aoPetToque();}}ultimoCarinho={x:ev.clientX,y:ev.clientY};}else{ultimoCarinho=null;carinhoDist=0;}
     if (est.modo === 'vassoura' && ev.buttons && a && a.tipo === 'sujeira') aoSujeira(a.o);
@@ -63,7 +66,7 @@ export function criarInteracao(deps) {
     if(est.segurando&&ev.pointerType==='touch'&&ev.pointerId!==est.movimento?.pointerId){secundario={id:ev.pointerId,x:ev.clientX};el.setPointerCapture(ev.pointerId);return;}
     const a = achar(ev); ini = { x: ev.clientX, y: ev.clientY, t: performance.now(), a };
     if (!a) return;
-    if (est.modo === 'mao' && (a.tipo === 'pet' || a.tipo === 'sujeira' || (a.tipo === 'objeto' && quarto.objs.get(a.id).movel))) {
+    if (est.modo === 'mao' && podeManipular() && (a.tipo === 'pet' || a.tipo === 'sujeira' || (a.tipo === 'objeto' && quarto.objs.get(a.id).movel))) {
       const info=a.tipo==='objeto'?quarto.objs.get(a.id):null;if(info)est.voos=est.voos.filter(f=>f.o!==info);est.selecionado=a;est.segurando = a; est.movimento={pointerId:ev.pointerId,pointerType:ev.pointerType,x:ev.clientX,y:ev.clientY,t:performance.now(),ultimoMov:performance.now(),vx:0,vy:0,inicioX:ev.clientX,inicioY:ev.clientY,inicioPX:info?.x??pos.x,inicioPZ:info?.z??pos.y,baseGrupo:info?.grupo.position.y||0,baseObjeto:info?baseDe(info):est.elevacao,total:0}; controles.enabled = false; el.setPointerCapture(ev.pointerId); el.style.cursor = 'grabbing'; dica.style.display = 'none';
       if (a.tipo === 'pet') est.queda = null;
     } else if (est.modo === 'vassoura' && a.tipo === 'sujeira') { aoSujeira(a.o); ini.a = null; }
@@ -116,10 +119,11 @@ export function criarInteracao(deps) {
 
   // queda depois de soltar: gravidade e quiquinho (chamado todo quadro pelo laço)
   function passo(dt) {
+    if (!podeManipular()&&(est.queda||est.segurando||est.elevacao))cancelarManipulacao();
     if (est.queda) { const q = est.queda,antes=q.y; q.v -= 900*dt; q.y += q.v*dt; const nx=pos.x+q.vx*dt,nz=pos.y+q.vz*dt,parede=nx<=SALA.xmin||nx>=SALA.xmax||nz<=SALA.zmin||nz>=SALA.zmax; if(parede){const impacto=Math.hypot(q.vx,q.vz);q.vx*=-.18;q.vz*=-.18;q.impactos++;if(!q.danoAplicado&&impacto>260){q.danoAplicado=true;aoImpactoPet?.(impacto,'parede',q.alturaInicial);}} pos.set(Math.max(SALA.xmin,Math.min(SALA.xmax,nx)),Math.max(SALA.zmin,Math.min(SALA.zmax,nz)));q.vx*=Math.pow(.2,dt);q.vz*=Math.pow(.2,dt);const apoio=apoioEm({id:'__pet',raio:34},pos.x,pos.y,Math.max(antes,q.y));if(q.y<=apoio&&antes>=apoio-2){const impacto=Math.abs(q.v);q.y=apoio;if(!q.danoAplicado){q.danoAplicado=true;aoImpactoPet?.(impacto,apoio?'objeto':'chão',Math.max(0,q.alturaInicial-apoio));}est.queda=null;est.elevacao=apoio;aoSoltarPet.aterrissou&&aoSoltarPet.aterrissou();return;} est.elevacao=q.y; }
     for(const f of [...est.voos]){const o=f.o,baseAntes=f.y+(o.baseLocal||0);f.vy-=900*dt;f.y+=f.vy*dt;let nx=o.x+f.vx*dt,nz=o.z+f.vz*dt,base=f.y+(o.baseLocal||0);const parede=nx<=SALA.xmin||nx>=SALA.xmax||nz<=SALA.zmin||nz>=SALA.zmax;if(parede){aoImpactoObjeto?.(o.id,Math.hypot(f.vx,f.vz),'parede');f.vx*=-.25;f.vz*=-.25;}const c=solido(nx,nz,o.raio*.72,o.id,base,o.altura||40);o.x=c.x;o.z=c.z;f.vx*=Math.pow(.18,dt);f.vz*=Math.pow(.18,dt);const apoio=apoioEm(o,o.x,o.z,Math.max(baseAntes,base));if(base<=apoio&&baseAntes>=apoio-2){const impacto=Math.abs(f.vy);f.y=apoio-(o.baseLocal||0);aoImpactoObjeto?.(o.id,impacto,apoio?'objeto':'chão');if(impacto>150){f.vy=-f.vy*.2;}else{f.vy=0;f.vx=0;f.vz=0;est.voos.splice(est.voos.indexOf(f),1);}}o.grupo.position.set(o.x,f.y,o.z);}
   }
-  function nudge(dir){const s=est.selecionado;if(!s)return false;const frente=new THREE.Vector3();camera.getWorldDirection(frente);frente.y=0;frente.normalize();const direita=new THREE.Vector3(-frente.z,0,frente.x),map={frente:[frente.x*18,frente.z*18,0],tras:[-frente.x*18,-frente.z*18,0],esquerda:[-direita.x*18,-direita.z*18,0],direita:[direita.x*18,direita.z*18,0],alto:[0,0,18],baixo:[0,0,-18]},d=map[dir];if(!d)return false;if(s.tipo==='pet'){pos.set(...Object.values(preso(pos.x+d[0],pos.y+d[1])));est.elevacao=Math.max(0,est.elevacao+d[2]);}else if(s.tipo==='objeto'){const o=quarto.objs.get(s.id);if(!o)return false;const base=Math.max(0,baseDe(o)+d[2]),c=solido(o.x+d[0],o.z+d[1],o.raio*.72,o.id,base,o.altura);o.x=c.x;o.z=c.z;o.grupo.position.set(c.x,base-(o.baseLocal||0),c.z);}return true;}
-  function modo(m) { est.modo = m; controles.enabled=m!=='mao';el.style.cursor = m === 'mao' ? 'grab' : 'default'; }
-  return { est, passo, modo, nudge };
+  function nudge(dir){if(!podeManipular())return false;const s=est.selecionado;if(!s)return false;const frente=new THREE.Vector3();camera.getWorldDirection(frente);frente.y=0;frente.normalize();const direita=new THREE.Vector3(-frente.z,0,frente.x),map={frente:[frente.x*18,frente.z*18,0],tras:[-frente.x*18,-frente.z*18,0],esquerda:[-direita.x*18,-direita.z*18,0],direita:[direita.x*18,direita.z*18,0],alto:[0,0,18],baixo:[0,0,-18]},d=map[dir];if(!d)return false;if(s.tipo==='pet'){pos.set(...Object.values(preso(pos.x+d[0],pos.y+d[1])));est.elevacao=Math.max(0,est.elevacao+d[2]);}else if(s.tipo==='objeto'){const o=quarto.objs.get(s.id);if(!o)return false;const base=Math.max(0,baseDe(o)+d[2]),c=solido(o.x+d[0],o.z+d[1],o.raio*.72,o.id,base,o.altura);o.x=c.x;o.z=c.z;o.grupo.position.set(c.x,base-(o.baseLocal||0),c.z);}return true;}
+  function modo(m) { est.modo = m; controles.enabled=m!=='mao'||!podeManipular();el.style.cursor = m === 'mao' ? 'grab' : 'default'; }
+  return { est, passo, modo, nudge, cancelarManipulacao };
 }

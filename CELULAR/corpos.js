@@ -28,3 +28,12 @@ export function corpoEfetivo(corpo, estilo) {
   if (r.tipo === 'humanoide') r.tam = Math.max(60, Math.min(150, (corpo.tam || 70) * 0.95));
   return r;
 }
+
+// Perfil do corpo efetivamente renderizado: mesma prioridade de formas.js.
+// Grupos identificados são componentes instalados, não necessariamente usados ao caminhar.
+export function perfilCorporal(corpo,estilo){
+ const p=corpoEfetivo(corpo,estilo);if(p.tipo==='ovo')return {loco:'nenhuma',extras:[]};
+ if(p.tipo==='modelo'){const m=MODELO_POR_ID[p.modelo];if(m)return {loco:m.loco,extras:[...new Set(Object.values(m.grupos||{}).map(g=>g.anim).filter(a=>['roda','perna','braco','garra'].includes(a)))]};}
+ const loco=p.tipo==='humanoide'||p.pernas||p.pes?'pernas':p.rodas?'rodas':p.esteira?'esteira':p.base?'abstrata':'abstrata';
+ return {loco,extras:p.bracos||p.tipo==='humanoide'?['braco']:[]};
+}

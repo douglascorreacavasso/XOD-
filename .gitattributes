@@ -19,3 +19,10 @@
 *.docx binary
 *.xlsx binary
 # --- fim do bloco ---
+
+# Preserve CAIN byte pins and frozen engine source.
+PROGRAMA/web/cain-corpos-planner.js -text
+PROGRAMA/web/cain-corpos-v7.js -text
+
+CELULAR/cain-corpos-planner.js -text
+CELULAR/cain-corpos-v7.js -text
