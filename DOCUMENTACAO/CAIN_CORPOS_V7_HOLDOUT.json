@@ -1,0 +1,1757 @@
+{
+  "seed": 111553577,
+  "rows": [
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.366,
+        "height": 0.673,
+        "slope": 0,
+        "seed": 80052594,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 51.88580000000002,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 53.39510000000001,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 52.365399999999994,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.903,
+        "height": 0.46,
+        "slope": 0,
+        "seed": 40706981,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 14,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 51,
+          "ms": 60.34800000000001,
+          "macro": 0,
+          "signatures": [
+            "e5fd2b788913c4da71a32796c75d1005e82bcf5e2c02c6324e6849bb67abbfee",
+            "31ccb3efb4d1504cad7b30cd79d720ef8249e04866d959c899ab9b91a380f7f9",
+            "754ffff678a9d6095d62b948bd1dff8c685f7d611a23dac69d15527f48e171a1"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 34.199499999999944,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 59.51019999999994,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.382,
+        "height": 0.596,
+        "slope": 0,
+        "seed": 31431326,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 31.24470000000008,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 32.68330000000003,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 42.44290000000001,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.757,
+        "height": 0.745,
+        "slope": 0,
+        "seed": 84685341,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 12,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 12,
+          "work": 45,
+          "ms": 61.468200000000024,
+          "macro": 0,
+          "signatures": [
+            "31ccb3efb4d1504cad7b30cd79d720ef8249e04866d959c899ab9b91a380f7f9",
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "c58fedf849e68ab0118f16f2bf9a45033f05cabe3ec59643079a7ccd81e271b7"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 12,
+          "work": 75,
+          "ms": 30.53469999999993,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 12,
+          "work": 75,
+          "ms": 30.82860000000005,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 1.109,
+        "height": 0.432,
+        "slope": 0,
+        "seed": 82283760,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 14,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 51,
+          "ms": 43.21350000000007,
+          "macro": 0,
+          "signatures": [
+            "e5fd2b788913c4da71a32796c75d1005e82bcf5e2c02c6324e6849bb67abbfee",
+            "754ffff678a9d6095d62b948bd1dff8c685f7d611a23dac69d15527f48e171a1",
+            "9d1c76c0af4e094bdbd68705e8a6d87cfecc53378ffc17c9de2df1702b70751a"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 29.442000000000007,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 58.30809999999997,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.283,
+        "height": 0.791,
+        "slope": 0,
+        "seed": 43668921,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.717800000000125,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.82619999999997,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.07159999999999,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.6,
+        "height": 0.75,
+        "slope": 0.424,
+        "seed": 56960417,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 37.14379999999983,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.922800000000052,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.356399999999894,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.837,
+        "height": 0.358,
+        "slope": 0.458,
+        "seed": 36100622,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.11740000000009,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.184400000000096,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.535300000000007,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.385,
+        "height": 0.525,
+        "slope": 0.555,
+        "seed": 2851073,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 32.99389999999994,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.870799999999917,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.143299999999954,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.339,
+        "height": 0.587,
+        "slope": 0.408,
+        "seed": 54425349,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 33.83660000000009,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 41.82989999999995,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 32.397199999999884,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.981,
+        "height": 0.488,
+        "slope": 0.246,
+        "seed": 85516657,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 40.70830000000001,
+          "macro": 0,
+          "signatures": [
+            "754ffff678a9d6095d62b948bd1dff8c685f7d611a23dac69d15527f48e171a1",
+            "e5fd2b788913c4da71a32796c75d1005e82bcf5e2c02c6324e6849bb67abbfee",
+            "5f8517cb324065266f8678dafcdfb09bcacd2e9d83e3e1d02e4ebcd53003f959"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 30.328399999999874,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 30.740400000000136,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.615,
+        "height": 0.258,
+        "slope": 0.285,
+        "seed": 5735578,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 5,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 5,
+          "work": 24,
+          "ms": 69.62260000000015,
+          "macro": 0,
+          "signatures": [
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 5,
+          "work": 75,
+          "ms": 29.98149999999987,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 5,
+          "work": 75,
+          "ms": 31.094700000000103,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.619,
+        "height": 0.271,
+        "slope": 0,
+        "seed": 76476437,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 7,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 30,
+          "ms": 25.86920000000009,
+          "macro": 0,
+          "signatures": [
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc",
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "594d6f00bc0bea47d8a082e0cb897a27051d7e5764818efb83261238690fa789"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 75,
+          "ms": 24.930900000000292,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 75,
+          "ms": 25.312000000000353,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.879,
+        "height": 0.268,
+        "slope": 0,
+        "seed": 6111144,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 7,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 30,
+          "ms": 26.94970000000012,
+          "macro": 0,
+          "signatures": [
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc",
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 75,
+          "ms": 23.435999999999694,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 75,
+          "ms": 24.172900000000027,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.962,
+        "height": 0.447,
+        "slope": 0,
+        "seed": 66682971,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 14,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 51,
+          "ms": 26.237499999999727,
+          "macro": 0,
+          "signatures": [
+            "f69f80acf62792cc43eabf2fbf393558072047f0fc93077b6fe6f6d6fec24e75",
+            "7a9a8456232edbff2d1030e77ae10d5b5ff140f4f9ca0b485c6b402ade494b65",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 24.72069999999985,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 25.050000000000182,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 1.155,
+        "height": 0.674,
+        "slope": 0,
+        "seed": 89951445,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 30.02480000000014,
+          "macro": 0,
+          "signatures": [
+            "4e6f0727d9810053966e7282d9b763d67279fc608ad0015ec2a818f23c9c11a2",
+            "f69f80acf62792cc43eabf2fbf393558072047f0fc93077b6fe6f6d6fec24e75",
+            "7a9a8456232edbff2d1030e77ae10d5b5ff140f4f9ca0b485c6b402ade494b65"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 23.665199999999913,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 24.97950000000037,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.764,
+        "height": 0.795,
+        "slope": 0,
+        "seed": 37688753,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 27.096399999999903,
+          "macro": 0,
+          "signatures": [
+            "4e6f0727d9810053966e7282d9b763d67279fc608ad0015ec2a818f23c9c11a2",
+            "88865ef60320e18df867a43bfe18411e1f22f44470693bfe3a5c376f167f21b2",
+            "52bcfa0f041aec8e45a7dd1c9a752436bd1eecceed0707a49a419aa919f6ac88"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 40.70519999999988,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 75,
+          "ms": 29.870800000000145,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 1.141,
+        "height": 0.395,
+        "slope": 0,
+        "seed": 70989891,
+        "budget": 80,
+        "route": "direct"
+      },
+      "oracle": 14,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 51,
+          "ms": 28.576200000000426,
+          "macro": 0,
+          "signatures": [
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e",
+            "52bcfa0f041aec8e45a7dd1c9a752436bd1eecceed0707a49a419aa919f6ac88",
+            "f69f80acf62792cc43eabf2fbf393558072047f0fc93077b6fe6f6d6fec24e75"
+          ]
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 31.53650000000016,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 14,
+          "work": 75,
+          "ms": 39.69369999999981,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.931,
+        "height": 0.364,
+        "slope": 0,
+        "seed": 24350349,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 11,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 42,
+          "ms": 44.953599999999824,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19",
+            "e5fd2b788913c4da71a32796c75d1005e82bcf5e2c02c6324e6849bb67abbfee"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 579,
+          "ms": 44.61399999999958,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "aae1a274d527b1e69b87906a172a076edd7cd2bc897e24e23f22e20b54dd687e"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 579,
+          "ms": 40.2538999999997,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "aae1a274d527b1e69b87906a172a076edd7cd2bc897e24e23f22e20b54dd687e"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 1.079,
+        "height": 0.302,
+        "slope": 0,
+        "seed": 2814343,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 7,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 30,
+          "ms": 36.19810000000007,
+          "macro": 0,
+          "signatures": [
+            "aae1a274d527b1e69b87906a172a076edd7cd2bc897e24e23f22e20b54dd687e",
+            "63b36059b386892d8bb3dbd1356ce34a1524bf59e14dfed037c07f9243b8c745",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 372,
+          "ms": 36.77359999999953,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 7,
+          "work": 372,
+          "ms": 39.16220000000067,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.901,
+        "height": 0.53,
+        "slope": 0,
+        "seed": 41305405,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 36.39059999999972,
+          "macro": 0,
+          "signatures": [
+            "5f8517cb324065266f8678dafcdfb09bcacd2e9d83e3e1d02e4ebcd53003f959",
+            "31ccb3efb4d1504cad7b30cd79d720ef8249e04866d959c899ab9b91a380f7f9",
+            "754ffff678a9d6095d62b948bd1dff8c685f7d611a23dac69d15527f48e171a1"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 564,
+          "ms": 36.93209999999999,
+          "macro": 0,
+          "signatures": [
+            "344e879aa311385bcc333534a36b6bfaaa08cd22cb60edda49ff1dfffa0dd221",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "426a7609c3cf418ad2ccb071e0071d2fa622dfefe4a6ca46dc4b45d2ddd2c6a1"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 564,
+          "ms": 38.42939999999999,
+          "macro": 0,
+          "signatures": [
+            "344e879aa311385bcc333534a36b6bfaaa08cd22cb60edda49ff1dfffa0dd221",
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "426a7609c3cf418ad2ccb071e0071d2fa622dfefe4a6ca46dc4b45d2ddd2c6a1"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.318,
+        "height": 0.797,
+        "slope": 0,
+        "seed": 61268968,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.69670000000042,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.848799999999756,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.847900000000664,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.761,
+        "height": 0.369,
+        "slope": 0,
+        "seed": 97078445,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 11,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 42,
+          "ms": 36.365999999999985,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "c58fedf849e68ab0118f16f2bf9a45033f05cabe3ec59643079a7ccd81e271b7",
+            "63b36059b386892d8bb3dbd1356ce34a1524bf59e14dfed037c07f9243b8c745"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 486,
+          "ms": 36.00250000000051,
+          "macro": 0,
+          "signatures": [
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 486,
+          "ms": 36.89850000000024,
+          "macro": 0,
+          "signatures": [
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "corridor",
+        "width": 0.482,
+        "height": 0.597,
+        "slope": 0,
+        "seed": 94557803,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 3,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 3,
+          "work": 18,
+          "ms": 33.45269999999982,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 3,
+          "work": 346,
+          "ms": 44.75350000000071,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 3,
+          "work": 346,
+          "ms": 37.355099999999766,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "5d0a0b6ceb2de63c6ef6538b03b03562f9afb5fe78572ea64c40acce440593e6",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.743,
+        "height": 0.421,
+        "slope": 0.192,
+        "seed": 53389415,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 11,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 42,
+          "ms": 36.08640000000014,
+          "macro": 0,
+          "signatures": [
+            "c58fedf849e68ab0118f16f2bf9a45033f05cabe3ec59643079a7ccd81e271b7",
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19",
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 522,
+          "ms": 36.93069999999989,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "c58fedf849e68ab0118f16f2bf9a45033f05cabe3ec59643079a7ccd81e271b7",
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 11,
+          "work": 522,
+          "ms": 38.27929999999924,
+          "macro": 0,
+          "signatures": [
+            "1564db61fb6ab6e29eea6aa9dbd42d9bece53a1d195885fb08874407079780f5",
+            "c58fedf849e68ab0118f16f2bf9a45033f05cabe3ec59643079a7ccd81e271b7",
+            "b90a88887225fde9b0744c03082d11ceb595c9d2564328e7a22b0cde60aeab19"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.645,
+        "height": 0.272,
+        "slope": 0.401,
+        "seed": 39060428,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.227899999999863,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.240700000000288,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.276600000000144,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 1.031,
+        "height": 0.512,
+        "slope": 0.231,
+        "seed": 99943325,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 45.715400000000045,
+          "macro": 0,
+          "signatures": [
+            "9d1c76c0af4e094bdbd68705e8a6d87cfecc53378ffc17c9de2df1702b70751a",
+            "5f8517cb324065266f8678dafcdfb09bcacd2e9d83e3e1d02e4ebcd53003f959",
+            "754ffff678a9d6095d62b948bd1dff8c685f7d611a23dac69d15527f48e171a1"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 564,
+          "ms": 36.14059999999972,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "31ccb3efb4d1504cad7b30cd79d720ef8249e04866d959c899ab9b91a380f7f9"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 564,
+          "ms": 37.494400000000496,
+          "macro": 0,
+          "signatures": [
+            "181da2fd4e91ae11f4e325ea2150dc1208840c804316bba821935231131987b0",
+            "a09eac49a402f3840a89cba136063d91e3c3520327735c47fa939592d1622e98",
+            "31ccb3efb4d1504cad7b30cd79d720ef8249e04866d959c899ab9b91a380f7f9"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 1.068,
+        "height": 0.716,
+        "slope": 0.511,
+        "seed": 31780356,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 49.10279999999966,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 39.28319999999985,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.67740000000049,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.468,
+        "height": 0.817,
+        "slope": 0.563,
+        "seed": 82425967,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.439400000000205,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.6845000000003,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.84229999999934,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "ramp",
+        "width": 0.347,
+        "height": 0.461,
+        "slope": 0.554,
+        "seed": 87936893,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 0,
+      "routes": {
+        "direct": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.770800000000236,
+          "macro": 0,
+          "signatures": []
+        },
+        "baseline": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 28.78230000000076,
+          "macro": 0,
+          "signatures": []
+        },
+        "adaptive": {
+          "valid": 0,
+          "invalid": 0,
+          "coarse": 0,
+          "work": 0,
+          "ms": 29.16820000000007,
+          "macro": 0,
+          "signatures": []
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 1.008,
+        "height": 0.822,
+        "slope": 0,
+        "seed": 84831651,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 15,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 54,
+          "ms": 26.628499999999804,
+          "macro": 0,
+          "signatures": [
+            "4e6f0727d9810053966e7282d9b763d67279fc608ad0015ec2a818f23c9c11a2",
+            "f69f80acf62792cc43eabf2fbf393558072047f0fc93077b6fe6f6d6fec24e75",
+            "7a9a8456232edbff2d1030e77ae10d5b5ff140f4f9ca0b485c6b402ade494b65"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 587,
+          "ms": 27.768600000000333,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "325d0d28735fa1bb5056f29e3a6d8b8611db161b4ee9b77140828c202ebbd700"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 15,
+          "work": 587,
+          "ms": 35.858799999999974,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "325d0d28735fa1bb5056f29e3a6d8b8611db161b4ee9b77140828c202ebbd700"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.542,
+        "height": 0.552,
+        "slope": 0,
+        "seed": 48851395,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 10,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 39,
+          "ms": 31.611299999999574,
+          "macro": 0,
+          "signatures": [
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "88865ef60320e18df867a43bfe18411e1f22f44470693bfe3a5c376f167f21b2",
+            "2df1d4ec2200ae8ac464e6587d2419ad7f2e1b24901c59d5bd9aae6ac32e782f"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 444,
+          "ms": 27.375,
+          "macro": 0,
+          "signatures": [
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc",
+            "2df1d4ec2200ae8ac464e6587d2419ad7f2e1b24901c59d5bd9aae6ac32e782f"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 444,
+          "ms": 34.25630000000001,
+          "macro": 0,
+          "signatures": [
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc",
+            "2df1d4ec2200ae8ac464e6587d2419ad7f2e1b24901c59d5bd9aae6ac32e782f"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 1.109,
+        "height": 0.358,
+        "slope": 0,
+        "seed": 83268863,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 13,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 48,
+          "ms": 27.54860000000008,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "594d6f00bc0bea47d8a082e0cb897a27051d7e5764818efb83261238690fa789",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 537,
+          "ms": 33.26600000000053,
+          "macro": 0,
+          "signatures": [
+            "7a9a8456232edbff2d1030e77ae10d5b5ff140f4f9ca0b485c6b402ade494b65",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e",
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 537,
+          "ms": 32.69050000000061,
+          "macro": 0,
+          "signatures": [
+            "7a9a8456232edbff2d1030e77ae10d5b5ff140f4f9ca0b485c6b402ade494b65",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e",
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.541,
+        "height": 0.321,
+        "slope": 0,
+        "seed": 84139392,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 8,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 8,
+          "work": 33,
+          "ms": 27.26549999999952,
+          "macro": 0,
+          "signatures": [
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc",
+            "2df1d4ec2200ae8ac464e6587d2419ad7f2e1b24901c59d5bd9aae6ac32e782f"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 8,
+          "work": 411,
+          "ms": 27.950200000001132,
+          "macro": 0,
+          "signatures": [
+            "64ec017167d73dac971649fa9914a495c457f7e12a1c661c7948166dda4f905f",
+            "b3185b5f4f9f16aea559182ccff677c2479e31fab7240f711198c0828c2ae9a9",
+            "325d0d28735fa1bb5056f29e3a6d8b8611db161b4ee9b77140828c202ebbd700"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 8,
+          "work": 411,
+          "ms": 29.060699999999997,
+          "macro": 0,
+          "signatures": [
+            "64ec017167d73dac971649fa9914a495c457f7e12a1c661c7948166dda4f905f",
+            "b3185b5f4f9f16aea559182ccff677c2479e31fab7240f711198c0828c2ae9a9",
+            "325d0d28735fa1bb5056f29e3a6d8b8611db161b4ee9b77140828c202ebbd700"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.7,
+        "height": 0.375,
+        "slope": 0,
+        "seed": 77695084,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 13,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 48,
+          "ms": 27.377699999999095,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "594d6f00bc0bea47d8a082e0cb897a27051d7e5764818efb83261238690fa789",
+            "52bcfa0f041aec8e45a7dd1c9a752436bd1eecceed0707a49a419aa919f6ac88"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 577,
+          "ms": 25.830400000000736,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "52bcfa0f041aec8e45a7dd1c9a752436bd1eecceed0707a49a419aa919f6ac88",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 13,
+          "work": 577,
+          "ms": 26.93369999999959,
+          "macro": 0,
+          "signatures": [
+            "07fe9dc4470ee64c5461ffaf26615f83c26504cec54605ebe0bdf45f029891e0",
+            "52bcfa0f041aec8e45a7dd1c9a752436bd1eecceed0707a49a419aa919f6ac88",
+            "07e8f253591f6df128f73b70dc516972e15db97b07088890c8550ac3d8d1422e"
+          ]
+        }
+      }
+    },
+    {
+      "brief": {
+        "scenario": "station",
+        "width": 0.582,
+        "height": 0.534,
+        "slope": 0,
+        "seed": 26234751,
+        "budget": 420,
+        "route": "direct"
+      },
+      "oracle": 10,
+      "routes": {
+        "direct": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 39,
+          "ms": 26.329799999999523,
+          "macro": 0,
+          "signatures": [
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "88865ef60320e18df867a43bfe18411e1f22f44470693bfe3a5c376f167f21b2",
+            "2df1d4ec2200ae8ac464e6587d2419ad7f2e1b24901c59d5bd9aae6ac32e782f"
+          ]
+        },
+        "baseline": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 461,
+          "ms": 25.8145999999997,
+          "macro": 0,
+          "signatures": [
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc"
+          ]
+        },
+        "adaptive": {
+          "valid": 3,
+          "invalid": 0,
+          "coarse": 10,
+          "work": 461,
+          "ms": 27.754399999999805,
+          "macro": 0,
+          "signatures": [
+            "fd96c8729506e3148c96e348ac0f369fb66ee6cb6d0440670db0aa225a8638a4",
+            "0ab72c6e1b7c8cc59a7beb1ed6efde6f0b2f4e24c0ab1e1a1e0b08096c76d3c9",
+            "04414eded6dea007794ef5d0b36bacd49959658348fe352ccf9d527c1321c0fc"
+          ]
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "80/direct": {
+      "cases": 18,
+      "oraclePossible": 11,
+      "full3": 11,
+      "valid": 33,
+      "invalid": 0,
+      "abstained": 7,
+      "work": 495,
+      "ms": 686.1,
+      "macro": 0,
+      "uniqueSignatures": 20
+    },
+    "80/baseline": {
+      "cases": 18,
+      "oraclePossible": 11,
+      "full3": 0,
+      "valid": 0,
+      "invalid": 0,
+      "abstained": 18,
+      "work": 825,
+      "ms": 570.2,
+      "macro": 0,
+      "uniqueSignatures": 0
+    },
+    "80/adaptive": {
+      "cases": 18,
+      "oraclePossible": 11,
+      "full3": 0,
+      "valid": 0,
+      "invalid": 0,
+      "abstained": 18,
+      "work": 825,
+      "ms": 623.9,
+      "macro": 0,
+      "uniqueSignatures": 0
+    },
+    "420/direct": {
+      "cases": 18,
+      "oraclePossible": 13,
+      "full3": 13,
+      "valid": 39,
+      "invalid": 0,
+      "abstained": 5,
+      "work": 543,
+      "ms": 601.2,
+      "macro": 0,
+      "uniqueSignatures": 25
+    },
+    "420/baseline": {
+      "cases": 18,
+      "oraclePossible": 13,
+      "full3": 13,
+      "valid": 39,
+      "invalid": 0,
+      "abstained": 5,
+      "work": 6450,
+      "ms": 595,
+      "macro": 0,
+      "uniqueSignatures": 21
+    },
+    "420/adaptive": {
+      "cases": 18,
+      "oraclePossible": 13,
+      "full3": 13,
+      "valid": 39,
+      "invalid": 0,
+      "abstained": 5,
+      "work": 6450,
+      "ms": 601.2,
+      "macro": 0,
+      "uniqueSignatures": 21
+    }
+  },
+  "catalogUnchanged": true,
+  "criterion": "equal budgets; same original candidate geometry options; independent exhaustive oracle, runtime validation, no tuning after seed"
+}
