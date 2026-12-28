@@ -5,3 +5,9 @@ O laboratório CAIN anterior é preservado; este receptor é independente e só 
 A base CAIN `xodo-cain-decor-v1` é separada dos saves, do CAIN corpos e do host. Registra oito descritores normalizados de contexto virtual, rótulo objetivo de aceitação/rejeição do próprio validador, receipt SHA256, grafo R17, biblioteca de experiências e modelo 8-8-1 original com adaptador v2. Não grava coordenadas ou objetos do projeto na memória CAIN: contém hashes e descritores. Treinamento/promoção indisponível até teste isolado independente; partida fria exige pelo menos 20 exemplos, 5 ciclos e ambas as classes.
 
 QA de funções nativas: método anterior byte-identificado na entrada normal; cenário sintético com nove volumes decorativos fixa uma grade esgotada, CAIN produz planta virtual em (6,6), confirmada pelo validador independente; cenário sem rota impede as três propostas e não altera estado. Receipts 1,0,0,0; estado separado, restauração, duplicatas, corrupção preservada, itens não decorativos/fixos recusados, fonte móvel e desktop alinhadas. Nenhum save, modelo ou instalação real foi usado. A prova real de UI/launcher e promoção local aguardam disponibilidade de RAM 10.5 GiB do gate histórico.
+
+## Promoção incremental Windows (28/12/2026)
+
+Instalação V7 R39B atualizada em quatro arquivos estáticos, 16/16 + 16/16 checks de navegador carregando os módulos reais de decoração em contexto descartável. O vínculo nativo de quarto.js foi verificado. O jogo completo não foi aberto para não carregar os modelos/catálogo; saves não foram lidos, metadados do catálogo permaneceram intactos; executável, ícone e versão do launcher preservados. Backup dos arquivos substituídos verificado, reversão ensaiada em réplica sintética. MLP em partida fria e sem promoção dos pesos.
+
+Commit do payload instalado: `9cb4c36aaf3cdb5917574fcceda27918c3edf888`.

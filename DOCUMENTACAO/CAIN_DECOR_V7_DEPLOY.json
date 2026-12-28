@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "app": "XODO V7 R39B + CAIN decor neural cold",
+  "source_commit": "9cb4c36aaf3cdb5917574fcceda27918c3edf888",
+  "delta": {
+    "index.html": "c194f5259ae5797189ceb95a0ef2838d5c771c039e76e78c09c8491e484d62ff",
+    "CELULAR/ambiente_v6.js": "a665bb8ae1c92154e92cf2923724c0a3fd05807aa8e23037a599d4ee116b5430",
+    "CELULAR/cain-decor-runtime.js": "e532d96006b36a1b9c59f21c713668cb80f61f5ec9353504a58a65f915d27c40",
+    "CELULAR/cain-decor-v7.js": "d0ed2daf0f3f449f41667bb5432b1e4df7e0fc77933555b5a08ef2b4d0d15e7b"
+  },
+  "fixed": {
+    "XODO.exe": "ce6c9108a1e3bfccca63b2ccd216c558df1ab544aae74d6344606f19103f6cd7",
+    "versao.txt": "3d097c315a1c543040f548da4c7051265e94c77211a2411ced1d4621344270de",
+    "web/CELULAR/icone.ico": "86736fa34af4f1e4fd380aee1f6d4113969f6459389b709bf33a87f3d821343f"
+  },
+  "catalog_metadata_unchanged": true,
+  "catalog_content_read": false,
+  "backup_target_files": 2,
+  "backup_verified": true,
+  "qa_clone": 16,
+  "qa_installed": 16,
+  "node": 19,
+  "guard": {
+    "ram": 13.26400375366211,
+    "cpu": 14.1
+  },
+  "real_profile_accessed": false,
+  "body_or_hardware_executed": false,
+  "full_game_opened": false,
+  "weights_promoted": false
+}
